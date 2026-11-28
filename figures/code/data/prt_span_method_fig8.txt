@@ -1,0 +1,9 @@
+# Fig 10 (fig_prt_classic_span) span-method change to the Figure 8 method: NOT APPLIED (stored data do not allow it).
+# Figure 10 unchanged; the values below are the current ones, recomputed from the stored sums.
+# Source: /mnt/Elements/DNS/analysis/asme2027_figs/n8_lsq/n8_lsq_c193b_b010_meshbins_jk.npz (A, B, C, E, y-summed, no strain mask)
+# Pr_t = (sum A / sum B) / (sum C / sum E), z/D >= 0.3, native mesh bins, volume-weighted sums.
+region      Pr_t_current   Pr_t_fig8_method
+x/D 3-10    0.2256         not computable (needs the point-wise |S*| mask before the span sum)
+x/D 10-20   0.4503         not computable
+# Quoted 20M LES values (0.214 +- 0.007, 0.460 +- 0.022) come from prt_classic_c20bw_b006_jk.npz (same unmasked ratio of sums), not from the map.
+# Wall layer 0.9-1.0 over z+ 13-30 (x/D 10-20): span_profile() of the same unmasked y-sums, not from the map cells.

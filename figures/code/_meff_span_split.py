@@ -77,10 +77,35 @@ def _rebin(f, dx, xe_tgt, fix=False):
 DX = float(__import__('os').environ.get('F14_DX', 0.1))     # x bin width of the rebinned means (D)
 
 
-def load(span_dir=SPAN_DIR, dx=DX, case='RANS50'):
+EXACT_FILE = __import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), 'data', 'span_exact_x.npz')
+EXACT_X = (3.4, 10.2)      # x/D range of the exact-station means (bin centres inside it are replaced)
+EXACT_ZMAX = 2.4           # z/D range of the exact-station means
+
+
+def _apply_exact(R, D, xc, zc):
+    """Replace the 'mu' bin means of both runs for the bin centres in EXACT_X (z/D 0 < z <= EXACT_ZMAX) by the exact-station span means of
+    _meff_span_exact.py (data/span_exact_x.npz), interpolated linearly in x to the bin centre and in z to the 193M levels. Only 'mu' changes."""
+    e = np.load(EXACT_FILE)
+    xt = e['x']
+    zl, zr = e['z_les'], e['z_ref']
+    ol, orf = np.argsort(zl), np.argsort(zr)
+    ml, mr = e['mu_les'][ol], e['mu_ref'][orf]
+    zl, zr = zl[ol], zr[orf]
+    sel = np.where((xc >= EXACT_X[0]) & (xc <= EXACT_X[1]))[0]
+    zs = np.where((zc > 0) & (zc <= EXACT_ZMAX))[0]
+    for i in sel:
+        for arr, zz, M in ((R['mu'], zl, ml), (D['mu'], zr, mr)):
+            col = np.array([np.interp(xc[i], xt, M[k]) for k in range(M.shape[0])])      # linear in x (NaN stays NaN)
+            ok = np.isfinite(col)
+            arr[zs, i] = np.interp(zc[zs], zz[ok], col[ok], left=np.nan, right=np.nan)
+
+
+def load(span_dir=SPAN_DIR, dx=DX, case='RANS50', exact=False):
     """Both runs on the same x bins (width dx, centres at multiples of dx, x/D -2 to 20; dx = None keeps the native 193M x bins) and the 193M z
     levels. With dx the conditional means of each run are rebinned in x with sample-count weights before anything else (see _rebin); the RANS
-    z levels are then interpolated linearly onto the 193M z levels (same x bins, so the interpolation is in z only)."""
+    z levels are then interpolated linearly onto the 193M z levels (same x bins, so the interpolation is in z only).
+    exact=True (case 'C20bW', dx not None): the 'mu' means of both runs at the bin centres x/D 3.4-10.2 (blocks 7-9, where the mesh x lines
+    curve across the span and alias with the uniform x bins) are replaced by exact-station span means (see _meff_span_exact.py)."""
     r, d = np.load(span_dir + f'span_{case}.npz'), np.load(span_dir + 'span_C193b.npz')       # case: 'RANS50' (default) or 'C20bW' (20M LES), the run compared with the 193M
     zc = d['z_D']
     if dx is None:
@@ -102,6 +127,9 @@ def load(span_dir=SPAN_DIR, dx=DX, case='RANS50'):
             ip = RGI((r['z_D'], xc), Rb[k], bounds_error=False, fill_value=None)
             R[k] = ip(np.stack(np.meshgrid(np.clip(zc, r['z_D'][0], r['z_D'][-1]), xc, indexing='ij'), -1))
         # RANS bins that were empty in x (NaN) stay NaN
+        if exact:
+            assert case == 'C20bW', 'exact-station means exist for the 20M LES and the 193M only'
+            _apply_exact(R, D, xc, zc)
     return dict(xc=xc, zc=zc, xe=xe, ze=d['z_edges'], R=R, D=D, f=f, mu_ref=float(d['mu_ref']), dx=dx,
                 area=np.outer(np.diff(d['z_edges']), np.diff(xe)))
 

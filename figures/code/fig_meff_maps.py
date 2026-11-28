@@ -548,7 +548,9 @@ if LES:
     _k0 = dict(_SS.KEYS)
     _SS.KEYS = dict(mu='cy_mu_mean', rho='cy_rho_mean', k='cy_sqrtk_mean', L='cy_Leff_mean', c='cy_cos_mean')
     try:
-        _G = _SS.load(case='C20bW')            # both runs on common 0.1 D x bins (count-weighted), LES interpolated in z onto the 193M levels
+        # F14_EXACT=1 (default): x/D 3.4-10.2 from exact-station span means (_meff_span_exact.py), the cure of the aliasing between the mesh x lines
+        # of blocks 7-9 and the uniform x bins (wobbles of panel (b)); F14_EXACT=0 gives the previous binned means
+        _G = _SS.load(case='C20bW', exact=os.environ.get('F14_EXACT', '1') == '1')            # both runs on common 0.1 D x bins (count-weighted), LES interpolated in z onto the 193M levels
     finally:
         _SS.KEYS = _k0
     with np.errstate(all='ignore'):
