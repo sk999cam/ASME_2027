@@ -752,6 +752,14 @@ of 0.10--0.22) it is 0.9--1.0 ($\pm$0.10--0.18), close to the RANS setting and t
 Dashed: boundary of the region where $\Pr_t$ is defined; grey: not defined or not resolved.}\label{fig:prtmap}
 \end{figure*}
 
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_spanwise_diffusivity.pdf}
+\caption{Ratio of the lateral to the wall-normal eddy diffusivity on the film flanks ($|y|/D\geq1.5$,
+$z/D\geq0.3$) in bins of $2D$: (a) $\alpha_y/\alpha_z$, (b) $\nu_y/\nu_z$. Black solid: 193M 3DNS; dotted: 50M
+3DNS; dash-dot: 20M LES; bands: one jackknife standard error; RANS 50M: 1 by construction.}\label{fig:spanwise}
+\end{figure*}
+
 Over the volume for $z/D\geq0.3$, $\Pr_{t,R}$ of the reference is 0.23 over $x/D$ of 3--10 and 0.45 over $x/D$
 of 10--20, both below the setting and below the free-shear value. The 20M LES gives $0.21\pm0.01$ and
 $0.46\pm0.02$; the second lies within one standard error of the reference value, the first 0.01 below it. Kohli and Bogard~\cite{kohli2005} measured $\Pr_t\sim2$ at
@@ -761,13 +769,19 @@ temperature in a planar jet by $\sim20$\,\%~\cite{rochhausen2015}.
 
 \subsubsection{Spanwise Diffusion}
 
-On the cross-planes at $x/D$ of 10 and 20 (not shown), the ratio of the lateral to the wall-normal heat
-diffusivity of the reference, $\alpha_y/\alpha_z$, is 3.2 on the film flanks at $x/D=10$ and 1.71 at $x/D=20$; in
-the LES it is 1.9 and 1.66, the bootstrap intervals overlapping at $x/D=10$ (one LES batch). The momentum ratio
-$\nu_y/\nu_z$ is 0.7--1.1 in the reference and 0.75--0.98 in the LES, below the 1.5--4 that Kaszeta and Simon~\cite{kaszeta2000} measured for the same ratio
-near the jet core at $x/D=2.5$ behind cylindrical holes. The heat anisotropy of the reference therefore does not
-follow from its momentum diffusivity. At the film edges the lateral heat diffusivity of the RANS is 0.5--0.6 times
-the reference and that of the LES 1.10 and 1.06 times at $x/D$ of 10 and 20; the $\Pr_t$ setting is the larger contribution to the RANS deficit at $x/D=20$, while at $x/D=10$ the
+Figure~\ref{fig:spanwise} gives the ratio of the lateral to the wall-normal eddy diffusivity on the film flanks
+($|y|/D\geq1.5$, $z/D\geq0.3$), each diffusivity fitted over all points of a bin in the least-squares form of
+Equation~\ref{eq:prtR}. For heat (panel a), $\alpha_y/\alpha_z$ of the reference is $3.43\pm0.32$ over $x/D$ of
+4--10 and $2.12\pm0.18$ over 10--20, against 1 by construction in the RANS. Over the whole film above $z/D=0.3$
+it is 1.05 and 0.98, so the anisotropy is a property of the flanks. Over $x/D$ of 4--10 the LES, at 2.28, lies
+2.9 combined standard errors below the reference, and the 50M 3DNS, at 2.69, lies between the two; over 10--20 the LES
+is within 1.4 combined standard errors of the reference. For momentum (panel b), $\nu_y/\nu_z$ on the flanks is
+near or below 1 in the reference, with a standard error of about 0.15, and in the LES from $x/D=8$; it depends on the
+definition: with counter-gradient points removed it is 1.9--2.1 at $x/D=10$, and over the whole film above
+$z/D=0.3$ it is 1.71 and 1.55 over the two ranges. Kaszeta and Simon~\cite{kaszeta2000} measured 1.5--4 for this
+ratio near the jet core at $x/D=2.5$ behind cylindrical holes. On the flanks the heat ratio of the reference
+exceeds its momentum ratio in every bin. At the film edges ($|y|/D\geq1$) the lateral heat diffusivity of the
+RANS is 0.5--0.6 times the reference and that of the LES 1.10 and 1.06 times at $x/D$ of 10 and 20; the $\Pr_t$ setting is the larger contribution to the RANS deficit at $x/D=20$, while at $x/D=10$ the
 anisotropy of the reference contributes slightly more. The steeper lateral gradients of the RANS offset most of this deficit in the lateral heat flux. The narrow film is hence not the
 result of the lateral diffusivity alone, in line with the lateral budget of Section~\ref{sec:coolant}. The
 confidence in this split is medium, since it depends on the definition of the edge and on finite-difference
