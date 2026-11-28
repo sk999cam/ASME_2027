@@ -301,7 +301,8 @@ $x/D=10$.}{Harrison and Bogard 2008 (narrow film attributed to lateral diffusion
 
 \blk{Attribution and consequence}{Inward sweep at the wall and upwash at the centre are the velocity pattern of the
 CRVP, whose circulation is higher; the result is consistent with the stronger CRVP; no test isolates it;
-counter-evidence in the literature is stated; the budgets end in the narrow film of F5.}{F6a, F5, text}{RANS centreline upwash at core height 1.14--1.66
+counter-evidence in the literature is stated; the budgets end in the narrow film of F5. Takeaway (closes the
+paragraph): the RANS film is too narrow, not lifted off (half-width 0.75, centroid height within 12\,\%).}{F6a, F5, text}{RANS centreline upwash at core height 1.14--1.66
 times, inward velocity at $z/D=0.1$ 1.75--1.93 times ($x/D$ 4--20); LES 0.69--1.09 (lowest at $x/D=20$) and
 0.87--1.08; at $x/D=20$ plume half-width 0.75, centroid height within 12\,\%; LES 1.03 and 1.01.}{Oliver 2017 (convective flux set by the CRVP); Laroche 2023; counter-evidence: Stratton and
 Shih 2019 (weaker $k$--$\varepsilon$ pair, no more spreading); Harrison and Bogard 2008 (Reynolds-stress
@@ -311,7 +312,9 @@ model did not widen the film).}
 wedge between turbulent wedges closes downstream as turbulent patches cross mid-pitch; one intermittency definition,
 stated once (detector $d=(v-\langle v\rangle_T)^2/U_\infty^2$, $v$ spanwise velocity at $z/D=0.1$, running mean
 over $2D/U_\infty$, smoothed over $1D/U_\infty$, Otsu threshold on $\log_{10}d$); this layer is what the unfinished
-$\gamma=1$ run of 4.3 tests; coherent motions carry a small share of the mixing.}{F7 (plan views at two times,
+$\gamma=1$ run of 4.3 tests; the laminar RANS mid-pitch layer is consistent with its near-zero mid-pitch $\eta$
+(F5c); coherent motions carry a small share of the mixing. Takeaway (closes the paragraph): the mixing is mostly
+broadband turbulence, the part that E1 and E2 model.}{F7 (plan views at two times,
 space-time diagram on the mid-pitch line), F5c ($\gamma$ of the 193M), text}{mid-pitch $H$ and $C_f$ leave the
 laminar curves from $x/D\sim8$ (3DNS), not in the RANS; mid-pitch $\gamma$ of the 193M above 0.8 from $x/D=15.5$;
 LES differs by up to 0.145 at $x/D=11.7$, within 0.03 from $x/D=16$, 0.94 at $x/D=20$; RANS model $\gamma$ 0.02;
@@ -359,7 +362,8 @@ to 1.7 at 20.}{Stratton and Shih 2019 (SST below the LES least-squares value; ne
 2018.}
 
 \blk{Above $z_x$}{The ratio is close to one through cancelling factor errors; only the strained part of that volume
-is compared.}{F8, F9c}{film mean over $x/D$ 4--20: $\mu$ 1.06; $k^{1/2}$ above the reference, length about 0.8,
+is compared. Takeaway (closes the paragraph): a RANS eddy viscosity that matches the reference above $z_x$ is not
+evidence that its turbulence is correct there.}{F8, F9c}{film mean over $x/D$ 4--20: $\mu$ 1.06; $k^{1/2}$ above the reference, length about 0.8,
 $1/\cos\theta$ 1.23--1.45; 32--56\,\% of the volume passes the strain mask.}{not found described for film cooling in the
 literature reviewed.}
 
@@ -382,7 +386,8 @@ viscosity: above $z_x$ the RANS setting is a third above the reference in the me
 $z_x$ the RANS setting is several times the reference along the jet core for $x/D\lesssim8$, and a thin strip of
 merged wall cells departs from 1 in both directions (described from the map only); pooled over $x/D$ 10--20, $\Pr_t$
 is not resolved up to $z^+\approx11$ (adiabatic wall) and is 0.9--1.0 at $z^+$ 13--30, close to the RANS
-setting.}{F10, text}{ratio above $z_x$ (sums weighted by $\Delta x\,\Delta z\,f$, 1\,$D$ slabs): RANS 1.82, 1.25,
+setting. Takeaway (opens and closes the map paragraph): 0.9 is too high above $z_x$ and close to the reference in
+the viscous wall layer downstream of $x/D=10$, so one setting cannot hold across the layer.}{F10, text}{ratio above $z_x$ (sums weighted by $\Delta x\,\Delta z\,f$, 1\,$D$ slabs): RANS 1.82, 1.25,
 1.38 at $x/D$ 5, 10, 19.5, mean 4--20 1.33; LES 0.995, 0.996, 1.045, mean 1.035
 (figures/code/data/prt\_ratio\_table.txt); below-$z_x$ means not quoted (dominated by merged wall cells and the jet
 core, e.g. LES 6.26 at $x/D=5$ with merged cells, 1.64 without); standard errors of the 193M values and the
@@ -457,7 +462,8 @@ has none within $x/D$ 4--20 (302.2\,K at most, at $x/D=22.8$); heat flux alone 7
 (figures/code/data/aposteriori\_table.txt).}{Spalart 2000.}
 
 \blk{The 20M LES}{With no correction, the LES lies on the reference in $\etab$ and in the lateral profile; its
-centreline is low.}{T2 (20M LES row; recovered 92\,\%, note: share of the RANS deficit absent with no
+centreline is low. Takeaway (closes the paragraph): with no correction, the LES is closer to the reference than
+any corrected RANS run in $\etab$ and in the lateral profile, but not on the centreline.}{T2 (20M LES row; recovered 92\,\%, note: share of the RANS deficit absent with no
 correction), F11a--c (orange dash-dot)}{$\etab$ within 0.006 over each window from $x/D=2.5$ to 20; lateral profile
 within 0.029 against 0.043 for the closest corrected run (film heat flux); centreline 0.02--0.04 low over $x/D$
 10--20; $\Pr_t=0.3$ run closer at $x/D$ 10 and 15.}{none}
@@ -479,8 +485,9 @@ BR 3.0; QCR with $\Pr_t$ 0.4 within 0.01 up to BR 2.0, mid-pitch at most 0.6 of 
 \planfig{fig_generalisability.pdf}{1.0}{F12. \interim{Interim values.} RANS 5M runs against BR at DR 1.5: (a)
 $\etab$ over $x/D$ 4--20, (b) centreline and (c) mid-pitch $\eta$ at $x/D=20$; circles: experiment.}
 
-\blk{Guidance for design use}{Limits of validity stated first; then what each correction buys and what it does
-not, as far as the runs show; the 20M LES reproduces $\etab$ within 0.006 and the eddy viscosity below $z_x$
+\blk{Guidance for design use}{Two paragraphs. Limits of validity first, with the untested length scale, the 50M
+imposed fields and the unfinished run; then what each correction buys and what it does not, as far as the runs
+show, closing on the 20M LES against the corrected runs; the 20M LES reproduces $\etab$ within 0.006 and the eddy viscosity below $z_x$
 within about 10\,\% with no correction, while no corrected RANS run matches both $\etab$ and the centreline;
 against the corrected RANS runs the LES is closer in the lateral profile (0.029 against 0.043) and in $\etab$
 (0.006); a lower $\Pr_t$ down to the wall is not supported by the reference in the viscous wall layer over $x/D$
