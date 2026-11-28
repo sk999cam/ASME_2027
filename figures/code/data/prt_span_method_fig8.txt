@@ -7,3 +7,17 @@ x/D 3-10    0.2256         not computable (needs the point-wise |S*| mask before
 x/D 10-20   0.4503         not computable
 # Quoted 20M LES values (0.214 +- 0.007, 0.460 +- 0.022) come from prt_classic_c20bw_b006_jk.npz (same unmasked ratio of sums), not from the map.
 # Wall layer 0.9-1.0 over z+ 13-30 (x/D 10-20): span_profile() of the same unmasked y-sums, not from the map cells.
+
+# ---- UPDATE 2026-11-28: masked sums received (20M LES now, 193M pending). Mask |S*_193|D/U_inf > 0.05 point-wise before the y-sum.
+# 20M LES b006, n8_lsq_c20bw_b006_meshbins_smask_jk.npz, z/D >= 0.3, all bins (no f cut), jackknife SE over 6 batches
+region      old (unmasked)        new (masked)
+x/D 3-10    0.214 +- 0.007        0.211 +- 0.007   (mean f 0.48)
+x/D 10-20   0.460 +- 0.022        0.431 +- 0.022   (mean f 0.59)
+# The script has no LES wall-layer profile; none computed.
+# 193M b010, n8_lsq_c193b_b010_meshbins_smask_full_jk.npz (full record; INTERIM SE/sign rules from the unmasked jk file), native mesh bins, z/D >= 0.3
+region      old (unmasked)   new (masked)
+x/D 3-10    0.2256           0.2230
+x/D 10-20   0.4503           0.4313
+# Wall layer x/D 10-20 on mesh bins, old = new (mask passes all points near the wall): z+ 13.4: 1.000; z+ 26.8: 0.890; z+ 29.5: 0.883
+# (quoted old values 0.98 / 0.89 / 0.88 are from the 0.02 D grid).
+# Grey share of drawn range x/D 4-20: old 0.442, new 0.500 (f < 0.2 added; interim sign rule from unmasked samples).

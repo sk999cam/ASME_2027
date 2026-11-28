@@ -55,7 +55,7 @@ eddy-viscosity comparison cover $x/D$ 4--20.
 
 \textbf{Figures}, in the order of the paper (manuscript label in brackets). Full width: 7.5\,in; one column:
 3.56\,in; text on every figure at 10\,pt when printed.\par
-{\centering\footnotesize
+{\centering\scriptsize% scriptsize: the list no longer fits one page at footnotesize
 \begin{tabularx}{\textwidth}{@{}l l X l l@{}}
 \toprule
 ID & section & content & file (\texttt{figures/}) & script (\texttt{figures/code/}) \\
@@ -69,7 +69,7 @@ F6 & 4.1 & coolant budget, RANS 50M and 20M LES (orange) against 193M, $z_x$ of 
 F7 & 4.1 & 193M detector $\log_{10}d$ at $z/D=0.1$: plan views at $t_1$ and $t_2$ and a space-time diagram in $(t-t_0)U_\infty/D$ on the mid-pitch line; dotted: hole exit; full width [spots] & \texttt{fig\_spots.png} & \texttt{fig\_spots.py} \\
 F8 & 4.2 & ratio maps of the eddy viscosity to the 193M, (a) RANS 50M, (b) 20M LES, same scale, $7.5\times3.8$\,in, $x/D$ 4--20, $z_x$ of the RANS on both, with $z_x(x)$, the strain mask and a hand-masked wedge at the upstream top corner (19 cells); vertical scale doubled; full width [meff] & \texttt{fig\_meff\_maps.png} & \texttt{fig\_meff\_maps.py} \\
 F9 & 4.2 & one row of three: (a) exact log split of the RANS eddy-viscosity ratio below $z_x$, with the 20M LES total dash-dot; RANS factor ratios (b) below and (c) above $z_x$; full width [meffsplit] & \texttt{fig\_meff\_split\_film.pdf} & \texttt{fig\_meff\_split\_film.py} \\
-F10 & 4.2 & classic $\Pr_t$ of the 193M at mesh resolution (every grid point, cells $\sim0.1D$ in $x$ by the mesh levels in $z$, volume-weighted sums), $x/D$ 4 to 20; grey: not defined or not resolved; vertical scale doubled; full width [prtmap] & \texttt{fig\_prt\_classic\_span.png} & \texttt{fig\_prt\_classic\_span.py} \\
+F10 & 4.2 & classic $\Pr_t$ of the 193M at mesh resolution (every grid point, cells $\sim0.1D$ in $x$ by the mesh levels in $z$, volume-weighted sums over the pitch with the strain mask and the 20\,\% valid-fraction rule of F8), $x/D$ 4 to 20, $z/D$ 0--2 as F8; dashed: edge of the drawn cells; grey: not defined or not resolved; vertical scale doubled; full width [prtmap] & \texttt{fig\_prt\_classic\_span.png} & \texttt{fig\_prt\_classic\_span.py} \\
 F11 & 4.2 & lateral over wall-normal eddy diffusivity on the film flanks ($|y|/D\ge1.5$, $z/D\ge0.3$), $2D$ bins over $x/D$ 4--20, least-squares form, no threshold: (a) $\alpha_y/\alpha_z$, (b) $\nu_y/\nu_z$; 193M black solid with $\pm1$ jackknife SE band (grey), 50M 3DNS dotted, 20M LES dash-dot with band (orange), RANS 50M line at 1; $7.5\times3.6$\,in; full width [spanwise] & \texttt{fig\_spanwise\_diffusivity.pdf} & \texttt{fig\_spanwise\_diffusivity.py} \\
 F12 & 4.3 & corrected RANS runs and the 20M LES (orange dash-dot; film heat flux green dash-dot-dot; $\Pr_t$ 0.4 in the film vermilion long dash; legend in four columns), one row of three, $7.5\times2.4$\,in: (a) $\etab$, (b) mid-pitch $\eta$, (c) lateral profile over $x/D$ 15--20 [apost] & \texttt{fig\_aposteriori.pdf} & \texttt{fig\_aposteriori.py} \\
 \bottomrule
@@ -112,7 +112,7 @@ E12 & 4.2 & exact log split into density, energy, length, alignment \\
 \blk{Abstract}{Known RANS deficiencies are budgeted against one validated reference; the tested corrections are
 given with what each changes.}{F5, F6, F8, F9, F10, T2, F12}{$\etab$ within 0.008 from 20M; RANS 29--34\,\%
 low; turbulent flux exceeds mean-flow flux from $x/D\sim4.5$ in the reference, never in the RANS; swap: velocity
-and coolant distribution in about equal parts; near-wall eddy viscosity 0.55--0.67, 20M LES within 10\,\%; $\Pr_t$ 0.23--0.45 against
+and coolant distribution in about equal parts; near-wall eddy viscosity 0.55--0.67, 20M LES within 10\,\%; $\Pr_t$ 0.22--0.43 against
 0.9; lower $\Pr_t$ fixes the centreline, not the spread; film heat flux recovers the shape; stated as design
 guidance for the conditions tested.}{none in the abstract}
 
@@ -376,16 +376,23 @@ the reference, median length 1.14--1.26 times.}{none}
 the setting of 0.9 and below the free-shear value; away from the wall the map is resolved; the viscous wall layer
 over $x/D$ 10--20 has no map value (record final at ten flow-through times; a standard error of 0.1 per cell
 would need about eleven times the record, stated in the text); pooled over $x/D$ 10--20, $\Pr_t$ is not resolved up to $z^+\approx11$
-(adiabatic wall) and is 0.9--1.0 at $z^+$ 13--30, close to the RANS setting.}{F10, text}{map from every 193M grid point, cells $\sim0.1D$ by the mesh levels, volume-weighted sums;
+(adiabatic wall) and is 0.9--1.0 at $z^+$ 13--30, close to the RANS setting; the span sums use the strain mask,
+the 20\,\% valid-fraction rule and the region of F8.}{F10, text}{map from every 193M grid point over the pitch,
+cells $\sim0.1D$ by the mesh levels, volume-weighted sums, mask $|S^*_{193}|D/U_\infty>0.05$ point by point before
+the span sum, cell drawn where at least 20\,\% of the span passes, $x/D$ 4--20, $z/D$ 0--2;
 grey where not defined (gradient below 0.05) or not resolved ($|\Pr_t|$ below twice its jackknife standard error,
-or a sign change of the denominator among the ten batches); volume, $z/D\ge0.3$: $x/D$ 3--10 0.226, $x/D$ 10--20 0.450 (not the region boundaries of 3.1); 20M LES (same definition,
-six-batch jackknife, subgrid part under 0.001) $0.214\pm0.007$ and $0.460\pm0.022$: the second within one standard
-error of the reference, the first 0.01 below it; viscous wall
+or a sign change of the denominator among the ten batches; interim: these two criteria from the unmasked
+delete-one samples until the masked file, expected 29 Nov, open); grey share of $x/D$ 4--20 0.500 (0.442
+unmasked); volume, $z/D\ge0.3$: $x/D$ 3--10 0.223, $x/D$ 10--20 0.431 (unmasked 0.226, 0.450; not the region
+boundaries of 3.1; no SE until the masked delete-one file); 20M LES (same definition and mask, six-batch
+jackknife, subgrid part under 0.001) $0.211\pm0.007$ and $0.431\pm0.022$ (unmasked 0.214, 0.460): the same as the
+reference over 10--20, 0.01 below it over 3--10 (figures/code/data/prt\_span\_method\_fig8.txt); viscous wall
 layer ($x/D$ 10--20, $z/D<0.2$) 46\,\% of the area not resolved; record final (ten batches, 10\,FT; a standard error of 0.1 per cell
 would need $\sim$11 times the record; merging cells to 0.5--1$D$ leaves 0.45 unresolved); pooled over $x/D$
 10--20: not resolved up to $z^+=10.7$ ($z/D$ 0.08; $\partial_z T\to0$ at the adiabatic wall, denominator changes
 sign among batches), lowest resolved $z^+=13.4$; $z^+$ 13.4 ($z/D$ 0.10): $0.98\pm0.18$, 26.8 (0.20): $0.89\pm0.10$,
-29.5 (0.22): $0.88\pm0.10$ (planning/integrity\_check/prt\_span\_out.txt), against 0.45
+29.5 (0.22): $0.88\pm0.10$ on the $0.02D$ grid (planning/integrity\_check/prt\_span\_out.txt; on the mesh
+bins 1.000, 0.890, 0.883, unchanged by the mask; text quotes the range 0.9--1.0 only), against 0.43
 over $x/D$ 10--20 above $z/D=0.3$.}{Kays 1994; Schlichting and Gersten 2017; Kohli and Bogard 2005; Ling 2015
 (low, varying $\Pr_t$ in simulations); Rochhausen 2015.}
 
@@ -409,7 +416,8 @@ LES 1.10 and 1.06 at $x/D$ 10 and 20; confidence medium
 below $z_x$ for the RANS 50M with its split and the 20M LES (dash-dot); RANS factor ratios (b) below and (c) above
 $z_x$.}
 \planfig{fig_prt_classic_span.png}{1.0}{F10. Classic $\Pr_t$ of the 193M at mesh resolution, vertical scale doubled.
-Dashed: boundary of the region where $\Pr_t$ is defined; grey: not defined or not resolved.}
+Dashed: limit of the cells where $\Pr_t$ is defined and resolved and at least 20\,\% of the span points pass the
+strain mask; grey: not defined or not resolved.}
 \planfig{fig_spanwise_diffusivity.pdf}{1.0}{F11. Ratio of the lateral to the wall-normal eddy diffusivity on the
 film flanks ($|y|/D\geq1.5$, $z/D\geq0.3$) in bins of $2D$: (a) $\alpha_y/\alpha_z$, (b) $\nu_y/\nu_z$. Black solid:
 193M 3DNS; dotted: 50M 3DNS; dash-dot: 20M LES; bands: one jackknife standard error; RANS 50M: 1 by construction.}
@@ -472,8 +480,8 @@ One paragraph of setup, then four outcomes mirroring the aims:
   $x/D=20$; consistent with a CRVP of 1.1--1.5 times the reference circulation, depending on the definition; 20M LES turbulent flux 1.07--1.19
   times the reference, above its mean-flow flux from $x/D=4.0$, CRVP 0.89--0.99 (F3, F6).
 \item Closure budget: near-wall eddy viscosity 0.55--0.67 over $x/D$ 4--20, length the largest deficit; close
-  above $z_x$ through cancelling factors; 20M LES within about 10\,\% below $z_x$, 1.14 above; $\Pr_t$ 0.23--0.45
-  (0.21--0.46 in the 20M LES) against 0.9 (F8, F9, F10).
+  above $z_x$ through cancelling factors; 20M LES within about 10\,\% below $z_x$, 1.14 above; $\Pr_t$ 0.22--0.43
+  (0.21--0.43 in the 20M LES) against 0.9 (F8, F9, F10).
 \item Tested corrections: lower $\Pr_t$ fixes the centreline; QCR raises the mean with the wrong shape; film heat
   flux recovers the shape; span-mean agreement is not sufficient evidence; for design use a lower $\Pr_t$ informs
   the peak centreline temperature, not the coverage; the uncorrected 20M LES matches $\etab$

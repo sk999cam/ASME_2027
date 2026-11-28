@@ -95,7 +95,7 @@ cells the laterally averaged effectiveness agrees with the 193M reference within
 $x/D\sim4.5$; in the RANS it never does. The RANS velocity and coolant distribution each raise the mean upwash
 flux by a similar factor, and the inward mean sweep is stronger. The near-wall RANS eddy viscosity is
 \muNearLow--\muNearHigh\ of the reference, mostly through a short length scale, and the 20M LES within 10\,\%; the
-reference $\Pr_t$ in the film is 0.23--0.45. A lower $\Pr_t$ corrects the centreline, not the spread, and a
+reference $\Pr_t$ in the film is 0.22--0.43. A lower $\Pr_t$ corrects the centreline, not the spread, and a
 resolved film heat flux recovers the film shape, stated as design guidance for the conditions tested.
 \end{abstract}
 
@@ -737,7 +737,8 @@ The heat flux of the RANS divides its eddy viscosity by a $\Pr_t$ of 0.9, the de
 representative of the 0.85--0.9 of flat-plate log layers~\cite{kays1994}; the free-shear value is
 $\sim0.5$~\cite{schlichting2017}. Figure~\ref{fig:prtmap} shows the classic $\Pr_t$ of the reference from
 $x/D=4$, fitted with Equation~\ref{eq:prtR} over every grid point of the 193M mesh in cells of about $0.1D$ in $x$
-by the mesh levels in $z$, with volume-weighted sums. A cell is grey where $\Pr_t$ is not defined, since the
+by the mesh levels in $z$, with volume-weighted sums over the pitch. The span sums use the strain mask, the rule
+of at least \fEVmin\,\% valid points and the region of Figure~\ref{fig:meff}. A cell is grey where $\Pr_t$ is not defined, since the
 velocity or temperature gradient is below 0.05 in units of $\Uinf/D$ or $(T_{0,\infty}-T_{0,c})/D$. It is also
 grey where $\Pr_t$ is not resolved, that is where $|\Pr_t|$ is below twice its jackknife standard error or the
 denominator of Equation~\ref{eq:prtR} changes sign among the ten batches. Away from the wall the map is resolved,
@@ -752,8 +753,12 @@ of 0.10--0.22) it is 0.9--1.0 ($\pm$0.10--0.18), close to the RANS setting and t
 \centering
 \includegraphics[width=\textwidth]{fig_prt_classic_span.png}
 \caption{Classic $\Pr_t$ of the 193M 3DNS at mesh resolution (Equation~\ref{eq:prtR}), vertical scale doubled.
-Dashed: boundary of the region where $\Pr_t$ is defined; grey: not defined or not resolved.}\label{fig:prtmap}
+Dashed: limit of the cells where $\Pr_t$ is defined and resolved and at least \fEVmin\,\% of the span points pass
+the strain mask; grey: not defined or not resolved.}\label{fig:prtmap}
 \end{figure*}
+%% OPEN: the standard-error and sign criteria of this map still use the unmasked delete-one samples; the masked
+%% delete-one file of the 193M is expected on 29 Nov, after which the figure is re-run and the 193M regional values
+%% gain standard errors.
 
 \begin{figure*}[t]
 \centering
@@ -763,9 +768,9 @@ $z/D\geq0.3$) in bins of $2D$: (a) $\alpha_y/\alpha_z$, (b) $\nu_y/\nu_z$. Black
 3DNS; dash-dot: 20M LES; bands: one jackknife standard error; RANS 50M: 1 by construction.}\label{fig:spanwise}
 \end{figure*}
 
-Over the volume for $z/D\geq0.3$, $\Pr_{t,R}$ of the reference is 0.23 over $x/D$ of 3--10 and 0.45 over $x/D$
+Over the volume for $z/D\geq0.3$, $\Pr_{t,R}$ of the reference is 0.22 over $x/D$ of 3--10 and 0.43 over $x/D$
 of 10--20, both below the setting and below the free-shear value. The 20M LES gives $0.21\pm0.01$ and
-$0.46\pm0.02$; the second lies within one standard error of the reference value, the first 0.01 below it. Kohli and Bogard~\cite{kohli2005} measured $\Pr_t\sim2$ at
+$0.43\pm0.02$, the same value as the reference over $x/D$ of 10--20 and 0.01 below it over 3--10. Kohli and Bogard~\cite{kohli2005} measured $\Pr_t\sim2$ at
 low FST and $\sim1$ at high FST behind round holes, and low and varying values were found in
 simulations~\cite{ling2015}; a $\Pr_t$ of 0.9 under-predicts the lateral spread of
 temperature in a planar jet by $\sim20$\,\%~\cite{rochhausen2015}.
@@ -935,7 +940,7 @@ budgeted against the 193M reference, averaged over ten flow-through times. The o
   \xEVstart--20, the length the
   largest deficit and the assumed alignment offsetting part of it; above that layer the factor errors cancel. The
   20M LES is within about 10\,\% of the reference in that layer and 1.14 times the reference above it. The
-  classic $\Pr_t$ of the reference is 0.23--0.45 in the film (0.21--0.46 in the 20M LES), against the setting
+  classic $\Pr_t$ of the reference is 0.22--0.43 in the film (0.21--0.43 in the 20M LES), against the setting
   of 0.9.
 \item A lower $\Pr_t$ corrects the centreline and not the spread; the QCR with $\Pr_t=0.4$ matches $\etab$ with a
   film that is too narrow; a resolved heat flux imposed in the film recovers the shape of the film. Agreement in

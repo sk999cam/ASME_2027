@@ -38,7 +38,7 @@ import prt_corr_common as cc
 
 OUT = '/home/sk999/Documents/ASME_2027/figures/fig_prt_classic_span.png'
 XSTART = float(os.environ.get('MAP_X0', '4'))      # left limit of the map in x/D (paper: 4; MAP_X0=-2 for the full range)
-ZTOP = float(os.environ.get('MAP_ZTOP', '2.5' if XSTART >= 4 else '3'))   # top of the map in z/D (nothing is defined above z/D 2.2 for x/D 4-20)
+ZTOP = float(os.environ.get('MAP_ZTOP', '2.0' if XSTART >= 4 else '3'))   # top of the map in z/D (2.0 as Figure 8)
 # map data (2026-11-27): sums on 193M mesh bins (z: one bin per mesh level; x: 0.02 D upstream of x/D 10.25, one bin per
 # mesh line downstream), merged in x to about 0.1 D; jk_* = ten delete-one jackknife samples. The coarse 5 x 2 map built
 # from SUMS below is kept only for the old-against-new comparison printed at the end.
@@ -52,7 +52,11 @@ VMAX = 2.0
 D = mc.D
 NBOOT = 1000
 CX, CZ = 5, 2                       # original bins per map cell in x and z (0.1 D x 0.04 D)
-ZMAX_B = 1.0                     # upper z/D limit of panel (b)
+FIG8 = os.environ.get('PRT_FIG8', '1') == '1'     # default on: Figure 8 span method (point-wise strain mask, f >= 0.2); 0 = previous unmasked method
+FMIN8 = 0.2
+NSM = '/mnt/Elements/DNS/analysis/asme2027_figs/n8_lsq/n8_lsq_c193b_b010_meshbins_smask'
+SMASK_FULL, SMASK_JK = NSM + '_full_jk.npz', NSM + '_jk.npz'
+ZMAX_B = 1.0                    # upper z/D limit of panel (b)
 
 set_mpl_params(10.0 / 22.0, grid_on=False)
 plt.rcParams['axes.prop_cycle'] = cycler(color=OKABE_ITO)
@@ -101,7 +105,40 @@ P_OLD, K_OLD, XE_OLD, ZE_OLD = P1.copy(), K1.copy(), xe.copy(), ze.copy()
 K_RAW_OLD, removed_old = K_RAW, removed
 
 # ---- new map from the mesh-bin file
-M_ = np.load(MESH)
+M_U = np.load(MESH)
+M_ = M_U
+INTERIM = False
+if FIG8:
+    # Figure 8 method: sums over the points with the 193M |S*| D/U_inf > 0.05 (mask applied point by point before the y-sum), cell drawn
+    # only where the valid fraction f >= FMIN8. Bins identical to the unmasked mesh-bin file.
+    if os.path.exists(SMASK_JK):
+        MS = np.load(SMASK_JK)
+    elif os.path.exists(SMASK_FULL):
+        MS = np.load(SMASK_FULL)
+    else:
+        sys.exit(f'ERROR: masked 193M sums not found ({SMASK_JK} or {SMASK_FULL}). Figure 10 with the Figure 8 method needs them; '
+                 'set PRT_FIG8=0 for the previous (unmasked) method. No fallback was applied.')
+    if not np.allclose(MS['z_edges'], M_U['z_edges']):
+        sys.exit('ERROR: masked z bins differ from the unmasked mesh bins')
+    if MS['A'].shape != M_U['A'].shape:
+        # the masked files merge the thin x bins at the block interface (as the Figure 8 span means); the unmasked sums are regrouped
+        # onto the masked x edges by summation so that old and new are on the same bins
+        ii = np.searchsorted(M_U['x_edges'], MS['x_edges'][:-1] - 1e-9)
+        assert np.allclose(M_U['x_edges'][ii], MS['x_edges'][:-1]), 'masked x edges are not a subset of the unmasked edges'
+        MU = {k: np.add.reduceat(M_U[k], ii, axis=-2) for k in ['A', 'B', 'C', 'E', 'V', 'N'] + ['jk_' + q for q in 'ABCE']}
+        MU['x_D'] = MS['x_D']
+        MU['z_D'], MU['x_edges'], MU['z_edges'] = M_U['z_D'], MS['x_edges'], M_U['z_edges']
+        M_U = MU
+    M_ = {k: MS[k] for k in ('x_edges', 'z_edges', 'x_D', 'z_D', 'A', 'B', 'C', 'E', 'V', 'N', 'N_all')}
+    if 'jk_A' in MS.files:
+        for k in 'ABCE':
+            M_['jk_' + k] = MS['jk_' + k]
+    else:
+        INTERIM = True                       # delete-one samples of the unmasked file used for the SE and sign rules
+        for k in 'ABCE':
+            M_['jk_' + k] = M_U['jk_' + k]
+    print('FIG8 method: masked sums from', os.path.basename(SMASK_JK if 'jk_A' in MS.files else SMASK_FULL),
+          '(INTERIM: SE and sign rules from the unmasked delete-one samples)' if INTERIM else '')
 XED, ZED = M_['x_edges'].copy(), M_['z_edges'].copy()
 ZED[0] = 0.0
 nxn = len(XED) - 1
@@ -126,6 +163,7 @@ def merge(M):
 
 Cn = {k: merge(M_[k]) for k in 'ABCEV'}
 Cn['N'] = merge(M_['N'])
+FVAL = merge(M_['N']) / merge(M_['N_all']) if FIG8 else np.ones(Cn['N'].shape)   # valid fraction f of the merged cell
 JKn = {k: merge(M_['jk_' + k]) for k in 'ABCE'}
 xe, ze = 0.5 * (XEM[1:] + XEM[:-1]), 0.5 * (ZED[1:] + ZED[:-1])
 AREA = np.outer(np.diff(XEM), np.diff(ZED))
@@ -264,12 +302,13 @@ print(f'figsize {W} x {H:.2f} in, axes {AX_W:.2f} x {AX_H:.2f} in, z stretch {ZX
 
 GREY = '#d9d9d9'
 UNDEF = ~K1 | ~np.isfinite(P1)                                  # present criterion: gradient test (after island removal), non-finite
-GREY_MASK = UNDEF | UNRES_SE | SIGN                             # plus: |Pr_t| < 2 SE, or a denominator sum changes sign among the samples
+LOWF = ~(FVAL >= FMIN8) if FIG8 else np.zeros(P1.shape, bool)   # Figure 8 rule: drawn only where the valid fraction f >= 0.2
+GREY_MASK = UNDEF | UNRES_SE | SIGN | LOWF                          # plus: |Pr_t| < 2 SE, or a denominator sum changes sign among the samples
 GREY_FRAC = (AREA * GREY_MASK).sum() / AREA.sum()               # cells differ in size: area-weighted
 m = ax1.pcolormesh(XEg, ZEg, np.ma.masked_array(P1, mask=GREY_MASK), **kw)
-ax1.contour(XC, ZC, K1.astype(float), **ckw)
+ax1.contour(XC, ZC, (~GREY_MASK).astype(float), **ckw)           # dashed: edge of the cells that are drawn (union of all grey criteria)
 ax1.set_facecolor(GREY)
-ax1.annotate(r'$\mathrm{Pr}_t$ not defined', xy=(10.5, 2.2 if ZTOP < 3 else 2.35), xytext=(19.6, 2.3 if ZTOP < 3 else 2.6),
+ax1.annotate(r'$\mathrm{Pr}_t$ not defined', xy=(5.6, 1.5), xytext=(9.8, 1.78),
              ha='right', va='center', color='black',
              arrowprops=dict(arrowstyle='->', color='black', lw=0.8, shrinkA=1, shrinkB=1))
 ax1.set_ylabel(r'$z/D$', labelpad=1)
@@ -278,7 +317,7 @@ ax1.set_ylim(0, ZTOP)
 ax1.set_xlim(XSTART, 20)
 ax1.set_xticks([t for t in (0, 5, 10, 15, 20) if t >= XSTART])
 ax1.set_xlabel(r'$x/D$', labelpad=1)
-ax1.annotate('boundary of the\nwell-defined region', xy=(15.0, 1.95), xytext=(15.0, 1.15),
+ax1.annotate('limit of the\ndefined region', xy=(15.0, 1.7), xytext=(15.0, 1.15),
              ha='center', va='center', color='white',
              arrowprops=dict(arrowstyle='->', color='white', lw=0.8, shrinkA=1, shrinkB=1))
 cb = fig.colorbar(m, cax=cax, orientation='vertical', extend='both')
@@ -407,3 +446,20 @@ for rn, lo, hi in (('jet', 0, 3), ('near film', 3, 10), ('far film', 10, 20)):
     zz = zs >= 0.3 - 1e-9
     t = [Q[k][np.ix_(sel, zz)].sum() for k in 'ABCE']
     print(f'  {rn} x/D {lo}-{hi}: Pr_t {ratio(*t):.3f}')
+
+# ---- old (unmasked) against new (Figure 8 mask): volume values and far-film wall-layer rows, native mesh bins
+print(f'OLD against NEW (FIG8 = {FIG8}{", INTERIM: SE/sign rules from unmasked jk" if INTERIM else ""}):')
+for rn, lo, hi in (('near film', 3, 10), ('far film', 10, 20)):
+    row = []
+    for nm, MM in (('old unmasked', M_U), ('new masked', M_)):
+        sx = (MM['x_D'] >= lo) & (MM['x_D'] < hi)
+        sz = MM['z_D'] >= 0.3
+        row.append(f'{nm} {ratio(*[MM[k][np.ix_(sx, sz)].sum() for k in "ABCE"]):.4f}')
+    print(f'  volume Pr_t x/D {lo}-{hi}, z/D >= 0.3: ' + '; '.join(row))
+_lo, _hi = 10, 20
+for nm, MM in (('old unmasked', M_U), ('new masked', M_)):
+    sx = (MM['x_D'] >= _lo) & (MM['x_D'] < _hi)
+    t = [MM[k][sx].sum(0) for k in 'ABCE']
+    pz = ratio(*t)
+    zp_ = MM['z_D'] / LS['far film']
+    print(f'  wall layer x/D 10-20 {nm}: ' + ', '.join(f'z+ {zt}: {np.interp(zt, zp_[1:], pz[1:]):.3f}' for zt in (13.4, 26.8, 29.5)))
