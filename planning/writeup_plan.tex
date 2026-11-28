@@ -82,7 +82,7 @@ F12 & 4.3 & corrected RANS runs and the 20M LES (orange dash-dot; film heat flux
 ID & section & content \\
 \midrule
 T1 & 3.1 & simulations and meshes: $s$, cells, solver, model, filter, BR, averaging [rungs] \\
-T2 & 4.3 & a posteriori runs (including $\Pr_t$ 0.4 in the film, $x/D\ge3$), with a 20M LES row: input changed, recovered share, centreline and mid-pitch $\eta$ at $x/D=20$, $\etab$ over $x/D$ 15--20 [apost] \\
+T2 & 4.3 & a posteriori runs (including $\Pr_t$ 0.4 in the film, $x/D\ge3$, and the resolved stresses alone, footnoted for BR 1.420 and $\eta<0$ over 21\,\% of the plate), with a 20M LES row: input changed, recovered share, centreline and mid-pitch $\eta$ at $x/D=20$, $\etab$ over $x/D$ 15--20 [apost] \\
 \bottomrule
 \end{tabularx}\par}
 
@@ -430,7 +430,7 @@ film flanks ($|y|/D\geq1.5$, $z/D\geq0.3$) in bins of $2D$: (a) $\alpha_y/\alpha
 is judged on four measures, amount and shape; a run matches only if all four agree.}{T2}{recovered share over
 $x/D$ 7--20 (one minus the ratio of the summed differences from the 193M in the windows 7--15 and 15--20 to those of
 the base, unrounded window values, figures/code/data/aposteriori\_table.txt; one definition for all rows); centreline and mid-pitch $\eta$ at $x/D=20$; $\etab$ over 15--20; BR within 2\,\% of the
-base.}{Liu 2008 (lower $\Pr_t$); Liu 2011 (variable $\Pr_t$); Milani 2017; Azzi and Lakehal 2002; Spalart 2000;
+base except the two imposed-stress runs (11\,\% lower).}{Liu 2008 (lower $\Pr_t$); Liu 2011 (variable $\Pr_t$); Milani 2017; Azzi and Lakehal 2002; Spalart 2000;
 Langtry and Menter 2009.}
 
 \blk{$\Pr_t$ setting}{A lower $\Pr_t$ corrects the centreline, not the spread; most of its effect is set near the
@@ -448,8 +448,16 @@ centreline within 0.03, $\etab$ 12\,\% low at the end; all regions 76\,\%, centr
 2020 (isotropic diffusion over-spreads at frozen velocity).}
 
 \blk{Form of the stress}{QCR raises the span mean and worsens the centreline; with $\Pr_t=0.4$ it meets the span mean
-with a film of the wrong shape; the corrections overlap.}{T2, F12a--c (pink dotted)}{QCR 72\,\%, centreline 0.524; QCR with $\Pr_t$ 0.4
-97\,\%, mid-pitch 0.010.}{Spalart 2000.}
+with a film of the wrong shape; the corrections overlap; the run with resolved stresses and heat flux is 11\,\% low
+in BR with a different approach layer; the resolved stresses alone do not recover the deficit, so the recovery of
+the run with both is carried by the heat flux; the stresses-alone run has $\eta<0$ over about a fifth of the plate
+and its film is not interpreted (no cause attributed).}{T2 (stresses-alone row, not drawn in F12), F12a--c (pink
+dotted)}{QCR 72\,\%, centreline 0.524; QCR with $\Pr_t$ 0.4 97\,\%, mid-pitch 0.010; stresses and heat flux 55\,\%,
+BR 1.416; stresses alone $-16.2$\,\%, $\etab$ 0.225/0.152/0.130 over 2.5--7/7--15/15--20, centreline 0.174 and
+mid-pitch $-0.006$ at $x/D=20$, BR 1.4198 against 1.5925 (10.8\,\% lower), largest residual $7.5\times10^{-4}$,
+$\eta<0$ on 20.6\,\% of the plate faces over $x/D$ 4--20 (min $-0.022$ at $x/D=19.9$, $|y|/D=1.8$); the run with both
+has none within $x/D$ 4--20 (302.2\,K at most, at $x/D=22.8$); heat flux alone 76\,\%
+(figures/code/data/aposteriori\_table.txt).}{Spalart 2000.}
 
 \blk{The 20M LES}{With no correction, the LES lies on the reference in $\etab$ and in the lateral profile; its
 centreline is low.}{T2 (20M LES row; recovered 92\,\%, note: share of the RANS deficit absent with no
@@ -463,7 +471,7 @@ within about 10\,\% with no correction, while no corrected RANS run matches both
 against the corrected RANS runs the LES is closer in the lateral profile (0.029 against 0.043) and in $\etab$
 (0.006); a lower $\Pr_t$ down to the wall is not supported by the reference in the viscous wall layer over $x/D$
 10--20 at $z^+$ 13--30 ($\Pr_t$ 0.9--1.0); span-mean agreement alone does not show a correct film; untested: the length scale
-alone; two runs unfinished (resolved stresses alone; $\gamma=1$ downstream of the hole, which tests the laminar mid-pitch layer,
+alone; one run unfinished ($\gamma=1$ downstream of the hole, expected 30 Nov, open, which tests the laminar mid-pitch layer,
 F7).}{T2, F12, F7}{flat plate, zero pressure gradient, BR 1.5, DR 1.5, VR $\sim$1.0, laminar
 approach layer, Tu 5.5\,\%, SST with $\gamma$--$Re_\theta$; not tested: turbulent approach layer, other BR, curved
 or accelerating surfaces.}{Fawcett 2013.}

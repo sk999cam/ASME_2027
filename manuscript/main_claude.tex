@@ -801,8 +801,9 @@ over $x/D$ of 15--20.}\label{fig:apost}
 \end{figure*}
 
 \begin{table*}[t]
-\caption{A posteriori runs on the RANS 50M, and the 20M LES, against the 193M 3DNS. $^a$\,$\BR=1.416$ and a
-different approach layer; $^b$\,share of the RANS deficit absent with no correction.}\label{tab:apost}
+\caption{A posteriori runs on the RANS 50M, and the 20M LES, against the 193M 3DNS. $^a$\,$\BR=1.416$ (stresses and heat
+flux) and 1.420 (stresses) and a different approach layer; $^b$\,share of the RANS deficit absent with no correction;
+$^c$\,$\eta<0$ over 21\,\% of the plate faces for $x/D$ of 4--20.}\label{tab:apost}
 \centering{%
 \begin{tabular}{@{}l l c c c c@{}}
 \toprule
@@ -821,6 +822,7 @@ QCR, $\Pr_t=0.4$ near the hole & both & 96\,\% & 0.475 & 0.008 & 0.200 \\
 Resolved heat flux & heat flux, all regions & 76\,\% & 0.339 & 0.037 & 0.191 \\
 Resolved heat flux in the film & heat flux, $x/D\geq3$ & 64\,\% & 0.360 & 0.031 & 0.183 \\
 Resolved stresses and heat flux$^a$ & both, all regions & 55\,\% & 0.227 & 0.035 & 0.178 \\
+Resolved stresses$^{a,c}$ & stresses, all regions & $-16$\,\% & 0.174 & $-0.006$ & 0.130 \\
 \midrule
 20M LES & none (no correction) & 92\,\%$^b$ & 0.365 & 0.028 & 0.202 \\
 193M 3DNS & & & 0.387 & 0.024 & 0.208 \\
@@ -846,11 +848,12 @@ reported against the reference: the recovered share of the deficit in $\etab$ ov
 minus the ratio of the summed differences from the reference in the windows $x/D$ of 7--15 and 15--20 to those of
 the base, and which measures the amount of coolant at the wall, and the centreline and mid-pitch $\eta$ at $x/D=20$ and $\etab$ over $x/D$ of
 15--20, which measure where it is. A run is counted as matching the reference only if all four agree. The blowing
-ratio of the runs differs from that of the base by 2\,\% or less. The imposed heat fluxes and stresses are
+ratio of the runs differs from that of the base by 2\,\% or less, except in the two runs with imposed stresses,
+where it is 11\,\% lower. The imposed heat fluxes and stresses are
 those of the 50M 3DNS. Figure~\ref{fig:apost} shows the main runs, with the 20M LES, which carries no correction,
 as the next rung of the ladder.
-%% OPEN: two runs have no row in the table: 3DNS stresses imposed alone (converged on the cluster, wall data not
-%% yet local) and gamma = 1 downstream of the hole (not finished). The two "near the hole" rows are not in the
+%% OPEN: one run has no row in the table: gamma = 1 downstream of the hole (not finished, expected 30 Nov). The
+%% stresses-alone run is in Table 2 but not drawn in Figure~fig:apost. The two "near the hole" rows are not in the
 %% data table.
 
 \subsubsection{The Turbulent Prandtl Number Setting}
@@ -885,7 +888,11 @@ but it moves the centreline further from the reference than the base and leaves 
 lies on the reference from $x/D\sim7$ (panel a), yet its mid-pitch $\eta$ stays near zero (panel b) and its
 lateral profile remains narrow (panel c). The two shares add to more than the combined run, so the corrections overlap. The
 run with both the stresses and the heat flux of the 50M 3DNS imposed has a blowing ratio 11\,\% below that of the
-base and a different approach layer, so its low centreline is not a result of the closure alone.
+base and a different approach layer, so its low centreline is not a result of the closure alone. Imposed alone,
+the stresses do not recover the deficit: the share is $-16$\,\%, at a blowing ratio also 11\,\% below that of the
+base. The recovery of the run with both is therefore carried by the heat flux, 76\,\% alone and 55\,\% with the
+stresses. In the run with the stresses alone, $\eta$ is negative, a wall above the free-stream stagnation
+temperature, over about a fifth of the plate for $x/D$ of 4--20, so its film is not interpreted further.
 
 \subsubsection{The 20M LES}
 
@@ -912,8 +919,8 @@ of the film, with the mean flow of the RANS unchanged; no model of that flux was
 correction, reproduces $\etab$ within 0.006 and the eddy viscosity below $z_x$ within about 10\,\%, while no
 corrected RANS run matches both $\etab$ and the centreline; against the corrected RANS runs, the LES is closer to
 the reference in the lateral profile, within 0.029 against 0.043, and in $\etab$, within 0.006. No run changes the
-turbulence length scale alone, and the imposed fields are those of the 50M 3DNS and not of the reference. Two
-runs are not complete: the resolved stresses imposed alone, and an intermittency of 1 downstream of the hole exit, which tests the laminar mid-pitch layer of the RANS against the
+turbulence length scale alone, and the imposed fields are those of the 50M 3DNS and not of the reference. One
+run is not complete: an intermittency of 1 downstream of the hole exit, which tests the laminar mid-pitch layer of the RANS against the
 turbulent mid-pitch layer of the reference (Figure~\ref{fig:spots}).
 
 %=======================================================================================================

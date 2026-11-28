@@ -18,6 +18,7 @@ qcr04         0.340     0.241     0.198     0.885     0.658     0.518     0.426 
 C             0.292     0.220     0.191     0.709     0.492     0.398     0.339     0.004     0.010     0.023     0.037
 B             0.262     0.204     0.178     0.483     0.332     0.266     0.227     0.004     0.010     0.020     0.035
 P2            0.287     0.211     0.183     0.831     0.564     0.434     0.360     0.005     0.011     0.021     0.031
+A             0.225     0.152     0.130     0.552     0.308     0.229     0.174     0.004     0.003    -0.001    -0.006
 P1            0.284     0.188     0.155     0.878     0.658     0.520     0.430     0.005     0.006     0.007     0.008
 LES 20M       0.301     0.231     0.202     0.773     0.527     0.419     0.365     0.004     0.006     0.017     0.028   (20M LES C20bW stat3 b006, fig_eta_x definitions and plate-vertex cache; no iteration/residual)
 
@@ -32,6 +33,7 @@ qcr04        +0.036    +0.005    -0.009    +0.081    +0.091    +0.062    +0.040 
 C            -0.012    -0.016    -0.017    -0.095    -0.076    -0.058    -0.048    +0.000    +0.004    +0.009    +0.012
 B            -0.042    -0.033    -0.030    -0.321    -0.236    -0.189    -0.160    +0.000    +0.004    +0.006    +0.011
 P2           -0.017    -0.026    -0.025    +0.027    -0.004    -0.022    -0.027    +0.001    +0.004    +0.007    +0.007
+A            -0.079    -0.084    -0.077    -0.252    -0.260    -0.227    -0.212    +0.000    -0.004    -0.016    -0.031
 P1           -0.020    -0.049    -0.053    +0.074    +0.091    +0.064    +0.043    +0.001    -0.001    -0.007    -0.016
 LES 20M      -0.003    -0.006    -0.006    -0.031    -0.041    -0.036    -0.021    -0.000    -0.000    +0.002    +0.004
 
@@ -44,8 +46,17 @@ Recovered share of the 193M deficit in eta-bar, x/D 7-20 (sum of the 7-15 and 15
   C          76.3 %
   B          54.8 %
   P2         63.5 %
+  A         -16.2 %
   P1         26.8 %
   LES 20M    91.9 % (no correction)
+
+Plate wall temperature and negative eta (wall_plate.csv faces; T = T0,fs - eta (T0,fs - T0,c), T0,fs = 300.0 K, T0,c = 199.0 K;
+eta < 0 means a wall above T0,fs). Share = faces of x/D 4-20 with eta < 0 over all faces of x/D 4-20 (face count, not area).
+run        Tmax all  eta min    x/D  |y|/D | Tmax 4-20  eta min    x/D  |y|/D | share eta<0  faces
+base          300.0   0.0002 -14.93   2.99 |     299.5   0.0051   4.00   2.90 |       0.00 %  95713
+A             302.2  -0.0220  20.50   1.81 |     302.2  -0.0218  19.89   1.80 |      20.62 %  95713
+B             302.2  -0.0215  22.79   2.71 |     299.6   0.0043   5.14   2.74 |       0.00 %  95713
+C             300.0   0.0002 -14.93   2.50 |     299.6   0.0043   4.00   2.83 |       0.00 %  95713
 
 Lateral profile x/D 15-20 (panel c), max |run - 193M| over the 29 bins of |y/D| (eta):
   base      0.159
@@ -57,6 +68,7 @@ Lateral profile x/D 15-20 (panel c), max |run - 193M| over the 29 bins of |y/D| 
   C         0.051
   B         0.172
   P2        0.043
+  A         0.226
   P1        0.118
   LES 20M   0.029
 
@@ -71,15 +83,18 @@ qcr04        158008   1.75e-04 Intermittency  1.5631  QCR and Pr_t 0.4, whole do
 C            143186   1.55e-04 Intermittency  1.5868  50M 3DNS heat flux imposed, all regions  | notes: imposes 50M 3DNS inputs (C50b b006)
 B            142621   5.97e-04 Intermittency  1.4161  50M 3DNS stresses and heat flux imposed, all regions  | notes: imposes 50M 3DNS inputs (C50b b006); BR 1.416; T up to 303.6 K outside x/D 0-20; approach layer changed
 P2           140994   1.33e-04 Intermittency  1.5923  50M 3DNS heat flux imposed, x/D 3-25 only  | notes: imposes 50M 3DNS inputs (C50b b006)
+A            139710   7.53e-04 Intermittency  1.4198  50M 3DNS stresses imposed, all regions, SST heat flux  | notes: imposes 50M 3DNS inputs (C50b b006); BR 1.420; T up to 302.2 K, mid-pitch eta negative at x/D 20; approach layer changed
 P1           141521   1.24e-04 Intermittency  1.5922  Pr_t 0.4 in the film only (x/D >= 3), 0.9 upstream and in the hole  | notes: Pr_t 0.9 to 0.4 by tanh centred at x/D 2.75 (0.401 at x/D 3); p0dns, no QCR
 
 Run keys: base = rans_50M_Lm25b_BR15_FST_ZPG_p0dns; pr04/pr05/pr03 = _prt04/_prt05/_prt03; qcr = _qcr; qcr04 = _qcr_prt04;
 B = _substB (3DNS stresses and heat flux, 50M C50b b006); P2 = _substCfilm (3DNS heat flux in regions 5 and 6, x/D 3-25).
 C = _substC (3DNS heat flux, all regions). P1 = _prtfilm (Pr_t 0.4 in the film, x/D >= 3).
-Runs A and gamma = 1 are not finished and are absent; the figure draws base, pr04, qcr04, P2, P1 only.
+A = _substA (3DNS stresses only, SST heat flux).
+Run gamma = 1 is not finished and is absent; the figure draws base, pr04, qcr04, P2, P1, A only.
 
 Flags
-1. Runs B and P2 impose stresses / heat flux from the 50M 3DNS (C50b b006), not the 193M; all differences are against the 193M b010.
+0. Run A has BR 1.420 (SST base 1.5925): the stresses alone cut the coolant flow by 10.8 %; run A is not at the blowing ratio of the other runs.
+1. Runs A, B and P2 impose stresses / heat flux from the 50M 3DNS (C50b b006), not the 193M; all differences are against the 193M b010.
 2. STAR tables (substB_eta_windows_x20.txt etc.) use mid-pitch ||y/D| - 2.91| < 0.15 and centreline |y/D| < 0.1, x/D 5 and 10 windows
    +-0.25; this table follows fig_eta_x (mid-pitch +-0.1, x/D 5, 10, 15 windows +-0.26). Mid-pitch values differ by a few 1e-4 to 1e-3.
 3. qcr_prt04/compare/qcr_prt04_eta_windows.txt is an older table: its x/D 20 window differs (baseline centreline 0.4936 against
