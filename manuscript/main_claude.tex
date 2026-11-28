@@ -741,12 +741,13 @@ Figure~\ref{fig:meff}. Where the $\Pr_t$
 of the reference or the LES is not positive in a cell, the sums of the levels above are added until both are
 positive, in merged cells at most $0.13D$ thick and
 nearly always below $z/D=0.1$. Above $z_x$ the RANS
-setting is 1.33 times the reference in the mean over $x/D$ of 4--20 and 1.82 times at $x/D=5$, while the LES is
-within 5\,\% of the reference in that mean and at $x/D$ of 5, 10 and 19.5. Below $z_x$ the RANS setting is several
+setting is $1.33\pm0.03$ times the reference in the mean over $x/D$ of 4--20 and $1.82\pm0.11$ times at $x/D=5$
+(one jackknife standard error), while the LES is within 5\,\% of the reference in that mean and at $x/D$ of 5, 10
+and 19.5, inside one standard error. Below $z_x$ the RANS setting is several
 times the reference along the core of the jet for $x/D$ below about 8, where the reference is lowest. Pooled over $x/D$ of
 10--20, $\Pr_t$ is not resolved below a wall distance in viscous units of $z^+\approx11$, where the adiabatic wall
-drives $\partial_z\tilde T$ to zero. For $z^+$ of 13--30 ($z/D$ of 0.10--0.22) it is 0.9--1.0, twice the value
-above $z/D=0.3$. One setting therefore cannot hold across the layer.
+drives $\partial_z\tilde T$ to zero. For $z^+$ of 13--30 ($z/D$ of 0.10--0.22) it is 0.9--1.0, with a standard error of
+0.1--0.2, twice the value above $z/D=0.3$. One setting therefore cannot hold across the layer.
 
 \begin{figure*}[t]
 \centering
@@ -755,15 +756,12 @@ above $z/D=0.3$. One setting therefore cannot hold across the layer.
 doubled. Black line: $z_x$ of the RANS; grey: masked as in Figure~\ref{fig:meff}; cells at the wall merged in $z$
 where $\Pr_t$ is not positive.}\label{fig:prtmap}
 \end{figure*}
-%% OPEN: the picture is final; standard errors of the 193M regional Pr_t values and of the ratios await the 193M
-%% delete-one files (expected tonight).
-
 %% Figure fig_spanwise_diffusivity.pdf removed at the owner's request (2026-11-28); its values are given in the
 %% text of "Spanwise Diffusion". Script and figure file kept in figures/.
 
-Over the volume for $z/D\geq0.3$, $\Pr_{t,R}$ of the reference is 0.22 over $x/D$ of 3--10 and 0.43 over $x/D$
-of 10--20, both below the setting and below the free-shear value. The 20M LES, with no correction, gives 0.21
-and 0.43. Kohli and Bogard~\cite{kohli2005} measured $\Pr_t\sim2$ at
+Over the volume for $z/D\geq0.3$, $\Pr_{t,R}$ of the reference is $0.22\pm0.01$ over $x/D$ of 3--10 and $0.43\pm0.01$ over $x/D$
+of 10--20, both below the setting and below the free-shear value. The 20M LES, with no correction, gives
+$0.21\pm0.01$ and $0.43\pm0.02$. Kohli and Bogard~\cite{kohli2005} measured $\Pr_t\sim2$ at
 low FST and $\sim1$ at high FST behind round holes, and low and varying values were found in
 simulations~\cite{ling2015}; a $\Pr_t$ of 0.9 under-predicts the lateral spread of
 temperature in a planar jet by $\sim20$\,\%~\cite{rochhausen2015}.

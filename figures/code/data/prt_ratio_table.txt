@@ -2,18 +2,35 @@
 # Cells: 193M native cells (exact-station sums upstream of x/D 10.25, mesh-bin sums downstream); where Pr_t is not positive (193M or LES) the sums of neighbouring
 # z levels are added from that level upward until the merged Pr_t of both runs is positive (merged cell = one cell, no height limit). RANS 50M: Pr_t = 0.9.
 # ratio = sum(w Pr_X) / sum(w Pr_193) over the cells of the layer (cell centre below / above z_x), w = dx dz f (dz = cell thickness, f = Figure 8 valid fraction),
-# slabs of 1 D in x (|x - centre| < 0.5 D); mean 4-20 = one slab. 193M: full-record sums (INTERIM: no 193M delete-one set; SE not computed). z_x = data/near_wall_boundary_zx.txt.
+# slabs of 1 D in x (|x - centre| < 0.5 D); mean 4-20 = one slab. z_x = data/near_wall_boundary_zx.txt.
+# SE = delete-one jackknife, SE = sqrt((n-1)/n sum (theta_i - mean)^2), theta = the ratio recomputed per delete-one sample with the cell set, merged cells, w and z_x of the
+# full record held fixed. 193M: 10 flow-through records (SE from the 193M samples, RANS value fixed at 0.9 and LES at its full record). 20M LES: 6 records (SE from the
+# LES samples, 193M at its full record). SE(total) of the LES/193M ratio = sqrt(SE(193M)^2 + SE(LES)^2): ASSUMES the 193M and LES records independent (no covariance term).
+# A cell whose sample Pr_t (193M, or LES in the LES samples) is not finite and positive is dropped from both sums of that sample; counts printed on stdout.
 
-BELOW z_x (near-wall layer): ratio of sums
-        x/D        RANS 50M / 193M   20M LES / 193M
-         5.0            3.067            6.256
-        10.0            0.470            1.239
-        19.5            0.350            1.060
-   mean 4-20            0.453            0.934
+BELOW z_x (near-wall layer): ratio of sums, jackknife SE
+        x/D        RANS 50M / 193M      SE   20M LES / 193M   SE(193M)   SE(LES)   SE(total)   max cells dropped in a sample: RANS-193M, LES-193M, LES-LES
+         5.0            3.067    0.566            6.256      1.158     1.797       2.138        0      0    369
+        10.0            0.470    1.072            1.239      1.948     3.106       3.666       98     55    247
+        19.5            0.350    0.668            1.060      1.003     0.977       1.400       43      6     12
+   mean 4-20            0.453    0.617            0.934      1.042     0.421       1.124      342    149   1127
 
-ABOVE z_x (to z/D = 2): ratio of sums
-        x/D        RANS 50M / 193M   20M LES / 193M
-         5.0            1.816            0.995
-        10.0            1.248            0.996
-        19.5            1.383            1.045
-   mean 4-20            1.333            1.035
+ABOVE z_x (to z/D = 2): ratio of sums, jackknife SE
+        x/D        RANS 50M / 193M      SE   20M LES / 193M   SE(193M)   SE(LES)   SE(total)   max cells dropped in a sample: RANS-193M, LES-193M, LES-LES
+         5.0            1.816    0.106            0.995      0.058     0.036       0.068        0      0      0
+        10.0            1.248    0.029            0.996      0.023     0.064       0.068        0      0      0
+        19.5            1.383    0.029            1.045      0.022     0.041       0.047        0      0      0
+   mean 4-20            1.333    0.029            1.035      0.022     0.039       0.045        0      0      3
+
+# Regional Pr_t = (sum A / sum B) / (sum C / sum E) of the masked mesh-bin sums, all bins (no f cut), z/D >= 0.3; delete-one jackknife SE (193M n = 10, 20M LES n = 6)
+region          193M     SE(193M)    20M LES  SE(LES)
+x/D  3-10      0.223      0.005      0.211      0.007
+x/D 10-20      0.431      0.012      0.431      0.022
+
+# Wall layer of the 193M, x/D 10-20, masked mesh-bin sums summed over x, Pr_t(z+) linearly interpolated; z+ from l_nu of the far film; delete-one jackknife SE (n = 10)
+   z+        Pr_t      SE
+   13.0     1.037    0.199
+   13.4     1.000    0.177
+   26.8     0.890    0.095
+   29.5     0.883    0.095
+   30.0     0.882    0.095

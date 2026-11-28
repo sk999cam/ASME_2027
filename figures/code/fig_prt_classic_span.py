@@ -468,3 +468,17 @@ for nm, MM in (('old unmasked', M_U), ('new masked', M_)):
     pz = ratio(*t)
     zp_ = MM['z_D'] / LS['far film']
     print(f'  wall layer x/D 10-20 {nm}: ' + ', '.join(f'z+ {zt}: {np.interp(zt, zp_[1:], pz[1:]):.3f}' for zt in (13.4, 26.8, 29.5)))
+
+# ---- wall-layer Pr_t of the 193M with delete-one jackknife SE (n = 10), appended to data/prt_ratio_table.txt (written by prt_ratio_variants.final_figure)
+if RATIO and 'jk_A' in M_:
+    ZT = (13.0, 13.4, 26.8, 29.5, 30.0)
+    sx = (M_['x_D'] >= _lo) & (M_['x_D'] < _hi)
+    zp_ = M_['z_D'] / LS['far film']
+    p0 = ratio(*[M_[k][sx].sum(0) for k in 'ABCE'])
+    ths = np.array([[np.interp(zt, zp_[1:], ratio(*[M_['jk_' + k][s][sx].sum(0) for k in 'ABCE'])[1:]) for zt in ZT] for s in range(M_['jk_A'].shape[0])])
+    se_ = np.sqrt((len(ths) - 1) / len(ths) * ((ths - ths.mean(0)) ** 2).sum(0))
+    TW = ['', '# Wall layer of the 193M, x/D 10-20, masked mesh-bin sums summed over x, Pr_t(z+) linearly interpolated; z+ from l_nu of the far film; delete-one jackknife SE (n = 10)',
+          '   z+        Pr_t      SE']
+    TW += [f'  {zt:5.1f}   {np.interp(zt, zp_[1:], p0[1:]):7.3f}   {se_[n]:6.3f}' for n, zt in enumerate(ZT)]
+    open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'prt_ratio_table.txt'), 'a').write('\n'.join(TW) + '\n')
+    print('\n'.join(TW))

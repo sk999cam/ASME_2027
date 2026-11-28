@@ -227,7 +227,7 @@ def final_figure(out):
                 if v0[i, j]:
                     polys.append([(xe[i], zlo), (xe[i + 1], zlo), (xe[i + 1], ze[j + 1]), (xe[i], ze[j + 1])])
                     cols.append(np.log10(r0[i, j]))
-                    cell.append((i, 0.5 * (zlo + ze[j + 1]), (ze[j + 1] - zlo), PX0[i, j], P_D[i, j], f8[i, j]))
+                    cell.append((i, 0.5 * (zlo + ze[j + 1]), (ze[j + 1] - zlo), PX0[i, j], P_D[i, j], f8[i, j], (i, j, j, None, False)))
                     covered[i, j] = True
                     j += 1
                     continue
@@ -255,7 +255,7 @@ def final_figure(out):
                 if done:
                     polys.append([(xe[i], zlo), (xe[i + 1], zlo), (xe[i + 1], zhi), (xe[i], zhi)])
                     cols.append(np.log10(pX / pD))
-                    cell.append((i, 0.5 * (zlo + zhi), zhi - zlo, pX, pD, f8[i, j]))
+                    cell.append((i, 0.5 * (zlo + zhi), zhi - zlo, pX, pD, f8[i, j], (i, j, j1, None if k == 'a' else sel, True)))
                     covered[i, j:j1 + 1] = True
                     heights.append(zhi - zlo)
                     if zhi > ZM:
@@ -283,23 +283,94 @@ def final_figure(out):
          '# Cells: 193M native cells (exact-station sums upstream of x/D 10.25, mesh-bin sums downstream); where Pr_t is not positive (193M or LES) the sums of neighbouring',
          '# z levels are added from that level upward until the merged Pr_t of both runs is positive (merged cell = one cell, no height limit). RANS 50M: Pr_t = 0.9.',
          '# ratio = sum(w Pr_X) / sum(w Pr_193) over the cells of the layer (cell centre below / above z_x), w = dx dz f (dz = cell thickness, f = Figure 8 valid fraction),',
-         '# slabs of 1 D in x (|x - centre| < 0.5 D); mean 4-20 = one slab. 193M: full-record sums (INTERIM: no 193M delete-one set; SE not computed). z_x = data/near_wall_boundary_zx.txt.']
+         '# slabs of 1 D in x (|x - centre| < 0.5 D); mean 4-20 = one slab. z_x = data/near_wall_boundary_zx.txt.',
+         '# SE = delete-one jackknife, SE = sqrt((n-1)/n sum (theta_i - mean)^2), theta = the ratio recomputed per delete-one sample with the cell set, merged cells, w and z_x of the',
+         '# full record held fixed. 193M: 10 flow-through records (SE from the 193M samples, RANS value fixed at 0.9 and LES at its full record). 20M LES: 6 records (SE from the',
+         '# LES samples, 193M at its full record). SE(total) of the LES/193M ratio = sqrt(SE(193M)^2 + SE(LES)^2): ASSUMES the 193M and LES records independent (no covariance term).',
+         '# A cell whose sample Pr_t (193M, or LES in the LES samples) is not finite and positive is dropped from both sums of that sample; counts printed on stdout.']
+    below_of = {k: np.array([c[1] < np.interp(xc[c[0]], *zx) for c in cells[k]]) for k in cells}
+    wts = {k: np.array([(xe[c[0] + 1] - xe[c[0]]) * c[2] * (c[5] if np.isfinite(c[5]) else 0.0) for c in cells[k]]) for k in cells}
+    xcell = {k: np.array([xc[c[0]] for c in cells[k]]) for k in cells}
+    ROWS = (('5.0', 5.0, 0.5), ('10.0', 10.0, 0.5), ('19.5', 19.5, 0.5), ('mean 4-20', 12.0, 8.0))
+
+    def cell_values(k, Ds, Ls, P_Ds, P_Ls, LSs):
+        """(pX, pD) of every cell of panel k for the sums Ds (193M) and Ls (LES); cell structure fixed."""
+        csd = {q: np.cumsum(Ds[q], axis=1) for q in 'ABCE'}
+        pX = np.empty(len(cells[k]))
+        pD = np.empty(len(cells[k]))
+        with np.errstate(all='ignore'):
+            for n, c in enumerate(cells[k]):
+                i, j, j1, sel, merged = c[6]
+                if not merged:
+                    pD[n] = P_Ds[i, j]
+                    pX[n] = PM.PRT_RANS if k == 'a' else P_Ls[i, j]
+                else:
+                    sD = [csd[q][i, j1] - csd[q][i, j - 1] for q in 'ABCE']
+                    pD[n] = (sD[0] / sD[1]) / (sD[2] / sD[3])
+                    if k == 'a':
+                        pX[n] = PM.PRT_RANS
+                    else:
+                        sL = [LSs[q][i, sel].sum() for q in 'ABCE']
+                        pX[n] = (sL[0] / sL[1]) / (sL[2] / sL[3])
+        return pX, pD
+
+    def ratios(k, pX, pD):
+        """{(below, label): ratio of sums}, cells with non-finite or non-positive pX or pD dropped; also the number dropped per row."""
+        ok = np.isfinite(pX) & np.isfinite(pD) & (pX > 0) & (pD > 0)
+        res, nd = {}, {}
+        for below in (True, False):
+            for lab, c, hw in ROWS:
+                m = (np.abs(xcell[k] - c) < hw) & (below_of[k] == below)
+                mm = m & ok
+                res[(below, lab)] = (wts[k][mm] * pX[mm]).sum() / (wts[k][mm] * pD[mm]).sum()
+                nd[(below, lab)] = int(m.sum() - mm.sum())
+        return res, nd
+
+    def jk_se(vals):
+        v = np.array(vals)
+        n = len(v)
+        return np.sqrt((n - 1) / n * ((v - v.mean(0)) ** 2).sum(0))
+
+    def les_ls(Ls):
+        return {q: np.stack([np.interp(xc, Ls['x_D'], Ls[q][:, j]) for j in range(Ls[q].shape[1])], 1) for q in 'ABCE'}
+
+    full, se193, seles, dropped = {}, {}, {}, {}
+    for k in ('a', 'b'):
+        pX0, pD0 = cell_values(k, D, L, P_D, P_L, LS)
+        full[k], nd0 = ratios(k, pX0, pD0)
+        assert sum(nd0.values()) == 0, 'full-record cells must all be valid'
+        th, nds = [], []
+        for s in range(D['jk']['A'].shape[0]):                       # 193M delete-one samples (LES, RANS fixed)
+            Ds = PM.sample(D, s)
+            r, nd = ratios(k, *cell_values(k, Ds, L, PM.prt(Ds), P_L, LS))
+            th.append([r[key] for key in full[k]])
+            nds.append(nd)
+        se193[k] = dict(zip(full[k], jk_se(th)))
+        dropped[(k, '193M')] = {key: max(n_[key] for n_ in nds) for key in full[k]}
+        if k == 'b':
+            th, nds = [], []
+            for s in range(L['jk']['A'].shape[0]):                   # LES delete-one samples (193M fixed)
+                Ls = PM.sample(L, s)
+                P_Ls = PM.fields(D, Ls)[2]
+                r, nd = ratios(k, *cell_values(k, D, Ls, P_D, P_Ls, les_ls(Ls)))
+                th.append([r[key] for key in full[k]])
+                nds.append(nd)
+            seles[k] = dict(zip(full[k], jk_se(th)))
+            dropped[(k, 'LES')] = {key: max(n_[key] for n_ in nds) for key in full[k]}
     for lay, below in (('BELOW z_x (near-wall layer)', True), ('ABOVE z_x (to z/D = 2)', False)):
-        T += ['', f'{lay}: ratio of sums', '        x/D        RANS 50M / 193M   20M LES / 193M']
-        for lab, c, hw in (('5.0', 5.0, 0.5), ('10.0', 10.0, 0.5), ('19.5', 19.5, 0.5), ('mean 4-20', 12.0, 8.0)):
-            row = []
-            for k in ('a', 'b'):
-                num = den = 0.0
-                for (i, zmid, dz, pX, pD, f) in cells[k]:
-                    if abs(xc[i] - c) >= hw:
-                        continue
-                    if (zmid < np.interp(xc[i], *zx)) != below:
-                        continue
-                    w = (xe[i + 1] - xe[i]) * dz * (f if np.isfinite(f) else 0.0)
-                    num += w * pX
-                    den += w * pD
-                row.append(num / den)
-            T.append(f'  {lab:>10}   {row[0]:14.3f}   {row[1]:14.3f}')
+        T += ['', f'{lay}: ratio of sums, jackknife SE',
+              '        x/D        RANS 50M / 193M      SE   20M LES / 193M   SE(193M)   SE(LES)   SE(total)   max cells dropped in a sample: RANS-193M, LES-193M, LES-LES']
+        for lab, c, hw in ROWS:
+            key = (below, lab)
+            st = float(np.hypot(se193['b'][key], seles['b'][key]))
+            T.append(f'  {lab:>10}   {full["a"][key]:14.3f}   {se193["a"][key]:6.3f}   {full["b"][key]:14.3f}   {se193["b"][key]:8.3f}   '
+                     f'{seles["b"][key]:7.3f}   {st:9.3f}   {dropped[("a", "193M")][key]:6d} {dropped[("b", "193M")][key]:6d} {dropped[("b", "LES")][key]:6d}')
+    # regional Pr_t of the masked mesh-bin sums (193M and LES), z/D >= 0.3, same selection as the volume-summed Pr_t of fig_prt_classic_span.py
+    T += ['', '# Regional Pr_t = (sum A / sum B) / (sum C / sum E) of the masked mesh-bin sums, all bins (no f cut), z/D >= 0.3; delete-one jackknife SE (193M n = 10, 20M LES n = 6)',
+          'region          193M     SE(193M)    20M LES  SE(LES)']
+    for lo, hi in ((3, 10), (10, 20)):
+        r = PM.regional(lo, hi)
+        T.append(f'x/D {lo:>2}-{hi:<2}   {r["193M"][0]:8.3f}   {r["193M"][1]:8.3f}   {r["LES"][0]:8.3f}   {r["LES"][1]:8.3f}')
     open(PM.TAB, 'w').write('\n'.join(T) + '\n')
     print('\n'.join(T))
     return stats

@@ -3,7 +3,7 @@
 Called by fig_prt_classic_span.py when PRT_RATIO=1 (default); also runnable alone: python3 prt_ratio_maps.py [OUT.png]
 
 Quantity: per cell, Pr_t = (A/B)/(C/E) of the masked least-squares sums (193M |S*| D/U_inf > 0.05 applied point by point before the y-sum),
-  193M b010: n8_lsq_c193b_b010_meshbins_smask_full_jk.npz (full record; the delete-one file ..._smask_jk.npz is not read yet),
+  193M b010: n8_lsq_c193b_b010_meshbins_smask_jk.npz (full record = ..._smask_full_jk.npz, plus ten delete-one samples jk_A..jk_E),
   20M LES b006: n8_lsq_c20bw_b006_meshbins_smask_jk.npz.
   (a) RANS 50M: Pr_t = 0.9 everywhere (base run) divided by Pr_t of the 193M, on the native 193M cells (no interpolation).
   (b) 20M LES / 193M: Pr_t of the LES on its native bins, interpolated bilinearly in x and z (in ln Pr_t) onto the native 193M cell centres
@@ -35,8 +35,9 @@ import _meff_factor_cond as FC
 import _meff_span_split as SS2
 
 N8 = '/mnt/Elements/DNS/analysis/asme2027_figs/n8_lsq/'
-F193 = N8 + 'n8_lsq_c193b_b010_meshbins_smask_full_jk.npz'
+F193 = N8 + 'n8_lsq_c193b_b010_meshbins_smask_jk.npz'      # full-record arrays identical to ..._smask_full_jk.npz; adds jk_A..jk_E [10, nx, nz]
 FLES = N8 + 'n8_lsq_c20bw_b006_meshbins_smask_jk.npz'
+JKQ = ('A', 'B', 'C', 'E')
 ZXF = os.path.join(HERE, 'data', 'near_wall_boundary_zx.txt')
 TAB = os.path.join(HERE, 'data', 'prt_ratio_table.txt')
 FMIN = 0.2
@@ -51,6 +52,8 @@ def load(path, fix=False):
     d = np.load(path)
     out = {k: d[k].astype(np.float64) for k in KEYS}
     out.update(x_edges=d['x_edges'].astype(np.float64), z_D=d['z_D'], z_edges=d['z_edges'].astype(np.float64), x_D=d['x_D'])
+    if 'jk_A' in d.files:                                  # delete-one sums [n_sample, nx, nz]
+        out['jk'] = {q: d['jk_' + q].astype(np.float64) for q in JKQ}
     if fix:
         xs = out['x_D']
         jb = int(np.abs(xs - 10.15).argmin())
@@ -60,7 +63,17 @@ def load(path, fix=False):
             for k in KEYS:
                 a = out[k]
                 a[jb] = ((1 - t) * a[jb - 1] / wid[jb - 1] + t * a[jb + 1] / wid[jb + 1]) * wid[jb]
+            for a in out.get('jk', {}).values():
+                a[:, jb] = ((1 - t) * a[:, jb - 1] / wid[jb - 1] + t * a[:, jb + 1] / wid[jb + 1]) * wid[jb]
     return out
+
+
+def sample(R, s):
+    """copy of a sums dict R with A, B, C, E replaced by delete-one sample s (needs R['jk'])."""
+    o = dict(R)
+    for q in JKQ:
+        o[q] = R['jk'][q][s]
+    return o
 
 
 def prt(o):
@@ -124,6 +137,15 @@ def with_exact(d, run):
     xc = np.concatenate([d['x_D'][keep], xs])
     o = np.argsort(xc)
     out = dict(d)
+    out.pop('jk', None)
+    if 'jk' in d and all('jk_' + q in e.files for q in JKQ):      # delete-one sums: exact-station columns spliced the same way
+        out['jk'] = {}
+        for q in JKQ:
+            a = e['jk_' + q].astype(np.float64)
+            a = a if a.shape[1:] == (len(xs), len(ze)) else a.transpose(0, 2, 1)
+            full = np.full((a.shape[0], len(xs), nz), np.nan)
+            full[:, :, iz] = a
+            out['jk'][q] = np.concatenate([d['jk'][q][:, keep], full], axis=1)[:, o]
     for k in KEYS:
         out[k] = np.concatenate([d[k][keep], arr[k]], axis=0)[o]
     out['x_D'] = xc[o]
@@ -135,6 +157,11 @@ def with_exact(d, run):
 def native():
     D = with_exact(load(F193, fix=True), 'c193b_b010')
     L = with_exact(load(FLES), 'c20bw_b006')
+    return (D, L) + fields(D, L)
+
+
+def fields(D, L):
+    """193M Pr_t on its native cells, LES Pr_t on its native cells, and the LES interpolated onto the 193M cell centres (used for the full record and per delete-one sample)."""
     P_D = prt(D)
     P_L0 = prt(L)                                          # LES native, [nx_L, nz_L]
     lnP = np.where(np.isfinite(P_L0) & (P_L0 > 0), np.log(np.where(P_L0 > 0, P_L0, 1.0)), np.nan)
@@ -144,7 +171,25 @@ def native():
     q = np.stack(np.meshgrid(np.clip(xq, xl[0], xl[-1]), np.clip(zq, zl[0], zl[-1]), indexing='ij'), -1)
     with np.errstate(all='ignore'):
         P_L = np.exp(ip(q))                                # NaN where a contributing corner is not positive
-    return D, L, P_D, P_L0, P_L
+    return P_D, P_L0, P_L
+
+
+def regional(lo, hi, zmin=0.3):
+    """Regional Pr_t of the masked mesh-bin sums (all bins, no f cut), z/D >= zmin, x/D in [lo, hi), and its delete-one jackknife SE
+    (SE = sqrt((n-1)/n sum (theta_i - mean)^2), Pr_t recomputed per sample). Returns {'193M': (value, SE, n), 'LES': (...)}.
+    Same selection as the volume-summed Pr_t printed by fig_prt_classic_span.py."""
+    out = {}
+    for nm, path in (('193M', F193), ('LES', FLES)):
+        d = np.load(path)
+        sx = (d['x_D'] >= lo) & (d['x_D'] < hi)
+        sz = d['z_D'] >= zmin
+        t = [d[q].astype(np.float64)[np.ix_(sx, sz)].sum() for q in JKQ]
+        v = (t[0] / t[1]) / (t[2] / t[3])
+        s = [d['jk_' + q].astype(np.float64)[:, sx][:, :, sz].sum((1, 2)) for q in JKQ]
+        th = (s[0] / s[1]) / (s[2] / s[3])
+        n = len(th)
+        out[nm] = (v, float(np.sqrt((n - 1) / n * ((th - th.mean()) ** 2).sum())), n)
+    return out
 
 
 def fig8_masks():

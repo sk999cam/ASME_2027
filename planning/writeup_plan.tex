@@ -391,9 +391,10 @@ setting. Takeaway (opens and closes the map paragraph): 0.9 is too high above $z
 the viscous wall layer downstream of $x/D=10$, so one setting cannot hold across the layer.}{F10, text}{ratio above $z_x$ (sums weighted by $\Delta x\,\Delta z\,f$, 1\,$D$ slabs): RANS 1.82, 1.25,
 1.38 at $x/D$ 5, 10, 19.5, mean 4--20 1.33; LES 0.995, 0.996, 1.045, mean 1.035
 (figures/code/data/prt\_ratio\_table.txt); below-$z_x$ means not quoted (dominated by merged wall cells and the jet
-core, e.g. LES 6.26 at $x/D=5$ with merged cells, 1.64 without); standard errors of the 193M values and the
-ratios await the 193M delete-one files (expected tonight, open); volume, $z/D\ge0.3$: $x/D$ 3--10 0.223, $x/D$ 10--20 0.431 (unmasked 0.226, 0.450; not the region
-boundaries of 3.1; no SE until the masked delete-one file); 20M LES (same definition and mask, six-batch
+core, e.g. LES 6.26 at $x/D=5$ with merged cells, 1.64 without); delete-one jackknife SE (193M ten batches; LES ratio: 193M and LES SE in quadrature, independent records): RANS ratio above $z_x$
+$1.82\pm0.11$, $1.25\pm0.03$, $1.38\pm0.03$, mean $1.33\pm0.03$; LES $1.00\pm0.07$, $1.00\pm0.07$, $1.05\pm0.05$, mean
+$1.04\pm0.05$; below $z_x$ the SE exceeds the value (not quoted); wall layer $z^+$ 13--30 SE 0.10--0.20; volume, $z/D\ge0.3$: $x/D$ 3--10 $0.223\pm0.005$, $x/D$ 10--20 $0.431\pm0.012$ (unmasked 0.226, 0.450; not the region
+boundaries of 3.1); 20M LES (same definition and mask, six-batch
 jackknife, subgrid part under 0.001) $0.211\pm0.007$ and $0.431\pm0.022$ (unmasked 0.214, 0.460): the same as the
 reference over 10--20, 0.01 below it over 3--10 (figures/code/data/prt\_span\_method\_fig8.txt); pooled over $x/D$
 10--20: not resolved up to $z^+=10.7$ ($z/D$ 0.08; $\partial_z T\to0$ at the adiabatic wall, denominator changes
