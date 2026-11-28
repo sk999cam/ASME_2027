@@ -54,6 +54,7 @@ NBOOT = 1000
 CX, CZ = 5, 2                       # original bins per map cell in x and z (0.1 D x 0.04 D)
 FIG8 = os.environ.get('PRT_FIG8', '1') == '1'     # default on: Figure 8 span method (point-wise strain mask, f >= 0.2); 0 = previous unmasked method
 FMIN8 = 0.2
+RATIO = os.environ.get('PRT_RATIO', '1') == '1'   # default 1: two-panel ratio to the 193M with merged wall cells (prt_ratio_variants.final_figure); 0 = absolute masked Pr_t map of the 193M (PRT_FIG8)
 NSM = '/mnt/Elements/DNS/analysis/asme2027_figs/n8_lsq/n8_lsq_c193b_b010_meshbins_smask'
 SMASK_FULL, SMASK_JK = NSM + '_full_jk.npz', NSM + '_jk.npz'
 ZMAX_B = 1.0                    # upper z/D limit of panel (b)
@@ -346,8 +347,12 @@ for rn, lo, hi, col, ls in REG:
         ZLO[rn] = (zp[i0], ps[i0])
 if ZLO:
     print('lowest resolved z+:', {k: round(v[0], 1) for k, v in ZLO.items()})
-fig.savefig(OUT, dpi=600)
-print('saved', OUT)
+if RATIO:
+    import prt_ratio_variants as _pr                  # Figure 10 as the counterpart of Figure 8: ratio to the 193M, merged wall cells (default)
+    _pr.final_figure(OUT)
+else:
+    fig.savefig(OUT, dpi=600)
+    print('saved', OUT)
 print(f'grey share (not defined or not resolved, x/D -2..20, z/D 0..3): {GREY_FRAC:.3f} of the plotted area')
 
 # ---- printed results

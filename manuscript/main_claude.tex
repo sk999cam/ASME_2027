@@ -733,30 +733,28 @@ film of the RANS, so the short length of the RANS is a short dissipation length.
 
 The heat flux of the RANS divides its eddy viscosity by a $\Pr_t$ of 0.9, the default of the solver and
 representative of the 0.85--0.9 of flat-plate log layers~\cite{kays1994}; the free-shear value is
-$\sim0.5$~\cite{schlichting2017}. Figure~\ref{fig:prtmap} shows the classic $\Pr_t$ of the reference from
-$x/D=4$, fitted with Equation~\ref{eq:prtR} over every grid point of the 193M mesh in cells of about $0.1D$ in $x$
-by the mesh levels in $z$, with volume-weighted sums over the pitch. The span sums use the strain mask, the rule
-of at least \fEVmin\,\% valid points and the region of Figure~\ref{fig:meff}. A cell is grey where $\Pr_t$ is not defined, since the
-velocity or temperature gradient is below 0.05 in units of $\Uinf/D$ or $(T_{0,\infty}-T_{0,c})/D$. It is also
-grey where $\Pr_t$ is not resolved, that is where $|\Pr_t|$ is below twice its jackknife standard error or the
-denominator of Equation~\ref{eq:prtR} changes sign among the ten batches. Away from the wall the map is resolved,
-and almost the whole film lies below the mark of 0.9 on the colour bar, with the lowest values along the core of
-the jet. In the viscous wall layer of the far film ($x/D$ of 10--20, $z/D<0.2$), 46\,\% of the area is grey, and
-no map value is given there; the record is final at ten flow-through times, and a standard error of 0.1 per cell
-would need about eleven times the record. Pooled over $x/D$ of 10--20, $\Pr_t$ is not resolved below a wall distance in viscous
+$\sim0.5$~\cite{schlichting2017}. Figure~\ref{fig:prtmap} gives the ratio of $\Pr_t$ to that of the reference for the RANS (a), whose setting is 0.9
+everywhere, and for the 20M LES (b), on the axes and scale of Figure~\ref{fig:meff}. In each cell $\Pr_t$ is fitted
+with Equation~\ref{eq:prtR} from span sums formed as for Figure~\ref{fig:meff}, with the same strain mask, stations
+and valid region, and the LES value is interpolated onto the cells of the 193M mesh. Where the $\Pr_t$ of the
+reference or of the LES is not positive in a cell, the sums of the levels above are added until both are positive,
+and the merged cell, at most $0.13D$ thick and nearly always below $z/D=0.1$, is drawn as one. Above $z_x$ the RANS
+setting is 1.33 times the reference in the mean over $x/D$ of 4--20 and 1.82 times at $x/D=5$, while the LES is
+within 5\,\% of the reference in that mean and at $x/D$ of 5, 10 and 19.5. Below $z_x$ the RANS setting is several
+times the reference along the core of the jet for $x/D$ below about 8, where the reference is lowest; in a thin
+strip of merged cells at the wall the ratio departs from 1 in both directions in both panels. Pooled over $x/D$ of 10--20, $\Pr_t$ is not resolved below a wall distance in viscous
 units of $z^+\approx11$, where the adiabatic wall drives $\partial_z\tilde T$ to zero. For $z^+$ of 13--30 ($z/D$
 of 0.10--0.22) it is 0.9--1.0 ($\pm$0.10--0.18), close to the RANS setting and twice the value above $z/D=0.3$.
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{fig_prt_classic_span.png}
-\caption{Classic $\Pr_t$ of the 193M 3DNS at mesh resolution (Equation~\ref{eq:prtR}), vertical scale doubled.
-Dashed: limit of the cells where $\Pr_t$ is defined and resolved and at least \fEVmin\,\% of the span points pass
-the strain mask; grey: not defined or not resolved.}\label{fig:prtmap}
+\caption{Ratio to the 193M 3DNS of $\Pr_t$ (Equation~\ref{eq:prtR}): (a) RANS 50M, (b) 20M LES; vertical scale
+doubled. Black line: $z_x$ of the RANS; grey: masked as in Figure~\ref{fig:meff}; cells at the wall merged in $z$
+where $\Pr_t$ is not positive.}\label{fig:prtmap}
 \end{figure*}
-%% OPEN: the standard-error and sign criteria of this map still use the unmasked delete-one samples; the masked
-%% delete-one file of the 193M is expected on 29 Nov, after which the figure is re-run and the 193M regional values
-%% gain standard errors.
+%% OPEN: the picture is final; standard errors of the 193M regional Pr_t values and of the ratios await the 193M
+%% delete-one files (expected tonight).
 
 \begin{figure*}[t]
 \centering

@@ -1,0 +1,19 @@
+# Pr_t of the RANS 50M and the 20M LES against the 193M reference (b010): ratio below and above z_x, x/D 4-20  (Figure 10, final cells)
+# Cells: 193M native cells (exact-station sums upstream of x/D 10.25, mesh-bin sums downstream); where Pr_t is not positive (193M or LES) the sums of neighbouring
+# z levels are added from that level upward until the merged Pr_t of both runs is positive (merged cell = one cell, no height limit). RANS 50M: Pr_t = 0.9.
+# ratio = sum(w Pr_X) / sum(w Pr_193) over the cells of the layer (cell centre below / above z_x), w = dx dz f (dz = cell thickness, f = Figure 8 valid fraction),
+# slabs of 1 D in x (|x - centre| < 0.5 D); mean 4-20 = one slab. 193M: full-record sums (INTERIM: no 193M delete-one set; SE not computed). z_x = data/near_wall_boundary_zx.txt.
+
+BELOW z_x (near-wall layer): ratio of sums
+        x/D        RANS 50M / 193M   20M LES / 193M
+         5.0            3.067            6.256
+        10.0            0.470            1.239
+        19.5            0.350            1.060
+   mean 4-20            0.453            0.934
+
+ABOVE z_x (to z/D = 2): ratio of sums
+        x/D        RANS 50M / 193M   20M LES / 193M
+         5.0            1.816            0.995
+        10.0            1.248            0.996
+        19.5            1.383            1.045
+   mean 4-20            1.333            1.035

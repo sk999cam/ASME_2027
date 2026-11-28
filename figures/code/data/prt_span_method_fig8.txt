@@ -21,3 +21,14 @@ x/D 10-20   0.4503           0.4313
 # Wall layer x/D 10-20 on mesh bins, old = new (mask passes all points near the wall): z+ 13.4: 1.000; z+ 26.8: 0.890; z+ 29.5: 0.883
 # (quoted old values 0.98 / 0.89 / 0.88 are from the 0.02 D grid).
 # Grey share of drawn range x/D 4-20: old 0.442, new 0.500 (f < 0.2 added; interim sign rule from unmasked samples).
+
+# ---- Map statements of the manuscript (text lines 745-747), prt_map_statements.py; interim (SE/sign from unmasked jk). Shares by AREA.
+# quantity                                              old (unmasked)   new (masked)
+# (a) grey share x/D 10-20, z/D < 0.2, by area          0.460            0.460   (by cell count 0.524 both; the old 46 % was by area)
+# (b) drawn area with Pr_t < 0.9, x/D 4-20, z/D 0-2     0.937            0.929   (z/D 0.2-2: 0.957 / 0.951; Pr_t >= 0.9 covers 1.66 / 1.69 D^2)
+# (c) column minimum of Pr_t, z/D 0-2 [z/D of minimum]
+#       x/D 5       0.056 [0.016, wall cell]   same; excluding z/D < 0.2: 0.096 [0.415]   (old = new)
+#       x/D 10      0.233 [0.571]              same
+#       x/D 15      0.302 [0.711]              same
+#       x/D 20      0.410 [0.958]              same
+# (d) grey share of the area, x/D 4-20, z/D 0-2         0.175            0.257   (z/D 0-2.5 earlier: 0.442 / 0.500)
