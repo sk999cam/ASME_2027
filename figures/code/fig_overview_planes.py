@@ -27,6 +27,7 @@ OUT = os.path.join(HERE, '..', 'fig_overview_planes.png')
 OKABE_ITO = ['#000000', '#E69F00', '#56B4E9', '#009E73', '#F0E442', '#0072B2', '#D55E00', '#CC79A7']
 W = 7.5
 ZMAX = 1.5
+WV_LABELS = os.environ.get('PLANES_WV', '0') == '1'             # WV labels and arrows: off by default (added by hand); PLANES_WV=1 restores them
 
 
 def build():
@@ -45,7 +46,7 @@ def build():
             x0 = xl0 + ic * (wc + gx)
             y0 = bot + (2 - ir) * (hc + gy)
             ax = fig.add_axes([x0 / W, y0 / H, wc / W, hc / H])
-            L.draw_inset(ax, wh, xp, c, ZMAX, fs=10)
+            L.draw_inset(ax, wh, xp, c, ZMAX, label=WV_LABELS, fs=10)
             ax.set_xticks([-3, 0, 3])
             ax.set_yticks([0, 1])
             ax.tick_params(length=2, pad=1.5)
