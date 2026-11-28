@@ -60,7 +60,7 @@ eddy-viscosity comparison cover $x/D$ 4--20.
 \toprule
 ID & section & content & file (\texttt{figures/}) & script (\texttt{figures/code/}) \\
 \midrule
-F1 & 3.1 & (a) domain and regions above the plate, to scale; (b) hole regions; hatched buffers [config] & \texttt{fig\_config\_regions.pdf} & \texttt{fig\_config\_regions.py} \\
+F1 & 3.1 & (a) domain and regions above the plate, to scale, with the coordinate triad ($x$ right, $z$ up, $y$ into the page); (b) hole regions with the dimension $D$ across the metering section; hatched buffers [config] & \texttt{fig\_config\_regions.pdf} & \texttt{fig\_config\_regions.py} \\
 F2 & 3.3 & volume fraction above $\deta$: (a) whole domain, (b) film (near and far film pooled, $x/D$ 2.36--25); 20M, 50M, 100M, 193M; one column [resolution] & \texttt{fig\_resolution.pdf} & \texttt{fig\_resolution.py} \\
 F3 & 4.1 & mean flow in 3D, three views with one camera, (a) 193M 3DNS, (b) 20M LES, (c) RANS 50M; $7.5\times7.7$\,in at natural size: isosurface $Q(D/U_\infty)^2=0.005$ (grey), plate coloured by $\eta$ (0--0.8); translucent cross-planes at $x/D$ 2, 4, 10 to $z/D=1.5$ ($\bar\omega_x$, $\pm0.15$, in-plane streamlines; the stations of F4); frame at $x/D=20$; line $y=0$; labels HV and CRVP; beside each view the plate $\eta$ from above ($x/D$ $-1.5$ to 20, full pitch); two shared colour bars; $Q$ of (a), (b) Gaussian-filtered over $0.05D$, planes over $0.06D$, RANS not; $Q$ on a $0.05D$ grid; full width [overview] & \texttt{fig\_overview\_3d.png} & \texttt{fig\_overview\_3d.py} \\
 F4 & 4.1 & cross-planes at $x/D$ 2, 4, 10 (columns), looking downstream, $y/D$ 3 to $-3$, $z/D$ 0--1.5; rows 193M 3DNS, 20M LES, RANS 50M; $\bar\omega_xD/U_\infty$, bwr, $\pm0.15$; black in-plane streamlines; WV labels of the wall vortex, placed by hand; 193M and LES Gaussian-smoothed over 3 cells, RANS not; $7.5\times2.1$\,in; full width [planes] & \texttt{fig\_overview\_planes.png} & \texttt{fig\_overview\_planes.py} \\
@@ -176,7 +176,10 @@ cells.}{none}
 \section*{3\quad Methods}
 
 \blk{3.1 Configuration}{One hole, one operating point, one set of boundary conditions and one plenum pressure for
-every simulation; BR is a result.}{F1, T1, E3, E4}{$D=7.75$\,mm; domain $x/D$ $-15$ to 25, $z/D$ to 10, span
+every simulation; BR is a result; coordinates right-handed ($x$ streamwise, $y$ spanwise, $z$ wall-normal), origin
+where the metering-section axis meets the plate on the centre plane, lengths in $D$.}{F1, T1, E3, E4}{origin from
+the hole geometry (axis through the metering face centres at $30^\circ$ meets $z=0$ at $x/D=0.000$; exit edges
+$x/D$ $-1.00$ and 2.36); $D=7.75$\,mm; domain $x/D$ $-15$ to 25, $z/D$ to 10, span
 $6D$ periodic; Blasius inlet $Re_\theta$ 135--140, 180 at the hole; $M_\infty=0.25$; $Tu$ 5.5\,\%, $0.43D$;
 $Re_D=2408$; $\rho_\infty=0.9003$\,kg\,m$^{-3}$; $U_\infty=86.28$\,m\,s$^{-1}$; $\mu_\infty=2.5\times10^{-4}$\,Pa\,s;
 adiabatic no-slip walls; BR 1.498--1.592 (T1); FT $=40D/U_\infty=3.59$\,ms.}{Schroeder and
@@ -212,7 +215,8 @@ $\etab$; so the criterion is stricter than $\etab$ needs.}{F2a whole domain, F2b
 axial cells (text); bound $\pi/1.5\sim2.1$; 100M over about 0.9 of the film, 20M exceeds it over about half;
 hole cross-section 0.4--2.5 wall units (100M, 193M).}{Pope 2000.}
 
-\planfig{fig_config_regions.pdf}{0.65}{F1. (a) Domain and regions, to scale; (b) hole regions. Hatched: buffers.}
+\planfig{fig_config_regions.pdf}{0.65}{F1. (a) Centre plane of the domain and regions, to scale ($x$ streamwise,
+$z$ wall-normal, $y$ spanwise into the page); (b) the hole, $D$ the metering diameter. Hatched: buffers.}
 \planfig{fig_resolution.pdf}{0.52}{F2. Volume fraction above $\deta$: (a) whole domain, (b) film; 20M, 50M, 100M,
 193M; dashed: $\deta=2$.}
 

@@ -15,7 +15,7 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 import numpy as np
-from matplotlib.patches import ConnectionPatch, Polygon, Rectangle
+from matplotlib.patches import Circle, ConnectionPatch, Polygon, Rectangle
 from cycler import cycler
 
 sys.path.insert(0, '/home/sk999/Documents/3DNS_FP')
@@ -103,6 +103,18 @@ def main():
     ax.text(25.6, Z_FS, '$z/D=4$', ha='left', va='center', fontsize=fs, color='0.3')
     ax.annotate('', (-15, -7.0), (25, -7.0), arrowprops=dict(arrowstyle='<->', lw=0.7))
     ax.text(5, -7.0, '$40D$', ha='center', va='center', fontsize=fs, bbox=dict(fc='white', ec='none', pad=1))
+    # coordinate triad, right-handed: x right, z up, y = z cross x points into the page (circle with a cross)
+    cx, cz, r_c, L_a = 15.0, -5.8, 0.55, 2.8
+    ax.add_patch(Circle((cx, cz), r_c, fc='white', ec=K, lw=0.6))
+    for sgn in (1, -1):
+        ax.plot([cx - r_c / 2 ** 0.5, cx + r_c / 2 ** 0.5], [cz - sgn * r_c / 2 ** 0.5, cz + sgn * r_c / 2 ** 0.5],
+                color=K, lw=0.6)
+    arr = dict(arrowstyle='-|>', color=K, lw=0.6, mutation_scale=5, shrinkA=0, shrinkB=0)
+    ax.annotate('', (cx + L_a, cz), (cx + r_c, cz), arrowprops=arr)
+    ax.annotate('', (cx, cz + L_a), (cx, cz + r_c), arrowprops=arr)
+    ax.text(cx + L_a + 0.3, cz, '$x$', fontsize=fs, ha='left', va='center')
+    ax.text(cx, cz + L_a + 0.3, '$z$', fontsize=fs, ha='center', va='bottom')
+    ax.text(cx - r_c - 0.3, cz, '$y$', fontsize=fs, ha='right', va='center')
     ax.add_patch(Rectangle((BX0, BZ0), BX1 - BX0, BZ1 - BZ0, fc='none', ec='0.3', lw=0.7, ls=':'))
     ax.text(BX0 - 0.2, BZ0, '(b)', ha='right', va='bottom', fontsize=fs)
     ax.text(-18.8, 11.8, '(a)', fontsize=fs, va='top')
@@ -123,14 +135,13 @@ def main():
                 (2.0, -3.9), fontsize=fs_s, color='0.3', va='center', ha='center',
                 arrowprops=dict(arrowstyle='-', color='0.3', lw=0.6))
     # metering diameter D: dimension normal to the axis, from the METER corners (inlet face is one D long)
-    p_up, p_lo, p_up2 = np.array(METER[0]), np.array(METER[1]), np.array(METER[3])
+    p_up, p_lo = np.array(METER[0]), np.array(METER[1])
     ax_dir = (np.array(METER[2]) - p_lo) / np.hypot(*(np.array(METER[2]) - p_lo))   # unit vector along the axis
     nrm = (p_up - p_lo) / np.hypot(*(p_up - p_lo))                                  # unit normal, lower wall -> upper wall
     s_dim = 1.6                                                                   # distance along the axis from the inlet face, D
     d_lo, d_up = p_lo + s_dim * ax_dir, p_up + s_dim * ax_dir
     bx.annotate('', d_up, d_lo, arrowprops=dict(arrowstyle='<|-|>', color=K, lw=0.6, mutation_scale=5,
                                                 shrinkA=0, shrinkB=0))
-    d_lab = d_up + 0.12 * nrm
     bx.plot(*zip(d_up, d_up + 0.15 * nrm), color=K, lw=0.6)
     bx.text(*(d_up + 0.15 * nrm + np.array([-0.05, 0.0])), '$D$', fontsize=fs, color=K, ha='right', va='center')
     bx.text(BX0 + 0.1, -0.75, '(b)', fontsize=fs, va='center')
