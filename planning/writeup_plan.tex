@@ -61,7 +61,7 @@ eddy-viscosity comparison cover $x/D$ 4--20.
 ID & section & content & file (\texttt{figures/}) & script (\texttt{figures/code/}) \\
 \midrule
 F1 & 3.1 & (a) domain and regions above the plate, to scale, with the coordinate triad ($x$ right, $z$ up, $y$ into the page); (b) hole regions with the dimension $D$ across the metering section; hatched buffers [config] & \texttt{fig\_config\_regions.pdf} & \texttt{fig\_config\_regions.py} \\
-F2 & 3.3 & volume fraction above $\deta$: (a) whole domain, (b) film (near and far film pooled, $x/D$ 2.36--25); 20M, 50M, 100M, 193M; one column [resolution] & \texttt{fig\_resolution.pdf} & \texttt{fig\_resolution.py} \\
+F2 & 3.3 & volume fraction above $\deta$: (a) domain to $x/D=20$, (b) film ($x/D$ 2.36--20, $z/D\le4$); 193M, 100M, 50M (3DNS and RANS 50M share the mesh), 20M LES, RANS 5M; one column [resolution] & \texttt{fig\_resolution.pdf} & \texttt{fig\_resolution.py} \\
 F3 & 4.1 & mean flow in 3D, three views with one camera, (a) 193M 3DNS, (b) 20M LES, (c) RANS 50M; $7.5\times7.7$\,in at natural size: isosurface $Q(D/U_\infty)^2=0.005$ (grey), plate coloured by $\eta$ (0--0.8); translucent cross-planes at $x/D$ 2, 4, 10 to $z/D=1.5$ ($\bar\omega_x$, $\pm0.15$, in-plane streamlines; the stations of F4); frame at $x/D=20$; line $y=0$; labels HV and CRVP; beside each view the plate $\eta$ from above ($x/D$ $-1.5$ to 20, full pitch); two shared colour bars; $Q$ of (a), (b) Gaussian-filtered over $0.05D$, planes over $0.06D$, RANS not; $Q$ on a $0.05D$ grid; full width [overview] & \texttt{fig\_overview\_3d.png} & \texttt{fig\_overview\_3d.py} \\
 F4 & 4.1 & cross-planes at $x/D$ 2, 4, 10 (columns), looking downstream, $y/D$ 3 to $-3$, $z/D$ 0--1.5; rows 193M 3DNS, 20M LES, RANS 50M; $\bar\omega_xD/U_\infty$, bwr, $\pm0.15$; black in-plane streamlines; WV labels of the wall vortex, placed by hand; 193M and LES Gaussian-smoothed over 3 cells, RANS not; $7.5\times2.1$\,in; full width [planes] & \texttt{fig\_overview\_planes.png} & \texttt{fig\_overview\_planes.py} \\
 F5 & 4.1 & $\etab$, centreline and mid-pitch $\eta$ against $x/D$, six simulations and experiment; 193M mid-pitch $\gamma$ [etax] & \texttt{fig\_eta\_x.pdf} & \texttt{fig\_eta\_x.py} \\
@@ -209,16 +209,18 @@ across the jet, 220--290\,\textmu m along the hole axis, first cell 40\,\textmu 
 0.20--0.46).}{none}
 
 \blk{3.3 Resolution (validation)}{The diffuser is the least resolved region on every mesh (text); the 193M meets
-$\deta\le2$ over almost all of the volume, the 100M over most of the film, the 20M does not, yet the 20M predicts
-$\etab$; so the criterion is stricter than $\etab$ needs.}{F2a whole domain, F2b film (pooled over $x/D$
-2.36--25, stated in the text), E7}{$\eta_{K,193}\sim47$\,\textmu m in the diffuser against 220--290\,\textmu m
-axial cells (text); bound $\pi/1.5\sim2.1$; 100M over about 0.9 of the film, 20M exceeds it over about half;
-hole cross-section 0.4--2.5 wall units (100M, 193M).}{Pope 2000.}
+$\deta\le2$ over almost all of the film, the 100M over 96\,\%, the 20M exceeds it over a quarter, yet the 20M
+predicts $\etab$; so the criterion is stricter than $\etab$ needs; plate wall units of the 193M; first cell kept on
+every mesh.}{F2a domain to $x/D=20$, F2b film ($x/D$ 2.36--20, $z/D\le4$), E7}{$\eta_{K,193}\sim47$\,\textmu m in
+the diffuser against 220--290\,\textmu m axial cells (text); bound $\pi/1.5\sim2.1$; share above 2 in the film: 193M
+1.1\,\% (median 0.80), 100M 4\,\%, 20M 25\,\% (far film 36\,\%), RANS 5M 90\,\%; plate $x/D$ 2.36--20, 193M mean
+(max) $\Delta x^+$ 3.7 (13.9), $\Delta y^+$ 1.6 (6.5), first cell 0.66--0.67 on every mesh; hole cross-section
+0.4--2.5 wall units (100M, 193M) (figures/code/data/resolution\_table.txt).}{Pope 2000.}
 
 \planfig{fig_config_regions.pdf}{0.65}{F1. (a) Centre plane of the domain and regions, to scale ($x$ streamwise,
 $z$ wall-normal, $y$ spanwise into the page); (b) the hole, $D$ the metering diameter. Hatched: buffers.}
-\planfig{fig_resolution.pdf}{0.52}{F2. Volume fraction above $\deta$: (a) whole domain, (b) film; 20M, 50M, 100M,
-193M; dashed: $\deta=2$.}
+\planfig{fig_resolution.pdf}{0.52}{F2. Fraction of the volume above a given grid size $\deta$: (a) domain to
+$x/D=20$, (b) film, $x/D$ of 2.36--20 and $z/D\leq4$. 50M: mesh of the 50M 3DNS and the RANS 50M. Dashed: $\deta=2$.}
 
 %=====================================================================================================
 \section*{4\quad Results}
@@ -474,7 +476,7 @@ or accelerating surfaces.}{Fawcett 2013.}
 One paragraph of setup, then four outcomes mirroring the aims:
 \begin{enumerate}[label=\arabic*.]
 \item Validation: $\etab$ within 0.008 from 20M cells although the 20M mesh misses the Kolmogorov criterion over
-  much of the film; RANS mesh-independent, 29--34\,\% low, high centreline (F2, F5).
+  about a quarter of the film; RANS mesh-independent, 29--34\,\% low, high centreline (F2, F5).
 \item Coolant budget: turbulent above mean-flow flux in the reference from $x/D\sim4.5$, never in the RANS;
   mean-flow excess shared between velocity and coolant distribution; inward sweep stronger; plume 0.75 wide at
   $x/D=20$; consistent with a CRVP of 1.1--1.5 times the reference circulation, depending on the definition; 20M LES turbulent flux 1.07--1.19

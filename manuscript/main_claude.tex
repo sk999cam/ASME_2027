@@ -390,23 +390,21 @@ mapped through the line-by-line correspondence of the family, so that difference
 
 The diffuser is the least resolved region on every mesh, since $\eta_{K,193}$ there is $\sim47$\,\um\ against axial
 cells of 220--290\,\um; where the 193M mesh is itself above the criterion, $\eta_{K,193}$ is less certain.
-Figure~\ref{fig:resolution} shows the fraction of the volume above a given $\deta$ for the whole domain (a) and
-for the film (b), with the bound of 2 dashed. The film volume of panel (b) pools the near and far film over $x/D$
-of 2.36--25 and so includes the outlet buffer, the one exception to the range of Section~\ref{sec:config}. The
-193M mesh meets the criterion over almost all of the volume in both panels and the 100M mesh over about 0.9 of the
-film, while the 20M mesh exceeds it over about half of the film. The 20M LES predicts $\etab$ within 0.008 of
-the reference (Section~\ref{sec:coolant}), so the criterion is stricter than $\etab$ requires; it is used to show
-that the reference resolves the film. In the hole, the cross-section of the 100M and 193M meshes
-is resolved to 0.4--2.5 wall units.
-%% OPEN: panel (b) of fig_resolution.pdf is pooled over x/D 2.36-25 (buffer included); histograms ending at
-%% x/D 20 and the 5M curve need a new computation (requested), after which the sentence on the pooled range is
-%% removed. Wall units at the plate per mesh are not yet available.
+Figure~\ref{fig:resolution} shows the fraction of the volume above a given $\deta$ for the domain up to $x/D=20$
+(a) and for the film (b), with the bound of 2 dashed. The 193M mesh exceeds the criterion over 1.1\,\% of the film
+volume, with a median $\deta$ of 0.80 there, and the 100M mesh over 4\,\%. The 20M mesh exceeds it over 25\,\% of
+the film and 36\,\% of the far film, and the RANS 5M mesh over 90\,\% of the film. The 20M LES predicts $\etab$ within
+0.008 of the reference (Section~\ref{sec:coolant}), so the criterion is stricter than $\etab$ requires; it is used
+to show that the reference resolves the film. At the plate over $x/D$ of 2.36--20, the spacing of the 193M mesh is
+3.7 and 1.6 wall units in $x$ and $y$ on average, at most 13.9 and 6.5, and the first cell, kept on every mesh, is
+0.7 wall units high on average. In the hole, the cross-section of the 100M and 193M meshes is resolved to 0.4--2.5
+wall units.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{fig_resolution.pdf}
-\caption{Fraction of the volume above a given grid size $\deta$: (a) whole domain, (b) film. Dashed:
-$\deta=2$.}\label{fig:resolution}
+\caption{Fraction of the volume above a given grid size $\deta$: (a) domain to $x/D=20$, (b) film, $x/D$ of
+2.36--20 and $z/D\leq4$. 50M: mesh of the 50M 3DNS and the RANS 50M. Dashed: $\deta=2$.}\label{fig:resolution}
 \end{figure}
 
 %=======================================================================================================
@@ -927,7 +925,7 @@ $\gamma$--$\Reth$), LES and high-order simulations at the same plenum pressure. 
 budgeted against the 193M reference, averaged over ten flow-through times. The outcomes are:
 \begin{enumerate}
 \item From 20M cells upward, $\etab$ agrees with the reference within 0.008 and with the experiment, although the
-  20M mesh does not meet the Kolmogorov criterion over much of the film. The RANS is independent of the mesh and
+  20M mesh does not meet the Kolmogorov criterion over about a quarter of the film. The RANS is independent of the mesh and
   29--34\,\% low beyond $x/D=7$, with a centreline effectiveness that is too high.
 \item In the reference, turbulence carries more coolant off the near-wall layer than the mean flow from
   $x/D\sim4.5$; in the RANS it never does. The RANS velocity field and its coolant distribution each account for a
