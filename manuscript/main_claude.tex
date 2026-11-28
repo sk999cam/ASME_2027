@@ -187,8 +187,8 @@ Schroeder and Thole~\cite{schroeder2014} proposed the 7-7-7 hole as a baseline s
 inclination, $7^\circ$ forward and lateral expansion, a length of $6D$, an area ratio of 2.5 and a pitch of $6D$,
 where $D$ is the metering diameter. Its laterally averaged effectiveness ($\etab$) peaks near a blowing ratio
 ($\BR$) of 1.5 at density ratios ($\DR$) of 1.2 and 1.5. The database has grown to include the flow
-field~\cite{schroeder2016} and the thermal field~\cite{schroeder2016b} at low and high free-stream turbulence
-(FST), the offset between meter and diffuser~\cite{haydt2017} and the area ratio~\cite{haydt2018}. All of it is on
+field and the thermal field at low and high free-stream turbulence
+(FST), the offset between meter and diffuser and the area ratio~\cite{haydt2018}. All of it is on
 a flat plate at zero pressure gradient, as are the large-eddy simulations (LES)~\cite{oliver2017} and direct
 numerical simulations (DNS)~\cite{bin2024} of the hole, so that differences between simulations come from the model and the
 resolution alone.
@@ -211,10 +211,7 @@ with a constant turbulent Prandtl number ($\Pr_t$) of 0.85--0.9. Measurements sh
 is non-uniform and anisotropic~\cite{kaszeta2000}. Against LES, the strength of the counter-rotating vortex pair
 (CRVP) of the jet is in error with a sign that depends on the model, over-predicted by the SST model and
 under-predicted by $k$--$\varepsilon$ models; the Boussinesq relation does not hold in the hole, along the wall
-and on the lee side of the jet, and $\Pr_t$ in the jet lies well below the setting~\cite{stratton2019}. Corrections have been proposed for each
-assumption: an anisotropic eddy viscosity~\cite{azzi2002}, a variable
-$\Pr_t$~\cite{liu2011}, higher-order scalar-flux models~\cite{ling2015} and data-driven
-closures~\cite{milani2017}.
+and on the lee side of the jet, and $\Pr_t$ in the jet lies well below the setting~\cite{stratton2019}.
 
 The transport of coolant away from the wall has been described in resolved flows. In implicit LES of the 7-7-7,
 Oliver et al.~\cite{oliver2017} found the peak turbulent heat flux at $x/D\le5$ to be $\sim15$\,\% of the peak
@@ -835,9 +832,9 @@ Experiment~\cite{schroeder2014} & & & 0.419 & 0.035 & 0.212 \\
 
 \subsection{A Posteriori Tests}\label{sec:aposteriori}
 
-Each remedy in the literature targets one input: a lower~\cite{liu2008} or variable $\Pr_t$, data-driven
-diffusivities and an anisotropic eddy viscosity (Section~\ref{sec:intro}), and the quadratic constitutive
-relation (QCR)~\cite{spalart2000}. No correction of the SST length scale specific to film
+Each remedy in the literature targets one input: a lower~\cite{liu2008} or variable~\cite{liu2011}
+$\Pr_t$, higher-order scalar-flux models~\cite{ling2015}, data-driven diffusivities~\cite{milani2017}, an anisotropic eddy
+viscosity~\cite{azzi2002} and the quadratic constitutive relation (QCR)~\cite{spalart2000}. No correction of the SST length scale specific to film
 cooling was found, and the $\gamma$--$\Reth$ model has no trip for film cooling~\cite{langtry2009}. This section
 tests corrections in the RANS 50M and states what each changes in the film, so that the use of a corrected RANS
 in design can be judged. It is shown that a lower $\Pr_t$ corrects the centreline and not the spread, that the QCR

@@ -130,16 +130,15 @@ offset of errors in the lateral average, one citation at the end of the sentence
 
 \blk{P2 The 7-7-7 hole on a flat plate}{The 7-7-7 is the most documented shaped hole and the common test case;
 flat plate at zero pressure gradient isolates model and resolution.}{literature}{$30^\circ$, $7^\circ$, $L=6D$,
-AR 2.5, $P=6D$; $\etab$ peaks near BR 1.5 at DR 1.2 and 1.5.}{Schroeder and Thole 2014, 2016 (flow field),
-2016b (thermal field); Haydt 2017, 2018; Oliver 2017 (LES); Bin and Yang 2024 (DNS).}
+AR 2.5, $P=6D$; $\etab$ peaks near BR 1.5 at DR 1.2 and 1.5.}{Schroeder and Thole 2014; Haydt 2018 (one
+citation for the whole database); Oliver 2017 (LES); Bin and Yang 2024 (DNS).}
 
 \blk{P3 What is known about the RANS error}{For the 7-7-7, RANS misses the level of $\eta$ and over-predicts the
-centreline; the errors are traced to E1 and E2; the vortex pair strength is in error with a model-dependent sign;
-corrections exist for each assumption.}{literature; E1, E2}{constant $\Pr_t$
+centreline; the errors are traced to E1 and E2; the vortex pair strength is in error with a model-dependent sign.}{literature; E1, E2}{constant $\Pr_t$
 0.85--0.9; SST centreline $\sim25$\,\% high beyond $x/D=10$ (Laroche 2023).}{Haydt 2017; Laroche 2023 (7-7-7,
 SST centreline); Kaszeta and Simon 2000 (anisotropic diffusivity); Stratton and Shih 2019, cited once at the end
 of its group of claims (SST over, $k$--$\varepsilon$ under; Boussinesq fails in hole, at wall, lee side; $\Pr_t$
-below setting); corrections: Azzi and Lakehal 2002; Liu 2011; Ling 2015; Milani 2017.}
+below setting); the list of corrections is given in Section 4.3 only.}
 
 \blk{P4 Mean against turbulent transport, and the gap}{Scale-resolving work describes mean and turbulent
 transport point-wise; counter-evidence exists; the literature reviewed holds no RANS-against-reference budget
@@ -433,8 +432,8 @@ $x/D$ 7--20 (one minus the ratio of the summed differences from the 193M in the 
 the base, unrounded window values, figures/code/data/aposteriori\_table.txt; one definition for all rows); centreline and mid-pitch $\eta$ at $x/D=20$; $\etab$ over 15--20; BR within 2\,\% of the
 base except the two imposed-stress runs (11\,\% lower); \interim{the first two findings are tested at BR 0.5--3.0
 against the experiment (generalisation block below)}.}{Liu 2008 (lower $\Pr_t$); Spalart 2000; Langtry and Menter
-2009; the variable-$\Pr_t$, data-driven and anisotropic remedies point back to the Introduction (cited there, not
-repeated).}
+2009; Liu 2011 (variable $\Pr_t$); Ling 2015 (scalar-flux models); Milani 2017 (data-driven); Azzi and Lakehal
+2002 (anisotropic eddy viscosity): the list of corrections is given here only.}
 
 \blk{$\Pr_t$ setting}{A lower $\Pr_t$ corrects the centreline, not the spread; most of its effect is set near the
 hole; applied in the film only ($x/D\ge3$) it recovers less, and the difference to the uniform run, which differs
