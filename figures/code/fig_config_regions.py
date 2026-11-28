@@ -104,7 +104,7 @@ def main():
     ax.annotate('', (-15, -7.0), (25, -7.0), arrowprops=dict(arrowstyle='<->', lw=0.7))
     ax.text(5, -7.0, '$40D$', ha='center', va='center', fontsize=fs, bbox=dict(fc='white', ec='none', pad=1))
     # coordinate triad, right-handed: x right, z up, y = z cross x points into the page (circle with a cross)
-    cx, cz, r_c, L_a = 15.0, -5.8, 0.55, 2.8
+    cx, cz, r_c, L_a = -12.5, -4.6, 0.4, 1.4
     ax.add_patch(Circle((cx, cz), r_c, fc='white', ec=K, lw=0.6))
     for sgn in (1, -1):
         ax.plot([cx - r_c / 2 ** 0.5, cx + r_c / 2 ** 0.5], [cz - sgn * r_c / 2 ** 0.5, cz + sgn * r_c / 2 ** 0.5],
