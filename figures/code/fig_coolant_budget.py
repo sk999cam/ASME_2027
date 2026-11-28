@@ -180,10 +180,11 @@ def panel_b(ax):
 
 def panel_c(ax, d, dl=None):
     x = d['x_D']
-    combos = [('193', '193', C193, '-', r'$w$: 193, $c$: 193'),
-              ('RANS', '193', CRANS, '--', r'$w$: R, $c$: 193'),
-              ('193', 'RANS', C193, '--', r'$w$: 193, $c$: R'),
-              ('RANS', 'RANS', CRANS, '-', r'$w$: R, $c$: R')]
+    # plain-language legend: solid = a simulation's own flux; dashed = one field taken from the other simulation
+    combos = [('RANS', 'RANS', CRANS, '-', 'RANS'),
+              ('RANS', '193', CRANS, '--', 'RANS velocity, 193M coolant'),
+              ('193', 'RANS', C193, '--', '193M velocity, RANS coolant'),
+              ('193', '193', C193, '-', '193M')]
     for a, b, col, ls, lab in combos:
         j = d['swap_w%s_c%s_J' % (a, b)]
         se = d['swap_w%s_c%s_J_se' % (a, b)]
@@ -192,7 +193,7 @@ def panel_c(ax, d, dl=None):
             ax.fill_between(x, np.clip(j - se, 1e-3, None), j + se, color=col, alpha=0.25, lw=0)
     if dl is not None:                                    # 20M LES counterparts: J[w_L, c_193], J[w_193, c_L] (dashed, swapped), J[w_L, c_L] (solid)
         xl = dl['x_D']
-        for a, b, ls, lab in (('les20', 'les20', '-', r'$w$: L, $c$: L'),):      # LES total only; the two swapped LES values are in coolant_budget_les_table.txt
+        for a, b, ls, lab in (('les20', 'les20', '-', 'LES'),):      # LES total only; the two swapped LES values are in coolant_budget_les_table.txt
             j, se = dl['swap_w%s_c%s_J' % (a, b)], dl['swap_w%s_c%s_J_se' % (a, b)]
             ax.plot(xl, j, ls, color=CLES, label=lab)
             if np.any(se > 0):

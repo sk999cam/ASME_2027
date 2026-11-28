@@ -494,9 +494,9 @@ axis).}\label{fig:etax}
 \centering
 \includegraphics[width=\textwidth]{fig_coolant_budget.pdf}
 \caption{Coolant budget of the RANS 50M and the 20M LES against the 193M 3DNS: (a) circulation of the CRVP and the
-WV, (b) vertical coolant flux through $z_x$, (c) its mean-flow part with fields swapped, (d) lateral flux below
-$z_x$ through $|y|=0.5D$. Bands: range of the two sides (a) or one jackknife standard error (b--d); open markers:
-below the detection threshold; R: RANS; L: LES.}\label{fig:budget}
+WV, (b) vertical coolant flux through $z_x$, (c) its mean-flow part (dashed: velocity of one simulation with the coolant field of the
+other), (d) lateral flux below $z_x$ through $|y|=0.5D$. Bands: range of the two sides (a) or one jackknife
+standard error (b--d); open markers: below the detection threshold.}\label{fig:budget}
 \end{figure*}
 
 \subsubsection{The Jet and the Vortex Pair}\label{sec:jet}
@@ -550,15 +550,16 @@ that of the LES is positive at every station. The ordering of the two parts hold
 station. Downstream of $x/D\sim4.5$ the RANS therefore lifts coolant off the wall mainly by its mean flow, the
 reference mainly by its turbulence.
 
-Figure~\ref{fig:budget}c separates the excess mean-flow flux of the RANS into its sources. The flux is formed with
-the mean velocity ($w$) of one simulation and the coolant field ($c$) of the other: colour gives the source of the
-velocity (black: reference, blue: RANS), and a line is dashed where the two fields come from different
-simulations. The two dashed lines lie close to each other, between the two solid lines. At $x/D=10$ the RANS
-velocity alone multiplies the flux of the reference by 2.71, the RANS coolant field alone by 2.65, and the two
-together by 5.24. The two factors are similar, and their product, 7.18, exceeds the combined 5.24, so the two effects
-overlap. For the LES only the total is drawn (orange solid); it lies below the reference at every station. The
-excess mean upwash flux of the RANS hence comes from a stronger upwash velocity and from coolant concentrated
-where the upwash is, in about equal measure.
+The mean flow of the RANS carries more coolant upwards than that of the reference (solid lines in
+Figure~\ref{fig:budget}c). The excess can have two sources: a faster upward velocity, or more coolant where the
+flow moves upwards. To separate them, the flux was computed twice more with one of the two fields exchanged: with
+the RANS velocity and the coolant field of the reference (blue dashed), and with the velocity of the reference
+and the RANS coolant field (black dashed). The two dashed lines lie close to each other, about midway between the
+reference and the RANS. At $x/D=10$ the RANS velocity alone raises the flux of the reference by a factor of 2.71
+and the RANS coolant field alone by 2.65. Together they raise it by 5.24, less than the product of the two, so
+the two effects overlap. The flux of the LES (orange) lies below the reference at every station. The excess
+upward flux of the RANS hence comes in about equal measure from a stronger upwash and from coolant concentrated
+where the upwash is.
 
 Across the pitch, the mean flow carries coolant towards the centreline and the turbulence carries it outwards in
 all three simulations. Figure~\ref{fig:budget}d gives the lateral budget below $z_x$ through the planes
