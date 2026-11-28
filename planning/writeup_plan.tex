@@ -72,9 +72,8 @@ F7 & 4.1 & 193M detector $\log_{10}d$ at $z/D=0.1$: plan views at $t_1$ and $t_2
 F8 & 4.2 & ratio maps of the eddy viscosity to the 193M, (a) RANS 50M, (b) 20M LES, same scale, $7.5\times3.8$\,in, $x/D$ 4--20, $z_x$ of the RANS on both, with $z_x(x)$, the strain mask and a hand-masked wedge at the upstream top corner (19 cells); vertical scale doubled; full width [meff] & \texttt{fig\_meff\_maps.png} & \texttt{fig\_meff\_maps.py} \\
 F9 & 4.2 & one row of three: (a) exact log split of the RANS eddy-viscosity ratio below $z_x$, with the 20M LES total dash-dot; RANS factor ratios (b) below and (c) above $z_x$; full width [meffsplit] & \texttt{fig\_meff\_split\_film.pdf} & \texttt{fig\_meff\_split\_film.py} \\
 F10 & 4.2 & ratio maps of $\Pr_t$ to the 193M, drawn as F8: (a) RANS 50M (0.9 over the 193M value), (b) 20M LES (interpolated onto the 193M cells); log scale 0.1--10, bwr; $7.5\times3.8$\,in, $x/D$ 4--20, $z/D$ 0--2, vertical scale doubled; least-squares $\Pr_t$ (E10) per cell from masked span sums at exact stations upstream of $x/D=10.25$, valid region of F8; non-positive cells merged with the levels above (at most $0.13D$, 317 and 511 merged cells); $z_x$ of the RANS; grey above the film; full width [prtmap] & \texttt{fig\_prt\_classic\_span.png} & \texttt{fig\_prt\_classic\_span.py} \\
-F11 & 4.2 & lateral over wall-normal eddy diffusivity on the film flanks ($|y|/D\ge1.5$, $z/D\ge0.3$), $2D$ bins over $x/D$ 4--20, least-squares form, no threshold: (a) $\alpha_y/\alpha_z$, (b) $\nu_y/\nu_z$; 193M black solid with $\pm1$ jackknife SE band (grey), 50M 3DNS dotted, 20M LES dash-dot with band (orange), RANS 50M line at 1; $7.5\times3.6$\,in; full width [spanwise] & \texttt{fig\_spanwise\_diffusivity.pdf} & \texttt{fig\_spanwise\_diffusivity.py} \\
-F12 & 4.3 & corrected RANS runs and the 20M LES (orange dash-dot; film heat flux green dash-dot-dot; $\Pr_t$ 0.4 in the film vermilion long dash; legend in four columns), one row of three, $7.5\times2.4$\,in: (a) $\etab$, (b) mid-pitch $\eta$, (c) lateral profile over $x/D$ 15--20 [apost] & \texttt{fig\_aposteriori.pdf} & \texttt{fig\_aposteriori.py} \\
-F13 & 4.3 & \interim{(interim values)} RANS 5M sweep against BR (0.5, 1.0, 1.5, 2.0, 3.0) at DR 1.5, one row of three, full width: (a) $\etab$ over $x/D$ 4--20, (b) centreline $\eta$ and (c) mid-pitch $\eta$ at $x/D=20$; experiment open circles, base SST dark-blue solid, $\Pr_t$ 0.4 near the hole light-blue dashed, QCR with $\Pr_t$ 0.4 pink dotted [general] & \texttt{fig\_generalisability.pdf} & \texttt{fig\_generalisability.py} \\
+F11 & 4.3 & corrected RANS runs and the 20M LES (orange dash-dot; film heat flux green dash-dot-dot; $\Pr_t$ 0.4 in the film vermilion long dash; legend in four columns), one row of three, $7.5\times2.4$\,in: (a) $\etab$, (b) mid-pitch $\eta$, (c) lateral profile over $x/D$ 15--20 [apost] & \texttt{fig\_aposteriori.pdf} & \texttt{fig\_aposteriori.py} \\
+F12 & 4.3 & \interim{(interim values)} RANS 5M sweep against BR (0.5, 1.0, 1.5, 2.0, 3.0) at DR 1.5, one row of three, full width: (a) $\etab$ over $x/D$ 4--20, (b) centreline $\eta$ and (c) mid-pitch $\eta$ at $x/D=20$; experiment open circles, base SST dark-blue solid, $\Pr_t$ 0.4 near the hole light-blue dashed, QCR with $\Pr_t$ 0.4 pink dotted [general] & \texttt{fig\_generalisability.pdf} & \texttt{fig\_generalisability.py} \\
 \bottomrule
 \end{tabularx}\par}
 
@@ -113,7 +112,7 @@ E12 & 4.2 & exact log split into density, energy, length, alignment \\
 %=====================================================================================================
 \section*{Abstract}
 \blk{Abstract}{Known RANS deficiencies are budgeted against one validated reference; the tested corrections are
-given with what each changes.}{F5, F6, F8, F9, F10, T2, F12}{$\etab$ within 0.008 from 20M; RANS 29--34\,\%
+given with what each changes.}{F5, F6, F8, F9, F10, T2, F11}{$\etab$ within 0.008 from 20M; RANS 29--34\,\%
 low; turbulent flux exceeds mean-flow flux from $x/D\sim4.5$ in the reference, never in the RANS; swap: velocity
 and coolant distribution in about equal parts; near-wall eddy viscosity 0.55--0.67, 20M LES within 10\,\%; $\Pr_t$ 0.22--0.43 against
 0.9; lower $\Pr_t$ fixes the centreline, not the spread; film heat flux recovers the shape; stated as design
@@ -403,7 +402,7 @@ and close to isotropic over the whole film; the LES is low over $x/D$ 4--10 and 
 ratio is near or below 1 and depends on the definition; the heat ratio exceeds the momentum ratio in every bin; the
 RANS lateral heat diffusivity at the film edges is low, the $\Pr_t$ setting the larger contribution at $x/D=20$ and
 the reference anisotropy slightly larger at $x/D=10$; the steeper RANS lateral gradients offset most of it in the
-flux; the narrow film is not the result of this diffusivity alone.}{F11 (flanks $|y|/D\ge1.5$, $z/D\ge0.3$, $2D$
+flux; the narrow film is not the result of this diffusivity alone.}{text only, figure removed (flanks $|y|/D\ge1.5$, $z/D\ge0.3$, $2D$
 bins, least-squares form of E10, jackknife SE)}{$\alpha_y/\alpha_z$ 193M $3.43\pm0.32$ ($x/D$ 4--10), $2.12\pm0.18$
 (10--20); whole film $z/D\ge0.3$ 1.05 and 0.98; LES 2.28 over 4--10, 2.9 combined SE below, within 1.4 combined SE
 over 10--20; 50M 3DNS 2.69 over 4--10; $\nu_y/\nu_z$ SE about 0.15, LES quoted from $x/D=8$ only; 1.9--2.1 at
@@ -420,9 +419,6 @@ $z_x$.}
 \planfig{fig_prt_classic_span.png}{1.0}{F10. Ratio to the 193M of $\Pr_t$ (E10): (a) RANS 50M, (b) 20M LES; vertical
 scale doubled. Black line: $z_x$ of the RANS; grey: masked as in F8; cells at the wall merged in $z$ where $\Pr_t$
 is not positive.}
-\planfig{fig_spanwise_diffusivity.pdf}{1.0}{F11. Ratio of the lateral to the wall-normal eddy diffusivity on the
-film flanks ($|y|/D\geq1.5$, $z/D\geq0.3$) in bins of $2D$: (a) $\alpha_y/\alpha_z$, (b) $\nu_y/\nu_z$. Black solid:
-193M 3DNS; dotted: 50M 3DNS; dash-dot: 20M LES; bands: one jackknife standard error; RANS 50M: 1 by construction.}
 
 \subsection*{4.3\quad A Posteriori Tests}
 
@@ -437,14 +433,14 @@ against the experiment (generalisation block below)}.}{Liu 2008 (lower $\Pr_t$);
 
 \blk{$\Pr_t$ setting}{A lower $\Pr_t$ corrects the centreline, not the spread; most of its effect is set near the
 hole; applied in the film only ($x/D\ge3$) it recovers less, and the difference to the uniform run, which differs
-only upstream of $x/D=3$, arises from the setting in the hole and the jet.}{T2, F12b, F12c (light-blue dashed;
+only upstream of $x/D=3$, arises from the setting in the hole and the jet.}{T2, F11b, F11c (light-blue dashed;
 base dark-blue solid; film only vermilion long-dashed)}{36--48\,\% for 0.5--0.3; centreline within 0.04 at 0.4;
 mid-pitch 0.008--0.012; near the hole only 34\,\%; film only ($\Pr_t$ 0.9 upstream, tanh step centred at $x/D=2.75$,
 BR 1.5922) 27\,\% against 44\,\% (17 points from upstream of $x/D=3$), centreline 0.430 at $x/D=20$, $\etab$ 0.155
 over 15--20, lateral profile within 0.118 against 0.088 uniform.}{Rochhausen 2015.}
 
 \blk{Form of the heat flux}{A resolved heat flux imposed in the film recovers centreline, lateral profile and
-mid-pitch with the RANS mean flow unchanged; imposed everywhere it over-spreads.}{T2, F12b, F12c (green
+mid-pitch with the RANS mean flow unchanged; imposed everywhere it over-spreads.}{T2, F11b, F11c (green
 dash-dot-dot)}{film only: 64\,\%,
 centreline within 0.03, $\etab$ 12\,\% low at the end; all regions 76\,\%, centreline 0.339 against 0.387.}{Milani
 2020 (isotropic diffusion over-spreads at frozen velocity).}
@@ -453,7 +449,7 @@ centreline within 0.03, $\etab$ 12\,\% low at the end; all regions 76\,\%, centr
 with a film of the wrong shape; the corrections overlap; the run with resolved stresses and heat flux is 11\,\% low
 in BR with a different approach layer; the resolved stresses alone do not recover the deficit, so the recovery of
 the run with both is carried by the heat flux; the stresses-alone run has $\eta<0$ over about a fifth of the plate
-and its film is not interpreted (no cause attributed).}{T2 (stresses-alone row, not drawn in F12), F12a--c (pink
+and its film is not interpreted (no cause attributed).}{T2 (stresses-alone row, not drawn in F11), F11a--c (pink
 dotted)}{QCR 72\,\%, centreline 0.524; QCR with $\Pr_t$ 0.4 97\,\%, mid-pitch 0.010; stresses and heat flux 55\,\%,
 BR 1.416; stresses alone $-16.2$\,\%, $\etab$ 0.225/0.152/0.130 over 2.5--7/7--15/15--20, centreline 0.174 and
 mid-pitch $-0.006$ at $x/D=20$, BR 1.4198 against 1.5925 (10.8\,\% lower), largest residual $7.5\times10^{-4}$,
@@ -463,11 +459,11 @@ has none within $x/D$ 4--20 (302.2\,K at most, at $x/D=22.8$); heat flux alone 7
 
 \blk{The 20M LES}{With no correction, the LES lies on the reference in $\etab$ and in the lateral profile; its
 centreline is low.}{T2 (20M LES row; recovered 92\,\%, note: share of the RANS deficit absent with no
-correction), F12a--c (orange dash-dot)}{$\etab$ within 0.006 over each window from $x/D=2.5$ to 20; lateral profile
+correction), F11a--c (orange dash-dot)}{$\etab$ within 0.006 over each window from $x/D=2.5$ to 20; lateral profile
 within 0.029 against 0.043 for the closest corrected run (film heat flux); centreline 0.02--0.04 low over $x/D$
 10--20; $\Pr_t=0.3$ run closer at $x/D$ 10 and 15.}{none}
 
-% OPEN: every value in this block and in F13 is an invented placeholder for layout; replace when the 5M sweep
+% OPEN: every value in this block and in F12 is an invented placeholder for layout; replace when the 5M sweep
 % (RC-S11) is delivered. Experiment set (Tu 0.5 % at all five BR or Tu 5.4 % at BR 0.5, 1, 2, 3) to be confirmed.
 \blk{Generalisation across BR \interim{(interim)}}{Tests whether the guidance holds away from BR 1.5: base SST,
 $\Pr_t$ 0.4 near the hole ($x/D<7.5$, as the 50M run of T2; field \texttt{PrtLocal.java}) and QCR with $\Pr_t$ 0.4,
@@ -475,13 +471,13 @@ RANS 5M at BR 0.5, 1.0, 1.5, 2.0, 3.0 (plenum pressure tuned per BR; DR 1.5, FST
 5M justified by the 5M--50M agreement at BR 1.5, assumed elsewhere; no 3DNS away from BR 1.5, so the comparison is
 with the experiment, with the configuration differences of 4.1. \interim{Outcome: the base is low in $\etab$ at
 every BR with a high centreline and low mid-pitch; the near-hole $\Pr_t$ lowers the centreline and leaves the
-mid-pitch; QCR with $\Pr_t$ 0.4 matches $\etab$ up to BR 2.0 with a narrow film and loses the match at BR 3.0.}}{F13
+mid-pitch; QCR with $\Pr_t$ 0.4 matches $\etab$ up to BR 2.0 with a narrow film and loses the match at BR 3.0.}}{F12
 \interim{(interim)}; two paragraphs, about 190 words; no table}{\interim{base $\etab$ deficit 0.01 at BR 0.5, 0.08 at
 BR 3.0; QCR with $\Pr_t$ 0.4 within 0.01 up to BR 2.0, mid-pitch at most 0.6 of the experiment, 12\,\% low at BR
 3.0 (all invented).}}{Schroeder and Thole 2014 (DR 1.5: Tu 0.5\,\% at BR 0.5, 1, 1.5, 2, 2.5, 3; Tu 5.4\,\% at BR
 0.5, 1, 2, 3).}
 
-\planfig{fig_generalisability.pdf}{1.0}{F13. \interim{Interim values.} RANS 5M runs against BR at DR 1.5: (a)
+\planfig{fig_generalisability.pdf}{1.0}{F12. \interim{Interim values.} RANS 5M runs against BR at DR 1.5: (a)
 $\etab$ over $x/D$ 4--20, (b) centreline and (c) mid-pitch $\eta$ at $x/D=20$; circles: experiment.}
 
 \blk{Guidance for design use}{Limits of validity stated first; then what each correction buys and what it does
@@ -491,12 +487,12 @@ against the corrected RANS runs the LES is closer in the lateral profile (0.029 
 (0.006); a lower $\Pr_t$ down to the wall is not supported by the reference in the viscous wall layer over $x/D$
 10--20 at $z^+$ 13--30 ($\Pr_t$ 0.9--1.0); span-mean agreement alone does not show a correct film; untested: the length scale
 alone; one run unfinished ($\gamma=1$ downstream of the hole, expected 30 Nov, open, which tests the laminar mid-pitch layer,
-F7).}{T2, F12, F7}{flat plate, zero pressure gradient, BR 1.5, DR 1.5, VR $\sim$1.0, laminar
+F7).}{T2, F11, F7}{flat plate, zero pressure gradient, BR 1.5, DR 1.5, VR $\sim$1.0, laminar
 approach layer, Tu 5.5\,\%, SST with $\gamma$--$Re_\theta$; \interim{other BR (0.5--3.0) tested in the RANS 5M
 against the experiment only, no scale-resolving reference}; not tested: turbulent approach layer, curved or
 accelerating surfaces.}{Fawcett 2013.}
 
-\planfig{fig_aposteriori.pdf}{1.0}{F12. Corrected RANS 50M runs and the 20M LES: (a) $\etab$, (b) mid-pitch $\eta$,
+\planfig{fig_aposteriori.pdf}{1.0}{F11. Corrected RANS 50M runs and the 20M LES: (a) $\etab$, (b) mid-pitch $\eta$,
 (c) lateral profile over $x/D$ 15--20.}
 
 %=====================================================================================================
@@ -515,8 +511,8 @@ One paragraph of setup, then four outcomes mirroring the aims:
 \item Tested corrections: lower $\Pr_t$ fixes the centreline; QCR raises the mean with the wrong shape; film heat
   flux recovers the shape; span-mean agreement is not sufficient evidence; for design use a lower $\Pr_t$ informs
   the peak centreline temperature, not the coverage; the uncorrected 20M LES matches $\etab$
-  within 0.006 and the lateral profile within 0.029, centreline up to 0.04 low (T2, F12); \interim{RANS 5M against
-  the experiment: same pattern from BR 0.5 to 2.0, span-mean match of QCR with $\Pr_t$ 0.4 lost at BR 3.0 (F13)}.
+  within 0.006 and the lateral profile within 0.029, centreline up to 0.04 low (T2, F11); \interim{RANS 5M against
+  the experiment: same pattern from BR 0.5 to 2.0, span-mean match of QCR with $\Pr_t$ 0.4 lost at BR 3.0 (F12)}.
 \end{enumerate}
 
 \end{document}
