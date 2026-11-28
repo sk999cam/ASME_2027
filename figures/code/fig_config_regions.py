@@ -14,6 +14,7 @@ import sys
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
+import numpy as np
 from matplotlib.patches import ConnectionPatch, Polygon, Rectangle
 from cycler import cycler
 
@@ -121,6 +122,17 @@ def main():
     bx.annotate('split at $3.5D$\nalong the axis', (-3.0, -1.9),
                 (2.0, -3.9), fontsize=fs_s, color='0.3', va='center', ha='center',
                 arrowprops=dict(arrowstyle='-', color='0.3', lw=0.6))
+    # metering diameter D: dimension normal to the axis, from the METER corners (inlet face is one D long)
+    p_up, p_lo, p_up2 = np.array(METER[0]), np.array(METER[1]), np.array(METER[3])
+    ax_dir = (np.array(METER[2]) - p_lo) / np.hypot(*(np.array(METER[2]) - p_lo))   # unit vector along the axis
+    nrm = (p_up - p_lo) / np.hypot(*(p_up - p_lo))                                  # unit normal, lower wall -> upper wall
+    s_dim = 1.6                                                                   # distance along the axis from the inlet face, D
+    d_lo, d_up = p_lo + s_dim * ax_dir, p_up + s_dim * ax_dir
+    bx.annotate('', d_up, d_lo, arrowprops=dict(arrowstyle='<|-|>', color=K, lw=0.6, mutation_scale=5,
+                                                shrinkA=0, shrinkB=0))
+    d_lab = d_up + 0.12 * nrm
+    bx.plot(*zip(d_up, d_up + 0.15 * nrm), color=K, lw=0.6)
+    bx.text(*(d_up + 0.15 * nrm + np.array([-0.05, 0.0])), '$D$', fontsize=fs, color=K, ha='right', va='center')
     bx.text(BX0 + 0.1, -0.75, '(b)', fontsize=fs, va='center')
     bx.set_xlim(BX0, BX1)
     bx.set_ylim(BZ0, BZ1)
