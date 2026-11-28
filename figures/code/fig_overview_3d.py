@@ -998,7 +998,8 @@ def compose_stack(res, c, order=(1, 2, 0), mode='three', W=5.6):
         else:
             ax.text(c['tag_xy'][0], c['tag_xy'][1], names[which], transform=ax.transAxes, va='top', ha='left')
         hs, c1p, c2p, t2, t4, t10, t20, tcl, s2p, s1p, s10p = an
-        if a2:                                           # station tags of the planes
+        ann = not (mode == 'optA3' and k > 0)            # optA3: the full annotation set (HV, CRVP, station tags, y = 0) on the top view only
+        if a2 and ann:                                   # station tags of the planes
             ax.text(t2[0] - 14, t2[1] + 6, r'$x/D=2$', ha='right', va='top')
             ax.text(t4[0], t4[1] - 15, r'$x/D=4$', ha='center', va='bottom')
             ax.text(t10[0] - 12, t10[1] - 15, r'$x/D=10$', ha='right', va='bottom')
@@ -1019,14 +1020,15 @@ def compose_stack(res, c, order=(1, 2, 0), mode='three', W=5.6):
             mx.set_ylabel(r'$y/D$', labelpad=1)
             if k == 2:                                   # x/D title once, on the last map (tick labels stay on all three)
                 mx.set_xlabel(r'$x/D$', labelpad=1)
-        ax.annotate('HV', xy=hs, xytext=(hs[0] - 150 * ks, hs[1] + 120 * ks), arrowprops=dict(arrowstyle='->', lw=1.0, color='k'), va='center', ha='center')
-        mid = 0.5 * (c1p + c2p)
-        lx, ly = mid[0] + c['cvp_dx'] * ks, mid[1] + c['cvp_dy'] * ks
-        ax.text(lx, ly, 'CRVP', ha='center', va='bottom')
-        for cp_ in (c1p, c2p):
-            ax.annotate('', xy=cp_, xytext=(lx, ly + 12 * ks), arrowprops=dict(arrowstyle='->', lw=1.0, color='k', shrinkA=0, shrinkB=1))
-        ax.text(t20[0], t20[1] - 15 * ks, r'$x/D=20$', ha='center', va='bottom')
-        ax.text(tcl[0] - (22 if a2 else 10) * ks, tcl[1] - (42 if a2 else 0) * ks, r'$y=0$', ha='right', va='center')
+        if ann:
+            ax.annotate('HV', xy=hs, xytext=(hs[0] - 150 * ks, hs[1] + 120 * ks), arrowprops=dict(arrowstyle='->', lw=1.0, color='k'), va='center', ha='center')
+            mid = 0.5 * (c1p + c2p)
+            lx, ly = mid[0] + c['cvp_dx'] * ks, mid[1] + c['cvp_dy'] * ks
+            ax.text(lx, ly, 'CRVP', ha='center', va='bottom')
+            for cp_ in (c1p, c2p):
+                ax.annotate('', xy=cp_, xytext=(lx, ly + 12 * ks), arrowprops=dict(arrowstyle='->', lw=1.0, color='k', shrinkA=0, shrinkB=1))
+            ax.text(t20[0], t20[1] - 15 * ks, r'$x/D=20$', ha='center', va='bottom')
+            ax.text(tcl[0] - (22 if a2 else 10) * ks, tcl[1] - (42 if a2 else 0) * ks, r'$y=0$', ha='right', va='center')
         if mode == 'optA':
             mx = fig.add_axes([c['map_x0'] / W, (hr + 0.5 * (Hp - hr - mt - mh)) / Hp, mw / W, mh / Hp])
             EM.draw_map(mx, {1: '193M', 2: 'LES', 0: 'RANS'}[which], xticks=(0, 10, 20))
