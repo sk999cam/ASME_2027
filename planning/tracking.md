@@ -1,6 +1,137 @@
 # Tracking for planning/writeup_plan.tex
 
-## Delivery dates (e9 work spec `work_spec_e9_2026-11-26.md`, sent and accepted 26 Nov; figure IDs are the new ones)
+Last updated 2026-11-28, after commit 7e3fe63 (28 Nov 07:58 UTC). The section "State on 2026-11-28" is current.
+Sections below it are the record of 26-27 Nov; where they differ from it, the 28 Nov section holds. Dated log of
+commits: `planning/log.md`.
+
+## State on 2026-11-28
+
+### Documents
+
+- Manuscript `manuscript/main_claude.tex`, built `manuscript/main_claude.pdf` (28 Nov 07:57): 16 pages, 11 figures,
+  2 tables. Target 15 pages; the verification report records that the owner accepted the overrun.
+- Plan `planning/writeup_plan.tex`, built `planning/writeup_plan.pdf` (28 Nov 07:57): 15 pages. Its figure, table
+  and equation lists (F1-F11, T1-T2, E1-E12) mirror the manuscript.
+- Framing since 47891ec: budget of the known RANS errors against the 193M 3DNS; results start at x/D 4.
+- Working title kept: "Resolution Ladder for the 7-7-7 Laidback Fan-Shaped Film-Cooling Hole".
+- References: 46 distinct cite keys in `main_claude.tex` (53 before 7e3fe63, per its commit message), primary
+  source per claim.
+- Reports: `planning/verification/verification.pdf` (28 Nov 01:00; 5 must-fix findings, applied in 6e994a4);
+  `planning/integrity_check/integrity_check.pdf` (first check 27 Nov, PASS WITH FINDINGS, applied in 5051c26;
+  re-run 28 Nov, PASS WITH FINDINGS, one mismatch and two rounding differences, applied in a8dfbb8).
+
+### Figures (manuscript order; all files in `figures/`, scripts in `figures/code/`)
+
+| No. | Label | File | Content | 20M LES |
+|---|---|---|---|---|
+| 1 | config | `fig_config_regions.pdf` | domain, regions, hole | n/a |
+| 2 | resolution | `fig_resolution.pdf` | volume fraction above the resolution limit | redraw waits on data (below) |
+| 3 | overview | `fig_overview_3d.png` | 3D mean flow, 193M and RANS 50M | not drawn; LES shown in Fig. 4 |
+| 4 | planes | `fig_overview_planes.png` | cross-planes x/D 2, 4, 10; rows 193M, 20M LES, RANS 50M; new in 7e3fe63 | yes |
+| 5 | etax | `fig_eta_x.pdf` | η̄, centreline and mid-pitch η | yes |
+| 6 | budget | `fig_coolant_budget.pdf` | circulation, vertical and lateral coolant flux, swap test | yes (27396aa) |
+| 7 | spots | `fig_spots.png` | 193M detector at z/D 0.1, plan views and space-time | n/a |
+| 8 | meff | `fig_meff_maps.png` | eddy-viscosity ratio maps, RANS 50M and LES | yes |
+| 9 | meffsplit | `fig_meff_split_film.pdf` | log split of the RANS eddy-viscosity ratio; LES total | yes |
+| 10 | prtmap | `fig_prt_classic_span.png` | classic Pr_t of the 193M at mesh resolution | LES values in text (3865fed) |
+| 11 | apost | `fig_aposteriori.pdf` | corrected RANS 50M runs and LES | yes |
+
+Files in `figures/` not used by the manuscript: `fig_bl_params`, `fig_bl_profiles`, `fig_bubble_motion`,
+`fig_budget_lines`, `fig_centre_factors`, `fig_cross_planes`, `fig_eta_wall`, `fig_flow_features`, `fig_flux_eta`,
+`fig_hole_axis`, `fig_mean_features`, `fig_mesh_classes`, `fig_prt_data`, `fig_prt_reference`, `fig_prt_regions`,
+`fig_prt_x`, `fig_swap_lateral`, `fig_wall_state`. Moved to `figures/unused/` in 47891ec: `fig_aeff_split`,
+`fig_budget_maps`, `fig_budget_maps_B`, `fig_diffuser_flow`, `fig_meff_pointwise`, `fig_meff_split`,
+`fig_prt_classes`, `fig_prt_classic`, `fig_spots_z010`, `fig_spots_z010_193M_preview`, `fig_transition_map`.
+
+### Tables
+
+- Table 1 (rungs): simulations and meshes. Cell counts and the 5M s confirmed by the owner (marker closed 7e3fe63).
+- Table 2 (apost): a posteriori runs on the RANS 50M with a 20M LES row. In the PDF it follows Figure 11.
+- Data tables behind in-text numbers (`figures/code/data/`): `les_counterparts_table.txt`,
+  `coolant_budget_les_table.txt`, `meff_les_table.txt`, `aposteriori_table.txt`,
+  `reference_convergence_6_10ft.txt` (new, 7e3fe63), `leff_dissipation_length.txt` (new, 7e3fe63).
+
+### 20M LES beside the RANS-against-193M comparisons
+
+- Added in 47891ec (eddy-viscosity maps and split, a posteriori figure and table), 27396aa (coolant budget),
+  6e994a4 (circulation at x/D 4 and 10, full-range mean and lateral fluxes), 060cb9f (core height, centreline
+  upwash and inward velocity, plume half-width and centroid, plane-mean γ, eddy-viscosity factors), 3865fed (volume
+  Pr_t, fluxes through z/D 0.25-1.0, cross-plane turbulence and length scale, spanwise diffusivities) and 7e3fe63
+  (cross-planes, Figure 4).
+- The 3D overview (Figure 3) shows the 193M and the RANS 50M only. Its LES marker was closed in 7e3fe63 with
+  Figure 4 carrying the LES on the cross-planes.
+
+### Manuscript markers
+
+Closed since 27 Nov (commit that removed the marker):
+
+- Schroeder 2014/2015 uncertainty source: 5051c26 (the ±0.024 is in schroeder2014).
+- 20M LES in the coolant budget: 27396aa.
+- 20M LES in the Pr_t comparison: 3865fed.
+- Co-authors, affiliations and corresponding e-mail: 7e3fe63 (author block confirmed by the owner).
+- Table 1 cell counts and 5M s: 7e3fe63.
+- 3DNS time scheme: 7e3fe63 (four-stage explicit Runge-Kutta, cite wheeler2016, Courant number 1.0).
+- Change of the reference between 6 and 10 FT: 7e3fe63 (restored with `reference_convergence_6_10ft.txt`; η̄
+  changes by 0.0017 or less per 0.5 D bin over x/D 4-20).
+- 20M LES in the 3D overview: 7e3fe63 (see above).
+- L_eff against the dissipation length ("within 7 %"): 7e3fe63. Recomputed in `leff_dissipation_length.txt`; the
+  statement does not hold (centre plane, z/D 0.3-2.0: median ratio 1.011, 0.197 of points within 7 %) and is
+  withdrawn.
+
+Open in `main_claude.tex` on 28 Nov (5 `%% OPEN:` markers, no `%% TODO`):
+
+| Line | Marker | Waiting on |
+|---|---|---|
+| 63 | conference date and city (Turbo Expo 2027 call) | owner |
+| 178 | error of best-practice RANS in η̄, quantified from the literature | owner (literature search in progress) |
+| 399 | `fig_resolution.pdf` panel (b) pooled over x/D 2.36-25; histograms to x/D 20 and the 5M curve; wall units at the plate per mesh | data |
+| 830 | three unfinished a posteriori runs, no row in Table 2 | data (STAR runs) |
+| 929 | Acknowledgments (funding, computing resources); heading commented out | owner |
+
+### Waiting on data from other sessions
+
+- Resolution histograms for the 193M, 100M and 5M at x/D ≤ 20, for the redraw of `fig_resolution.pdf` (marker
+  line 399). After the redraw the sentence on the pooled range x/D 2.36-25 is removed.
+- 193M jackknife table for the spanwise-diffusion paragraph (Section 4.2, "Spanwise Diffusion"). The paragraph now
+  quotes bootstrap intervals from one LES batch. A spanwise-diffusivity figure is planned once the table arrives.
+- Three a posteriori RANS runs not finished (marker line 830): Pr_t 0.4 in the film only (x/D ≥ 3; P1, RC-S14 in
+  the 26 Nov run list), 3DNS stresses imposed alone (run A), γ = 1 downstream of the hole (RC-S9 run F). Their
+  run state is not recorded in this repository after 26 Nov.
+
+### Waiting on the owner
+
+- Conference date and city (marker line 63).
+- Acknowledgments text (marker line 929).
+- Literature value of the best-practice RANS error in η̄ (marker line 178); the owner is searching.
+
+### Owner decisions of 2026-11-28
+
+1. The cross-plane strip is added as a figure (Figure 4, `fig_overview_planes.png`, with the 20M LES).
+2. The title stays as the working title.
+3. Table 2 stays after Figure 10. (Recorded as given. In the PDF of 28 Nov 07:57 Table 2 follows Figure 11, the
+   a posteriori figure, which was Figure 10 before Figure 4 was added.)
+4. References are cut to the primary source per claim; no citation strings.
+5. The 3DNS time scheme is explicit four-stage Runge-Kutta.
+6. Table 1 and the author block are confirmed.
+7. The three unfinished runs stay as an open marker.
+8. The L_eff "within 7 %" statement is withdrawn; the recomputation shows it does not hold.
+9. The spanwise-diffusion paragraph switches to the 193M jackknife values when they arrive, and gets a figure.
+10. Disk clean-up is deferred.
+
+### Superseded in the sections below
+
+- Figure IDs: the old F1-F20 numbering and the 26a old-to-new table (F1-F19) are replaced by the 11-figure list
+  above. Entries on F4 interim, F5-F20 "Complete." captions, F16/F20 and the "Unsure" list refer to figures no
+  longer in the paper or renumbered.
+- Plan freeze of 26 Nov evening: lifted 27 Nov; the plan has been edited in every commit since.
+- "Section 4.3 planned once the tests are done" and "Conclusions planned after 4.3": both sections are written.
+- `fig_meff_split.pdf`, `fig_budget_maps.png` (F18 candidate), `fig_prt_classic.png`, `fig_spots_z010.png`: moved
+  to `figures/unused/`. `fig_flow_features.png` (old F8) is not used by the manuscript.
+- Manuscript markers listed in the first integrity check (L340, L460, L514, L761): closed, see above.
+- Delivery-date table and "Dates revised 26 Nov": dates of 26 Nov. Delivery of N2 extension, W1 item 3, W2 and G4
+  is not recorded in this repository.
+
+## Delivery dates, record of 26 Nov (e9 work spec `work_spec_e9_2026-11-26.md`, sent and accepted 26 Nov; old figure IDs)
 
 | Item | For | Owner | Due | Output |
 |---|---|---|---|---|
@@ -134,6 +265,7 @@ figure (now F7: first in the mainstream chain, enlarged, text-and-arrow labels);
 Backup of the plan before this update:
 `/tmp/claude-1001/-home-sk999-Documents-ASME-2027/f4c92ceb-6df8-4254-96c3-6552d15d0ecf/scratchpad/writeup_plan_backup_pre26a.tex`.
 Old figure IDs in the sections below this one are the pre-update IDs; translate with this table.
+[H] Both ID sets are superseded by the 11-figure list of 28 Nov (see "State on 2026-11-28").
 
 ### Old ID to new ID
 
@@ -237,6 +369,7 @@ decide):
 - `\setcounter{figure}{1}` before Section 3 is now `{0}` (F1 is the config figure); LaTeX figure numbers match the
   F IDs.
 
+[H] Superseded: freeze lifted 27 Nov (see "State on 2026-11-28").
 **Plan frozen for owner review from 2026-11-26 evening; the owner lifts the freeze at about 15:00 on 2026-11-27.
 No edits to writeup_plan.tex until the owner says so.** Incoming data during the freeze (fc 193M ε and per-batch fields, 27 Nov 18:00; STAR ω/limiter and QCR
 exports) are checked and recorded here, not applied to the plan.
