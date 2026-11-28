@@ -13,7 +13,7 @@ Panels
   profile is computed from the plate-vertex cache of fig_eta_x (batch b010, same bins) and checked against the STAR file.
 
 Adding a run: one entry in RUNS (key, folder, colour, line style, label, what it changes, profile file or None, in figure).
-Runs not finished (A, gamma = 1, P1) are absent.
+Runs not finished (A, gamma = 1) are absent; P1 (Pr_t 0.4 in the film) is finished (iteration 141521).
 """
 import os
 import re
@@ -63,11 +63,13 @@ RUNS = [
      ('substCfilm', 'SST + 3DNS heat flux x/D 3-25 (P2)'), True),
     # prepared, inactive until the run folder holds post_run1/wall_plate.csv and convergence/convergence.md
     ('gamma1', '_gamma1', '#D55E00', '-', r'$\gamma=1$', 'intermittency gamma = 1', None, True),
-    ('P1', '_prtfilm', '#0072B2', (0, (3, 1, 1, 1, 1, 1)), r'P1 ($\Pr_t$ 0.4, film)', 'Pr_t 0.4 in the film only', None, True),
+    ('P1', '_prtfilm', '#D55E00', (0, (8, 2)), r'$\Pr_t$ 0.4 in the film', 'Pr_t 0.4 in the film only (x/D >= 3), 0.9 upstream and in the hole',
+     ('prtfilm', 'SST, film Pr_t 0.4 (P1)'), True),
 ]
 NOTES = {'B': 'imposes 50M 3DNS inputs (C50b b006); BR 1.416; T up to 303.6 K outside x/D 0-20; approach layer changed',
          'C': 'imposes 50M 3DNS inputs (C50b b006)',
-         'P2': 'imposes 50M 3DNS inputs (C50b b006)'}
+         'P2': 'imposes 50M 3DNS inputs (C50b b006)',
+         'P1': 'Pr_t 0.9 to 0.4 by tanh centred at x/D 2.75 (0.401 at x/D 3); p0dns, no QCR'}
 RUNS = [r for r in RUNS if os.path.exists(STAR + r[1] + '/post_run1/wall_plate.csv')
         and os.path.exists(STAR + r[1] + '/convergence/convergence.md')]
 REF_NAME = '193M b010'
@@ -203,10 +205,10 @@ def main():
     o = sorted(range(len(l)), key=lambda i: (l[i] != '193M', l[i] != 'experiment', i))
     h, l = [h[i] for i in o], [l[i] for i in o]
     fig.tight_layout(pad=0.3, rect=(0, 0.2, 1, 1))
-    fig.legend(h, l, loc='lower center', ncol=3, frameon=False, handlelength=2.0, columnspacing=0.8, labelspacing=0.25,
+    fig.legend(h, l, loc='lower center', ncol=4, frameon=False, handlelength=2.0, columnspacing=0.8, labelspacing=0.25,
                fontsize=plt.rcParams['font.size'] - 1, bbox_to_anchor=(0.5, 0.0))
     fig.savefig(OUT)
-    fig.savefig('/home/sk999/Documents/ASME_2027/planning/review/55_fig_aposteriori_les.png', dpi=200)
+    fig.savefig('/home/sk999/Documents/ASME_2027/planning/review/69_fig_aposteriori_P1.png', dpi=200)
 
     write_table(ref, ref_prof, data, exp)
 
@@ -235,6 +237,12 @@ def write_table(ref, ref_prof, data, exp):
         v = [a - b for a, b in zip(d['bar'] + d['cl'] + d['mp'], ref['bar'] + ref['cl'] + ref['mp'])]
         L.append(f'{nm:9s} ' + ' '.join(f'{x:+9.3f}' for x in v))
     pr = lambda p: np.nanmax(np.abs(p - ref_prof))     # noqa: E731
+    # recovered share of the deficit (193M - base) in eta-bar, windows 7-15 (8 D) and 15-20 (5 D) weighted by length, base = RANS 50M SST Pr_t 0.9
+    # definition of prt_sweep_eta.deficit_recovered (PLAN RC-24): sum of the two window differences, unweighted
+    rc = lambda d: ((d['bar'][1] - data['base']['bar'][1]) + (d['bar'][2] - data['base']['bar'][2])) / (
+        (ref['bar'][1] - data['base']['bar'][1]) + (ref['bar'][2] - data['base']['bar'][2]))     # noqa: E731
+    L += ['', 'Recovered share of the 193M deficit in eta-bar, x/D 7-20 (sum of the 7-15 and 15-20 window differences), relative to base:']
+    L += [f'  {r[0]:9s} {100 * rc(data[r[0]]):5.1f} %' for r in RUNS if r[0] != 'base'] + [f'  {"LES 20M":9s} {100 * rc(data["LES"]):5.1f} % (no correction)']
     L += ['', 'Lateral profile x/D 15-20 (panel c), max |run - 193M| over the 29 bins of |y/D| (eta):']
     L += [f'  {r[0]:9s} {pr(data[r[0]]["prof"]):.3f}' for r in RUNS] + [f'  {"LES 20M":9s} {pr(data["LES"]["prof"]):.3f}']
     L += ['', 'Convergence and what each run changes',
@@ -244,7 +252,8 @@ def write_table(ref, ref_prof, data, exp):
         L.append(f'{r[0]:9s} {it:9d} {rv:10.2e} {eq:>13s} {br:7.4f}  {r[5]}  | notes: {NOTES.get(r[0], "-")}')
     L += ['', 'Run keys: base = rans_50M_Lm25b_BR15_FST_ZPG_p0dns; pr04/pr05/pr03 = _prt04/_prt05/_prt03; qcr = _qcr; qcr04 = _qcr_prt04;',
           'B = _substB (3DNS stresses and heat flux, 50M C50b b006); P2 = _substCfilm (3DNS heat flux in regions 5 and 6, x/D 3-25).',
-          'C = _substC (3DNS heat flux, all regions). Runs A, gamma = 1 and P1 are not finished and are absent; the figure draws base, pr04, qcr04, P2 only.', '',
+          'C = _substC (3DNS heat flux, all regions). P1 = _prtfilm (Pr_t 0.4 in the film, x/D >= 3).',
+          'Runs A and gamma = 1 are not finished and are absent; the figure draws base, pr04, qcr04, P2, P1 only.', '',
           'Flags']
     L += FLAGS
     os.makedirs(os.path.dirname(TABLE), exist_ok=True)

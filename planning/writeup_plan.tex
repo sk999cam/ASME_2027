@@ -71,7 +71,7 @@ F8 & 4.2 & ratio maps of the eddy viscosity to the 193M, (a) RANS 50M, (b) 20M L
 F9 & 4.2 & one row of three: (a) exact log split of the RANS eddy-viscosity ratio below $z_x$, with the 20M LES total dash-dot; RANS factor ratios (b) below and (c) above $z_x$; full width [meffsplit] & \texttt{fig\_meff\_split\_film.pdf} & \texttt{fig\_meff\_split\_film.py} \\
 F10 & 4.2 & classic $\Pr_t$ of the 193M at mesh resolution (every grid point, cells $\sim0.1D$ in $x$ by the mesh levels in $z$, volume-weighted sums), $x/D$ 4 to 20; grey: not defined or not resolved; vertical scale doubled; full width [prtmap] & \texttt{fig\_prt\_classic\_span.png} & \texttt{fig\_prt\_classic\_span.py} \\
 F11 & 4.2 & lateral over wall-normal eddy diffusivity on the film flanks ($|y|/D\ge1.5$, $z/D\ge0.3$), $2D$ bins over $x/D$ 4--20, least-squares form, no threshold: (a) $\alpha_y/\alpha_z$, (b) $\nu_y/\nu_z$; 193M black solid with $\pm1$ jackknife SE band (grey), 50M 3DNS dotted, 20M LES dash-dot with band (orange), RANS 50M line at 1; $7.5\times3.6$\,in; full width [spanwise] & \texttt{fig\_spanwise\_diffusivity.pdf} & \texttt{fig\_spanwise\_diffusivity.py} \\
-F12 & 4.3 & corrected RANS runs and the 20M LES (orange dash-dot; film heat flux green dash-dot-dot), one row of three, $7.5\times2.4$\,in: (a) $\etab$, (b) mid-pitch $\eta$, (c) lateral profile over $x/D$ 15--20 [apost] & \texttt{fig\_aposteriori.pdf} & \texttt{fig\_aposteriori.py} \\
+F12 & 4.3 & corrected RANS runs and the 20M LES (orange dash-dot; film heat flux green dash-dot-dot; $\Pr_t$ 0.4 in the film vermilion long dash; legend in four columns), one row of three, $7.5\times2.4$\,in: (a) $\etab$, (b) mid-pitch $\eta$, (c) lateral profile over $x/D$ 15--20 [apost] & \texttt{fig\_aposteriori.pdf} & \texttt{fig\_aposteriori.py} \\
 \bottomrule
 \end{tabularx}\par}
 
@@ -82,7 +82,7 @@ F12 & 4.3 & corrected RANS runs and the 20M LES (orange dash-dot; film heat flux
 ID & section & content \\
 \midrule
 T1 & 3.1 & simulations and meshes: $s$, cells, solver, model, filter, BR, averaging [rungs] \\
-T2 & 4.3 & a posteriori runs, with a 20M LES row: input changed, recovered share, centreline and mid-pitch $\eta$ at $x/D=20$, $\etab$ over $x/D$ 15--20 [apost] \\
+T2 & 4.3 & a posteriori runs (including $\Pr_t$ 0.4 in the film, $x/D\ge3$), with a 20M LES row: input changed, recovered share, centreline and mid-pitch $\eta$ at $x/D=20$, $\etab$ over $x/D$ 15--20 [apost] \\
 \bottomrule
 \end{tabularx}\par}
 
@@ -414,17 +414,22 @@ film flanks ($|y|/D\geq1.5$, $z/D\geq0.3$) in bins of $2D$: (a) $\alpha_y/\alpha
 
 \blk{Method and remedies}{Each literature remedy targets one input; each run changes one input in the RANS 50M and
 is judged on four measures, amount and shape; a run matches only if all four agree.}{T2}{recovered share over
-$x/D$ 7--20; centreline and mid-pitch $\eta$ at $x/D=20$; $\etab$ over 15--20; BR within 2\,\% of the
+$x/D$ 7--20 (one minus the ratio of the summed differences from the 193M in the windows 7--15 and 15--20 to those of
+the base, unrounded window values, figures/code/data/aposteriori\_table.txt; one definition for all rows); centreline and mid-pitch $\eta$ at $x/D=20$; $\etab$ over 15--20; BR within 2\,\% of the
 base.}{Liu 2008 (lower $\Pr_t$); Liu 2011 (variable $\Pr_t$); Milani 2017; Azzi and Lakehal 2002; Spalart 2000;
 Langtry and Menter 2009.}
 
 \blk{$\Pr_t$ setting}{A lower $\Pr_t$ corrects the centreline, not the spread; most of its effect is set near the
-hole.}{T2, F12b, F12c (light-blue dashed; base dark-blue solid)}{36--48\,\% for 0.5--0.3; centreline within 0.04 at 0.4; mid-pitch 0.008--0.012; near the hole
-only 34\,\%.}{Rochhausen 2015.}
+hole; applied in the film only ($x/D\ge3$) it recovers less, and the difference to the uniform run, which differs
+only upstream of $x/D=3$, arises from the setting in the hole and the jet.}{T2, F12b, F12c (light-blue dashed;
+base dark-blue solid; film only vermilion long-dashed)}{36--48\,\% for 0.5--0.3; centreline within 0.04 at 0.4;
+mid-pitch 0.008--0.012; near the hole only 34\,\%; film only ($\Pr_t$ 0.9 upstream, tanh step centred at $x/D=2.75$,
+BR 1.5922) 27\,\% against 44\,\% (17 points from upstream of $x/D=3$), centreline 0.430 at $x/D=20$, $\etab$ 0.155
+over 15--20, lateral profile within 0.118 against 0.088 uniform.}{Rochhausen 2015.}
 
 \blk{Form of the heat flux}{A resolved heat flux imposed in the film recovers centreline, lateral profile and
 mid-pitch with the RANS mean flow unchanged; imposed everywhere it over-spreads.}{T2, F12b, F12c (green
-dash-dot-dot)}{film only: 63\,\%,
+dash-dot-dot)}{film only: 64\,\%,
 centreline within 0.03, $\etab$ 12\,\% low at the end; all regions 76\,\%, centreline 0.339 against 0.387.}{Milani
 2020 (isotropic diffusion over-spreads at frozen velocity).}
 
@@ -433,7 +438,7 @@ with a film of the wrong shape; the corrections overlap.}{T2, F12a--c (pink dott
 97\,\%, mid-pitch 0.010.}{Spalart 2000.}
 
 \blk{The 20M LES}{With no correction, the LES lies on the reference in $\etab$ and in the lateral profile; its
-centreline is low.}{T2 (20M LES row; recovered 91\,\%, note: share of the RANS deficit absent with no
+centreline is low.}{T2 (20M LES row; recovered 92\,\%, note: share of the RANS deficit absent with no
 correction), F12a--c (orange dash-dot)}{$\etab$ within 0.006 over each window from $x/D=2.5$ to 20; lateral profile
 within 0.029 against 0.043 for the closest corrected run (film heat flux); centreline 0.02--0.04 low over $x/D$
 10--20; $\Pr_t=0.3$ run closer at $x/D$ 10 and 15.}{none}
@@ -444,8 +449,8 @@ within about 10\,\% with no correction, while no corrected RANS run matches both
 against the corrected RANS runs the LES is closer in the lateral profile (0.029 against 0.043) and in $\etab$
 (0.006); a lower $\Pr_t$ down to the wall is not supported by the reference in the viscous wall layer over $x/D$
 10--20 at $z^+$ 13--30 ($\Pr_t$ 0.9--1.0); span-mean agreement alone does not show a correct film; untested: the length scale
-alone; three runs unfinished, among them $\gamma=1$ downstream of the hole, which tests the laminar mid-pitch layer
-(F7).}{T2, F12, F7}{flat plate, zero pressure gradient, BR 1.5, DR 1.5, VR $\sim$1.0, laminar
+alone; two runs unfinished (resolved stresses alone; $\gamma=1$ downstream of the hole, which tests the laminar mid-pitch layer,
+F7).}{T2, F12, F7}{flat plate, zero pressure gradient, BR 1.5, DR 1.5, VR $\sim$1.0, laminar
 approach layer, Tu 5.5\,\%, SST with $\gamma$--$Re_\theta$; not tested: turbulent approach layer, other BR, curved
 or accelerating surfaces.}{Fawcett 2013.}
 

@@ -808,14 +808,15 @@ $\Pr_t=0.5$ & $\Pr_t$, whole domain & 36\,\% & 0.460 & 0.008 & 0.160 \\
 $\Pr_t=0.4$ & $\Pr_t$, whole domain & 44\,\% & 0.422 & 0.010 & 0.164 \\
 $\Pr_t=0.3$ & $\Pr_t$, whole domain & 48\,\% & 0.361 & 0.012 & 0.164 \\
 $\Pr_t=0.4$ near the hole & $\Pr_t$, $x/D<7.5$ & 34\,\% & 0.469 & 0.008 & 0.157 \\
+$\Pr_t=0.4$ in the film & $\Pr_t$, $x/D\geq3$ & 27\,\% & 0.430 & 0.008 & 0.155 \\
 QCR & stress relation & 72\,\% & 0.524 & 0.006 & 0.185 \\
 QCR, $\Pr_t=0.4$ & both, whole domain & 97\,\% & 0.426 & 0.010 & 0.198 \\
 QCR, $\Pr_t=0.4$ near the hole & both & 96\,\% & 0.475 & 0.008 & 0.200 \\
 Resolved heat flux & heat flux, all regions & 76\,\% & 0.339 & 0.037 & 0.191 \\
-Resolved heat flux in the film & heat flux, $x/D\geq3$ & 63\,\% & 0.360 & 0.031 & 0.183 \\
-Resolved stresses and heat flux$^a$ & both, all regions & 54\,\% & 0.227 & 0.035 & 0.178 \\
+Resolved heat flux in the film & heat flux, $x/D\geq3$ & 64\,\% & 0.360 & 0.031 & 0.183 \\
+Resolved stresses and heat flux$^a$ & both, all regions & 55\,\% & 0.227 & 0.035 & 0.178 \\
 \midrule
-20M LES & none (no correction) & 91\,\%$^b$ & 0.365 & 0.028 & 0.202 \\
+20M LES & none (no correction) & 92\,\%$^b$ & 0.365 & 0.028 & 0.202 \\
 193M 3DNS & & & 0.387 & 0.024 & 0.208 \\
 Experiment~\cite{schroeder2014} & & & 0.419 & 0.035 & 0.212 \\
 \bottomrule
@@ -835,16 +836,16 @@ raises the span mean with a film of the wrong shape, and that a resolved heat fl
 shape of the film with the mean flow of the RANS unchanged. The uncorrected 20M LES is shown for comparison.
 
 Every run starts from the converged RANS and changes one input (Table~\ref{tab:apost}). Four measures are
-reported against the reference: the recovered share of the deficit in $\etab$ over $x/D$ of 7--20, which measures
-the amount of coolant at the wall, and the centreline and mid-pitch $\eta$ at $x/D=20$ and $\etab$ over $x/D$ of
+reported against the reference: the recovered share of the deficit in $\etab$ over $x/D$ of 7--20, which is one
+minus the ratio of the summed differences from the reference in the windows $x/D$ of 7--15 and 15--20 to those of
+the base, and which measures the amount of coolant at the wall, and the centreline and mid-pitch $\eta$ at $x/D=20$ and $\etab$ over $x/D$ of
 15--20, which measure where it is. A run is counted as matching the reference only if all four agree. The blowing
 ratio of the runs differs from that of the base by 2\,\% or less. The imposed heat fluxes and stresses are
 those of the 50M 3DNS. Figure~\ref{fig:apost} shows the main runs, with the 20M LES, which carries no correction,
 as the next rung of the ladder.
-%% OPEN: three runs are not finished and have no row in the table: Pr_t 0.4 in the film only (x/D >= 3),
-%% 3DNS stresses imposed alone, and gamma = 1 downstream of the hole. The recovered shares of the last two rows
-%% are computed from the window means of figures/code/data/aposteriori_table.txt (7-15 and 15-20, weighted by
-%% length). The two "near the hole" rows are not in the data table.
+%% OPEN: two runs have no row in the table: 3DNS stresses imposed alone (converged on the cluster, wall data not
+%% yet local) and gamma = 1 downstream of the hole (not finished). The two "near the hole" rows are not in the
+%% data table.
 
 \subsubsection{The Turbulent Prandtl Number Setting}
 
@@ -853,7 +854,10 @@ centreline $\eta$ comes to within 0.04 of the reference at the end of the plate 
 mid-pitch $\eta$ stays near zero (panel b) and the lateral profile stays narrower than that of the reference
 (panel c). The recovery saturates at 36--48\,\% for
 settings from 0.5 down to 0.3 (Table~\ref{tab:apost}). Applied near the hole only, the setting of 0.4 recovers
-34\,\% against 44\,\% for the whole domain, so most of its effect is set near the hole.
+34\,\% against 44\,\% for the whole domain, so most of its effect is set near the hole. Applied in the film only
+($x/D\geq3$; vermilion long-dashed in Figure~\ref{fig:apost}), it recovers 27\,\%. This run differs from the
+uniform setting only upstream of $x/D=3$, so the other 17 points of the uniform recovery arise from the setting in
+the hole and the jet.
 
 \subsubsection{The Form of the Heat Flux}
 
@@ -902,9 +906,8 @@ of the film, with the mean flow of the RANS unchanged; no model of that flux was
 correction, reproduces $\etab$ within 0.006 and the eddy viscosity below $z_x$ within about 10\,\%, while no
 corrected RANS run matches both $\etab$ and the centreline; against the corrected RANS runs, the LES is closer to
 the reference in the lateral profile, within 0.029 against 0.043, and in $\etab$, within 0.006. No run changes the
-turbulence length scale alone, and the imposed fields are those of the 50M 3DNS and not of the reference. Three
-runs are not complete: a $\Pr_t$ of 0.4 in the film only, the resolved stresses imposed alone, and an
-intermittency of 1 downstream of the hole exit, which tests the laminar mid-pitch layer of the RANS against the
+turbulence length scale alone, and the imposed fields are those of the 50M 3DNS and not of the reference. Two
+runs are not complete: the resolved stresses imposed alone, and an intermittency of 1 downstream of the hole exit, which tests the laminar mid-pitch layer of the RANS against the
 turbulent mid-pitch layer of the reference (Figure~\ref{fig:spots}).
 
 %=======================================================================================================
