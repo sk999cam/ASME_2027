@@ -768,7 +768,8 @@ temperature in a planar jet by $\sim20$\,\%~\cite{rochhausen2015}.
 
 \subsubsection{Spanwise Diffusion}
 
-The ratio of the lateral to the wall-normal eddy diffusivity was evaluated on the film flanks
+A scalar $\Pr_t$ gives the same heat diffusivity in every direction; in the reference the lateral heat
+diffusivity on the film flanks is two to three times the wall-normal one. The ratio of the lateral to the wall-normal eddy diffusivity was evaluated on the film flanks
 ($|y|/D\geq1.5$, $z/D\geq0.3$) in bins of $2D$, each diffusivity fitted over all points of a bin in the
 least-squares form of Equation~\ref{eq:prtR}, with jackknife standard errors. For heat, $\alpha_y/\alpha_z$ of
 the reference is $3.43\pm0.32$ over $x/D$ of
@@ -777,7 +778,11 @@ it is 1.05 and 0.98, so the anisotropy is a property of the flanks. The LES, at 
 errors below the reference over $x/D$ of 4--10 and within 1.4 over 10--20. For momentum, $\nu_y/\nu_z$ on the
 flanks is near or below 1 in the reference, below the heat ratio in every bin, and its value depends on the
 definition. At the film edges ($|y|/D\geq1$) the lateral heat diffusivity of the RANS is 0.5--0.6 times the
-reference and that of the LES 1.10 and 1.06 times at $x/D$ of 10 and 20.
+reference and that of the LES 1.10 and 1.06 times at $x/D$ of 10 and 20. No single value of $\Pr_t$ can
+therefore give both the wall-normal and the lateral heat diffusivity of the reference on the flanks: a value set
+for the wall-normal mixing leaves the lateral diffusivity low by the factor above. This is consistent with the
+tests of Section~\ref{sec:aposteriori}, in which a lower $\Pr_t$ corrects the centreline and not the spread, while
+the LES, with no correction, gives a ratio of 1.8--2.3.
 
 \begin{figure*}[t]
 \centering
