@@ -6,9 +6,11 @@ Output: planning/review/57_overview_optionA.png, 57_overview_optionA_strip.png, 
 
 Uses fig_overview_3d.py unchanged (scene(), data(), find_cores(), trace_lines(), classify_cores(), nest_save()). The 20M LES enters through the cache
 files of the LES (read only): overview_3d/les20_q_omx_grid.npz (Q, omega_x on the n4 grid), mean_features/les20_mean_grid.npz (U, V, W, omega_x on the
-n4 grid), and the wall eta of the plate-vertex cache of fig_eta_x ('20M LES', gridded as fig_eta_wall.py). The LES has no fine cross-planes at
-x/D 2, 4, 10: its planes are slices of the n4 grid (0.05 D) interpolated linearly onto the (y, z) grid of the 193M planes (0.02 D). The LES
-is treated like the RANS (no smoothing of the plotted fields; the 193M is smoothed as in fig_overview_3d.py).
+n4 grid), and the wall eta of the plate-vertex cache of fig_eta_x ('20M LES', gridded as fig_eta_wall.py). The fine cross-planes of the LES at
+x/D 2, 4, 10 are read from mean_features/les20_planes_b.npz (les_planes()); slices of the n4 grid (0.05 D) interpolated linearly onto the
+(y, z) grid of the 193M planes (0.02 D) are only the fallback if that file lacks them. The LES
+is smoothed like the 193M (inject_les_as193, default) or, with OVL_LES_RAW=1, left raw like the RANS; the 193M is smoothed as in
+fig_overview_3d.py. Rows of the strip and of option B: see the functions (resolution-ladder order 193M, 20M LES, RANS 50M in fig_overview_planes.py).
 """
 import io
 import os

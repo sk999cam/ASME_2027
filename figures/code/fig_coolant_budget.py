@@ -45,7 +45,7 @@ SWAP_LES, SWAP_C50 = WB + 'n7_swap_lateral_les20.npz', WB + 'n7_swap_lateral_c50
 
 def les_analysis():
     """20M LES by the script's own definitions (fig_mean_features), applied to les20_mean_grid.npz (same n4 grid as the 193M volume and the
-    RANS cache) and les20_planes_b.npz (fine planes at x/D 3, 5, 6, 8, 12, 15, 20; the planes at x/D 2, 4, 10 do not exist for the LES).
+    RANS cache) and les20_planes_b.npz (fine planes at x/D 2, 3, 4, 5, 6, 8, 10, 12, 15, 20).
     Returns (volume analysis dict like out['rans'], fine-plane dict {x/D: {'L'/'R': {crvp, wv ...}}})."""
     from scipy import ndimage as ndi
     MF.THR_S['les'] = MF.THR_S['rans']

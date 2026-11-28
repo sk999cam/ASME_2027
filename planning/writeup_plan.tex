@@ -62,7 +62,7 @@ ID & section & content & file (\texttt{figures/}) & script (\texttt{figures/code
 \midrule
 F1 & 3.1 & (a) domain and regions above the plate, to scale; (b) hole regions; hatched buffers [config] & \texttt{fig\_config\_regions.pdf} & \texttt{fig\_config\_regions.py} \\
 F2 & 3.3 & volume fraction above $\deta$: (a) whole domain, (b) film (near and far film pooled, $x/D$ 2.36--25); 20M, 50M, 100M, 193M; one column [resolution] & \texttt{fig\_resolution.pdf} & \texttt{fig\_resolution.py} \\
-F3 & 4.1 & mean flow in 3D, two views, (a) 193M 3DNS, (b) RANS 50M; $6.5\times8.6$\,in at natural size: isosurface $Q(D/U_\infty)^2=0.005$ (grey), plate coloured by $\eta$, cross-planes and insets at $x/D$ 2, 4, 10 ($\bar\omega_x$, in-plane streamlines, looking downstream); labels CRVP, HV, WV; full width [overview] & \texttt{fig\_overview\_3d.png} & \texttt{fig\_overview\_3d.py} \\
+F3 & 4.1 & mean flow in 3D, three views with one camera, (a) 193M 3DNS, (b) 20M LES, (c) RANS 50M; $7.5\times7.7$\,in at natural size: isosurface $Q(D/U_\infty)^2=0.005$ (grey), plate coloured by $\eta$ (0--0.8); translucent cross-planes at $x/D$ 2, 4, 10 to $z/D=1.5$ ($\bar\omega_x$, $\pm0.15$, in-plane streamlines; the stations of F4); frame at $x/D=20$; line $y=0$; labels HV and CRVP; beside each view the plate $\eta$ from above ($x/D$ $-1.5$ to 20, full pitch); two shared colour bars; $Q$ of (a), (b) Gaussian-filtered over $0.05D$, planes over $0.06D$, RANS not; $Q$ on a $0.05D$ grid; full width [overview] & \texttt{fig\_overview\_3d.png} & \texttt{fig\_overview\_3d.py} \\
 F4 & 4.1 & cross-planes at $x/D$ 2, 4, 10 (columns), looking downstream, $y/D$ 3 to $-3$, $z/D$ 0--1.5; rows 193M 3DNS, 20M LES, RANS 50M; $\bar\omega_xD/U_\infty$, bwr, $\pm0.15$; black in-plane streamlines; WV at the wall-vortex cores ($|\bar\omega_x|D/U_\infty\ge0.08$ below $z/D=1$); 193M and LES Gaussian-smoothed over 3 cells, RANS not; $7.5\times2.1$\,in; full width [planes] & \texttt{fig\_overview\_planes.png} & \texttt{fig\_overview\_planes.py} \\
 F5 & 4.1 & $\etab$, centreline and mid-pitch $\eta$ against $x/D$, six simulations and experiment; 193M mid-pitch $\gamma$ [etax] & \texttt{fig\_eta\_x.pdf} & \texttt{fig\_eta\_x.py} \\
 F6 & 4.1 & coolant budget, RANS 50M and 20M LES (orange) against 193M, $z_x$ of the RANS for all three, $x/D$ 4--20, linear axes, $2\times2$ grid at full width: (a) top left, circulation of the CRVP and the WV; (b) top right, vertical coolant flux through $z_x$, mean-flow and turbulent parts, 0--50\,g\,s$^{-1}$\,m$^{-1}$; (c) bottom left, swap test of the mean-flow vertical flux for the RANS, with the LES total only, same range; (d) bottom right, lateral coolant flux below $z_x$ through $|y|=0.5D$ [budget] & \texttt{fig\_coolant\_budget.pdf} & \texttt{fig\_coolant\_budget.py} \\
@@ -226,12 +226,14 @@ $x/D$ 3--10; Pr$_{t,R}$ 1.8--2.3\,\%) (figures/code/data/reference\_convergence\
 
 \subsection*{4.1\quad Coolant Flow}
 
-\blk{Mean vortices of the reference}{The 193M mean flow holds a horseshoe vortex round the hole, the CRVP from the
-exit and a wall vortex of opposite sign outboard of each CRVP vortex; these are the structures the budget
-quantifies. HV and WV defined here. WV in both views at $x/D$ 2 and 4; F4 adds the 20M LES on the same
-cross-planes: the LES has the CRVP and the WV at all three stations, as the reference, and the RANS has no WV at
-$x/D=10$; the RANS CRVP is the stronger (cross-plane circulation 0.141 against 0.096 at $x/D=4$, 20M LES 0.091; pointer to
-the jet section, so that F5 is cited before F6).}{F3a (193M), F3b (RANS 50M), F4 (193M, LES, RANS)}{isosurface $Q(D/U_\infty)^2=0.005$; insets at $x/D$ 2, 4, 10.}{none}
+\blk{Mean vortices}{In all three simulations a horseshoe vortex wraps the hole and the CRVP leaves the exit; a wall
+vortex of opposite sign lies outboard of each CRVP vortex (F4); these are the structures the budget quantifies.
+HV and WV defined here. The LES has the CRVP and the WV at $x/D$ 2, 4 and 10, as the reference, and the RANS has no
+WV at $x/D=10$; the plate maps show the narrow RANS film, its half-width compared at the end of the coolant budget;
+the RANS CRVP is the stronger (cross-plane circulation 0.141 against 0.096 at $x/D=4$, 20M LES 0.091; pointer to
+the jet section, so that F5 is cited before F6).}{F3a (193M), F3b (20M LES), F3c (RANS 50M), F4 (193M, LES,
+RANS)}{isosurface $Q(D/U_\infty)^2=0.005$; planes at $x/D$ 2, 4, 10; WV detected where $|\bar\omega_x|D/U_\infty\ge0.08$
+below $z/D=1$.}{none}
 
 \blk{The hole}{The diffuser separation of the RANS is smaller, its recovery larger, so it passes more coolant at
 the same plenum pressure; RANS is known not to capture mixing in large diffusers; the effect is small against
@@ -252,7 +254,7 @@ against 0.25.}{Schroeder and Thole 2014, 2015.}
 
 \blk{The jet and the vortex pair}{The RANS CRVP is stronger and lower than the reference; the reference keeps its
 wall vortices far downstream, the RANS loses them.}{F6a (CRVP solid, WV dash-dot; band: range of the two sides of
-the 193M; open markers: below the detection threshold), F3}{circulation: integral of the unsmoothed $\omega_x$ on
+the 193M; open markers: below the detection threshold), F4}{circulation: integral of the unsmoothed $\omega_x$ on
 a cross-plane inside the contour at 0.2 of its peak, mean of the two sides; at $x/D=4$: RANS 0.141, 193M 0.096
 (ratio 1.5), ratio 1.2 at $x/D=20$; with $\omega_x$ smoothed by a Gaussian of 0.10--0.15$D$: reference unchanged,
 RANS ratio 1.14 at $x/D=4$, 1.14--1.22 at $x/D$ 4, 10, 20, so 1.14 or 1.47 at $x/D=4$ depending on the definition;
@@ -314,8 +316,10 @@ reference; for the 20M LES the stress is the resolved stress plus the mean WALE 
 and $z^+$ defined at first use}{regional
 values for $z/D\ge0.3$.}{Wu 2018; Kohli and Bogard 2005.}
 
-\planfig{fig_overview_3d.png}{1.0}{F3. Mean flow of (a) the 193M 3DNS and (b) the RANS 50M: isosurface $Q(D/U_\infty)^2=0.005$ (grey) over the
-plate coloured by $\eta$; insets: $\bar\omega_xD/U_\infty$ and in-plane streamlines at $x/D$ 2, 4, 10, looking downstream.}
+\planfig{fig_overview_3d.png}{1.0}{F3. Mean flow of (a) the 193M 3DNS, (b) the 20M LES and (c) the RANS 50M:
+isosurface $Q(D/U_\infty)^2=0.005$ (grey) over the plate coloured by $\eta$, with the plate seen from above at the
+right; planes: $\bar\omega_xD/U_\infty$ and in-plane streamlines at the stations of F4. Fields of (a) and (b)
+Gaussian-filtered over $0.05D$ ($Q$) and $0.06D$ (planes).}
 \planfig{fig_overview_planes.png}{1.0}{F4. Mean $\bar\omega_xD/U_\infty$ and in-plane streamlines at $x/D$ of 2, 4
 and 10, looking downstream: 193M 3DNS (top), 20M LES (middle), RANS 50M (bottom). WV: wall-vortex cores,
 $|\bar\omega_x|D/U_\infty\geq0.08$ below $z/D=1$; 193M and LES smoothed over three grid cells.}
@@ -333,7 +337,9 @@ exit; triangle: tracked patch.}
 ratio exactly; length and alignment share one term; the strain mask applies before the span average; $z_x$ is the
 height where the ratio first reaches one, so the sign below it holds by definition; an independent full-pitch span
 average confirms $z_x$ and sets the start at $x/D=4$.}{E11, E12, F8}{mask $|S^*|D/U_\infty>0.05$; maps on $x/D$
-4--20; cells drawn where at least 20\,\% of the span passes; hand mask at the jet edge ($x/D$ 4--4.25, above the
+4--20; 193M and LES span means upstream of $x/D=10.25$ at stations $0.02D$ apart in $x$, each spanwise line
+interpolated linearly (removes aliasing streaks; quoted ratios move by 0.005 or less,
+figures/code/data/meff\_les\_table\_fixed.txt); cells drawn where at least 20\,\% of the span passes; hand mask at the jet edge ($x/D$ 4--4.25, above the
 line from $z/D=1.36$ to 1.41): 19 cells, four with a ratio of 3 or more; $z_x/D$ 0.59 at $x/D=4$ to 0.94 at 20; full-pitch
 average weighted by $\Delta y$ within $0.02D$ over $x/D$ 4--20 (mean difference zero), no crossing upstream of
 $x/D=3.5$; uncertainty from the 193M standard error $\pm0.02D$ at $x/D$ 5 and 10, $\pm0.04D$ at 20.}{Schmitt 2007;

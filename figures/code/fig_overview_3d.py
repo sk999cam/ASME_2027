@@ -1,14 +1,32 @@
-"""Overview of the mean flow in 3D, RANS 50M and 193M 3DNS (paper Fig. F4).
+"""Overview of the mean flow in 3D: (a) 193M 3DNS, (b) 20M LES, (c) RANS 50M (paper Figure 3).
 
-Usage: python3 fig_overview_3d.py            (writes /home/sk999/Documents/ASME_2027/figures/fig_overview_3d.png, 300 dpi)
+Usage: python3 fig_overview_3d.py            (default layout 'optA3': writes /home/sk999/Documents/ASME_2027/figures/fig_overview_3d.png,
+                                              7.50 x 7.73 in, 600 dpi, text 10 pt at print; OVERVIEW_PREVIEW=1 writes
+                                              planning/review/65_overview_optionA_rev2.png instead)
        python3 fig_overview_3d.py --build    (only builds the RANS cache, see below)
+       OVERVIEW_LAYOUT=two|wide|tall|three|optA|optA2 python3 fig_overview_3d.py   (older layouts, see the switch LAYOUT)
 
-Two panels, same camera, same isosurface level and cut: (a) RANS 50M, (b) 193M 3DNS (stat3 batch b010).
+Figure as it is now (layout 'optA3', compose_stack()): three 3D views stacked flush left in resolution-ladder order, same camera and same
+isosurface level Q (D/U_inf)^2 = 0.005 (light grey, silhouette only), plate coloured by eta (jet, 0-0.8), frames and translucent cross-planes
+at x/D 2, 4, 10 carrying omega_x D/U_inf (bwr, +-0.15) with in-plane streamlines of the mean (V, W) (the stations of Figure 4, z/D <= 1.5),
+frame at x/D 20 and at y = 0, tags HV and CRVP. The top-down eta map of each row (x/D -1.5..20, y/D -3..3, equal aspect, hole exit white)
+stands in a column at the right edge (fig_overview_eta_maps.draw_map), and the two colour bars (eta, omega_x) run side by side along the bottom.
+Q of the 193M and the 20M LES (same 0.05 D grid) is Gaussian-filtered with sigma 0.05 D (CFG sm_q), their plane fields with sigma 0.06 D (sm);
+the RANS fields are not filtered. The LES enters through fig_overview_les_options.render() and its cache files (see below). Design width W3 8.0 in,
+map width 2.6 in (design), OVERVIEW_DW 7.88 (design width after nesting, for 10 pt text), print width 7.5 in. 3D views print 4.95 in wide.
+Scene renders are cached in the scratchpad (tri4_*); delete them (or set OVL_RERENDER=1) after any change of the scene settings.
+
+Older description (layout 'two', two panels): same camera, same isosurface level and cut: (a) RANS 50M, (b) 193M 3DNS (stat3 batch b010).
 Shown: plate wall coloured by eta (jet, 0-0.8; white inside the hole exit); part-transparent isosurface of the normalised mean-flow
 Q criterion, Q (D/U_inf)^2 = QLEV, coloured by the mean streamwise vorticity omega_x D/U_inf (bwr, +-OMAX), cells below z/D 0.1 removed
 and cut at x/D XCUT; cross-planes x/D 4 and 10 carrying omega_x D/U_inf (bwr, same limits, opacity rising with |omega_x|) with in-plane
 streamlines of the mean (V, W); empty frame at x/D 20 (no vorticity plane exists there); frame at the centre plane y = 0; hole exit
 outline on z = 0. The hole walls lie under the plate and are not drawn. Domain x/D -2..20, y/D -3..3, z/D 0..3, true aspect.
+
+OVERVIEW_LAYOUT=three / optA (previews planning/review/63_*.png): 193M, 20M LES, RANS 50M, same camera and Q level, no insets, frame at
+x/D 20 only, one eta bar; 'optA' adds the top-down eta map of fig_overview_eta_maps.py next to each view. Q smoothing: the 193M and the
+20M LES Q fields (both on the 0.05 D image grid) get the same Gaussian, sigma = CFG['sm_q'] = 1 cell = 0.05 D; the RANS Q (IDW onto the
+same grid) is not smoothed. The LES enters through fig_overview_les_options.render() (slot of the 193M).
 
 Isosurface colour, panel (b) (stopgap, flagged in the panel): the 193M n4 volume has no omega_x (fields Q, l2, theta, u only), and
 interpolation from the three n3 planes is not used. The 193M surface is therefore coloured by the side of the plume, omega_x D/U_inf
@@ -42,7 +60,7 @@ RPL = '/mnt/Elements/DNS/analysis/asme2027_figs/flow_features/rans50_planes.npz'
 HOLE_CSV = '/home/sk999/Documents/4dns_filmcooled/starccm/rans_50M_Lm25b_BR15_FST_ZPG_p0dns/post_run1/wall_hole.csv'
 SF = 0.709
 SF_WIDE = 10.0 / 22.0                           # font 10 pt at include scale 1 (as fig_spots.py)
-LAYOUT = os.environ.get('OVERVIEW_LAYOUT', 'two')    # 'two' (default): 193M above RANS, full text width; 'wide': one 7.5 in view, 193M only; 'tall': old one-column figure (include scale 0.64)
+LAYOUT = os.environ.get('OVERVIEW_LAYOUT', 'optA3')  # 'optA3' (default, paper figure); 'two': 193M above RANS with 2D insets; 'wide': one 7.5 in view, 193M only; 'tall': old one-column figure (include scale 0.64); 'three', 'optA', 'optA2': previews
 SF_TWO = 0.336                                       # font 7.4 pt in the 5.6 in design; printed at 1.35x = 10 pt (set from the measured width)
 D = 7.75e-3
 UINF = 86.28
@@ -62,7 +80,7 @@ CFG = dict(cam=[(-10, -15, 11), (8, 0, 0.3), (0, 0, 1)], zoom=1.0, qlev=0.005, x
            core_thr=0.08, core_sm=2.5, rings=(0.12, 0.25), nring=6, gy=0.5, gz=0.4, cell=0.22, smin=0.4, lw=1.4, arrow=0.1,
            s1=(-1.6, 0.2), inset_cell=0.07,
            hcb=0.95, clear=0.1, cap_dy=0.9, cap_xmax=1.4, cap_clear=0.22, ovl=0.3, inset_pad=0.34, inset_fs=7.0, inset_w=1.4, xs_in=(0.62, 2.65, 4.1), hr=0.25, cell2=2.2, lead2='near', tag_xy=(0.01, 0.99), tag_ha='left', lead_dx=0.1, lead_dy=0.35, zmax_in=2.0, x_first=0.34, clr=0.12, lab_below=2.0, row=0.2, row0=0.06, up10=0.2, gap=0.05, tick_sp=0.78, lab_pad=0.3, lab_clip=2.6, row_dz=0.0, label_thr=0.095, img_w=5.2, w_img=5.35, in_w=1.95, in_right=0.04, in_ys=(2.95, 1.75, 0.55), wv_z=1.4, h_fig=3.9, cb_box=(3.75, 0.22, 1.5, 0.1, 0.5), dpi_wide=300, ss_wide=2, ss_two=3, dpi_two=810, top=1, w_two=6.5,
-           pad_top=40, pad_bot=30, pad_hs=100, cvp_dx=-60, cvp_dy=-250)
+           pad_top=40, pad_bot=30, pad_hs=100, cvp_dx=-60, cvp_dy=-250, wi_A=3.0, map_x0=3.4, map_w=1.9, map_r=0.05, map_b=0.34, W3=float(os.environ.get('A3_W', 8.0)), map_w3=float(os.environ.get('A3_MW', 2.6)), bar_r=0.97, lab_y=0.80, lab_dy=55)
 
 
 def build_rans():
@@ -398,8 +416,8 @@ def scene(which, cfg):
     import pyvista as _pv
     p.add_light(_pv.Light(position=(-4, -14, 22), focal_point=(8, 0, 0.3), color='white', intensity=cfg['light'], light_type='scene light'))
     if cfg.get('iso_grey'):                             # alternative: uniform light grey, sign carried by the planes only
-        p.add_mesh(iso, color='#8c8c8c', smooth_shading=True, ambient=0.25, diffuse=0.75, specular=0.4, specular_power=30,
-                   opacity=cfg['op_iso'], show_scalar_bar=False)
+        p.add_mesh(iso, color=cfg.get('iso_color', '#8c8c8c'), smooth_shading=True, ambient=cfg.get('iso_amb', 0.25), diffuse=cfg.get('iso_dif', 0.75),
+                   specular=cfg.get('iso_spec', 0.4), specular_power=cfg.get('iso_pow', 30), opacity=cfg['op_iso'], show_scalar_bar=False)
     elif cb == 'sign':
         p.add_mesh(iso, scalars='sc', cmap='bwr', clim=(-1, 1), n_colors=2, smooth_shading=True, ambient=0.3, diffuse=0.8, specular=0.5,
                    specular_power=30, opacity=cfg['op_iso'], show_scalar_bar=False)
@@ -446,7 +464,7 @@ def scene(which, cfg):
                 sg2 = pv.StructuredGrid(np.full_like(Yp, xp + 0.01), Yp, Zp)
                 sg2.point_data['rgba'] = (np.stack([ov[..., k].ravel(order='F') for k in range(4)], 1) * 255).astype(np.uint8)
                 top.append(p.add_mesh(sg2, scalars='rgba', rgba=True, lighting=False))
-            if v is not None:
+            if v is not None and cfg.get('plane_lines', True):
                 v, w = np.array(v[:, zi], float), np.array(w[:, zi], float)
                 if which == 1 and cfg['sm_uv'] > 0:
                     v, w = gaussian_filter(np.nan_to_num(v), cfg['sm_uv']), gaussian_filter(np.nan_to_num(w), cfg['sm_uv'])
@@ -464,6 +482,8 @@ def scene(which, cfg):
                 tl.append(p.add_mesh(lines, color='#202020', line_width=cfg['lw'] * cfg.get('ss', 1), opacity=0.95, lighting=False))
                 if cfg['arrow'] > 0:
                     tl.append(p.add_mesh(heads, color='#202020', lighting=False))
+        if xp not in cfg.get('frames', (2, 4, 10, 20)):   # layouts without insets keep only the frame at x/D 20
+            continue
         fr = [(xp, -3, 0), (xp, 3, 0), (xp, 3, zt), (xp, -3, zt), (xp, -3, 0)]
         p.add_mesh(pv.lines_from_points(np.array(fr, float)), color='#303030', line_width=3 * cfg.get('ss', 1))
     p.camera_position = cfg['cam']
@@ -499,6 +519,30 @@ def main(cfg=None):
         c.update(ss=K, win=(2400 * K, 1300 * K), dpi_wide=300 * K)
         set_mpl_params(SF_WIDE, grid_on=False)      # 10 pt at print: drawn at 7.5 in, included at scale 1
         compose_wide(scene(1, c), c)
+        return
+    if LAYOUT in ('three', 'optA', 'optA2', 'optA3'):   # 193M, 20M LES, RANS 50M (previews, planning/review/63_*.png, 64_*.png, 65_*.png)
+        import fig_overview_les_options as L
+        K = c['ss_two']
+        wpr = float(os.environ.get('OVERVIEW_W', {'optA': 7.5, 'three': 4.9, 'optA2': 5.6, 'optA3': 7.5}[LAYOUT]))     # printed width (in); text stays 10 pt
+        dw = float(os.environ.get('OVERVIEW_DW', {'optA': 5.547, 'three': 5.398, 'optA2': 5.2, 'optA3': 7.88}[LAYOUT]))   # design width of the nested figure (printed by nest_save), for 10 pt at print
+        name = {'optA': '63_overview_optionA.png', 'three': '63_overview_optionB2_3d.png', 'optA2': '64_overview_optionA_rev.png',
+                'optA3': '65_overview_optionA_rev2.png'}[LAYOUT]
+        c.update(ss=K, win=(2400 * K, 1300 * K), dpi=c['dpi_two'], final_w=int(round(600 * wpr)), clear=0.08, cap_clear=0.15, planes=(), frames=(20,),
+                 out=OUT if (LAYOUT == 'optA3' and not os.environ.get('OVERVIEW_PREVIEW')) else L.REV + name)   # optA3 writes the paper figure unless OVERVIEW_PREVIEW=1
+        if LAYOUT in ('optA2', 'optA3'):                     # faint cross-planes at x/D 2, 4, 10 in the scene (no streamlines), softer edges, stronger shading
+            c.update(planes=(2, 4, 10), frames=(2, 4, 10, 20), plane_lines=True, zp=1.5, zt=1.5, a_max=float(os.environ.get('A2_AMAX', 0.72)), sil=2.0, sil_angle=None,
+                     iso_amb=0.12, iso_dif=0.95, iso_spec=0.5, iso_pow=25, light=0.9, shadow=0.25)
+            if LAYOUT == 'optA2':
+                c.update(shift_max=float(os.environ.get('A2_SHIFT', 2.4)), shift_lam=float(os.environ.get('A2_LAM', 0.5)))
+            tag = 'tri4_'
+        else:
+            tag = 'tri_'
+        set_mpl_params(SF_WIDE * dw / wpr, grid_on=False)
+        from cycler import cycler
+        import matplotlib.pyplot as plt
+        plt.rcParams['axes.prop_cycle'] = cycler(color=['#000000', '#E69F00', '#56B4E9', '#009E73', '#F0E442', '#0072B2', '#D55E00', '#CC79A7'])
+        res = {w: L.render(w, c, tag + L.TAG[w]) for w in (1, 2, 0)}
+        compose_stack(res, c, mode=LAYOUT, W=c['W3'] if LAYOUT == 'optA3' else 5.6)
         return
     if LAYOUT == 'two':                             # two views stacked (193M above, RANS below), drawn 5.6 in wide, written as 4500 px = 7.5 in at 600 dpi
         K = c['ss_two']
@@ -872,6 +916,154 @@ def compose(res, c):
     nest_save([figs[c['top']], figs[1 - c['top']]] + strips, c, caption=cap_b)
 
 
+def compose_stack(res, c, order=(1, 2, 0), mode='three', W=5.6):
+    """Three 3D views without insets (res[which] = (image, anchors, cores), which = 0 RANS, 1 193M, 2 LES; order = top to bottom).
+    mode 'three': each view at the design width img_w, the panels nested tightly, one eta colour bar in the free lower-right corner.
+    mode 'optA': each row = view on the left (width wi_A) and the top-down eta map on the right, one colour bar strip below.
+    Row names at the top left of each view, as in fig_overview_planes.py. Pixel offsets of the labels scale with W_design / view width."""
+    import matplotlib.pyplot as plt
+    from matplotlib import cm
+    from matplotlib.colors import Normalize
+    K = c.get('ss', 1)
+    names = {1: '193M 3DNS', 2: '20M LES', 0: 'RANS 50M'}
+    rl = [(res[w][0], res[w][1] / K) for w in order]
+    cols = [np.where((im < 250).any((0, 2)))[0] / K for im, _ in rl]
+    c0, c1 = min(q.min() for q in cols) - 10, max(q.max() for q in cols) + 10
+    crops = []
+    for im, an in rl:
+        rr = np.where((im < 250).any((1, 2)))[0] / K
+        crops.append((rr.min() - c['pad_top'], max(rr.max() + c['pad_bot'], an[0][1] + c['pad_hs'])))
+    hpx = max(b - a for a, b in crops)
+    wi_ = c['wi_A'] if mode == 'optA' else c['img_w']
+    hp = wi_ * hpx / (c1 - c0)
+    ks = c['img_w'] / wi_                                # label offsets (px) grow when the view is drawn smaller than the design width
+    fs = plt.rcParams['font.size']
+    a2 = mode in ('optA2', 'optA3')
+    if mode in ('optA', 'optA2', 'optA3'):
+        import fig_overview_eta_maps as EM
+        mw = W - c['map_x0'] - 0.15
+        mh = mw * 6.0 / 22.0
+    hr = 0.30 if mode == 'optA' else 0.05
+    mb3 = 0.0
+    if mode == 'optA3':                                  # map column at the right edge; height found from the free lower-right triangle of the views
+        from scipy.ndimage import binary_dilation
+        mw = c['map_w3']
+        mh = mw * 6.0 / 21.5
+        room = 0.42                                      # tick labels and x/D title below the map axes (bottom map only, same slot in all rows)
+        boxh = room + mh + 0.08
+        xl = W * c['bar_r'] - mw - 0.5                   # box left edge: the y/D label and tick labels stand left of the map axes
+        f = 8
+        M = None
+        for k, (im, an) in enumerate(rl):
+            r0p = int(round((crops[k][0] + 400) * K))
+            imp = np.pad(im, ((400 * K, 400 * K), (0, 0), (0, 0)), constant_values=255)
+            sl = imp[r0p:r0p + int(round(hpx * K)), int(round(c0 * K)):int(round(c1 * K))]
+            m = (sl < 250).any(2)
+            m = m[:m.shape[0] // f * f, :m.shape[1] // f * f].reshape(m.shape[0] // f, f, m.shape[1] // f, f).any((1, 3))
+            M = m if M is None else (M | m[:M.shape[0], :M.shape[1]])
+        ppi_x = M.shape[1] / wi_                         # mask cells per inch (horizontal, vertical)
+        ppi_y = M.shape[0] / hp
+        M = binary_dilation(M, iterations=max(1, int(0.07 * ppi_x)))
+        j0 = int(max(0.0, xl) * ppi_x)
+        last = -0.6
+        for mb_try in np.arange(-0.6, hp, 0.02):         # raise the box from below the view until it would touch the plate or the surface
+            i1 = M.shape[0] - int(mb_try * ppi_y)        # rows from the top: box spans [mb_try, mb_try + boxh] above the axes bottom
+            i0 = max(0, i1 - int(boxh * ppi_y))
+            if i0 < M.shape[0] and M[i0:min(i1, M.shape[0]), j0:].any():
+                break
+            last = mb_try
+        mb3 = last
+        print('map slot: box bottom %.2f in above the view bottom, map %.2f x %.2f in (design), left edge %.2f in' % (mb3, mw, mh, W * c['bar_r'] - mw))
+        hr = max(0.05, -mb3 + 0.02)
+    mt = 0.5 if mode == 'optA' else 0.15                 # top margin: the CRVP label stands above the view and grows with ks
+    Hp = max(hp, (mh + 0.1) if mode == 'optA' else 0) + hr + mt
+    figs = [plt.figure(figsize=(W, Hp)) for _ in rl]
+    for k, (fig, (im, an)) in enumerate(zip(figs, rl)):
+        which = order[k]
+        ax = fig.add_axes([0.0, (hr + (max(0, Hp - hr - mt - hp) if mode == 'optA' else 0)) / Hp, wi_ / W, hp / Hp])
+        pd_ = 400
+        im = np.pad(im, ((pd_ * K, pd_ * K), (0, 0), (0, 0)), constant_values=255)
+        an = an + np.array([0, pd_])
+        r0 = crops[k][0] + pd_
+        r1 = r0 + hpx
+        ax.imshow(im[int(round(r0 * K)):int(round(r1 * K)), int(round(c0 * K)):int(round(c1 * K))], extent=(c0, c1, r1, r0))
+        ax.set_xlim(c0, c1)
+        ax.set_ylim(r1, r0)
+        ax.axis('off')
+        if a2:                                           # letter and row name at the top left; the eta map of the row shares the letter
+            if mode == 'optA3':                          # directly above its own y = 0 tag, at the left edge of its own view
+                ax.text(c0 + 0.01 * (c1 - c0), an[3][1] - c['lab_dy'], '(%s) %s' % ('abc'[k], names[which]), va='center', ha='left')
+            else:
+                ax.text(c['tag_xy'][0], c['tag_xy'][1], '(%s) %s' % ('abc'[k], names[which]), transform=ax.transAxes, va='top', ha='left')
+        else:
+            ax.text(c['tag_xy'][0], c['tag_xy'][1], names[which], transform=ax.transAxes, va='top', ha='left')
+        hs, c1p, c2p, t2, t4, t10, t20, tcl, s2p, s1p, s10p = an
+        if a2:                                           # station tags of the planes
+            ax.text(t2[0] - 14, t2[1] + 6, r'$x/D=2$', ha='right', va='top')
+            ax.text(t4[0], t4[1] - 15, r'$x/D=4$', ha='center', va='bottom')
+            ax.text(t10[0] - 12, t10[1] - 15, r'$x/D=10$', ha='right', va='bottom')
+        if mode == 'optA3':                              # eta map in the right-hand column, same slot in every row
+            ml, mbb = W * c['bar_r'] - mw, hr + mb3 + room
+            mx = fig.add_axes([ml / W, mbb / Hp, mw / W, mh / Hp])
+            EM.draw_map(mx, {1: '193M', 2: 'LES', 0: 'RANS'}[which], xticks=(0, 10, 20), xmin=-1.5)
+            mx.set_ylabel(r'$y/D$', labelpad=1)
+            if k < 2:
+                mx.set_xticklabels([])
+            else:
+                mx.set_xlabel(r'$x/D$', labelpad=1)
+        if mode == 'optA2':                              # eta map and row name in the empty lower-right triangle
+            mw, mh = c['map_w'], c['map_w'] * 6.0 / 21.5
+            ml, mb = wi_ - c['map_r'] - mw, hr + c['map_b']
+            mx = fig.add_axes([ml / W, mb / Hp, mw / W, mh / Hp])
+            EM.draw_map(mx, {1: '193M', 2: 'LES', 0: 'RANS'}[which], xticks=(0, 10, 20), xmin=-1.5)
+            mx.set_ylabel(r'$y/D$', labelpad=1)
+            if k == 2:                                   # x/D title once, on the last map (tick labels stay on all three)
+                mx.set_xlabel(r'$x/D$', labelpad=1)
+        ax.annotate('HV', xy=hs, xytext=(hs[0] - 150 * ks, hs[1] + 120 * ks), arrowprops=dict(arrowstyle='->', lw=1.0, color='k'), va='center', ha='center')
+        mid = 0.5 * (c1p + c2p)
+        lx, ly = mid[0] + c['cvp_dx'] * ks, mid[1] + c['cvp_dy'] * ks
+        ax.text(lx, ly, 'CRVP', ha='center', va='bottom')
+        for cp_ in (c1p, c2p):
+            ax.annotate('', xy=cp_, xytext=(lx, ly + 12 * ks), arrowprops=dict(arrowstyle='->', lw=1.0, color='k', shrinkA=0, shrinkB=1))
+        ax.text(t20[0], t20[1] - 15 * ks, r'$x/D=20$', ha='center', va='bottom')
+        ax.text(tcl[0] - (22 if a2 else 10) * ks, tcl[1] - (42 if a2 else 0) * ks, r'$y=0$', ha='right', va='center')
+        if mode == 'optA':
+            mx = fig.add_axes([c['map_x0'] / W, (hr + 0.5 * (Hp - hr - mt - mh)) / Hp, mw / W, mh / Hp])
+            EM.draw_map(mx, {1: '193M', 2: 'LES', 0: 'RANS'}[which], xticks=(0, 10, 20))
+            mx.set_ylabel(r'$y/D$', labelpad=1)
+            if k < 2:
+                mx.set_xticklabels([])
+            else:
+                mx.set_xlabel(r'$x/D$', labelpad=1)
+    strips = []
+    Hs = 0.62
+    fs_ = plt.figure(figsize=(W, Hs))
+    if mode == 'optA3':                                  # the two bars span the full width at the bottom, small gap between them
+        b0, b1, gp = 0.03, c['bar_r'], 0.03
+        wbar = (b1 - b0 - gp) / 2
+        cx_ = fs_.add_axes([b0, 0.40 / Hs, wbar, 0.12 / Hs])
+        cb_ = fs_.colorbar(cm.ScalarMappable(norm=Normalize(0, VMAX), cmap='jet'), cax=cx_, orientation='horizontal', label=r'$\eta$')
+        cb_.set_ticks([0, 0.2, 0.4, 0.6, 0.8])
+        cx2 = fs_.add_axes([b0 + wbar + gp, 0.40 / Hs, wbar, 0.12 / Hs])
+        cb2 = fs_.colorbar(cm.ScalarMappable(norm=Normalize(-c['omax'], c['omax']), cmap='bwr'), cax=cx2, orientation='horizontal',
+                           label=r'$\bar{\omega}_x D/U_\infty$')
+        cb2.set_ticks([-0.1, 0.0, 0.1])
+    elif mode == 'optA2':                                # eta and omega_x bars side by side (limits of Figure 4 for omega_x)
+        cx_ = fs_.add_axes([0.06, 0.40 / Hs, 0.38, 0.12 / Hs])
+        cb_ = fs_.colorbar(cm.ScalarMappable(norm=Normalize(0, VMAX), cmap='jet'), cax=cx_, orientation='horizontal', label=r'$\eta$')
+        cb_.set_ticks([0, 0.2, 0.4, 0.6, 0.8])
+        cx2 = fs_.add_axes([0.58, 0.40 / Hs, 0.38, 0.12 / Hs])
+        cb2 = fs_.colorbar(cm.ScalarMappable(norm=Normalize(-c['omax'], c['omax']), cmap='bwr'), cax=cx2, orientation='horizontal',
+                           label=r'$\bar{\omega}_x D/U_\infty$')
+        cb2.set_ticks([-0.1, 0.0, 0.1])
+    else:
+        cx_ = fs_.add_axes([0.56 if mode == 'three' else 0.50, 0.40 / Hs, 0.38, 0.12 / Hs])
+        cb_ = fs_.colorbar(cm.ScalarMappable(norm=Normalize(0, VMAX), cmap='jet'), cax=cx_, orientation='horizontal', label=r'$\eta$')
+        cb_.set_ticks([0, 0.2, 0.4, 0.6, 0.8])
+    strips.append(fs_)
+    nest_save(figs + strips, c, caption=None)
+
+
 def nest_save(figs, c, caption=None):
     """Rasterise the panel figures and the colour-bar strip, then stack them as tightly as their content allows: each lower item is moved
     up until its non-white pixels (grown by a clearance margin) would touch those of the items above. The white margins are cropped."""
@@ -909,6 +1101,10 @@ def nest_save(figs, c, caption=None):
         return top
 
     canvas = arrs[0]
+    shmax = c.get('shift_max', 0.0)                      # shingle: each item may also move right by up to shift_max (in) to slide up along the slanted views
+    if shmax:
+        Wc = -(-(canvas.shape[1] + int(shmax * dpi)) // s) * s
+        canvas = np.pad(canvas, ((0, 0), (0, Wc - canvas.shape[1]), (0, 0)), constant_values=255)
     cm_ = mask(canvas)
     cap = mc = None
     if caption:                                          # caption of the lower panel: placed separately, with a larger gap
@@ -920,6 +1116,8 @@ def nest_save(figs, c, caption=None):
         cap = np.array(Image.open(bc).convert('RGB'))
         mc = mask(cap, c['cap_clear'])
     for i_a, a in enumerate(arrs[1:]):
+        if shmax:
+            a = np.pad(a, ((0, 0), (0, Wc - a.shape[1]), (0, 0)), constant_values=255)
         ma = mask(a)
         top = highest(cm_, ma)
         if i_a == 0 and cap is not None:                # lower the panel in small steps until its caption fits top-left, near the panel top
@@ -944,6 +1142,19 @@ def nest_save(figs, c, caption=None):
             r_c, x_c = spot[0] * s, spot[1] * s
             h_c = min(cap.shape[0], canvas.shape[0] - r_c)
             canvas[r_c: r_c + h_c, x_c: x_c + cap.shape[1]] = np.minimum(canvas[r_c: r_c + h_c, x_c: x_c + cap.shape[1]], cap[:h_c])
+        elif shmax:
+            Wr = Wc // s
+            best = None
+            for dxr in range(0, int(shmax * dpi / s) + 1, max(1, int(0.1 * dpi / s))):
+                mas = np.pad(ma[:, :Wr - dxr], ((0, 0), (dxr, 0)))
+                t_ = highest(cm_, mas)
+                sc_ = t_ + c.get('shift_lam', 0.5) * dxr
+                if best is None or sc_ < best[0]:
+                    best = (sc_, t_, dxr)
+            _, top, dxr = best
+            print('shingle: row %d moved right %.2f in, top %d' % (i_a + 1, dxr * s / dpi, top * s))
+            a = np.pad(a[:, :Wc - dxr * s], ((0, 0), (dxr * s, 0), (0, 0)), constant_values=255)
+            canvas = stack(canvas, a, top * s)
         else:
             canvas = stack(canvas, a, top * s)
         cm_ = mask(canvas)

@@ -417,12 +417,13 @@ plate up to $x/D=10$ by less than 5\,\%.
 
 %% figure* floats are placed in the source about one page ahead of their first reference, so that each lands on
 %% the page after it is read in.
-\begin{figure*}[tp]% [p] allowed: at 6.5 x 8.58 in the figure exceeds \dbltopfraction with its caption
+\begin{figure*}[tp]% [p] allowed: at 7.5 x 7.73 in the figure is close to \dbltopfraction with its caption
 \centering
 \includegraphics{fig_overview_3d.png}
-\caption{Mean flow of (a) the 193M 3DNS and (b) the RANS 50M: isosurface $Q(D/\Uinf)^2=0.005$ (grey) over the
-plate coloured by $\eta$; insets: $\bar\omega_xD/\Uinf$ and in-plane streamlines at $x/D$ of 2, 4 and 10, looking
-downstream.}\label{fig:overview}
+\caption{Mean flow of (a) the 193M 3DNS, (b) the 20M LES and (c) the RANS 50M: isosurface $Q(D/\Uinf)^2=0.005$
+(grey) over the plate coloured by $\eta$, with the plate seen from above at the right; planes:
+$\bar\omega_xD/\Uinf$ and in-plane streamlines at the stations of Figure~\ref{fig:planes}. Fields of (a) and (b)
+Gaussian-filtered over $0.05D$ ($Q$) and $0.06D$ (planes).}\label{fig:overview}
 \end{figure*}
 
 \begin{figure*}[t]
@@ -439,12 +440,12 @@ It is shown in this section that the scale-resolving simulations agree with each
 in $\etab$, and that the narrow RANS film follows from its mean flow and its turbulence together: a mean upwash
 and an inward mean sweep that are both stronger than in the reference, and a turbulent transport that is weaker.
 
-Figure~\ref{fig:overview} shows the mean vortices of the reference (a) and the RANS (b) as an isosurface of the
-$Q$ criterion, the second invariant of the mean velocity gradient. In both, a horseshoe vortex (HV) wraps the
-hole, the CRVP leaves the exit, and outboard of the CRVP a near-wall vortex of the opposite sign, named here the
-wall vortex (WV), lies on the plate (insets at $x/D$ of 2 and 4). Figure~\ref{fig:planes} gives the same
-cross-planes with the 20M LES added: the LES has the CRVP and the WV at all three stations, as the reference,
-while the RANS has no WV at $x/D=10$. The RANS CRVP is the stronger, with a circulation on the cross-plane at $x/D=4$ of 0.141
+Figure~\ref{fig:overview} shows the mean vortices of the reference (a), the 20M LES (b) and the RANS (c) as an
+isosurface of the $Q$ criterion, the second invariant of the mean velocity gradient. In all three, a horseshoe
+vortex (HV) wraps the hole and the CRVP leaves the exit. Outboard of the CRVP a near-wall vortex of the opposite
+sign, named here the wall vortex (WV), lies on the plate (Figure~\ref{fig:planes}). The LES has the CRVP and the
+WV at $x/D$ of 2, 4 and 10, as the reference, while the RANS has no WV at $x/D=10$. The plate maps show the
+narrow RANS film, whose half-width is compared with the reference at the end of the coolant budget. The RANS CRVP is the stronger, with a circulation on the cross-plane at $x/D=4$ of 0.141
 against 0.096 in units of $\Uinf D$, and 0.091 for the 20M LES (Section~\ref{sec:jet}). The budget below gives the
 circulation of the CRVP and the WV and the coolant that the mean flow and the turbulence carry across the film.
 
@@ -503,7 +504,7 @@ The vorticity of the hole boundary layers and of the diffuser side walls leaves 
 vortices, which carry hot gas down at the flanks and coolant up on the
 centreline~\cite{haydt2018}. In the reference the windward shear layer rolls up from the lip
 and breaks down by $x/D\sim3$. The anti-kidney pair of Haven and Kurosaka~\cite{haven1997} has the sign of the WV
-(Figure~\ref{fig:overview}) but lies above the jet.
+(Figure~\ref{fig:planes}) but lies above the jet.
 
 Figure~\ref{fig:budget}a gives the circulation $\Gamma$ of each mean vortex, the integral of the unsmoothed
 $\omega_x$ over a cross-plane inside the contour at 0.2 of its peak, averaged over the two sides; the band spans
@@ -675,7 +676,8 @@ $\cos\theta=1$ by construction.
 
 Since $\meff$ divides by $|S^*|^2$, points are kept only where the strain of the reference satisfies
 $|S^*|D/\Uinf>0.05$, as in the masked comparison of Stratton and Shih~\cite{stratton2019}. The mask is applied point
-by point in three dimensions before the span average, and a map cell is drawn only where at least \fEVmin\,\% of
+by point in three dimensions before the span average, which for the 193M and the LES upstream of $x/D=10.25$ is
+taken at stations $0.02D$ apart in $x$ with each spanwise line interpolated linearly to them, and a map cell is drawn only where at least \fEVmin\,\% of
 the span points pass; other cells are grey in Figure~\ref{fig:meff}. In addition to the strain cut-off, a small
 wedge at the upstream top corner of the map, at the jet edge ($x/D$ of 4--4.25, above the line from $z/D=1.36$ to
 1.41), was masked by hand: it holds 19 cells, four of them with a ratio of 3 or more. The comparison covers $x/D$
