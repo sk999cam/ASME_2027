@@ -47,6 +47,11 @@
 \newcommand*{\deta}{\Delta_{\mathrm{mesh}}/\eta_{K,193}}
 \newcommand*{\um}{\textmu m}
 
+%% Interim marker: red text for invented placeholder values and every statement that depends on them.
+%% Remove each use when the real values replace it; no \interim{} may remain in the submitted paper.
+\usepackage{xcolor}% loaded by asmeconf already; repeated for the local stand-in class
+\newcommand{\interim}[1]{\textcolor{red}{#1}}
+
 %% Values of the eddy-viscosity comparison (Section 4.2), kept here so that each appears once.
 \newcommand*{\xEVstart}{4}%      start of the comparison and of the flux figure, x/D
 \newcommand*{\fEVmin}{20}%       minimum share of span points passing the strain mask, per cent
@@ -168,14 +173,15 @@ resolved film heat flux recovers the film shape, stated as design guidance for t
 \section{Introduction}\label{sec:intro}
 
 Gas temperatures in the high-pressure (HP) turbine exceed the material limit, and film cooling with compressor
-bleed air protects the surface at a cost in cycle efficiency for every unit of coolant~\cite{bogard2006}. Shaped
+bleed air protects the surface at a cost in cycle efficiency for every unit of coolant. Shaped
 holes lower the exit momentum of the coolant through a diffuser, which reduces lift-off and widens the coverage,
 so that they give a higher adiabatic effectiveness ($\eta$) than cylindrical holes at high blowing
-ratio~\cite{gritsch1998}. Cooling design relies on steady Reynolds-averaged
+ratio~\cite{bogard2006}. Cooling design relies on steady Reynolds-averaged
 Navier--Stokes (RANS) simulations because of their cost, and RANS is expected to remain the design
 tool~\cite{milani2017}. The accuracy of RANS for shaped holes therefore sets the accuracy of the
-design. Two-equation turbulence models do not predict the centreline effectiveness or the spread of the
-coolant, although their errors partly offset in the laterally averaged effectiveness~\cite{tracy2020}.
+design. Two-equation turbulence models under-predict the lateral spreading of the coolant and over-predict the
+centreline effectiveness, although their errors partly offset in the laterally averaged
+effectiveness~\cite{harrison2008}.
 
 Schroeder and Thole~\cite{schroeder2014} proposed the 7-7-7 hole as a baseline shaped hole: $30^\circ$
 inclination, $7^\circ$ forward and lateral expansion, a length of $6D$, an area ratio of 2.5 and a pitch of $6D$,
@@ -187,8 +193,7 @@ a flat plate at zero pressure gradient, as are the large-eddy simulations (LES)~
 numerical simulations (DNS)~\cite{bin2024} of the hole, so that differences between simulations come from the model and the
 resolution alone.
 
-Eddy-viscosity RANS under-predicts the lateral spreading of the coolant and over-predicts the centreline
-effectiveness~\cite{harrison2008}. For the 7-7-7, steady RANS misses the
+For the 7-7-7, steady RANS misses the
 level of $\eta$ and the trend with the meter--diffuser offset~\cite{haydt2017}, and the shear-stress transport (SST) model over-predicts
 the centreline effectiveness by $\sim25$\,\% beyond $x/D=10$~\cite{laroche2023}. The errors are traced to two
 closure assumptions. The first is the Boussinesq relation,
@@ -202,13 +207,11 @@ gradient-diffusion hypothesis for the turbulent heat flux,
 \begin{equation}\label{eq:gdh}
 -\bar\rho\,\widetilde{u_j''T''}=\frac{\mu_t}{\Pr\nolimits_t}\,\frac{\partial\tilde T}{\partial x_j},
 \end{equation}
-with a constant turbulent Prandtl number ($\Pr_t$) of 0.85--0.9. With these assumptions the counter-rotating
-vortex pair (CRVP) of the jet is too strong~\cite{laroche2023}. The sign depends on the model: the SST
-model over-predicts the strength of the CRVP and $k$--$\varepsilon$ models under-predict
-it~\cite{stratton2019}. Measurements and scale-resolving simulations show that the eddy viscosity and
-diffusivity are non-uniform and anisotropic~\cite{kaszeta2000}, that the Boussinesq relation
-does not hold in the hole, along the wall and on the lee side of the jet~\cite{stratton2019}, and that
-$\Pr_t$ in the jet lies well below the setting~\cite{stratton2019}. Corrections have been proposed for each
+with a constant turbulent Prandtl number ($\Pr_t$) of 0.85--0.9. Measurements show that the eddy diffusivity
+is non-uniform and anisotropic~\cite{kaszeta2000}. Against LES, the strength of the counter-rotating vortex pair
+(CRVP) of the jet is in error with a sign that depends on the model, over-predicted by the SST model and
+under-predicted by $k$--$\varepsilon$ models; the Boussinesq relation does not hold in the hole, along the wall
+and on the lee side of the jet, and $\Pr_t$ in the jet lies well below the setting~\cite{stratton2019}. Corrections have been proposed for each
 assumption: an anisotropic eddy viscosity~\cite{azzi2002}, a variable
 $\Pr_t$~\cite{liu2011}, higher-order scalar-flux models~\cite{ling2015} and data-driven
 closures~\cite{milani2017}.
@@ -261,7 +264,7 @@ The aims are:
   viscosity with its factors, and
   $\Pr_t$ (Equations~\ref{eq:boussinesq} and~\ref{eq:gdh}).
 \item To test corrections of the RANS a posteriori and state what each changes in the film, as guidance for
-  design use.
+  design use\interim{, and to test that guidance against the experiment at other blowing ratios}.
 \end{enumerate}
 
 %=======================================================================================================
@@ -464,7 +467,7 @@ of 0.27. In the 7-7-7 data, $\etab$ changes by 5--10\,\% between blowing ratios 
 \subsubsection{Effectiveness}
 
 Figure~\ref{fig:etax} shows $\etab$, the centreline $\eta$ and the mid-pitch $\eta$ against $x/D$ for the six
-simulations and the experiment~\cite{schroeder2014} at $\DR=1.5$, $\BR=1.5$; the mid-pitch line is
+simulations and the experiment at $\DR=1.5$, $\BR=1.5$; the mid-pitch line is
 $|y/D|=2.91$. The experiment was run at $\Tu=0.5$\,\%, a Mach number of 0.03 and $\ReD\approx4960$, with a
 tripped turbulent approach layer of $\Reth\approx670$; its uncertainty is $\pm0.024$ in $\eta$ at 95\,\%
 confidence~\cite{schroeder2014} and $\pm4.5$\,\% in $\BR$ at a blowing ratio of 1.5~\cite{schroeder2015}.
@@ -832,14 +835,15 @@ Experiment~\cite{schroeder2014} & & & 0.419 & 0.035 & 0.212 \\
 
 \subsection{A Posteriori Tests}\label{sec:aposteriori}
 
-Each remedy in the literature targets one input: a lower~\cite{liu2008} or variable~\cite{liu2011} $\Pr_t$,
-data-driven diffusivities~\cite{milani2017}, an anisotropic eddy viscosity~\cite{azzi2002} and the
-quadratic constitutive relation (QCR)~\cite{spalart2000}. No correction of the SST length scale specific to film
+Each remedy in the literature targets one input: a lower~\cite{liu2008} or variable $\Pr_t$, data-driven
+diffusivities and an anisotropic eddy viscosity (Section~\ref{sec:intro}), and the quadratic constitutive
+relation (QCR)~\cite{spalart2000}. No correction of the SST length scale specific to film
 cooling was found, and the $\gamma$--$\Reth$ model has no trip for film cooling~\cite{langtry2009}. This section
 tests corrections in the RANS 50M and states what each changes in the film, so that the use of a corrected RANS
 in design can be judged. It is shown that a lower $\Pr_t$ corrects the centreline and not the spread, that the QCR
 raises the span mean with a film of the wrong shape, and that a resolved heat flux imposed in the film recovers the
-shape of the film with the mean flow of the RANS unchanged. The uncorrected 20M LES is shown for comparison.
+shape of the film with the mean flow of the RANS unchanged. The uncorrected 20M LES is shown for comparison, and
+\interim{the first two findings are tested against the experiment at blowing ratios from 0.5 to 3.0}.
 
 Every run starts from the converged RANS and changes one input (Table~\ref{tab:apost}). Four measures are
 reported against the reference: the recovered share of the deficit in $\etab$ over $x/D$ of 7--20, which is one
@@ -900,12 +904,45 @@ against 0.043 for the closest corrected RANS, the resolved heat flux in the film
 0.02--0.04 below the reference over $x/D$ of 10--20, and the RANS run with $\Pr_t=0.3$ is closer at $x/D$ of 10 and
 15.
 
+%% OPEN: all values in this subsubsection, in its caption and in Figure fig:general are INVENTED placeholders for
+%% layout, to be replaced when the 5M blowing-ratio sweep (RC-S11) is delivered. Every sentence that depends on
+%% them is wrapped in \interim{}.
+%% OPEN: experiment set drawn in Figure fig:general. Schroeder and Thole (2014, Table 2) measured DR 1.5 at
+%% Tu 0.5 % for BR 0.5, 1, 1.5, 2, 2.5, 3 and at Tu 5.4 % for BR 0.5, 1, 2, 3 (none at 1.5). Every BR of the sweep
+%% has a measurement at Tu 0.5 %; the run notes (rc_s11_brsweep) take Tu 5.4 % as primary where it exists.
+%% Confirm which set the figure draws and state it in the text.
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_generalisability.pdf}
+\caption{RANS 5M runs against $\BR$ at $\DR=1.5$: (a) $\etab$ over $x/D$ of 4--20, (b) centreline and (c)
+mid-pitch $\eta$ at $x/D=20$. Circles: experiment~\cite{schroeder2014}. \interim{Interim values.}}\label{fig:general}
+\end{figure*}
+
+\subsubsection{Generalisation across Blowing Ratio}\label{sec:general}
+
+The base SST, the setting $\Pr_t=0.4$ near the hole ($x/D<7.5$, as in Table~\ref{tab:apost}) and the QCR with
+$\Pr_t=0.4$ were run on the 5M mesh at $\BR$ of 0.5, 1.0, 1.5, 2.0 and 3.0, with $\DR=1.5$ and the inflow of
+the base, the plenum pressure being set for each blowing ratio. The 5M mesh rests on the agreement of the RANS 5M
+and 50M at $\BR=1.5$ (Figure~\ref{fig:etax}); its independence of the mesh at the other blowing ratios is
+assumed. No 3DNS exists away from $\BR=1.5$, so the comparison is with the experiment, which was measured at all
+five blowing ratios, and it carries the differences of configuration of Section~\ref{sec:coolant}.
+
+Figure~\ref{fig:general} shows $\etab$ (a), the centreline $\eta$ (b) and the mid-pitch $\eta$ (c) against
+$\BR$. \interim{The base is low in $\etab$ at every blowing ratio, by 0.01 at $\BR=0.5$ and 0.08 at $\BR=3.0$,
+with its centreline above the experiment and its mid-pitch below it. The setting near the hole lowers the
+centreline and leaves the mid-pitch $\eta$ close to the base. The QCR with $\Pr_t=0.4$ matches $\etab$ within
+0.01 up to $\BR=2.0$ with a mid-pitch $\eta$ at most 0.6 of the experiment, and is 12\,\% low at $\BR=3.0$. The
+guidance of this section therefore holds from $\BR$ of 0.5 to 2.0 against the experiment; at $\BR=3.0$ the
+span-mean match is also lost.}
+
 \subsubsection{Guidance for Design Use}
 
 The guidance holds within the conditions tested: one laidback fan-shaped hole on a flat plate at zero pressure
 gradient, $\BR=1.5$, $\DR=1.5$ and $\VR\sim1.0$, a laminar approach layer under $\Tu=5.5$\,\% and the SST model
-with $\gamma$--$\Reth$. Its transfer to a turbulent approach layer, to other blowing ratios, where coherent
-structures may carry more of the mixing~\cite{fawcett2013}, and to curved or accelerating surfaces was not tested.
+with $\gamma$--$\Reth$. \interim{Other blowing ratios, from 0.5 to 3.0, were tested in the RANS 5M against the
+experiment only (Section~\ref{sec:general}),} with no scale-resolving reference at blowing ratios where coherent
+structures may carry more of the mixing~\cite{fawcett2013}. Its transfer to a turbulent
+approach layer and to curved or accelerating surfaces was not tested.
 Within these conditions, the tests give the following guidance. A lower $\Pr_t$
 of 0.3--0.5 brings the centreline $\eta$ to the reference but recovers less than half of the deficit in $\etab$
 and none of the mid-pitch coolant; it informs the peak centreline temperature and not the coverage between the
@@ -949,7 +986,8 @@ budgeted against the 193M reference, averaged over ten flow-through times. The o
   film that is too narrow; a resolved heat flux imposed in the film recovers the shape of the film. Agreement in
   $\etab$ alone is therefore not sufficient evidence that a corrected RANS predicts the coverage. For design use,
   a lower $\Pr_t$ informs the peak centreline temperature and not the coverage between the holes, and a span-mean
-  match does not show a correct film. The 20M LES,
+  match does not show a correct film. \interim{Against the experiment, the RANS 5M follows the same pattern from
+  $\BR=0.5$ to 2.0; at $\BR=3.0$ the span-mean match of the QCR with $\Pr_t=0.4$ is also lost.} The 20M LES,
   with no correction, matches $\etab$ within 0.006 and the lateral profile within 0.029, with a centreline up to
   0.04 low.
 \end{enumerate}
