@@ -1,0 +1,51 @@
+# 193M reference, stored 6 FT (stat3 b006) against 10 FT (stat3 b010) records, x/D 4-20 where the data allow.
+# Script: figures/code/reference_convergence_table.py (numpy only). Output: this file.
+# Definitions: change = value(6 FT) - value(10 FT). Sources are listed per section. No raw snapshots were averaged.
+# Old statement tested: "between 6 and 10 FT the regional values of the reference move by 0.046 or less".
+# Origin of 0.046 (identified): it is the film 3-10 shift of ln mu_eff in rl.txt, the largest of 20 of the 21 totals; the
+#   21st (hole metering, ln mu_eff, -0.073) is larger and was not covered by the statement.
+# The 6 FT average of the 193M exists (batch b006, mean time 0.0216 s = 6.00 FT of 3.59 ms); the 10 FT average is b010.
+
+## 1. Regional <ln X>: shift = batch 6 - batch 10 (source: record_length_c193b/results/rl.txt, "total" rows)
+# region       | mu_eff: shift SE_6 SE_10 | kappa_eff: shift SE_6 SE_10 | Pr_t,eff: shift SE_6 SE_10 | |shift|/SE_6 (mu, kappa, Pr)
+metering     | -0.073 0.013 0.021 | -0.011 0.008 0.006 | -0.004 0.014 0.010 | 5.6 1.4 0.3
+diffuser     | -0.006 0.020 0.020 | +0.004 0.036 0.028 | -0.015 0.019 0.014 | 0.3 0.1 0.8
+exit         | -0.004 0.023 0.020 | +0.011 0.021 0.016 | -0.014 0.010 0.015 | 0.2 0.5 1.4
+jet 0-3      | +0.017 0.054 0.045 | +0.034 0.050 0.040 | +0.001 0.032 0.028 | 0.3 0.7 0.0
+film 3-10    | +0.046 0.031 0.039 | +0.021 0.035 0.035 | +0.021 0.024 0.017 | 1.5 0.6 0.9
+film 10-25   | +0.015 0.032 0.025 | +0.006 0.026 0.021 | -0.001 0.025 0.017 | 0.5 0.2 0.0
+approach     | +0.000 0.015 0.013 | -0.002 0.009 0.007 | +0.001 0.004 0.003 | 0.0 0.2 0.2
+
+Largest |shift| over all 21 totals: metering mu -0.073; film 3-10 mu +0.046; jet 0-3 kappa +0.034
+Largest |shift| excluding hole metering mu_eff: 0.046
+Largest |shift| over the three flow regions above the plate (jet 0-3, film 3-10, film 10-25), three quantities: 0.046
+Note: film 10-25 includes x/D 20-25 (outlet buffer region of the point-wise regions); no x/D 4-20 split exists in rl.txt.
+
+## 2. Classic Pr_t,R of the 193M by region, volume least squares, z/D >= 0.3 (source: eps_prt_c193b/results/prt_classic.txt)
+# region        Pr_t,R(6 FT)  Pr_t,R(10 FT)  change   relative change
+near_jet_0_3   0.307         0.300          +0.007   +0.023
+wake_3_10      0.229         0.225          +0.004   +0.018
+wake_10_25     0.481         0.471          +0.010   +0.021
+Note: wake_10_25 spans x/D 10-25. No jackknife SE stored for these.
+
+## 3. Plate eta at the plate vertices (source: fig_eta_x/plate_193M.npz mean_time 0.0216 s = 6.00 FT; plate_193M_b010.npz 0.0359 s = 10.01 FT)
+# The vertex mean is not the solver lateral average (plot_stat3.py), so the level differs from section 4; the change is the same vertices in both records.
+# Regional mean = mean over x/D bins of 0.5 D of the (y-average of the vertices in the bin), |y|/D <= 3. Same vertices in both records.
+# region       eta_6    eta_10   change    relative
+x/D 4-10       0.1959  0.1965  -0.0005  -0.0027
+x/D 10-20      0.1925  0.1935  -0.0010  -0.0052
+x/D 4-20       0.1938  0.1946  -0.0008  -0.0042
+Laterally averaged eta per 0.5 D bin, x/D 4-20: max |change| 0.0017 at x/D 10.25; mean |change| 0.0008
+Vertices with |y|/D <= 0.25, x/D 4-20: mean change -0.0025; max |change| 0.0207
+All plate vertices, x/D 4-20, |y|/D <= 3 (n = 236190): max |change| 0.0268; 99th percentile of |change| 0.0166
+
+## 4. BR and window-mean eta, stat3 batches (source: validation_dns/results/validation_dns.txt)
+# batch   BR     eta 2.5-7   eta 7-15   eta 15-20
+b006   1.529  0.302  0.236  0.207
+b010   1.527  0.304  0.237  0.208
+change 6-10  +0.002  -0.002  -0.001  -0.001
+
+## 5. Verdict on the old statement
+  "0.046 or less" holds for 20 of the 21 regional ln mu_eff / ln kappa_eff / ln Pr_t,eff totals of rl.txt (largest of the 20: film 3-10 mu_eff, +0.046).
+  It does not hold for ln mu_eff in the hole metering section (-0.073). For the three regions above the plate it holds (section 1).
+  For plate eta (section 3), BR and window-mean eta (section 4) and Pr_t,R (section 2) the changes are smaller than 0.046 in absolute value.

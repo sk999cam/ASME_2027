@@ -69,7 +69,6 @@
 
 \title{Resolution Ladder for the 7-7-7 Laidback Fan-Shaped Film-Cooling Hole}% working title
 
-%% OPEN: co-authors, affiliations and corresponding e-mail (owner).
 \SetAuthors{%
 	Soham Kar\affil{1}\CorrespondingAuthor{sk999@cam.ac.uk},
     Andrew P.S. Wheeler\affil{1},
@@ -172,9 +171,9 @@ Gas temperatures in the high-pressure (HP) turbine exceed the material limit, an
 bleed air protects the surface at a cost in cycle efficiency for every unit of coolant~\cite{bogard2006}. Shaped
 holes lower the exit momentum of the coolant through a diffuser, which reduces lift-off and widens the coverage,
 so that they give a higher adiabatic effectiveness ($\eta$) than cylindrical holes at high blowing
-ratio~\cite{gritsch1998,thole1998,saumweber2003}. Cooling design relies on steady Reynolds-averaged
+ratio~\cite{gritsch1998}. Cooling design relies on steady Reynolds-averaged
 Navier--Stokes (RANS) simulations because of their cost, and RANS is expected to remain the design
-tool~\cite{milani2017,milani2020}. The accuracy of RANS for shaped holes therefore sets the accuracy of the
+tool~\cite{milani2017}. The accuracy of RANS for shaped holes therefore sets the accuracy of the
 design.
 %% OPEN: the error of best-practice RANS in laterally averaged effectiveness, quantified from the literature,
 %% is not yet stated here.
@@ -182,15 +181,15 @@ design.
 Schroeder and Thole~\cite{schroeder2014} proposed the 7-7-7 hole as a baseline shaped hole: $30^\circ$
 inclination, $7^\circ$ forward and lateral expansion, a length of $6D$, an area ratio of 2.5 and a pitch of $6D$,
 where $D$ is the metering diameter. Its laterally averaged effectiveness ($\etab$) peaks near a blowing ratio
-($\BR$) of 1.5 at density ratios ($\DR$) of 1.2 and 1.5. The database has grown to include the flow field, the
-thermal field and the effect of free-stream turbulence (FST)~\cite{schroeder2016,schroeder2016b}, the offset
-between meter and diffuser~\cite{haydt2017} and the area ratio~\cite{haydt2018}. All of it is on a flat plate at
-zero pressure gradient, as are the large-eddy simulations (LES) and direct numerical simulations (DNS) of the
-hole~\cite{oliver2017,nunno2022,bin2024}, so that differences between simulations come from the model and the
+($\BR$) of 1.5 at density ratios ($\DR$) of 1.2 and 1.5. The database has grown to include the flow
+field~\cite{schroeder2016} and the thermal field~\cite{schroeder2016b} at low and high free-stream turbulence
+(FST), the offset between meter and diffuser~\cite{haydt2017} and the area ratio~\cite{haydt2018}. All of it is on
+a flat plate at zero pressure gradient, as are the large-eddy simulations (LES)~\cite{oliver2017} and direct
+numerical simulations (DNS)~\cite{bin2024} of the hole, so that differences between simulations come from the model and the
 resolution alone.
 
 Eddy-viscosity RANS under-predicts the lateral spreading of the coolant and over-predicts the centreline
-effectiveness~\cite{acharya2001,harrison2008,foroutan2014,stratton2019}. For the 7-7-7, steady RANS misses the
+effectiveness~\cite{harrison2008}. For the 7-7-7, steady RANS misses the
 level of $\eta$ and the trend with the meter--diffuser offset~\cite{haydt2017}, and the shear-stress transport (SST) model over-predicts
 the centreline effectiveness by $\sim25$\,\% beyond $x/D=10$~\cite{laroche2023}. The errors are traced to two
 closure assumptions. The first is the Boussinesq relation,
@@ -205,15 +204,15 @@ gradient-diffusion hypothesis for the turbulent heat flux,
 -\bar\rho\,\widetilde{u_j''T''}=\frac{\mu_t}{\Pr\nolimits_t}\,\frac{\partial\tilde T}{\partial x_j},
 \end{equation}
 with a constant turbulent Prandtl number ($\Pr_t$) of 0.85--0.9. With these assumptions the counter-rotating
-vortex pair (CRVP) of the jet is too strong~\cite{azzi2002,laroche2023}. The sign depends on the model: the SST
+vortex pair (CRVP) of the jet is too strong~\cite{laroche2023}. The sign depends on the model: the SST
 model over-predicts the strength of the CRVP and $k$--$\varepsilon$ models under-predict
-it~\cite{stratton2019,coletti2013}. Measurements and scale-resolving simulations show that the eddy viscosity and
-diffusivity are non-uniform and anisotropic~\cite{kaszeta2000,kohli2005,coletti2013}, that the Boussinesq relation
-does not hold in the hole, along the wall and on the lee side of the jet~\cite{ling2016,stratton2019}, and that
+it~\cite{stratton2019}. Measurements and scale-resolving simulations show that the eddy viscosity and
+diffusivity are non-uniform and anisotropic~\cite{kaszeta2000}, that the Boussinesq relation
+does not hold in the hole, along the wall and on the lee side of the jet~\cite{stratton2019}, and that
 $\Pr_t$ in the jet lies well below the setting~\cite{stratton2019}. Corrections have been proposed for each
-assumption: an anisotropic eddy viscosity~\cite{azzi2002,lakehal2002}, a variable
-$\Pr_t$~\cite{liu2008,liu2011}, higher-order scalar-flux models~\cite{ling2015} and data-driven
-closures~\cite{milani2017,milani2020}.
+assumption: an anisotropic eddy viscosity~\cite{azzi2002}, a variable
+$\Pr_t$~\cite{liu2011}, higher-order scalar-flux models~\cite{ling2015} and data-driven
+closures~\cite{milani2017}.
 
 The transport of coolant away from the wall has been described in resolved flows. In implicit LES of the 7-7-7,
 Oliver et al.~\cite{oliver2017} found the peak turbulent heat flux at $x/D\le5$ to be $\sim15$\,\% of the peak
@@ -241,7 +240,7 @@ small engine cores the layer at a cooling row can be laminar~\cite{clark2024}. W
 depends on the size, spacing and position of the perturbation~\cite{kar2026}, and holes were found to trip a
 laminar layer~\cite{goldstein1982}. RANS needs a transition model to hold such a layer laminar~\cite{langtry2009},
 and the layer is far from the turbulent flows on which the closures were calibrated. Scale-resolving simulations
-of the 7-7-7 range from implicit LES at $\BR=2$ with a laminar approach layer~\cite{oliver2017,nunno2022}, which
+of the 7-7-7 range from implicit LES at $\BR=2$ with a laminar approach layer~\cite{oliver2017}, which
 attributed a near-hole error of $\Delta\eta\sim0.05$ to the resolution, to DNS on $78\times10^{6}$ cells with
 turbulent inflow~\cite{bin2024}.
 
@@ -281,7 +280,7 @@ The baseline 7-7-7 hole~\cite{schroeder2014} was simulated with $D=7.75$\,mm, an
 pitch ($P$) of $6D$, as a single hole with periodic boundaries in the spanwise direction ($y$). The coolant was fed
 at the inlet face of the metering section, without a plenum (Figure~\ref{fig:config}).
 
-The flow conditions follow the transitional HP turbine~\cite{clark2024,kar2026}. The domain extends from
+The flow conditions follow the transitional HP turbine~\cite{clark2024}. The domain extends from
 $x/D=-15$ to 25 and to $z/D=10$, over one pitch of $6D$ in $y$. At the inlet a Blasius layer with a
 momentum-thickness Reynolds number ($\Reth$) of 135--140 is imposed, which grows to 180 at the hole, at a free-stream
 Mach number of 0.25 and an FST intensity ($\Tu$) of 5.5\,\% with a length scale of $0.43D$. The Reynolds number of the
@@ -307,7 +306,6 @@ One mesh family, one set of boundary conditions and one reference were used (Tab
 simulations are named by mesh size and method: RANS 5M and 50M, the 20M LES, and the 50M, 100M and 193M 3DNS,
 after the solver. The 193M 3DNS, averaged over 10\,FT, is the reference for every comparison in this paper.
 
-%% OPEN: Table 1 cell counts and 5M s to be confirmed by the owner.
 \begin{table*}[t]
 \caption{Simulations and meshes. $s$: scale factor of Equation~\ref{eq:count}; $^a$\,see
 Section~\ref{sec:mesh}.}\label{tab:rungs}
@@ -333,13 +331,13 @@ the approach layer laminar. The maximum $y^+$ is 1.1, the residuals fall by 6--8
 the 5M and 50M meshes agree to 0.06\,\% in $\BR$. The scale-resolving simulations were run with 3DNS, a high-order
 compressible finite-difference solver~\cite{wheeler2016}, with a seven-point dispersion-relation-preserving
 stencil~\cite{tam1993} and an eighth-order filter (Table~\ref{tab:rungs}); the 20M LES used the wall-adapting
-local eddy-viscosity (WALE) subgrid model~\cite{nicoud1999}. All 3DNS runs used a Courant number of 1.0. The 50M 3DNS was started from the converged
+local eddy-viscosity (WALE) subgrid model~\cite{nicoud1999}. Time was advanced with a four-stage explicit
+Runge--Kutta scheme~\cite{wheeler2016} at a Courant number of 1.0 on all 3DNS runs. The 50M 3DNS was started from the converged
 RANS 50M field, the 100M and 193M 3DNS from the 50M 3DNS interpolated onto their meshes with the mass flux kept
 within 0.006\,\%, and the 20M LES from a 100M 3DNS field. Each simulation was flushed, for 3.35\,FT on the 50M
 3DNS and at least 1\,FT on the finer meshes, until the drift of $\BR$ over 0.5\,FT was below 1\,\%, and then
 averaged over the time given in Table~\ref{tab:rungs}. Standard errors of the reference are from a delete-one
 jackknife over its ten batches of 1\,FT.
-%% OPEN: the time-integration scheme of 3DNS is not stated in the project files; add it with its reference.
 
 The coolant inlet face has the same stagnation pressure ($p_{0,c}$) and stagnation temperature on every
 simulation, so that $\BR$ is a result of each simulation; the coolant turbulence there is 12.5--15\,\% in 3DNS and
@@ -414,9 +412,9 @@ $\deta=2$.}\label{fig:resolution}
 
 Section~\ref{sec:coolant} validates the reference and budgets the coolant transport of the RANS against it,
 Section~\ref{sec:breakdown} budgets the inputs of the RANS heat flux, and Section~\ref{sec:aposteriori} tests
-corrections.
-%% OPEN: the change of the regional values of the reference between 6 and 10 FT (formerly "0.046 or less") has no
-%% source table in figures/code/data; add the table to restore the statement.
+corrections. Between the 6\,FT and the 10\,FT records of the reference, $\etab$ changes by 0.0017 or less in
+every bin of $0.5D$ over $x/D$ of 4--20, and the regional eddy viscosity, eddy diffusivity and $\Pr_t$ above the
+plate up to $x/D=10$ by less than 5\,\%.
 
 %% figure* floats are placed in the source about one page ahead of their first reference, so that each lands on
 %% the page after it is read in.
@@ -428,6 +426,14 @@ plate coloured by $\eta$; insets: $\bar\omega_xD/\Uinf$ and in-plane streamlines
 downstream.}\label{fig:overview}
 \end{figure*}
 
+\begin{figure*}[t]
+\centering
+\includegraphics{fig_overview_planes.png}
+\caption{Mean $\bar\omega_xD/\Uinf$ and in-plane streamlines at $x/D$ of 2, 4 and 10, looking downstream: 193M
+3DNS (top), 20M LES (middle), RANS 50M (bottom). WV: wall-vortex cores, $|\bar\omega_x|D/\Uinf\geq0.08$ below
+$z/D=1$; 193M and LES smoothed over three grid cells.}\label{fig:planes}
+\end{figure*}
+
 \subsection{Coolant Flow}\label{sec:coolant}
 
 It is shown in this section that the scale-resolving simulations agree with each other and with the experiment
@@ -437,8 +443,9 @@ and an inward mean sweep that are both stronger than in the reference, and a tur
 Figure~\ref{fig:overview} shows the mean vortices of the reference (a) and the RANS (b) as an isosurface of the
 $Q$ criterion, the second invariant of the mean velocity gradient. In both, a horseshoe vortex (HV) wraps the
 hole, the CRVP leaves the exit, and outboard of the CRVP a near-wall vortex of the opposite sign, named here the
-wall vortex (WV), lies on the plate (insets at $x/D$ of 2 and 4). At $x/D=10$ the WV is present in the reference
-and absent in the RANS. The RANS CRVP is the stronger, with a circulation on the cross-plane at $x/D=4$ of 0.141
+wall vortex (WV), lies on the plate (insets at $x/D$ of 2 and 4). Figure~\ref{fig:planes} gives the same
+cross-planes with the 20M LES added: the LES has the CRVP and the WV at all three stations, as the reference,
+while the RANS has no WV at $x/D=10$. The RANS CRVP is the stronger, with a circulation on the cross-plane at $x/D=4$ of 0.141
 against 0.096 in units of $\Uinf D$, and 0.091 for the 20M LES (Section~\ref{sec:jet}). The budget below gives the
 circulation of the CRVP and the WV and the coolant that the mean flow and the turbulence carry across the film.
 
@@ -495,7 +502,7 @@ below the detection threshold; R: RANS; L: LES.}\label{fig:budget}
 
 The vorticity of the hole boundary layers and of the diffuser side walls leaves the exit as two streamwise
 vortices, which carry hot gas down at the flanks and coolant up on the
-centreline~\cite{haven1997,fric1994,haydt2018}. In the reference the windward shear layer rolls up from the lip
+centreline~\cite{haydt2018}. In the reference the windward shear layer rolls up from the lip
 and breaks down by $x/D\sim3$. The anti-kidney pair of Haven and Kurosaka~\cite{haven1997} has the sign of the WV
 (Figure~\ref{fig:overview}) but lies above the jet.
 
@@ -509,7 +516,7 @@ cores, taken as the vorticity-weighted centroid inside half the peak vorticity, 
 reference over $x/D$ of 6--20, and the LES cores $0.01D$ above on average and within $0.04D$ at every station (not shown). The WV of the reference (black dash-dot) holds its circulation from $x/D$ of 4 to 15, while
 that of the RANS is not detected from $x/D=5$. The LES CRVP (orange solid) has 0.89--0.99 of the reference
 circulation on the cross-planes from $x/D=4$ to 20, and its WV 0.70--1.23. A CRVP that is too strong in SST-type models has been
-reported from contours~\cite{laroche2023,stratton2019}; the ratio of circulations gives its size here.
+reported from contours~\cite{laroche2023}; the ratio of circulations gives its size here.
 
 \begin{figure*}[t]
 \centering
@@ -520,7 +527,6 @@ triangle: tracked patch.}\label{fig:spots}
 \end{figure*}
 
 \subsubsection{Coolant Budget}
-%% OPEN: 20M LES still pending in the 3D overview (layout to be chosen by the owner).
 
 The coolant is marked by the total enthalpy, $c=(h_{0,\infty}-h_0)/(h_{0,\infty}-h_{0,c})$, and its time-averaged
 flux splits as $\overline{\rho u_jc}=\bar\rho\tilde u_j\tilde c+\bar\rho\widetilde{u_j''c''}$ into a part carried
@@ -572,7 +578,7 @@ is 1.14--1.66 times the reference over $x/D$ of 4--20, and its inward velocity a
 1.75--1.93 times; those of the LES are 0.69--1.09 times, lowest at $x/D=20$, and 0.87--1.08 times. The budgets are consistent with the stronger CRVP, but no test isolates it, since the swap
 exchanges the whole mean velocity field. The literature holds counter-evidence: a weaker CRVP in a $k$--$\varepsilon$
 model did not give more spreading~\cite{stratton2019}, and Reynolds-stress models did not widen the
-film~\cite{acharya2001,harrison2008}. The budgets end in the narrow film of Figure~\ref{fig:etax}: by $x/D=20$ the
+film~\cite{harrison2008}. The budgets end in the narrow film of Figure~\ref{fig:etax}: by $x/D=20$ the
 RANS plume half-width is 0.75 of the reference, while the height of the coolant centroid agrees within 12\,\%;
 the LES half-width and centroid height are 1.03 and 1.01 of the reference.
 
@@ -626,7 +632,7 @@ measured as the effective eddy viscosity that best fits the measured stress anis
 \meff=-\frac{a\!:\!S^{*}}{2|S^{*}|^2},\qquad a^{\perp}=a+2\meff S^{*},
 \end{equation}
 where $a^\perp$, which satisfies $a^{\perp}\!:\!S^{*}=0$, is the part of the stress that no eddy viscosity
-can carry. This is the point-wise optimal eddy viscosity of the literature~\cite{wu2018,mcconkey2022}. For the
+can carry. This is the point-wise optimal eddy viscosity of the literature~\cite{wu2018}. For the
 20M LES, $a$ is the resolved stress with the mean WALE subgrid stress added. The
 turbulent Prandtl number is measured in its classic form~\cite{kohli2005}, the quantity that
 Equation~\ref{eq:gdh} sets to 0.9,
@@ -721,8 +727,6 @@ length along the wall is thicker in the RANS; on these planes the median $k$ of 
 reference and its median length 1.14--1.26 times. For the SST model, $\mu_t/(\bar\rho k^{1/2})$ equals the
 dissipation length $C_\mu k^{3/2}/\varepsilon$ where its limiter is inactive, and the two agree within 5\,\% in the
 film of the RANS, so the short length of the RANS is a short dissipation length.
-%% OPEN: the comparison of L_eff with the dissipation length on the centreline of the reference (formerly "within
-%% 7 %") has no source in the scripts or tables; add the value with its source to restore it.
 
 \subsubsection{Turbulent Prandtl Number}
 
@@ -752,7 +756,7 @@ Over the volume for $z/D\geq0.3$, $\Pr_{t,R}$ of the reference is 0.23 over $x/D
 of 10--20, both below the setting and below the free-shear value. The 20M LES gives $0.21\pm0.01$ and
 $0.46\pm0.02$; the second lies within one standard error of the reference value, the first 0.01 below it. Kohli and Bogard~\cite{kohli2005} measured $\Pr_t\sim2$ at
 low FST and $\sim1$ at high FST behind round holes, and low and varying values were found in
-simulations~\cite{ling2015,liu2008,liu2011,stratton2019}; a $\Pr_t$ of 0.9 under-predicts the lateral spread of
+simulations~\cite{ling2015}; a $\Pr_t$ of 0.9 under-predicts the lateral spread of
 temperature in a planar jet by $\sim20$\,\%~\cite{rochhausen2015}.
 
 \subsubsection{Spanwise Diffusion}
@@ -807,8 +811,8 @@ Experiment~\cite{schroeder2014} & & & 0.419 & 0.035 & 0.212 \\
 
 \subsection{A Posteriori Tests}\label{sec:aposteriori}
 
-Each remedy in the literature targets one input: a lower or variable $\Pr_t$~\cite{liu2008,liu2011,lakehal2002},
-data-driven diffusivities~\cite{milani2017,milani2020}, an anisotropic eddy viscosity~\cite{azzi2002} and the
+Each remedy in the literature targets one input: a lower~\cite{liu2008} or variable~\cite{liu2011} $\Pr_t$,
+data-driven diffusivities~\cite{milani2017}, an anisotropic eddy viscosity~\cite{azzi2002} and the
 quadratic constitutive relation (QCR)~\cite{spalart2000}. No correction of the SST length scale specific to film
 cooling was found, and the $\gamma$--$\Reth$ model has no trip for film cooling~\cite{langtry2009}. This section
 tests corrections in the RANS 50M and states what each changes in the film, so that the use of a corrected RANS

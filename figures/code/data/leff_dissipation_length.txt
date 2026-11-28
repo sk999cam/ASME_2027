@@ -1,0 +1,59 @@
+# L_eff against the dissipation length C_mu k^1.5/eps, centre plane y = 0 of the 193M 3DNS (C193b, stat3 batch b010, 10 FT), x/D 4-20.
+# Script: figures/code/leff_dissipation_table.py (numpy only). Output: this file.
+# Sources (read-only, /mnt/Elements/DNS/analysis/asme2027_figs/): meff_planes/ref193_b010.npz (y0_rho, y0_k, y0_L, y0_S, y0_A, y0_B);
+#   budget_maps/ref193_b010_levels.npz (eps, level y/D = 0, x/D -2..25, z/D 0..2); fig_budget_lines/lines_193M_b010.npz (x/D 4, 10, 20).
+# Definitions: L_eff = k^1/2 |b|/|S*| (manuscript Eq. 1). l_eps = C_mu k^3/2/(eps/rho), C_mu = 0.09 (beta* of the SST model; the form
+#   C_mu k^{3/2}/epsilon of the manuscript). eps = <Phi> - <tau_ij> d<u_i>/dx_j (W/m3, total dissipation of the resolved k). ratio = L_eff/l_eps.
+# Mask: |S*| D/U_inf > 0.05, k > 0, eps > 0. Subsets in z/D: A 0.3-2.0; B 0.3-1.0; C 0.1-1.0 (eps is stored to z/D = 2 only). eps interpolated bilinearly to the plane points.
+# The ratio 1 means L_eff equals the SST-form dissipation length. 0.93-1.07 is the "within 7 %" band of the old statement.
+
+## 1. Pointwise ratio on the centre plane, x/D 4-20
+  subset A (z/D 0.3-2.0): n = 63423; min 0.551 at x/D 4.29, z/D 0.91; max 3.303 at x/D 4.19, z/D 1.39
+      percentiles 1/5/25/50/75/95/99: 0.619 0.709 0.832 1.011 1.235 1.602 2.053; fraction within 7 %: 0.197; within 15 %: 0.384
+  subset B (z/D 0.3-1.0): n = 28000; min 0.551 at x/D 4.29, z/D 0.91; max 2.079 at x/D 7.67, z/D 0.40
+      percentiles 1/5/25/50/75/95/99: 0.602 0.755 1.014 1.139 1.283 1.525 1.691; fraction within 7 %: 0.241; within 15 %: 0.437
+  subset C (z/D 0.1-1.0): n = 36000; min 0.551 at x/D 4.29, z/D 0.91; max 2.079 at x/D 7.67, z/D 0.40
+      percentiles 1/5/25/50/75/95/99: 0.612 0.779 0.992 1.109 1.254 1.506 1.675; fraction within 7 %: 0.275; within 15 %: 0.490
+
+## 2. Slab medians (1 D slabs in x/D), median of the pointwise ratio per slab
+  x/D slab   A n / median / p5 / p95   B n / median / p5 / p95   C n / median / p5 / p95
+   4- 5        2966  1.014  0.583  2.490     1750  0.830  0.571  1.194     2250  0.913  0.578  1.188 
+   5- 6        3251  0.975  0.613  2.187     1750  0.887  0.611  1.407     2250  0.944  0.618  1.387 
+   6- 7        3382  1.018  0.637  1.775     1750  1.012  0.689  1.428     2250  0.997  0.696  1.394 
+   7- 8        3546  1.048  0.711  1.761     1750  1.074  0.807  1.777     2250  1.053  0.813  1.738 
+   8- 9        3789  1.153  0.759  1.619     1750  1.179  0.949  1.549     2250  1.168  0.907  1.518 
+   9-10        4018  1.215  0.825  1.652     1750  1.292  0.966  1.704     2250  1.253  0.875  1.687 
+  10-11        4221  1.176  0.862  1.582     1750  1.274  1.037  1.518     2250  1.244  0.959  1.508 
+  11-12        4250  1.079  0.754  1.406     1750  1.169  0.934  1.420     2250  1.155  0.892  1.402 
+  12-13        4250  1.029  0.712  1.527     1750  1.171  0.962  1.598     2250  1.134  0.830  1.582 
+  13-14        4250  0.995  0.655  1.535     1750  1.135  0.985  1.506     2250  1.086  0.915  1.486 
+  14-15        4250  0.984  0.682  1.436     1750  1.121  0.976  1.501     2250  1.083  0.958  1.483 
+  15-16        4250  0.973  0.723  1.265     1750  1.109  0.977  1.306     2250  1.092  0.945  1.297 
+  16-17        4250  0.949  0.728  1.235     1750  1.059  0.944  1.318     2250  1.039  0.889  1.287 
+  17-18        4250  0.940  0.772  1.403     1750  1.144  0.965  1.493     2250  1.144  0.931  1.467 
+  18-19        4250  0.978  0.759  1.450     1750  1.244  0.990  1.505     2250  1.218  0.918  1.499 
+  19-20        4250  0.981  0.745  1.479     1750  1.266  0.962  1.552     2250  1.266  0.934  1.586 
+  Slab medians, range and location of the extremes:
+    A: min 0.940 at x/D 17.5; max 1.215 at x/D 9.5; median of slab medians 1.004
+    B: min 0.830 at x/D 4.5; max 1.292 at x/D 9.5; median of slab medians 1.139
+    C: min 0.913 at x/D 4.5; max 1.266 at x/D 19.5; median of slab medians 1.113
+
+## 3. Centreline z-profiles at x/D 4, 10, 20 (direct extraction, no interpolation; stored lines_193M_b010.npz, line 0 = centreline)
+  x/D  4 subset A: n =  61; min 0.565 (z/D 0.88); median 1.072; max 3.296 (z/D 1.38)
+  x/D  4 subset B: n =  35; min 0.565 (z/D 0.88); median 0.788; max 1.221 (z/D 0.42)
+  x/D  4 subset C: n =  75; min 0.565 (z/D 0.88); median 0.974; max 1.221 (z/D 0.42)
+  x/D 10 subset A: n =  83; min 0.837 (z/D 1.28); median 1.232; max 1.712 (z/D 1.80)
+  x/D 10 subset B: n =  35; min 0.973 (z/D 0.98); median 1.286; max 1.445 (z/D 0.32)
+  x/D 10 subset C: n =  75; min 0.809 (z/D 0.10); median 1.210; max 1.445 (z/D 0.32)
+  x/D 20 subset A: n =  85; min 0.743 (z/D 1.72); median 0.974; max 1.625 (z/D 0.52)
+  x/D 20 subset B: n =  35; min 0.915 (z/D 0.96); median 1.343; max 1.625 (z/D 0.52)
+  x/D 20 subset C: n =  75; min 0.777 (z/D 0.10); median 1.331; max 1.728 (z/D 0.27)
+  Check, interpolated plane against the direct lines at the same x/D and z/D (subset A): median ratio from the plane within +-0.05 D of x/D
+    x/D  4: plane median 1.075 (n = 179)
+    x/D 10: plane median 1.238 (n = 414)
+    x/D 20: plane median 0.983 (n = 255)
+
+## 4. Test of the old statement "L_eff within 7 % of the dissipation length"
+  subset A: points within 0.93-1.07: 0.197; slab medians within 0.93-1.07: 12 of 16; slab-median range 0.940-1.215
+  subset B: points within 0.93-1.07: 0.241; slab medians within 0.93-1.07: 2 of 16; slab-median range 0.830-1.292
+  subset C: points within 0.93-1.07: 0.275; slab medians within 0.93-1.07: 4 of 16; slab-median range 0.913-1.266
