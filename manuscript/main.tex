@@ -1,12 +1,13 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%  ASME Turbo Expo 2027 paper. Built on asmeconf v1.47 (copied from ../template, kept unchanged there).
-%%  Overleaf: set Menu -> Main document to manuscript/main.tex. Compiler: pdfLaTeX.
-%%  Figures live in ../figures; references in references.bib (this folder).
+%%  Figures live in ../figures; references in the two .bib files of this folder named in \bibliography.
+%%  Draft of the whole paper, written from planning/writeup_plan.tex.
+%%  Marker used in this file: "%% OPEN:" for points that are not settled.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 %% [lineno] numbers lines for drafting and review: remove it for the final version.
 %% [colorlinks]: remove before final submission to get black links for print.
-\documentclass[colorlinks,upint,subscriptcorrection,varvw,hyphenate,balance,lineno]{asmeconf}
+\documentclass[colorlinks,upint,subscriptcorrection,varvw,hyphenate,balance]{asmeconf}
 
 \hypersetup{%
 	pdfauthor={Soham Kar},
@@ -19,26 +20,53 @@
 
 \allowdisplaybreaks
 
+%% Float placement: the draft carries many two-column figures.
+\renewcommand{\topfraction}{0.95}
+\renewcommand{\dbltopfraction}{0.95}
+\renewcommand{\bottomfraction}{0.6}
+\renewcommand{\textfraction}{0.05}
+\renewcommand{\floatpagefraction}{0.8}
+\renewcommand{\dblfloatpagefraction}{0.8}
+\setcounter{topnumber}{3}
+\setcounter{dbltopnumber}{3}
+\setcounter{totalnumber}{5}
+
 %%%%%  Notation macros  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \newcommand*{\BR}{\mathit{BR}}
 \newcommand*{\DR}{\mathit{DR}}
+\newcommand*{\VR}{\mathit{VR}}
 \newcommand*{\Reth}{\mathit{Re}_\theta}
+\newcommand*{\Tu}{\mathit{Tu}}
+\newcommand*{\St}{\mathit{St}}
+\newcommand*{\meff}{\mu_{\mathrm{eff}}}
+\newcommand*{\Leff}{L_{\mathrm{eff}}}
+\newcommand*{\etab}{\bar\eta}
+\newcommand*{\Uinf}{U_\infty}
+\newcommand*{\deta}{\Delta_{\mathrm{mesh}}/\eta_{K,193}}
+\newcommand*{\um}{\textmu m}
+
+%% Values of the eddy-viscosity comparison (Section 4.2), kept here so that each appears once.
+\newcommand*{\xEVstart}{4}%      start of the comparison and of the flux figure, x/D
+\newcommand*{\muNearLow}{0.55}%  near-wall layer: mu ratio RANS/193M, lowest (x/D 4-20)
+\newcommand*{\muNearHigh}{0.67}% near-wall layer: mu ratio RANS/193M, highest (x/D 4-20)
+\newcommand*{\Lnear}{0.43--0.50}% near-wall layer: length ratio
+\newcommand*{\cosNearStart}{2.5}% near-wall layer: 1/cos(theta) of the 193M near the hole
+\newcommand*{\cosNearEnd}{1.7}%  near-wall layer: 1/cos(theta) of the 193M at x/D = 20
 
 \begin{document}
 
-%% TODO: confirm conference date and city from the Turbo Expo 2027 call.
+%% OPEN: confirm conference date and city from the Turbo Expo 2027 call (owner).
 \ConfName{Proceedings of ASME Turbo Expo 2027\linebreak Turbomachinery Technical Conference and Exposition}
 \ConfAcronym{GT2027}
-\ConfDate{June XX--XX, 2027}
-\ConfCity{City, Country}
+\ConfDate{June 21--25, 2027}
+\ConfCity{Calgary, Canada}
 \PaperNo{GT2027-202699}
 
 \title{Resolution Ladder for the 7-7-7 Laidback Fan-Shaped Film-Cooling Hole}% working title
 
-%% TODO: co-authors, affiliations and corresponding e-mail.
 \SetAuthors{%
-	Soham Kar\affil{1}\CorrespondingAuthor{sk999@cam.ac.uk}, 
-    Andrew P.S. Wheeler\affil{1}, 
+	Soham Kar\affil{1}\CorrespondingAuthor{sk999@cam.ac.uk},
+    Andrew P.S. Wheeler\affil{1},
     Christopher J. Clark\affil{1}
 	}
 
@@ -48,30 +76,71 @@
 
 \versionfootnote{Draft: \today.}% delete before final submission
 
-\keywords{film cooling, laidback fan-shaped hole, 7-7-7 database, direct numerical simulation, large-eddy simulation, RANS, URANS}
+\keywords{film cooling, laidback fan-shaped hole, 7-7-7 database, direct numerical simulation, large-eddy simulation, RANS, turbulent Prandtl number}
+
 
 %%%%%  ABSTRACT (200 words or less)  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %% Source: 4dns_filmcooled/write_up/framework/abstract.txt (2026-10-15), text unchanged, LaTeX markup only.
 %% Length: 401 words; the ASME limit is 200.
 \begin{abstract}
-Shaped-hole film cooling is designed largely with steady RANS, which is known to under-predict lateral spreading of the coolant, but it is rarely shown which unsteady physics are responsible or how much spatial resolution is needed to recover them. Most film-cooling studies also assume that the boundary layer downstream of injection is turbulent. As engine cores shrink, high-pressure turbine blades operate at lower Reynolds numbers and under strong acceleration, where the boundary layer can relaminarise. Whether the flow remains turbulent after coolant ejection then depends on the size, spacing and location of the cooling holes~\cite{kar2026}. The interaction of the coolant jet with a laminar approach flow is therefore both relevant to future engines and poorly characterised. We address this with a hierarchy of simulations of the baseline 7-7-7 laidback fan-shaped hole~\cite{schroeder2014} at density ratio 1.5 and time-mean blowing ratio 1.5. The hole geometry and operating conditions match the experiment, with one deliberate difference: the approach boundary layer is laminar at $\Reth \approx 180$ under zero pressure gradient rather than turbulent. Steady RANS (SST $k$--$\omega$ with $\gamma$--$\Reth$ transition) at 5M--100M cells, URANS at 50M and 100M cells, and scale-resolving simulations with a compressible fourth-order solver (3DNS) at 50M (implicit LES), 100M and 193M points (DNS) share one structured mesh family. The experimental data serve to validate the setup, while the principal comparisons are made across the resolution and modelling levels.
+Reynolds-averaged Navier-Stokes (RANS) simulation is the go-to simulation for designers when configuring film-cooling within turbine blades. These simulation assume a constant turbulent Prandtl number ($Pr_t$) and are known to give a film that is too narrow with a elevated centreline film effectiveness. In this study the 7-7-7 laidback fan-shaped hole is simulated at a density and blowing ration of 1.5 with a laminar approach layer in RANS with the $k-\omega\ SST$ turbulence model and the $\gamma-Re_\theta$ transition model. This simulations are compared to scale resolving LES and DNS simulations all conducted on a mesh family ranging from 5-193 million cells. All  cases are compared to a fully resolved 193M cell DNS simulation.\\
 
-RANS is mesh-independent to about 1\% between 5M and 50M, yet it predicts a jet that is too narrow and too cold on the centreline, with laterally averaged effectiveness too low over $x/D = 7$--15. Mesh convergence of a model is therefore not convergence to the physics. The scale-resolving simulations identify what is missing: Kelvin--Helmholtz roll-up of the windward shear layer at the exit lip, vortex pairing that intermittently entrains hot gas beneath the jet, and an unsteady diffuser separation whose state depends on turbulence in the metering section. With a laminar hole flow this separation pulses and the plenum pressure must be increased to maintain the target blowing ratio, so the hole's discharge behaviour is itself a resolution- and model-dependent result. We assess how far URANS and LES recover these mechanisms, use the DNS to locate where eddy-viscosity closures fail to represent turbulent production and inter-scale tke transfer, and establish the minimum resolution and modelling level required to predict laterally averaged effectiveness for a laminar approach flow.
+\noindent
+ The span averaged effectiveness of the scale-resolving simulations from the 20M cell LES upwards agreed to within 0.006 of the reference but that of the RANS, at any mesh resolution, is $21\%$ lower over the domain. In the reference case, turbulence carries more coolant away from the wall compared to the mean flow when compared to RANS. The near-wall eddy viscosity is 0.55-0.67 that of the reference in the RANS due to a shorter eddy length-scale. Additionally the $Pr_t$ of the reference in the film is $\sim0.3$ but highly anisotropic so a simple $Pr_t$ correction is able to match the centreline effectiveness but not the spread of the coolant.
 \end{abstract}
 
 %%%%%  NOMENCLATURE  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\begin{nomenclature}
+\begin{nomenclature}[2.6em]
 \EntryHeading{Roman letters}
+\entry{$a$}{Anisotropic part of the turbulent stress [Pa]}
+\entry{$b$}{Normalised anisotropy, $a/(2\bar\rho k)$}
+\entry{$c$}{Coolant concentration, from total enthalpy}
+\entry{$C_f$}{Skin-friction coefficient}
 \entry{$D$}{Metering-hole diameter [m]}
+\entry{$H$}{Boundary-layer shape factor}
+\entry{$h_0$}{Stagnation enthalpy [J\,kg$^{-1}$]}
+\entry{$k$}{Turbulent kinetic energy [m$^2$\,s$^{-2}$]}
+\entry{$\Leff$}{Effective mixing length [m]}
+\entry{$P$}{Hole pitch, $6D$ [m]}
+\entry{$p$}{Static pressure [Pa]}
+\entry{$S^*$}{Deviatoric mean strain-rate tensor [s$^{-1}$]}
+\entry{$s$}{Mesh scale factor}
+\entry{$T$}{Temperature [K]}
+\entry{$\Uinf$}{Free-stream velocity [m\,s$^{-1}$]}
+\entry{$x,y,z$}{Streamwise, spanwise and wall-normal coordinates [m]}
+\entry{$z_x$}{Height of the near-wall layer [m]}
 
 \EntryHeading{Greek letters}
+\entry{$\Gamma$}{Circulation [m$^2$\,s$^{-1}$]}
+\entry{$\gamma$}{Intermittency}
+\entry{$\varepsilon$}{Dissipation rate of $k$ [W\,m$^{-3}$]}
 \entry{$\eta$}{Adiabatic film-cooling effectiveness}
+\entry{$\etab$}{Span-averaged effectiveness}
+\entry{$\eta_K$}{Kolmogorov length [m]}
+\entry{$\theta$}{Momentum thickness [m]; angle between stress anisotropy and strain}
+\entry{$\meff$}{Effective eddy viscosity [Pa\,s]}
+\entry{$\mu_t$}{Eddy viscosity of the model [Pa\,s]}
+\entry{$\rho$}{Density [kg\,m$^{-3}$]}
+\entry{$\omega_x$}{Streamwise vorticity [s$^{-1}$]}
 
 \EntryHeading{Dimensionless groups}
 \entry{$\BR$}{Blowing ratio}
 \entry{$\DR$}{Density ratio}
+\entry{$\Pr_t$}{Turbulent Prandtl number}
 \entry{$\Reth$}{Momentum-thickness Reynolds number}
+\entry{$\St$}{Strouhal number, $fD/\Uinf$}
+\entry{$\Tu$}{Free-stream turbulence intensity}
+\entry{$\VR$}{Velocity ratio, $\BR/\DR$}
+
+\EntryHeading{Superscripts and subscripts}
+\entry{$\bar{\ }$, $\tilde{\ }$}{Reynolds and Favre average}
+\entry{$''$}{Favre fluctuation}
+\entry{$c$}{Coolant}
+\entry{$0$}{Stagnation value}
+\entry{$\infty$}{Free stream}
+
 \end{nomenclature}
+
 
 %%%%%  BODY  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %% Section outline follows 4dns_filmcooled/write_up/framework/paper_structure.tex.
