@@ -80,19 +80,22 @@
 
 %%%%%  ABSTRACT (200 words or less)  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{abstract}
-Reynolds-averaged Navier--Stokes (RANS) simulations of shaped film-cooling holes assume a constant turbulent
-Prandtl number ($\Pr_t$) and are known to give too narrow a plume, too high a centreline effectiveness, too
-little turbulent transport and too strong a vortex pair.
-The 7-7-7 laidback fan-shaped hole is simulated at density and blowing ratios of 1.5 with a laminar approach
-layer, by RANS with the $k$--$\omega$ SST model and the $\gamma$--$\Reth$ transition model and by scale-resolving
-simulations of 20M to 193M cells. The span-averaged effectiveness of the scale-resolving simulations, from the
-20M LES upwards, agrees with the 193M DNS within 0.006. That of the RANS is 21\,\% low over $x/D$ of 4--10
-and 33\,\% low over 10--20 at any mesh resolution (5M and 50M). In the 193M DNS, turbulence carries more
-coolant away from the wall than the mean flow from $x/D\sim4.5$; in the RANS it never does. The RANS velocity and
-coolant distribution each raise the mean upwash flux by a similar factor, and the inward mean sweep is stronger.
-The near-wall RANS eddy viscosity is \muNearLow--\muNearHigh\ of the 193M DNS, mostly through a short length
-scale, and the 20M LES within 10\,\%; $\Pr_t$ of the 193M DNS in the film is 0.24--0.43. A lower $\Pr_t$ corrects the centreline, not the spread, and a
-resolved film heat flux recovers the film shape, stated as design guidance for the conditions tested.
+Reynolds-averaged Navier--Stokes (RANS) simulations of shaped film-cooling holes with a constant turbulent
+Prandtl number ($\Pr_t$) are known to give too narrow a plume, too high a centreline effectiveness, too little
+turbulent transport and too strong a vortex pair. No study gives the share of the RANS error that each carries
+against a fully resolved reference. The 7-7-7 laidback fan-shaped hole is simulated at density and blowing ratios
+of 1.5 with a laminar approach layer, by RANS ($k$--$\omega$ SST with $\gamma$--$\Reth$; 5M and 50M cells) and by
+scale-resolving simulations from a 20M large-eddy simulation (20M LES) to the reference 193M direct numerical
+simulation (193M DNS). The near-wall coolant budget is compared, and corrections of $\Pr_t$, stress form and heat
+flux are tested in the RANS.
+
+From the 20M LES upwards, the span-averaged effectiveness agrees with the 193M DNS within 0.006, while that of
+the RANS is 21\,\% low over $x/D$ of 4--10 and 33\,\% low over 10--20 on both meshes. In the 193M DNS, turbulence
+carries more coolant away from the wall than the mean flow from $x/D\sim4.5$; in the RANS it never does. The
+near-wall RANS eddy viscosity is \muNearLow--\muNearHigh\ of that of the 193M DNS, whose $\Pr_t$ in the film is
+0.24--0.43. At these conditions, a lower $\Pr_t$ corrects the centreline and not the spread, and a match in
+span-averaged effectiveness alone does not show a correct film. A resolved heat flux imposed in the film recovers
+its shape.
 \end{abstract}
 
 %%%%%  NOMENCLATURE  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
