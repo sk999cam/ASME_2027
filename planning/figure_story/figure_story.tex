@@ -1,0 +1,277 @@
+% Figure-by-figure story of the GT2027 paper: one page per figure of the draft manuscript (what, why, how),
+% with the abstract on the first page and the conclusions on the last.
+% Build: bash build_figure_story.sh (pdflatex twice). Figures are read from ASME_2027/figures/.
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{textcomp}
+\usepackage[a4paper,margin=18mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx,enumitem,booktabs,tabularx}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\setlength{\parskip}{5pt}
+\setlength{\parindent}{0pt}
+\setlist{itemsep=5pt,topsep=4pt,leftmargin=1.4em}
+\setlength{\emergencystretch}{2em}
+\graphicspath{{../../figures/}}
+\pagestyle{plain}
+\newcommand{\etab}{\bar\eta}
+\newcommand{\Prt}{\mathrm{Pr}_t}
+
+% the six steps of the story; the argument is the step of the current page (0: none highlighted)
+\newcommand{\stepbox}[3]{\ifnum#1=#2
+  \node[draw=black,fill=black,text=white,font=\small\bfseries,minimum height=7mm,inner xsep=4pt] (s#2) at (#2*2.95,0) {#3};
+  \else
+  \node[draw=black!55,text=black!70,font=\small,minimum height=7mm,inner xsep=4pt] (s#2) at (#2*2.95,0) {#3};\fi}
+\newcommand{\strip}[1]{\begin{center}\begin{tikzpicture}
+  \stepbox{#1}{1}{1 Set-up}
+  \stepbox{#1}{2}{2 The flow}
+  \stepbox{#1}{3}{3 The symptom}
+  \stepbox{#1}{4}{4 The transport}
+  \stepbox{#1}{5}{5 The closure}
+  \stepbox{#1}{6}{6 The tests}
+  \foreach \a/\b in {1/2,2/3,3/4,4/5,5/6}{\draw[-{Latex[length=2mm]},black!60] (s\a) -- (s\b);}
+\end{tikzpicture}\end{center}}
+
+% one figure page: step, title, section of the paper, file, width, then the three bullets
+\newcommand{\figpage}[8]{\clearpage\strip{#1}
+  {\Large\bfseries #2}\hfill{\small #3}\par\smallskip\hrule\medskip
+  \begin{center}\includegraphics[width=#5\textwidth,height=0.47\textheight,keepaspectratio]{#4}\end{center}
+  \medskip
+  \begin{itemize}
+  \item \textbf{What.} #6
+  \item \textbf{Why.} #7
+  \item \textbf{How.} #8
+  \end{itemize}}
+
+\begin{document}
+
+%======================================================================================================
+\strip{0}
+{\Large\bfseries Abstract and story}\hfill{\small GT2027 paper, figure by figure}\par\smallskip\hrule\medskip
+
+\textbf{Abstract of the draft (240 words).}
+
+Reynolds-averaged Navier--Stokes (RANS) simulations of shaped film-cooling holes with a constant turbulent Prandtl
+number ($\Prt$) are known to give too narrow a plume, too high a centreline effectiveness, too little turbulent
+transport and too strong a vortex pair. No study gives the share of the RANS error that each carries against a
+fully resolved reference. The 7-7-7 laidback fan-shaped hole is simulated at density and blowing ratios of 1.5
+with a laminar approach layer, by RANS ($k$--$\omega$ SST with $\gamma$--$\mathrm{Re}_\theta$; 5M and 50M cells)
+and by scale-resolving simulations from a 20M large-eddy simulation (20M LES) to the reference 193M direct
+numerical simulation (193M DNS). The near-wall coolant budget is compared, and corrections of $\Prt$, stress form
+and heat flux are tested in the RANS.
+
+From the 20M LES upwards, the span-averaged effectiveness agrees with the 193M DNS within 0.006, while that of the
+RANS is 21\,\% low over $x/D$ of 4--10 and 33\,\% low over 10--20 on both meshes. In the 193M DNS, turbulence
+carries more coolant away from the wall than the mean flow from $x/D\sim4.5$; in the RANS it never does. The
+near-wall RANS eddy viscosity is 0.55--0.67 of that of the 193M DNS, whose $\Prt$ in the film is 0.24--0.43. At
+these conditions, a lower $\Prt$ corrects the centreline and not the spread, and a match in span-averaged
+effectiveness alone does not show a correct film. A resolved heat flux imposed in the film recovers its shape.
+
+\medskip
+\textbf{The story in six steps, and the figures that carry each.}
+
+\begin{tabularx}{\textwidth}{@{}l l X@{}}
+\toprule
+Step & Figures & Statement \\
+\midrule
+1 Set-up & 1, 2 & One hole, one mesh family from 5M to 193M cells; the 193M DNS resolves the film. \\
+2 The flow & 3, 4 & All simulations share the vortex system; the RANS has a stronger vortex pair and a narrow film. \\
+3 The symptom & 5 & The RANS is low in span-averaged effectiveness at any mesh size; its coolant sits on the
+centreline. \\
+4 The transport & 6, 7 & The RANS moves coolant by its mean flow, the 193M DNS by its turbulence; the layer between
+the jets is turbulent only in the scale-resolving simulations. \\
+5 The closure & 8, 9, 10 & The two inputs of the RANS heat flux are measured: the eddy viscosity is low near the
+wall, and $\Prt=0.9$ is too high. \\
+6 The tests & 11, 12 & Corrections run in the RANS: what each one changes in the film, and whether it holds at
+other blowing ratios. \\
+\bottomrule
+\end{tabularx}
+
+\medskip
+Each following page gives one figure of the draft with three points: what it shows, why the paper needs it, and
+how it is made and read. The black box in the strip at the top of a page marks the step of the story.
+
+%======================================================================================================
+\figpage{1}{Figure 1: configuration and regions}{Section 3.1}{fig_config_regions.pdf}{0.95}
+{The centre plane of the domain to scale, and the hole with its metering diameter $D$. The buffer zones of the
+scale-resolving simulations are hatched.}
+{Every later number is quoted on a fixed set of regions ($x/D$ of 4--10, 10--20, 4--20) and stations ($x/D$ of 5,
+10, 20). This figure fixes that geometry once, and shows that nothing beyond $x/D=20$ is used.}
+{A drawing, not a result. It is read together with Table 1, which lists the six simulations (RANS 5M, RANS 50M,
+20M LES, 50M ILES, 100M DNS, 193M DNS) on the same geometry at the same plenum pressure.}
+
+%======================================================================================================
+\figpage{1}{Figure 2: achieved mesh resolution}{Section 3.3}{fig_resolution.pdf}{0.6}
+{The fraction of the volume in which the grid size exceeds a given multiple of the Kolmogorov length of the 193M
+DNS, (a) above the plate and (b) in the film, for each mesh. The bound of 2 is dashed.}
+{The paper compares everything against the 193M DNS, so the reader has to accept it as resolved. Above the bound
+are 0.24\,\% of the volume above the plate on the 193M mesh, 31\,\% on the 20M and 92\,\% on the RANS 5M. The
+figure also places each mesh on the ladder before any result is shown.}
+{One Kolmogorov-length field, from the 193M DNS, is used for all meshes, so that the curves differ through the
+mesh alone. A curve further to the left is a finer mesh.}
+
+%======================================================================================================
+\figpage{2}{Figure 3: mean flow in three dimensions}{Section 4, opening}{fig_overview_3d.png}{0.85}
+{The mean flow of the 193M DNS, the 20M LES and the RANS 50M: an isosurface of $Q$ over the plate coloured by
+effectiveness, cross-planes of streamwise vorticity, and the plate seen from above.}
+{It gives the reader the picture before the numbers. The three simulations share the same vortex system, and the
+RANS film is visibly narrow while the LES film matches the 193M DNS (mean map difference 33\,\% against 5\,\% of
+the plate mean). All later figures quantify what is seen here.}
+{The three rows have the same view, scale and colour limits, so they are compared row against row. The fields of
+the two scale-resolving simulations are lightly filtered for display only.}
+
+%======================================================================================================
+\figpage{2}{Figure 4: cross-planes of streamwise vorticity}{Section 4.1}{fig_overview_planes.png}{0.85}
+{Mean streamwise vorticity and in-plane streamlines at $x/D$ of 2, 4 and 10, looking downstream, for the 193M DNS,
+the 20M LES and the RANS 50M.}
+{It names the two structures that the story uses: the counter-rotating vortex pair (CRVP) and the legs of the
+horseshoe vortex (HV legs). The RANS has a stronger CRVP and loses the HV legs by $x/D=10$; the LES has both at
+every station. This is the known ``too strong a vortex pair'', shown before it is measured in Figure 6.}
+{Columns are stations and rows are simulations. Red and blue are the two signs of rotation; the HV legs lie on the
+plate outboard of the CRVP with the opposite sign.}
+
+%======================================================================================================
+\figpage{3}{Figure 5: effectiveness along the plate}{Section 4.1.2}{fig_eta_x.pdf}{0.5}
+{(a) Span-averaged effectiveness, (b) centreline effectiveness and (c) mid-pitch effectiveness with the mid-pitch
+intermittency, for all six simulations and the experiments at low and high free-stream turbulence.}
+{This is the symptom the paper explains. From the 20M LES upwards the simulations agree with the 193M DNS within
+0.006 and with the low-FST experiment. The two RANS meshes coincide, 21\,\% low over $x/D$ of 4--10 and 33\,\% low
+over 10--20. Panels (b) and (c) show that the RANS error is one of distribution: too much coolant on the
+centreline, almost none between the jets.}
+{Panel (a) is the usual validation. Panels (b) and (c) split the same coolant into where it is, which is the
+reading used in the rest of the paper. The grey line in (c) is the intermittency, which rises with the mid-pitch
+coolant of the 193M DNS.}
+
+%======================================================================================================
+\figpage{4}{Figure 6: coolant budget}{Sections 4.1.3 and 4.1.4}{fig_coolant_budget.pdf}{1.0}
+{(a) Circulation of the CRVP and the HV legs. (b) Vertical coolant flux out of the near-wall layer, mean-flow and
+turbulent parts. (c) The mean-flow part with the swap test. (d) Lateral coolant flux below the top of the layer.}
+{This is the central figure. It turns the four known RANS deficiencies into numbers against the 193M DNS. The
+turbulence carries more coolant than the mean flow from $x/D\sim4.5$ in the 193M DNS and never in the RANS. The
+RANS vortex pair is 1.29 times as strong at $x/D=10$, and its mean flow carries too much coolant upwards and
+inwards. The film ends up too narrow, not lifted off.}
+{The flux through the top of the near-wall layer is split into a mean-flow part and a turbulent part. The swap
+test (dashed, panel c) recomputes the flux with the velocity of one simulation and the coolant field of the other:
+the RANS velocity alone gives a factor of 2.71 and its coolant field alone 2.65, so both contribute about equally.}
+
+%======================================================================================================
+\figpage{4}{Figure 7: the layer between the jets}{Section 4.1.5}{fig_spots.png}{1.0}
+{The turbulence detector of the 193M DNS on a plane at $z/D=0.1$: plan views at two instants, and a space-time
+diagram on the mid-pitch line.}
+{The approach layer is laminar, so the film meets a laminar layer between the jets. The plan views show a laminar
+wedge that closes downstream as turbulence spreads from the jets. The scale-resolving simulations become turbulent
+at mid-pitch (intermittency 0.20 at $x/D=10$ in the 193M DNS, 0.24 in the 20M LES); the RANS stays laminar (0.02).
+This raises the question that Section 4.3.4 tests: whether the laminar layer is what keeps the RANS film narrow.}
+{Bright is turbulent and dark is laminar; the white line is the threshold of the detector. The text uses the plan
+views only; the space-time diagram remains in the figure and in the caption.}
+
+%======================================================================================================
+\figpage{5}{Figure 8: eddy viscosity ratio maps}{Section 4.2.1}{fig_meff_maps.png}{1.0}
+{The ratio to the 193M DNS of the span-mean eddy viscosity, in the $x$--$z$ plane, for (a) the RANS 50M and (b)
+the 20M LES.}
+{The RANS heat flux is the eddy viscosity over $\Prt$ times the temperature gradient, so the eddy viscosity is the
+first of its two inputs. The map shows where it is wrong: low in a layer along the wall, close to the 193M DNS
+above it. The top of that layer, $z_x(x)$, is the surface through which the budget of Figure 6 is taken. The LES
+is within 10\,\% below $z_x$ and 14\,\% high above.}
+{The eddy viscosity of the 193M DNS is measured as the value that best fits its stress to its mean strain. Blue is
+below the 193M DNS and red above; the black line is $z_x$, and grey marks points where the strain is too weak for
+an eddy viscosity to be defined.}
+
+%======================================================================================================
+\figpage{5}{Figure 9: eddy viscosity split into factors}{Section 4.2.1}{fig_meff_split_film.pdf}{1.0}
+{(a) The RANS eddy-viscosity deficit below $z_x$ split into density, energy, length and alignment terms, with the
+20M LES. (b, c) The RANS factor ratios below and above $z_x$.}
+{It answers why the RANS eddy viscosity is low, which Figure 8 cannot. Near the wall the deficit (0.55--0.67 of the
+193M DNS) comes mostly through a short length scale, and the exact alignment that the RANS assumes gives part of
+it back. Above the layer the eddy viscosity matches the 193M DNS while its factors do not, so the match there is a
+cancellation of errors and not evidence of correct turbulence.}
+{The eddy viscosity is written as density times $k^{1/2}$ times a length times the alignment of stress with
+strain. The logarithm of the ratio to the 193M DNS then splits exactly into four terms that add up to the total in
+panel (a).}
+
+%======================================================================================================
+\figpage{5}{Figure 10: turbulent Prandtl number ratio maps}{Section 4.2.2}{fig_prt_classic_span.png}{1.0}
+{The ratio to the 193M DNS of the turbulent Prandtl number, in the $x$--$z$ plane, for (a) the RANS 50M with its
+setting of 0.9 and (b) the 20M LES.}
+{$\Prt$ is the second input of the RANS heat flux. The setting of 0.9 is $1.33\pm0.03$ times the 193M DNS above
+$z_x$ and several times near the hole, where the 193M DNS gives 0.24 over $x/D$ of 4--10 and 0.43 over 10--20.
+One setting cannot hold across the film. The LES, with no correction, gives 0.22 and 0.43. The text that follows
+adds that the lateral heat diffusivity on the film flanks is 2 to 3 times the wall-normal one, which no scalar
+$\Prt$ gives.}
+{Same layout and colour scale as Figure 8, so the two inputs are read side by side. Red means the setting is too
+high. Grey at the wall marks where $\Prt$ cannot be measured, since the wall is adiabatic.}
+
+%======================================================================================================
+\figpage{6}{Figure 11: corrected RANS runs}{Section 4.3.1 to 4.3.4, with Table 2}{fig_aposteriori.pdf}{1.0}
+{Corrected RANS 50M runs and the 20M LES against the 193M DNS: (a) span-averaged effectiveness, (b) mid-pitch
+effectiveness, (c) lateral profile of effectiveness over $x/D$ of 10--20.}
+{Steps 4 and 5 give candidates for the cause; this figure tests them in the RANS. A lower $\Prt$ corrects the
+centreline and not the spread (recovery 41--58\,\%). The QCR with $\Prt=0.4$ matches the span average (110\,\%)
+with a film that stays narrow, so a span-mean match alone does not show a correct film. Only a resolved heat flux
+imposed in the film recovers the shape, with the RANS mean flow unchanged. The 20M LES needs no correction
+(92\,\%).}
+{Each run changes one input of the converged base. Panel (a) measures how much coolant is at the wall; panels (b)
+and (c) measure where it is. A run matches the 193M DNS only if all three agree. Table 2 gives the same runs as
+numbers.}
+
+%======================================================================================================
+\figpage{6}{Figure 12: generalisation across blowing ratio}{Section 4.3.5}{fig_generalisability.pdf}{1.0}
+{RANS 5M runs against the experiment for blowing ratios of 0.5 to 3.0: (a) span-averaged effectiveness over $x/D$
+of 4--20, (b) centreline and (c) mid-pitch effectiveness at $x/D=20$.}
+{A designer needs to know whether a correction set at one condition holds at another. No tested setting restores
+the mid-pitch coolant at any blowing ratio (0.006--0.012 against 0.026--0.050 in the experiment). The span-mean
+match of the QCR with $\Prt=0.4$ holds only at BR of 1.5, where it was set. The error of the base changes sign
+between BR of 1.0 and 1.5, so the direction of a correction does not carry to low blowing ratios.}
+{The base SST and two corrections are run on the 5M mesh and compared with the experiment, which is the only
+reference away from BR of 1.5. Open coloured markers are runs at BR of 3.0 that are not converged; their
+continuations are pending.}
+
+%======================================================================================================
+\clearpage\strip{0}
+{\Large\bfseries Conclusions}\hfill{\small Section 5, with the figure each one rests on}\par\smallskip\hrule\medskip
+
+The 7-7-7 shaped hole was simulated at density and blowing ratios of 1.5 with a laminar approach layer, on one
+mesh family from 5 to 193 million cells, with RANS, LES and DNS at the same plenum pressure. The outcomes are:
+
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{@{}r X l@{}}
+\toprule
+ & Conclusion & Rests on \\
+\midrule
+1 & From 20M cells upward, the span-averaged effectiveness agrees with the 193M DNS within 0.006 and with the
+low-FST experiment. The RANS is independent of the mesh and gives a low value, with too much coolant on the
+centreline and almost none between the jets. & Fig.~5 \\
+2 & In the 193M DNS, turbulence carries more coolant out of the near-wall layer than the mean flow from
+$x/D\sim4.5$; in the RANS it never does. & Fig.~6b \\
+3 & The RANS mean flow carries too much coolant upwards and inwards, consistent with a stronger CRVP, and its
+velocity field and coolant distribution contribute about equally to the excess upwash. The RANS film is too
+narrow, not lifted off. & Figs.~4, 6 \\
+4 & In the near-wall layer the RANS eddy viscosity is 0.55--0.67 of the 193M DNS, mostly through a short length
+scale that the assumed alignment partly offsets. Above that layer the factor errors cancel. & Figs.~8, 9 \\
+5 & The turbulent Prandtl number of the 193M DNS in the film is 0.24--0.43, well below the RANS setting, and its
+lateral heat diffusivity on the film flanks exceeds the wall-normal one, which no scalar $\Prt$ gives. &
+Fig.~10, text \\
+6 & A lower $\Prt$ corrects the centreline and not the spread. The QCR with $\Prt=0.4$ matches $\etab$ far from
+the hole with a film that is too narrow, so a span-mean match alone does not show a correct film. & Fig.~11,
+Table~2 \\
+7 & Against the experiment from BR of 0.5 to 3.0, no tested setting restores the mid-pitch coolant, and the
+span-mean match of the QCR with $\Prt=0.4$ holds only at BR of 1.5. & Fig.~12 \\
+8 & A turbulent RANS layer between the jets leaves the film unchanged in the one run made, while a resolved heat
+flux imposed in the film recovers the shape of the film with the RANS mean flow unchanged. & Figs.~7, 11,
+Table~2 \\
+9 & With no correction, the 20M LES is close to the 193M DNS in the coolant budget, in the eddy viscosity (within
+10\,\% in the near-wall layer) and in the lateral profile of the film. & Figs.~6, 8, 11 \\
+\bottomrule
+\end{tabularx}
+
+\medskip
+\textbf{Reading across the pages.} Figures 1 and 2 set up the comparison. Figures 3 to 5 show the symptom.
+Figure 6 gives its transport, and Figure 7 a candidate cause that the test of Section 4.3.4 rules out in one run.
+Figures 8 to 10 measure the two inputs of the RANS heat flux. Figures 11 and 12 test the corrections and bound
+where they hold.
+
+\end{document}
