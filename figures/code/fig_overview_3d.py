@@ -80,7 +80,7 @@ CFG = dict(cam=[(-10, -15, 11), (8, 0, 0.3), (0, 0, 1)], zoom=1.0, qlev=0.005, x
            core_thr=0.08, core_sm=2.5, rings=(0.12, 0.25), nring=6, gy=0.5, gz=0.4, cell=0.22, smin=0.4, lw=1.4, arrow=0.1,
            s1=(-1.6, 0.2), inset_cell=0.07,
            hcb=0.95, clear=0.1, cap_dy=0.9, cap_xmax=1.4, cap_clear=0.22, ovl=0.3, inset_pad=0.34, inset_fs=7.0, inset_w=1.4, xs_in=(0.62, 2.65, 4.1), hr=0.25, cell2=2.2, lead2='near', tag_xy=(0.01, 0.99), tag_ha='left', lead_dx=0.1, lead_dy=0.35, zmax_in=2.0, x_first=0.34, clr=0.12, lab_below=2.0, row=0.2, row0=0.06, up10=0.2, gap=0.05, tick_sp=0.78, lab_pad=0.3, lab_clip=2.6, row_dz=0.0, label_thr=0.095, img_w=5.2, w_img=5.35, in_w=1.95, in_right=0.04, in_ys=(2.95, 1.75, 0.55), wv_z=1.4, h_fig=3.9, cb_box=(3.75, 0.22, 1.5, 0.1, 0.5), dpi_wide=300, ss_wide=2, ss_two=3, dpi_two=810, top=1, w_two=6.5,
-           pad_top=40, pad_bot=30, pad_hs=100, cvp_dx=-60, cvp_dy=-250, wi_A=3.0, map_x0=3.4, map_w=1.9, map_r=0.05, map_b=0.34, W3=float(os.environ.get('A3_W', 8.0)), map_w3=float(os.environ.get('A3_MW', 2.6)), bar_r=0.97, lab_y=0.80, lab_dy=55)
+           pad_top=40, pad_bot=30, pad_hs=100, cvp_dx=-60, cvp_dy=-250, wi_A=3.0, wi_3=float(os.environ.get('A3_WI', 4.5)), map_x0=3.4, map_w=1.9, map_r=0.05, map_b=0.34, W3=float(os.environ.get('A3_W', 8.0)), map_w3=float(os.environ.get('A3_MW', 2.6)), bar_r=0.97, lab_y=0.80, lab_dy=55, bar_gap=0.06, lab_up_in=float(os.environ.get('A3_LUP', 0.0)))
 
 
 def build_rans():
@@ -527,12 +527,12 @@ def main(cfg=None):
         dw = float(os.environ.get('OVERVIEW_DW', {'optA': 5.547, 'three': 5.398, 'optA2': 5.2, 'optA3': 7.88}[LAYOUT]))   # design width of the nested figure (printed by nest_save), for 10 pt at print
         name = {'optA': '63_overview_optionA.png', 'three': '63_overview_optionB2_3d.png', 'optA2': '64_overview_optionA_rev.png',
                 'optA3': '65_overview_optionA_rev2.png'}[LAYOUT]
-        c.update(ss=K, win=(2400 * K, 1300 * K), dpi=c['dpi_two'], final_w=int(round(600 * wpr)), clear=0.08, cap_clear=0.15, planes=(), frames=(20,),
+        c.update(ss=K, win=(2400 * K, 1300 * K), dpi=c['dpi_two'], final_w=int(round(600 * wpr)), clear=(0.04 if LAYOUT == 'optA3' else 0.08), cap_clear=0.15, planes=(), frames=(20,),
                  out=OUT if (LAYOUT == 'optA3' and not os.environ.get('OVERVIEW_PREVIEW')) else L.REV + name)   # optA3 writes the paper figure unless OVERVIEW_PREVIEW=1
         if LAYOUT in ('optA2', 'optA3'):                     # faint cross-planes at x/D 2, 4, 10 in the scene (no streamlines), softer edges, stronger shading
             c.update(planes=(2, 4, 10), frames=(2, 4, 10, 20), plane_lines=True, zp=1.5, zt=1.5, a_max=float(os.environ.get('A2_AMAX', 0.72)), sil=2.0, sil_angle=None,
                      iso_amb=0.12, iso_dif=0.95, iso_spec=0.5, iso_pow=25, light=0.9, shadow=0.25)
-            if LAYOUT == 'optA2':
+            if LAYOUT in ('optA2', 'optA3'):
                 c.update(shift_max=float(os.environ.get('A2_SHIFT', 2.4)), shift_lam=float(os.environ.get('A2_LAM', 0.5)))
             tag = 'tri4_'
         else:
@@ -934,7 +934,7 @@ def compose_stack(res, c, order=(1, 2, 0), mode='three', W=5.6):
         rr = np.where((im < 250).any((1, 2)))[0] / K
         crops.append((rr.min() - c['pad_top'], max(rr.max() + c['pad_bot'], an[0][1] + c['pad_hs'])))
     hpx = max(b - a for a, b in crops)
-    wi_ = c['wi_A'] if mode == 'optA' else c['img_w']
+    wi_ = c['wi_A'] if mode == 'optA' else (c['wi_3'] if mode == 'optA3' else c['img_w'])     # optA3: view width (in), smaller than img_w = shorter figure
     hp = wi_ * hpx / (c1 - c0)
     ks = c['img_w'] / wi_                                # label offsets (px) grow when the view is drawn smaller than the design width
     fs = plt.rcParams['font.size']
@@ -945,7 +945,11 @@ def compose_stack(res, c, order=(1, 2, 0), mode='three', W=5.6):
         mh = mw * 6.0 / 22.0
     hr = 0.30 if mode == 'optA' else 0.05
     mb3 = 0.0
-    if mode == 'optA3':                                  # map column at the right edge; height found from the free lower-right triangle of the views
+    if mode == 'optA3':                                  # maps are drawn after the rows are nested (post_maps), centred on the plate of their row
+        mw = c['map_w3']
+        mh = mw * 6.0 / 21.5
+        room, mb3, hr = 0.42, 0.0, 0.05
+    if mode == 'optA3_old':                              # (superseded) map column at the right edge; height found from the free lower-right triangle of the views
         from scipy.ndimage import binary_dilation
         mw = c['map_w3']
         mh = mw * 6.0 / 21.5
@@ -972,10 +976,10 @@ def compose_stack(res, c, order=(1, 2, 0), mode='three', W=5.6):
             if i0 < M.shape[0] and M[i0:min(i1, M.shape[0]), j0:].any():
                 break
             last = mb_try
-        mb3 = last
+        mb3 = min(last, 0.5 * (hp - boxh))               # never above the row's own height (a narrow view leaves the whole column free)
         print('map slot: box bottom %.2f in above the view bottom, map %.2f x %.2f in (design), left edge %.2f in' % (mb3, mw, mh, W * c['bar_r'] - mw))
         hr = max(0.05, -mb3 + 0.02)
-    mt = 0.5 if mode == 'optA' else 0.15                 # top margin: the CRVP label stands above the view and grows with ks
+    mt = 0.5 if mode == 'optA' else (0.30 if mode == 'optA3' else 0.15)                # top margin: the CRVP label stands above the view and grows with ks
     Hp = max(hp, (mh + 0.1) if mode == 'optA' else 0) + hr + mt
     figs = [plt.figure(figsize=(W, Hp)) for _ in rl]
     for k, (fig, (im, an)) in enumerate(zip(figs, rl)):
@@ -992,7 +996,7 @@ def compose_stack(res, c, order=(1, 2, 0), mode='three', W=5.6):
         ax.axis('off')
         if a2:                                           # letter and row name at the top left; the eta map of the row shares the letter
             if mode == 'optA3':                          # directly above its own y = 0 tag, at the left edge of its own view
-                ax.text(c0 + 0.01 * (c1 - c0), an[3][1] - c['lab_dy'], '(%s) %s' % ('abc'[k], names[which]), va='center', ha='left')
+                ax.text(c0 + 0.01 * (c1 - c0), an[3][1] - c['lab_dy'] - (c['lab_up_in'] if k == 0 else 0.0) * (c1 - c0) / wi_, '(%s) %s' % ('abc'[k], names[which]), va='center', ha='left')
             else:
                 ax.text(c['tag_xy'][0], c['tag_xy'][1], '(%s) %s' % ('abc'[k], names[which]), transform=ax.transAxes, va='top', ha='left')
         else:
@@ -1003,15 +1007,6 @@ def compose_stack(res, c, order=(1, 2, 0), mode='three', W=5.6):
             ax.text(t2[0] - 14, t2[1] + 6, r'$x/D=2$', ha='right', va='top')
             ax.text(t4[0], t4[1] - 15, r'$x/D=4$', ha='center', va='bottom')
             ax.text(t10[0] - 12, t10[1] - 15, r'$x/D=10$', ha='right', va='bottom')
-        if mode == 'optA3':                              # eta map in the right-hand column, same slot in every row
-            ml, mbb = W * c['bar_r'] - mw, hr + mb3 + room
-            mx = fig.add_axes([ml / W, mbb / Hp, mw / W, mh / Hp])
-            EM.draw_map(mx, {1: '193M', 2: 'LES', 0: 'RANS'}[which], xticks=(0, 10, 20), xmin=-1.5)
-            mx.set_ylabel(r'$y/D$', labelpad=1)
-            if k < 2:
-                mx.set_xticklabels([])
-            else:
-                mx.set_xlabel(r'$x/D$', labelpad=1)
         if mode == 'optA2':                              # eta map and row name in the empty lower-right triangle
             mw, mh = c['map_w'], c['map_w'] * 6.0 / 21.5
             ml, mb = wi_ - c['map_r'] - mw, hr + c['map_b']
@@ -1063,10 +1058,48 @@ def compose_stack(res, c, order=(1, 2, 0), mode='three', W=5.6):
         cb_ = fs_.colorbar(cm.ScalarMappable(norm=Normalize(0, VMAX), cmap='jet'), cax=cx_, orientation='horizontal', label=r'$\eta$')
         cb_.set_ticks([0, 0.2, 0.4, 0.6, 0.8])
     strips.append(fs_)
-    nest_save(figs + strips, c, caption=None)
+    post = None
+    if mode == 'optA3':
+        def post(canvas, offs, arrs):
+            """Plate maps in the right column: same size, each centred vertically on the coloured extent (plate) of its own row, x axis shown on the last one."""
+            import io
+            from PIL import Image
+            dpi_ = c['dpi']
+            Hc, Wc_ = canvas.shape[0], canvas.shape[1]
+            fm = plt.figure(figsize=(Wc_ / dpi_, Hc / dpi_))
+            for k_ in range(len(order)):
+                a_ = arrs[k_].astype(int)
+                rr = np.where(((a_.max(2) - a_.min(2)) > 60).any(1))[0]
+                ymid = 0.5 * (rr.min() + rr.max()) + offs[k_][0]
+                xl_ = (W * c['bar_r'] - mw) * dpi_
+                axm = fm.add_axes([xl_ / Wc_, 1 - (ymid + 0.5 * mh * dpi_) / Hc, mw * dpi_ / Wc_, mh * dpi_ / Hc])
+                EM.draw_map(axm, {1: '193M', 2: 'LES', 0: 'RANS'}[order[k_]], xticks=(0, 10, 20), xmin=-1.5)
+                axm.set_ylabel(r'$y/D$', labelpad=1)
+                if k_ < len(order) - 1:
+                    axm.set_xticklabels([])
+                else:
+                    axm.set_xlabel(r'$x/D$', labelpad=1)
+            b_ = io.BytesIO()
+            fm.savefig(b_, dpi=dpi_, format='png', facecolor='white')
+            plt.close(fm)
+            mimg = np.array(Image.open(b_).convert('RGB'))
+            canvas = np.minimum(canvas, mimg[:Hc, :Wc_])
+            bs = io.BytesIO()                                    # colour-bar strip below everything drawn so far (maps included)
+            fs_.savefig(bs, dpi=dpi_, format='png', facecolor='white')
+            plt.close(fs_)
+            sa = np.array(Image.open(bs).convert('RGB'))
+            nzs = np.where((sa < 250).any(2))
+            sa = sa[nzs[0].min():nzs[0].max() + 1]
+            bottom = np.where((canvas < 250).any(2).any(1))[0].max() + int(c['bar_gap'] * dpi_)
+            new = np.full((bottom + sa.shape[0], Wc_, 3), 255, np.uint8)
+            new[:Hc] = canvas
+            new[bottom:, :sa.shape[1]] = np.minimum(new[bottom:, :sa.shape[1]], sa[:, :Wc_])
+            return new
+        figs, strips = figs, []
+    nest_save(figs + strips, c, caption=None, post=post)
 
 
-def nest_save(figs, c, caption=None):
+def nest_save(figs, c, caption=None, post=None):
     """Rasterise the panel figures and the colour-bar strip, then stack them as tightly as their content allows: each lower item is moved
     up until its non-white pixels (grown by a clearance margin) would touch those of the items above. The white margins are cropped."""
     import io
@@ -1108,6 +1141,7 @@ def nest_save(figs, c, caption=None):
         Wc = -(-(canvas.shape[1] + int(shmax * dpi)) // s) * s
         canvas = np.pad(canvas, ((0, 0), (0, Wc - canvas.shape[1]), (0, 0)), constant_values=255)
     cm_ = mask(canvas)
+    offs = [(0, 0)]                                      # (row offset, right shift) in px of every item on the canvas
     cap = mc = None
     if caption:                                          # caption of the lower panel: placed separately, with a larger gap
         fc = plt.figure(figsize=(1.8, 0.34))
@@ -1154,12 +1188,27 @@ def nest_save(figs, c, caption=None):
                 if best is None or sc_ < best[0]:
                     best = (sc_, t_, dxr)
             _, top, dxr = best
+            offs.append((top * s, dxr * s))
+            if os.environ.get('NEST_DEBUG') and top > 0:
+                mas_ = np.pad(ma[:, :Wr - dxr], ((0, 0), (dxr, 0)))
+                n_ = min(mas_.shape[0], cm_.shape[0] - (top - 1))
+                ii, jj = np.nonzero(cm_[top - 1: top - 1 + n_] & mas_[:n_])
+                if ii.size:
+                    print('nest contact row %d (shift %.2f in): rows %d-%d (row-local %d-%d), cols %d-%d of %d' % (i_a + 1, dxr * s / dpi, (top - 1 + ii.min()) * s, (top - 1 + ii.max()) * s, ii.min() * s, ii.max() * s, jj.min() * s, jj.max() * s, cm_.shape[1] * s))
             print('shingle: row %d moved right %.2f in, top %d' % (i_a + 1, dxr * s / dpi, top * s))
             a = np.pad(a[:, :Wc - dxr * s], ((0, 0), (dxr * s, 0), (0, 0)), constant_values=255)
             canvas = stack(canvas, a, top * s)
         else:
+            offs.append((top * s, 0))
+            if os.environ.get('NEST_DEBUG') and top > 0:
+                n_ = min(ma.shape[0], cm_.shape[0] - (top - 1))
+                ii, jj = np.nonzero(cm_[top - 1: top - 1 + n_] & ma[:n_])
+                if ii.size:
+                    print('nest contact row %d: canvas px rows %d-%d (row-local %d-%d), cols %d-%d of %d' % (i_a + 1, (top - 1 + ii.min()) * s, (top - 1 + ii.max()) * s, ii.min() * s, ii.max() * s, jj.min() * s, jj.max() * s, cm_.shape[1] * s))
             canvas = stack(canvas, a, top * s)
         cm_ = mask(canvas)
+    if post is not None:
+        canvas = post(canvas, offs, arrs)
     nz = np.where((canvas < 250).any(2))
     pad = int(0.05 * dpi)
     r0, r1 = max(nz[0].min() - pad, 0), nz[0].max() + pad
