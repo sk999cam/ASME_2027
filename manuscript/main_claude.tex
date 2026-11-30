@@ -36,7 +36,6 @@
 \newcommand*{\DR}{\mathit{DR}}
 \newcommand*{\VR}{\mathit{VR}}
 \newcommand*{\Reth}{\mathit{Re}_\theta}
-\newcommand*{\ReD}{\mathit{Re}_D}
 \newcommand*{\Tu}{\mathit{Tu}}
 \newcommand*{\St}{\mathit{St}}
 \newcommand*{\meff}{\mu_{\mathrm{eff}}}
@@ -140,7 +139,6 @@ resolved film heat flux recovers the film shape, stated as design guidance for t
 \entry{$\BR$}{Blowing ratio}
 \entry{$\DR$}{Density ratio}
 \entry{$\Pr_t$}{Turbulent Prandtl number}
-\entry{$\ReD$}{Reynolds number on $D$ and $\Uinf$}
 \entry{$\Reth$}{Momentum-thickness Reynolds number}
 \entry{$\St$}{Strouhal number, $fD/\Uinf$}
 \entry{$\Tu$}{Free-stream turbulence intensity}
@@ -482,8 +480,7 @@ The mid-pitch $\eta$ of the 193M DNS is 0.004 and 0.007 at $x/D$ of 5 and 10 and
 with the mid-pitch intermittency of the 193M DNS (grey, right axis; Section~\ref{sec:layer}). On the centreline
 the 193M DNS lies 0.03 below the low-FST experiment at $x/D$ of 10 and 20 (panel b). Both experiments have a
 tripped turbulent approach layer ($\Reth\approx670$ at low FST) and an FST of 0.5\,\% or 13.2\,\%; the
-simulations have a laminar approach layer under an FST of 5.5\,\%, and the low-FST experiment also differs in
-$\ReD$ (4960 against 2408). Since all scale-resolving simulations agree, the gaps to the experiments are attributed to
+simulations have a laminar approach layer under an FST of 5.5\,\%. Since all scale-resolving simulations agree, the gaps to the experiments are attributed to
 these differences of configuration and not to the model or the resolution. The FST of neither experiment matches that of the
 simulations. The FST mismatch and the initially laminar approach layer can explain part of the centreline deficit
 against the low-FST experiment; the laminar layer likely also goes towards explaining the large mid-pitch
@@ -533,83 +530,56 @@ triangle: tracked patch.}\label{fig:spots}
 
 \subsubsection{Coolant Budget}
 
-The budget separates the coolant transport of the mean flow from that of the turbulence. The coolant is marked by the total enthalpy,
-$c=(h_{0,\infty}-h_0)/(h_{0,\infty}-h_{0,c})$, the compressible form of the usual dimensionless temperature, and
-its time-averaged flux splits as
-$\overline{\rho u_jc}=\bar\rho\tilde u_j\tilde c+\bar\rho\widetilde{u_j''c''}$ into a mean-flow part and a
-turbulent part. The turbulent part is measured in the 193M DNS and modelled in the RANS as
-$-(\mu_t/\Pr_t)\,\partial\tilde c/\partial x_j$ with $\Pr_t=0.9$; in the LES it is the resolved flux plus the mean
-subgrid flux, which is negligible. The vertical flux $J_w$ is integrated over one pitch through the height
-$z_x(x)$, the top of the near-wall layer defined in Section~\ref{sec:breakdown}. The same $z_x$ is used for all three simulations, and the
-streamwise flux through this inclined surface is not included. The lateral flux $J_y$ is integrated below $z_x$;
-both are per unit length in $x$.
+The budget separates the coolant transport of the mean flow from that of the turbulence. The coolant is marked
+by $c=(h_{0,\infty}-h_0)/(h_{0,\infty}-h_{0,c})$, the compressible form of the usual dimensionless temperature,
+and its flux splits into a mean-flow part $\bar\rho\tilde u_j\tilde c$ and a turbulent part
+$\bar\rho\widetilde{u_j''c''}$. The RANS models the turbulent part as $-(\mu_t/\Pr_t)\,\partial\tilde
+c/\partial x_j$ with $\Pr_t=0.9$; the subgrid part of the LES is negligible. The fluxes are taken through
+$z_x(x)$, the top of the near-wall layer defined in Section~\ref{sec:breakdown}.
 
 Out of the near-wall layer, the turbulence carries more coolant than the mean flow in the 193M DNS and the LES,
-and less in the RANS. Figure~\ref{fig:budget}b shows the two vertical parts. In the 193M DNS (black), the turbulent flux (dashed) exceeds the mean-flow flux
-(solid) from $x/D\sim4.5$, and in the LES (orange) from $x/D=4.0$; in the RANS (blue) it stays below it along
-the whole plate. Through $z_x$ at $x/D$ of 5, 10 and 20 the RANS turbulent flux is 0.41, 0.45 and 0.58 of the
-193M DNS and its mean-flow flux 2.0, 5.2 and 5.4 times the 193M DNS, while the LES turbulent flux is 1.11, 1.17
-and 1.19 times the 193M DNS. Downstream of
-$x/D\sim4.5$ the RANS therefore lifts coolant off the wall mainly by its mean flow, the 193M DNS mainly by its
-turbulence.
+and less in the RANS (Figure~\ref{fig:budget}b). The turbulent flux exceeds the mean-flow flux from $x/D\sim4.5$
+in the 193M DNS and from $x/D=4.0$ in the LES, and never in the RANS. At $x/D=10$ the RANS turbulent flux is
+0.45 of that of the 193M DNS, while the LES turbulent flux is 1.11--1.19 times that of the 193M DNS at $x/D$ of
+5, 10 and 20. The RANS therefore lifts coolant away from the wall mainly by its mean flow, the 193M DNS mainly by
+its turbulence.
 
-The mean flow of the RANS carries more coolant upwards than that of the 193M DNS (solid lines in
-Figure~\ref{fig:budget}c). The excess can have two sources: a faster upward velocity, or more coolant
-concentrated where the flow moves upwards. To separate them, the flux was computed twice more with one of the two
-fields exchanged: with the RANS velocity and the coolant field of the 193M DNS (blue dashed), and with the
-velocity of the 193M DNS and the RANS coolant field (black dashed). The two dashed lines lie close to each other,
-about midway between the 193M DNS and the RANS. At $x/D=10$ the RANS velocity alone raises the flux of the 193M
-DNS by a factor of 2.71 and the RANS coolant field alone by 2.65. Together they raise it by 5.24, less than the
-product of the two, so the two effects overlap. The flux of the LES (orange) lies below the 193M DNS at every
-station. The excess
-upward flux of the RANS hence comes in about equal measure from a stronger upwash and from coolant concentrated
-where the upwash is.
+The mean flow of the RANS carries more coolant upwards than that of the 193M DNS (Figure~\ref{fig:budget}c). The
+excess can come from a faster upward velocity or from more coolant concentrated where the flow moves upwards. The
+swap test separates the two by recomputing the flux with the velocity of one simulation and the coolant field of
+the other (dashed). At $x/D=10$ the RANS velocity alone raises the flux of the 193M DNS by a factor of 2.71, the
+RANS coolant field alone by 2.65, and both together by 5.24. The excess therefore comes in about equal measure
+from a stronger upwash and from coolant concentrated where the upwash is.
 
-Across the pitch, the mean flow carries coolant towards the centreline and the turbulence carries it outwards in
-all three simulations. Figure~\ref{fig:budget}d gives the lateral budget below $z_x$ through the planes
-$|y|=0.5D$, positive away from the centreline (mean flow solid, turbulence dashed). The inward mean flux of the
-RANS (blue solid) is larger than that of the 193M DNS at every station, 1.86 times at $x/D=5$, and its outward
-turbulent flux (blue dashed) is 0.38 and 0.70 of the 193M DNS at $x/D$ of 5 and 10 and reaches it only at
-$x/D\sim17.5$. The LES (orange) lies close to the 193M DNS: its inward mean flux is 0.85 of the 193M DNS at
-$x/D=5$, and its outward turbulent flux 0.98, 0.90 and 0.99 of the 193M DNS at $x/D$ of 5, 10 and 20. The net inward flux of the RANS therefore exceeds
-that of the 193M DNS through a stronger inward sweep along the whole plate and, near the hole, a weaker turbulent
-spreading.
+Across the pitch, the RANS has a stronger inward mean sweep and, near the hole, a weaker outward turbulent flux
+(Figure~\ref{fig:budget}d). At $x/D=10$ its inward mean flux is 1.56 times that of the 193M DNS and its outward
+turbulent flux 0.70 of it, which reaches the 193M DNS only at $x/D\sim17.5$. The LES lies close to the 193M DNS.
+The net inward flux of the RANS is therefore larger.
 
-The excess inward sweep and upwash of the RANS match the velocity pattern of its stronger CRVP
-(Figure~\ref{fig:budget}a). At $x/D$ of 5, 10 and 20 the RANS centreline upwash at the core
-height is 1.05, 1.66 and 1.20 times the 193M DNS, and its inward velocity at $z/D=0.1$ under the CRVP 1.86, 1.89
-and 1.93 times. The budgets end in the
-narrow film of Figure~\ref{fig:etax}: by $x/D=20$ the RANS plume half-width is 0.75 of the 193M DNS, while the
-height of the coolant centroid agrees within 12\,\%; the LES half-width and centroid height are 1.03 and 1.01 of
-the 193M DNS. The RANS film is therefore too narrow, not
-lifted off.
+These excesses match the velocity pattern of the stronger CRVP (Figure~\ref{fig:budget}a): at $x/D=10$ the
+RANS centreline upwash at the core height is 1.66 times that of the 193M DNS and its inward velocity at $z/D=0.1$
+1.89 times. The budgets end in the narrow film of Figure~\ref{fig:etax}. At $x/D=20$ the RANS plume half-width
+is 0.75 of that of the 193M DNS, while the height of the coolant centroid agrees within 12\,\%; the LES gives
+1.03 and 1.01. The RANS film is therefore too narrow, not lifted off.
 
 \subsubsection{The Layer Between the Jets}\label{sec:layer}
 
-The approach layer is laminar under an FST of $\sim5.5$\,\%: upstream of the hole, the span-mean shape factor
-($H$) of the 193M DNS is within 0.03 of the Blasius value of 2.59 for $x/D<-6$ and rises to 2.67 just upstream of
-the hole. One definition of the intermittency ($\gamma$) is used for the scale-resolving simulations. It follows
-Dellacasagrande et al.~\cite{dellacasagrande2023}, with the running mean in time in place of their spanwise
-mean. The detector is the high-pass spanwise stress $d=(v-\langle v\rangle_T)^2/\Uinf^2$, where $v$ is the
-spanwise velocity on the plane $z/D=0.1$ and $\langle v\rangle_T$ its running mean over $2D/\Uinf$, and $d$ is
-smoothed over $1D/\Uinf$. Laminar and turbulent states are separated by the method of Otsu~\cite{otsu1979} on
-$\log_{10}d$, and $\gamma$ is the fraction of time above the threshold. One threshold, taken from the 193M DNS,
-is applied to the 193M DNS and the 20M LES. The $\gamma$ of the RANS is the transported variable of its transition model.
-Both are 0 in laminar and 1 in turbulent flow, so their levels can be compared, but the RANS value is the output
-of a transport equation and not a measured fraction of time.
+The approach layer is laminar under an FST of $\sim5.5$\,\%: the span-mean shape factor ($H$) of the 193M DNS is
+within 0.03 of the Blasius value of 2.59 for $x/D<-6$. Following Dellacasagrande et
+al.~\cite{dellacasagrande2023}, the intermittency ($\gamma$) is the fraction of time for which a high-pass
+spanwise velocity stress at $z/D=0.1$ lies above a threshold set by the method of Otsu~\cite{otsu1979}, with one
+threshold from the 193M DNS for the 193M DNS and the 20M LES. The $\gamma$ of the RANS is the transported variable
+of its transition model. Both are 0 in laminar and 1 in turbulent flow, so their levels can be compared, but the
+RANS value is the output of a transport equation and not a measured fraction of time.
 
 Between the jets the layer becomes turbulent in the scale-resolving simulations and stays laminar in the RANS.
-Behind the hole the jet trips the layer on the centreline in every simulation. At mid-pitch the shape factor
-falls and the skin-friction coefficient ($C_f$) rises from $x/D\sim8$ in the scale-resolving simulations, while
-the RANS stays on the laminar curves to $x/D=20$. In the plan views of Figure~\ref{fig:spots}, a laminar wedge
-(dark) lies between the turbulent wedges of neighbouring jets and closes downstream as turbulent patches cross
-the mid-pitch line. On that line the space-time diagram shows turbulent streaks from $x/D\sim10$ that fill the
-record towards $x/D=20$. The mid-pitch $\gamma$ of the 193M DNS is 0.003, 0.20 and 0.94 at $x/D$ of 5, 10 and
-20 (Figure~\ref{fig:etax}c). That of the LES is 0.001, 0.24 and 0.94 and differs from it by 0.007 on average over
-$x/D$ of 4--10 and 0.047 over 10--20, where the largest difference is 0.145, while the model $\gamma$ of the RANS stays at 0.02. Over the plane
-$z/D=0.1$ and $x/D$ of 4--20, the mean $\gamma$ is 0.14 in the RANS against 0.87 in both the 193M DNS and the
-LES. Whether this laminar layer sets the near-zero mid-pitch $\eta$
-of the RANS is tested in Section~\ref{sec:gamma1}.
+In the plan views of Figure~\ref{fig:spots} a laminar wedge lies between the turbulent wedges of neighbouring
+jets and closes downstream. At mid-pitch the shape factor falls and the skin-friction coefficient ($C_f$) rises
+from $x/D\sim8$ in the scale-resolving simulations, while the RANS stays on the laminar curves. The LES
+reproduces the mid-pitch $\gamma$ of the 193M DNS (Figure~\ref{fig:etax}c): at $x/D=10$ it is 0.24 against 0.20,
+and over $x/D$ of 10--20 the two differ by 0.047 on average and by 0.145 at most. The model $\gamma$ of the RANS
+stays at 0.02. Whether this laminar layer sets the near-zero mid-pitch $\eta$ of the RANS is tested in
+Section~\ref{sec:gamma1}.
 
 \begin{figure*}[t]
 \centering
@@ -722,10 +692,10 @@ scale.
 For the SST model, $\mu_t/(\bar\rho k^{1/2})$ equals the dissipation length $C_\mu k^{3/2}/\varepsilon$ where its
 limiter is inactive, and the two agree within 5\,\% in the film of the RANS. The short length of the RANS is
 therefore a short dissipation length. Across the span, the RANS keeps its near-wall turbulence near the jet.
-%% OPEN(G3): the cross-planes at x/D 4 were not checked at x/D 5; no value at x/D 5 in the numbers file (N10, NOT FOUND).
-On cross-planes at $x/D$ of 4, 10 and 20 (not shown), the near-wall turbulence of the 193M DNS spreads from the jet
-to mid-pitch, while the RANS has little turbulence outside the jet and a thicker band of short length along the
-wall.
+On cross-planes at $x/D$ of 5, 10 and 20 (not shown), the near-wall turbulence of the 193M DNS has spread from
+the jet to mid-pitch by $x/D=10$, where its mid-pitch $k$ is 0.5 of the centreline value, but not yet at
+$x/D=5$. The RANS has little turbulence outside the jet and a thicker band of short length along the wall at
+every station.
 
 \subsubsection{Turbulent Prandtl Number}
 
@@ -872,7 +842,8 @@ heat flux in the film alone restores the shape of the film.
 The QCR raises $\etab$ without correcting the shape of the film, and imposed stresses alone do not recover the
 deficit. The QCR~\cite{spalart2000} adds a stress with zero contraction with the strain, so it leaves $\meff$
 unchanged and tests what the split of Section~\ref{sec:breakdown} cannot see. Alone it recovers 81\,\% of the
-deficit in $\etab$, but it moves the centreline further from the 193M DNS than the base and leaves the
+deficit in $\etab$; its blowing ratio is 2\,\% below that of the base (1.561 against 1.592), which has an
+unmeasured share in this gain. It moves the centreline further from the 193M DNS than the base and leaves the
 mid-pitch unchanged (Table~\ref{tab:apost}). With $\Pr_t=0.4$ (pink dotted in Figure~\ref{fig:apost}) it
 recovers 110\,\%, so it overshoots over the film as a whole. Its $\etab$ matches the 193M DNS over $x/D$ of
 10--20, 0.212 against 0.218, and is high near the hole, 0.287 against 0.268 over 4--10 (panel a). Its

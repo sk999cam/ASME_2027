@@ -281,8 +281,7 @@ Thole 2016b), turbulent tripped approach layers ($Re_\theta\approx670$ at low FS
 $\pm0.024$ in $\eta$ (95\,\%), $\pm4.5$\,\% in BR at 1.5 (Schroeder 2015); scale-resolving within 0.006 over
 $x/D$ 4--10, 10--20, 4--20 (largest: 20M LES, 0.0059 = 2.7\,\% over 10--20); RANS 21\,\% low over 4--10, 33\,\%
 over 10--20 (N1b); mid-pitch line $|y/D|=2.91$; mid-pitch low FST 0.037, 0.033, 0.035 at $x/D$ 5, 10, 20, high
-FST 0.029 rising to 0.101; 193M 0.004, 0.007, 0.024; centreline 193M 0.03 below low FST at $x/D$ 10 and 20 (N2);
-$Re_D$ 4960 against 2408.}{Schroeder and Thole 2014, 2015, 2016b.}
+FST 0.029 rising to 0.101; 193M 0.004, 0.007, 0.024; centreline 193M 0.03 below low FST at $x/D$ 10 and 20 (N2).}{Schroeder and Thole 2014, 2015, 2016b.}
 
 \blk{The jet and the vortex pair}{The RANS CRVP is stronger than that of the 193M DNS, which agrees with the
 too-strong CRVP reported for SST-type models from contours (cited here, first mention); its cores are lower; its HV
@@ -293,50 +292,43 @@ cores $0.04D$ (8\,\%), $0.11D$ (17\,\%), $0.11D$ (13\,\%) below; HV legs of the 
 legs not detected from $x/D=5$; LES CRVP 0.92, 0.99, 0.89, LES HV legs 0.70, 1.05, 0.96 (N6).}{Haydt 2018 (origin of
 the pair); Laroche 2023 (pair too strong in SST, from contours).}
 
-\blk{Wall-normal coolant budget}{Coolant marked by $c$, the compressible form of the usual dimensionless
-temperature; LES subgrid flux negligible. Out of the near-wall layer, through $z_x(x)$ (the top of the near-wall
-layer defined in 4.2), the 193M DNS carries more coolant away from the wall by turbulence than by the mean flow
-from $x/D\sim4.5$; the RANS never does. $J_w$ through $z_x$, the same $z_x$ for all three; $J_y$ below $z_x$, both
-per unit length in $x$.}{F6b (linear axis; black 193M, blue RANS; solid mean flow, dashed turbulent; band: one
-jackknife standard error)}{crossing of the 193M curves at $x/D\sim4.5$, LES at 4.0 (locations of the finding);
-at $x/D$ 5, 10, 20: RANS turbulent flux 0.41, 0.45, 0.58 of the 193M; RANS mean-flow flux 2.0, 5.2, 5.4 times; LES
-turbulent 1.11, 1.17, 1.19 times (N10).}{Oliver 2017 (ratio of maxima $\sim$0.15, $x/D\le5$); Coletti 2013; Schroeder and Thole 2016b; Foroutan and
-Yavuzkurt 2014 (point comparison, small difference).}
+\blk{Coolant budget: definitions}{Compact (owner, 30 Nov: no set-up detail): coolant marker $c$ in one clause (the
+compressible form of the usual dimensionless temperature); flux split into a mean-flow and a turbulent part in
+one sentence; RANS turbulent part $-(\mu_t/\Pr_t)\partial\tilde c/\partial x_j$, LES subgrid part negligible;
+fluxes through $z_x(x)$, the top of the near-wall layer defined in 4.2.}{text}{none}{none}
 
-\blk{Swap test}{The RANS velocity field alone and the RANS coolant distribution alone each raise the mean-flow
-vertical flux by a similar factor, so the excess is shared about equally between a stronger upwash and more
-coolant concentrated where the upwash is; the two effects overlap.}{F6c (linear axis; legend in plain words:
-RANS; RANS velocity, 193M coolant; 193M velocity, RANS coolant; 193M; LES; solid: own flux, dashed: one field
-exchanged; paragraph opens on the two possible sources of the excess, in simple English)}{at $x/D=10$: velocity alone 2.71, coolant alone 2.65, both 5.24, product
-7.18; LES total below the 193M DNS at every station.}{none found}
+\blk{Wall-normal coolant budget}{Out of the near-wall layer the turbulence carries more coolant than the mean flow
+in the 193M DNS and the LES, and less in the RANS. Takeaway: the RANS lifts coolant away from the wall mainly by
+its mean flow, the 193M DNS mainly by its turbulence.}{F6b}{crossing at $x/D\sim4.5$ (193M) and 4.0 (LES), none in
+the RANS; at $x/D=10$ RANS turbulent flux 0.45 of the 193M; LES turbulent 1.11--1.19 times at $x/D$ 5, 10, 20
+(kept for Conclusions item 2) (N10).}{none}
 
-\blk{Lateral budget}{Below $z_x$ the mean flow carries coolant inward in all three runs, more in the RANS at every
-station; the RANS outward turbulent flux is low near the hole and reaches the 193M DNS only at $x/D\sim17.5$; the
-net inward flux of the RANS exceeds the 193M DNS through a stronger inward sweep along the whole plate and, near
-the hole, a weaker turbulent spreading.}{F6d (black 193M, blue RANS; solid mean flow, dashed turbulent)}{at
-$|y|=0.5D$: inward mean 1.86 times at $x/D=5$; outward turbulent 0.38 and 0.70 at $x/D$ 5 and 10; LES inward mean
-0.85 at $x/D=5$, outward turbulent 0.98, 0.90, 0.99 at $x/D$ 5, 10, 20 (N10).}{Harrison and Bogard 2008 (narrow
-film attributed to lateral diffusion).}
+\blk{Swap test}{The RANS mean flow carries more coolant upwards; the swap test (flux recomputed with the velocity of
+one simulation and the coolant field of the other) shows that velocity and coolant distribution each account for
+a similar part. Takeaway: the excess comes in about equal measure from a stronger upwash and from more coolant
+concentrated where the upwash is.}{F6c (dashed: one field exchanged)}{at $x/D=10$: velocity alone 2.71, coolant
+alone 2.65, both 5.24.}{none}
 
-\blk{Attribution and consequence}{Inward sweep at the wall and upwash at the centre are the velocity pattern of the
-stronger CRVP; the budgets end in the narrow film of F5. Takeaway (closes the paragraph): the RANS film is too
-narrow, not lifted off (half-width 0.75, centroid height within 12\,\%).}{F6a, F5, text}{at $x/D$ 5, 10, 20: RANS
-centreline upwash at core height 1.05, 1.66, 1.20 times, inward velocity at $z/D=0.1$ 1.86, 1.89, 1.93 times (N6);
-at $x/D=20$ plume half-width 0.75, centroid height within 12\,\%; LES 1.03 and 1.01.}{none}
+\blk{Lateral budget}{The RANS has a stronger inward mean sweep and, near the hole, a weaker outward turbulent flux;
+the LES lies close to the 193M DNS. Takeaway: the net inward flux of the RANS is larger.}{F6d}{at $x/D=10$: inward
+mean 1.56 times, outward turbulent 0.70 of the 193M; reaches the 193M only at $x/D\sim17.5$ (N10).}{none}
 
-\blk{The layer between the jets}{The approach layer is laminar under an FST of $\sim$5.5\,\%; the RANS mid-pitch
-layer stays laminar to $x/D=20$; in the 193M DNS a laminar wedge between turbulent wedges closes downstream as
-turbulent patches cross mid-pitch; one intermittency definition, stated once, its citation at the front
-(detector $d=(v-\langle v\rangle_T)^2/U_\infty^2$, $v$ spanwise velocity at $z/D=0.1$, running mean over
-$2D/U_\infty$, smoothed over $1D/U_\infty$, Otsu threshold on $\log_{10}d$, one threshold applied to the 193M DNS and the 20M LES); the RANS $\gamma$ is 0 in laminar
-and 1 in turbulent flow, so levels can be compared, but it is the output of a transport equation, not a measured
-fraction of time; whether this laminar layer sets the near-zero RANS mid-pitch $\eta$ (F5c) is tested by the
-$\gamma=1$ run of 4.3 (forward pointer, neutral wording).}{F7 (plan views at two times, space-time diagram on the
-mid-pitch line), F5c ($\gamma$ of the 193M), text}{mid-pitch $H$ and $C_f$ leave the laminar curves from
-$x/D\sim8$ (scale-resolving), not in the RANS; mid-pitch $\gamma$ of the 193M 0.003, 0.20, 0.94 at $x/D$ 5, 10,
-20; LES 0.001, 0.24, 0.94, mean difference 0.007 over 4--10 and 0.047 over 10--20, largest 0.145 over 10--20; RANS model $\gamma$ 0.02; plane
-$z/D=0.1$ mean over $x/D$ 4--20: RANS 0.14 against 0.87 for both the 193M DNS and the LES (N9); approach-layer $H$
-within 0.03 of 2.59 for $x/D<-6$, 2.67 just upstream of the hole.}{Dellacasagrande 2023; Otsu 1979.}
+\blk{Attribution and consequence}{The excesses match the velocity pattern of the stronger CRVP; the budgets end in
+the narrow film of F5. Takeaway (closes the paragraph): the RANS film is too narrow, not lifted off.}{F6a, F5,
+text}{at $x/D=10$: RANS centreline upwash at core height 1.66 times, inward velocity at $z/D=0.1$ 1.89 times (N6);
+at $x/D=20$ plume half-width 0.75, centroid height within 12\,\%; LES 1.03 and 1.01 (N5).}{none}
+
+\blk{The layer between the jets}{Compact (owner, 30 Nov). The approach layer is laminar under an FST of
+$\sim$5.5\,\%; $\gamma$ in one sentence with its citation at the front (fraction of time a high-pass spanwise
+velocity stress at $z/D=0.1$ lies above an Otsu threshold; one threshold from the 193M for the 193M and the 20M
+LES); the RANS $\gamma$ is 0 in laminar and 1 in turbulent flow, so levels can be compared, but it is the output
+of a transport equation, not a measured fraction of time. Between the jets the layer becomes turbulent in the
+scale-resolving simulations and stays laminar in the RANS (laminar wedge closing downstream in F7; $H$ falls, $C_f$
+rises); the LES reproduces the mid-pitch $\gamma$ of the 193M; forward pointer to the $\gamma=1$ run of
+4.3.}{F7 (plan views), F5c ($\gamma$ of the 193M), text}{$H$ within 0.03 of 2.59 for $x/D<-6$; mid-pitch $H$ and
+$C_f$ leave the laminar curves from $x/D\sim8$ (scale-resolving), not in the RANS; mid-pitch $\gamma$ at $x/D=10$:
+LES 0.24, 193M 0.20; over $x/D$ 10--20 mean difference 0.047, largest 0.145; RANS model $\gamma$ 0.02
+(N9).}{Dellacasagrande 2023; Otsu 1979.}
 
 \blk{From the flow to the closure}{The RANS heat flux has two inputs, $\mu_t$ and $\Pr_t$; both are measured in the
 193M DNS; for the 20M LES the stress is the resolved stress plus the mean WALE stress.}{E8, E9, E10; $\kappa_{\max}$
@@ -391,7 +383,9 @@ within about 10\,\% at every slab; layer means: $k^{1/2}$ 1.01 in both layers, $
 $C_\mu k^{3/2}/\varepsilon$ where its limiter is inactive; so the short RANS length is a short dissipation length;
 the near-wall turbulence of the 193M DNS spreads to mid-pitch, the RANS has little outside the jet.}{text
 (cross-planes not shown)}{RANS $\mu_t/(\bar\rho k^{1/2})$ within 5\,\% of $C_\mu k^{3/2}/\varepsilon$ in the film
-(fig\_budget\_lines.py); cross-planes at $x/D$ 4, 10, 20 (OPEN: not checked at $x/D=5$).}{none}
+(fig\_budget\_lines.py); cross-planes at $x/D$ 5, 10, 20: the 193M near-wall turbulence reaches mid-pitch by $x/D=10$ (mid-pitch $k$ 0.5 of
+the centreline value), not yet at $x/D=5$; RANS little turbulence outside the jet and a thicker short-length band
+at every station (fb1130\_n11\_crossplanes.py).}{none}
 
 \blk{Turbulent Prandtl number}{The 193M DNS mixes heat faster than momentum in the film; regional values are below
 the setting of 0.9 and below the free-shear value; F10 gives the ratio to the 193M as F8 does for the eddy
@@ -460,7 +454,8 @@ the film as a whole (recovered share above 100\,\%): it matches $\etab$ over $x/
 hole, with a film of the wrong shape; the corrections overlap; the run with resolved stresses and heat flux is
 11\,\% low in BR with a different approach layer; the resolved stresses alone do not recover the deficit (share
 stated, no explanation), so the recovery of the run with both is carried by the heat flux.}{T2 (stresses-alone row,
-not drawn in F11), F11a--c (pink dotted)}{QCR 81\,\%, centreline 0.524; QCR with $\Pr_t$ 0.4 110\,\%, $\etab$
+not drawn in F11), F11a--c (pink dotted)}{QCR 81\,\%, BR 2\,\% below the base (1.561 against 1.592), an unmeasured share in its gain (FINDINGS C33);
+centreline 0.524; QCR with $\Pr_t$ 0.4 110\,\%, $\etab$
 0.287 against 0.268 over 4--10 and 0.212 against 0.218 over 10--20, mid-pitch 0.010; stresses and heat flux
 44\,\%, BR 1.416; stresses alone $-30$\,\%, BR 1.420; heat flux alone 72\,\% (shares rounded from the unrounded
 values: QCR 80.5252, heat flux 72.453, stresses and heat flux 44.4588)
