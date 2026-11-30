@@ -47,11 +47,6 @@
 \newcommand*{\deta}{\Delta_{\mathrm{mesh}}/\eta_{K,193}}
 \newcommand*{\um}{\textmu m}
 
-%% Interim marker: red text for invented placeholder values and every statement that depends on them.
-%% Remove each use when the real values replace it; no \interim{} may remain in the submitted paper.
-\usepackage{xcolor}% loaded by asmeconf already; repeated for the local stand-in class
-\newcommand{\interim}[1]{\textcolor{red}{#1}}
-
 %% Values of the eddy-viscosity comparison (Section 4.2), kept here so that each appears once.
 \newcommand*{\xEVstart}{4}%      start of the comparison and of the flux figure, x/D
 \newcommand*{\fEVmin}{20}%       minimum share of span points passing the strain mask, per cent
@@ -261,7 +256,7 @@ The aims are:
   viscosity with its factors, and
   $\Pr_t$ (Equations~\ref{eq:boussinesq} and~\ref{eq:gdh}).
 \item To test corrections of the RANS a posteriori and state what each changes in the film, as guidance for
-  design use\interim{, and to test that guidance against the experiment at other blowing ratios}.
+  design use, and to test that guidance against the experiment at other blowing ratios.
 \end{enumerate}
 
 %=======================================================================================================
@@ -601,8 +596,8 @@ the mid-pitch line. On that line the space-time diagram shows turbulent streaks 
 record towards $x/D=20$. The mid-pitch $\gamma$ of the reference exceeds 0.8 from $x/D=15.5$
 (Figure~\ref{fig:etax}c). That of the LES differs from it by up to 0.145, at $x/D=11.7$, and lies within 0.03 of
 it from $x/D=16$, while the model $\gamma$ of the RANS stays at 0.02. Over the plane $z/D=0.1$ from $x/D=-3$ to
-20, the mean $\gamma$ is 0.17--0.18 in the RANS against 0.73 in both the reference and the LES. The laminar
-mid-pitch layer of the RANS is consistent with its near-zero mid-pitch $\eta$. A triple decomposition after Lav
+20, the mean $\gamma$ is 0.17--0.18 in the RANS against 0.73 in both the reference and the LES. Whether this
+laminar layer sets the near-zero mid-pitch $\eta$ of the RANS is tested in Section~\ref{sec:gamma1}. A triple decomposition after Lav
 et al.~\cite{lav2019}, with their filter width, gives a periodic share of 0.025--0.055 of the reference eddy
 viscosity in the hole, the jet and the film. The mixing is therefore mostly broadband turbulence, as expected at a
 velocity ratio near 1~\cite{fawcett2013}, which is the part that Equations~\ref{eq:boussinesq} and~\ref{eq:gdh}
@@ -806,6 +801,7 @@ $\Pr_t=0.4$ & $\Pr_t$, whole domain & 44\,\% & 0.422 & 0.010 & 0.164 \\
 $\Pr_t=0.3$ & $\Pr_t$, whole domain & 48\,\% & 0.361 & 0.012 & 0.164 \\
 $\Pr_t=0.4$ near the hole & $\Pr_t$, $x/D<7.5$ & 34\,\% & 0.469 & 0.008 & 0.157 \\
 $\Pr_t=0.4$ in the film & $\Pr_t$, $x/D\geq3$ & 27\,\% & 0.430 & 0.008 & 0.155 \\
+$\gamma=1$ behind the hole & $\gamma$, $x>0$, $z>0$ & 5\,\% & 0.503 & 0.005 & 0.140 \\
 QCR & stress relation & 72\,\% & 0.524 & 0.006 & 0.185 \\
 QCR, $\Pr_t=0.4$ & both, whole domain & 97\,\% & 0.426 & 0.010 & 0.198 \\
 QCR, $\Pr_t=0.4$ near the hole & both & 96\,\% & 0.475 & 0.008 & 0.200 \\
@@ -830,9 +826,10 @@ viscosity~\cite{azzi2002} and the quadratic constitutive relation (QCR)~\cite{sp
 cooling was found, and the $\gamma$--$\Reth$ model has no trip for film cooling~\cite{langtry2009}. This section
 tests corrections in the RANS 50M and states what each changes in the film, so that the use of a corrected RANS
 in design can be judged. It is shown that a lower $\Pr_t$ corrects the centreline and not the spread, that the QCR
-raises the span mean with a film of the wrong shape, and that a resolved heat flux imposed in the film recovers the
-shape of the film with the mean flow of the RANS unchanged. The uncorrected 20M LES is shown for comparison, and
-\interim{the first two findings are tested against the experiment at blowing ratios from 0.5 to 3.0}.
+raises the span mean with a film of the wrong shape, that a turbulent RANS layer between the jets leaves the film
+unchanged, and that a resolved heat flux imposed in the film recovers the shape of the film with the mean flow of
+the RANS unchanged. The uncorrected 20M LES is shown for comparison, and the first two findings are tested against
+the experiment at blowing ratios from 0.5 to 3.0.
 
 Every run starts from the converged RANS and changes one input (Table~\ref{tab:apost}); the imposed heat fluxes
 and stresses are those of the 50M 3DNS. Four measures are reported against the reference. The recovered share
@@ -842,9 +839,8 @@ The centreline and mid-pitch $\eta$ at $x/D=20$ and $\etab$ over $x/D$ of 15--20
 run is counted as matching the reference only if all four agree. The blowing ratio of the runs differs from that
 of the base by 2\,\% or less, except in the two runs with imposed stresses, where it is 11\,\% lower.
 Figure~\ref{fig:apost} shows the main runs, with the 20M LES, which carries no correction.
-%% OPEN: one run has no row in the table: gamma = 1 downstream of the hole (not finished, expected 30 Nov). The
-%% stresses-alone run is in Table 2 but not drawn in Figure~fig:apost. The two "near the hole" rows are not in the
-%% data table.
+%% Not drawn in Figure fig:apost: the stresses-alone and gamma = 1 runs. Not in aposteriori_table.txt: the two
+%% "near the hole" rows and the gamma = 1 row (source: g1F/compare/g1F_eta_windows_x20.txt).
 
 \subsubsection{The Turbulent Prandtl Number Setting}
 
@@ -886,6 +882,16 @@ negative, a wall above the free-stream stagnation temperature, over about a fift
 4--20, so that film is not interpreted further. The recovery of the run with both is therefore carried by the
 heat flux: 76\,\% alone and 55\,\% with the stresses.
 
+\subsubsection{Intermittency behind the Hole}\label{sec:gamma1}
+
+A turbulent layer between the jets does not widen the RANS film. To test the laminar mid-pitch layer of the RANS
+(Section~\ref{sec:layer}, Figure~\ref{fig:spots}), the intermittency was set to 1 above the plate for $x>0$, with
+the hole and the approach layer unchanged. The mid-pitch $\gamma$ then rises to
+0.75--0.98 over $x/D$ of 4--20, against 0.02 in the base, and the mid-pitch $C_f$ lies within 18\,\% of the 50M
+3DNS over $x/D$ of 10--20. The film does not change: 5\,\% of the deficit is recovered and the mid-pitch $\eta$ at
+$x/D=20$ is 0.005 (Table~\ref{tab:apost}). Since only the intermittency was changed, the laminar layer is not what
+keeps the mid-pitch coolant of the RANS near zero, although this rests on one run.
+
 \subsubsection{The 20M LES}
 
 The 20M LES (orange dash-dot in Figure~\ref{fig:apost}) lies on the reference in $\etab$ (panel a), within 0.006
@@ -895,48 +901,43 @@ against 0.043 for the closest corrected RANS, the resolved heat flux in the film
 15. With no correction, the LES is closer to the reference than any corrected RANS run in $\etab$ and in the
 lateral profile, but not on the centreline.
 
-%% OPEN: all values in this subsubsection, in its caption and in Figure fig:general are INVENTED placeholders for
-%% layout, to be replaced when the 5M blowing-ratio sweep (RC-S11) is delivered. Every sentence that depends on
-%% them is wrapped in \interim{}.
-%% OPEN: experiment set drawn in Figure fig:general. Schroeder and Thole (2014, Table 2) measured DR 1.5 at
-%% Tu 0.5 % for BR 0.5, 1, 1.5, 2, 2.5, 3 and at Tu 5.4 % for BR 0.5, 1, 2, 3 (none at 1.5). Every BR of the sweep
-%% has a measurement at Tu 0.5 %; the run notes (rc_s11_brsweep) take Tu 5.4 % as primary where it exists.
-%% Confirm which set the figure draws and state it in the text.
+%% OPEN: continuation runs pending for BR 3.0 base SST and Pr_t 0.4 near the hole (not converged, open markers in
+%% Figure fig:general); their values at BR 3.0 to be updated when the continuations finish.
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{fig_generalisability.pdf}
-\caption{RANS 5M runs against $\BR$ at $\DR=1.5$: (a) $\etab$ over $x/D$ of 4--20, (b) centreline and (c)
-mid-pitch $\eta$ at $x/D=20$. Circles: experiment~\cite{schroeder2014}. \interim{Interim values.}}\label{fig:general}
+\caption{RANS 5M runs against $\BR$ at $\DR=1.5$: (a) $\etab$ over $x/D$ of 7--20, (b) centreline and (c)
+mid-pitch $\eta$ at $x/D=20$. Black circles: experiment~\cite{schroeder2014}; open coloured markers: not
+converged.}\label{fig:general}
 \end{figure*}
 
 \subsubsection{Generalisation across Blowing Ratio}\label{sec:general}
 
-To test the findings away from $\BR=1.5$, the base SST, the setting $\Pr_t=0.4$ near the hole ($x/D<7.5$, as in
-Table~\ref{tab:apost}) and the QCR with $\Pr_t=0.4$ were run on the 5M mesh at $\BR$ of 0.5, 1.0, 1.5, 2.0 and 3.0, with $\DR=1.5$ and the inflow of
-the base, the plenum pressure being set for each blowing ratio. The 5M mesh rests on the agreement of the RANS 5M
-and 50M at $\BR=1.5$ (Figure~\ref{fig:etax}); its independence of the mesh at the other blowing ratios is
-assumed. No 3DNS exists away from $\BR=1.5$, so the comparison is with the experiment, which was measured at all
-five blowing ratios, and it carries the differences of configuration of Section~\ref{sec:coolant}.
+Whether the guidance of this section holds away from $\BR=1.5$ was tested on the 5M mesh. The base SST, the setting
+$\Pr_t=0.4$ near the hole and the QCR with $\Pr_t=0.4$ were run at $\BR$ of 0.53 (0.5 in the experiment), 1.0,
+1.5, 2.0 and 3.0. The RANS was shown to be independent of the mesh at $\BR=1.5$ only;
+this is assumed elsewhere. With no 3DNS away from $\BR=1.5$, the runs are compared with the experiment at
+$\Tu=5.4$\,\%, and at $\BR=1.5$ with that at $\Tu=0.5$\,\%, where no other case exists. The experiment has a
+turbulent approach layer, so the comparison tests the guidance and not the budget. Two runs at $\BR=3.0$ are not
+converged.
 
-Figure~\ref{fig:general} shows $\etab$ (a), the centreline $\eta$ (b) and the mid-pitch $\eta$ (c) against
-$\BR$. \interim{The base is low in $\etab$ at every blowing ratio, by 0.01 at $\BR=0.5$ and 0.08 at $\BR=3.0$,
-with its centreline above the experiment and its mid-pitch below it. The setting near the hole lowers the
-centreline and leaves the mid-pitch $\eta$ close to the base. The QCR with $\Pr_t=0.4$ matches $\etab$ within
-0.01 up to $\BR=2.0$ with a mid-pitch $\eta$ at most 0.6 of the experiment, and is 12\,\% low at $\BR=3.0$. The
-guidance of this section therefore holds from $\BR$ of 0.5 to 2.0 against the experiment; at $\BR=3.0$ the
-span-mean match is also lost.}
+All runs give a mid-pitch $\eta$ of 0.006--0.012 at $x/D=20$, against 0.026--0.050 in
+the experiment (Figure~\ref{fig:general}c). In $\etab$ the base is 0.08 high at $\BR=0.5$ and 0.11 low at
+$\BR=2.0$, changing sign between $\BR=1.0$ and 1.5 (panel a). The QCR with $\Pr_t=0.4$ matches $\etab$ at
+$\BR=1.5$, where it was set, and is 0.05 high at $\BR=0.5$ and 0.07 low at $\BR=3.0$, while its centreline stays
+within 0.05 of the experiment at all five (panel b). The two warnings of this section therefore hold from $\BR$ of 0.5 to 3.0:
+no tested setting restores the coolant between the holes, and a span-mean match at one blowing ratio does not
+carry to another. Nor does the direction of a correction found at $\BR=1.5$ carry to low blowing ratios.
 
 \subsubsection{Guidance for Design Use}
 
 The guidance holds within the conditions tested: one laidback fan-shaped hole on a flat plate at zero pressure
 gradient, $\BR=1.5$, $\DR=1.5$ and $\VR\sim1.0$, a laminar approach layer under $\Tu=5.5$\,\% and the SST model
-with $\gamma$--$\Reth$. \interim{Other blowing ratios, from 0.5 to 3.0, were tested in the RANS 5M against the
-experiment only (Section~\ref{sec:general}),} with no scale-resolving reference at blowing ratios where coherent
+with $\gamma$--$\Reth$. Other blowing ratios, from 0.5 to 3.0, were tested in the RANS 5M against the
+experiment only (Section~\ref{sec:general}), with no scale-resolving reference at blowing ratios where coherent
 structures may carry more of the mixing~\cite{fawcett2013}. Its transfer to a turbulent approach layer and to
 curved or accelerating surfaces was not tested. No run changes the turbulence length scale alone, and the
-imposed fields are those of the 50M 3DNS and not of the reference. One run is not complete: an intermittency of 1
-downstream of the hole exit, which tests the laminar mid-pitch layer of the RANS against the turbulent mid-pitch
-layer of the reference (Figure~\ref{fig:spots}).
+imposed fields are those of the 50M 3DNS and not of the reference.
 
 Within these conditions, the tests give the following guidance. A lower $\Pr_t$ of 0.3--0.5 brings the
 centreline $\eta$ to the reference but recovers less than half of the deficit in $\etab$ and none of the
@@ -944,7 +945,10 @@ mid-pitch coolant; it informs the peak centreline temperature and not the covera
 viscous wall layer over $x/D$ of 10--20 the $\Pr_t$ of the reference is 0.9--1.0, so a lower $\Pr_t$ applied down
 to the wall is not supported there. The QCR with $\Pr_t=0.4$ matches $\etab$ with a film that is too narrow, so
 agreement in a span mean alone does not show that a corrected RANS predicts the coverage; the centreline and
-mid-pitch values need to be checked as well. Of the inputs tested, only a correction of the turbulent heat flux
+mid-pitch values need to be checked as well. Both warnings hold against the experiment from $\BR$ of 0.5 to 3.0,
+but the error of the base in $\etab$ changes sign between $\BR=1.0$ and 1.5, so the direction of a correction set
+at $\BR=1.5$ does not carry to low blowing ratios. A turbulent layer between the jets leaves the film unchanged in
+the one run made, so the laminar layer of the RANS is not the cause of the narrow film. Of the inputs tested, only a correction of the turbulent heat flux
 in the film recovers the shape of the film, with the mean flow of the RANS unchanged; no model of that flux was
 tested. The 20M LES, with no correction, reproduces $\etab$ within 0.006 and the eddy viscosity below $z_x$ within about 10\,\%, while no corrected RANS run matches both $\etab$ and the
 centreline.
@@ -974,11 +978,12 @@ budgeted against the 193M reference, averaged over ten flow-through times. The o
   classic $\Pr_t$ of the reference is 0.22--0.43 in the film (0.21--0.43 in the 20M LES), against the setting
   of 0.9.
 \item A lower $\Pr_t$ corrects the centreline and not the spread; the QCR with $\Pr_t=0.4$ matches $\etab$ with a
-  film that is too narrow; a resolved heat flux imposed in the film recovers the shape of the film. Agreement in
+  film that is too narrow; a turbulent RANS layer between the jets leaves the film unchanged; a resolved heat flux
+  imposed in the film recovers the shape of the film. Agreement in
   $\etab$ alone is therefore not sufficient evidence that a corrected RANS predicts the coverage. For design use,
   a lower $\Pr_t$ informs the peak centreline temperature and not the coverage between the holes, and a span-mean
-  match does not show a correct film. \interim{Against the experiment, the RANS 5M follows the same pattern from
-  $\BR=0.5$ to 2.0; at $\BR=3.0$ the span-mean match of the QCR with $\Pr_t=0.4$ is also lost.} The 20M LES,
+  match does not show a correct film. Against the experiment from $\BR$ of 0.5 to 3.0, no tested setting restores
+  the mid-pitch coolant, and the span-mean match of the QCR with $\Pr_t=0.4$ holds only at $\BR=1.5$. The 20M LES,
   with no correction, matches $\etab$ within 0.006 and the lateral profile within 0.029, with a centreline up to
   0.04 low.
 \end{enumerate}
