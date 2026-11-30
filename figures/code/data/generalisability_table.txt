@@ -1,43 +1,154 @@
 # Generalisation across blowing ratio, RANS 5M against the 7-7-7 experiment (paper Section 4.3). Written by build_generalisability_table.py.
+# Rebuilt 2026-11-30 on the regions and stations of the owner decision: regions x/D 4-10, 10-20, 4-20; stations x/D 5, 10, 20. Nothing beyond x/D 20.
 # Sources: starccm/rc_s11_brsweep/rcs11_windows.txt and README.md (STAR session, 30 Nov); RANS 5M post_run1/wall_plate.csv;
 #   7-7-7 smooth holes, CA zero, DR 1.5, ETA_CAzeroStudies (Tank database).
-# eta_bar = plain mean of the span-averaged line (RANS: lateral_mean in 0.1 D x bins; experiment: mean over z/D -9..9) over x/D 7-20,
-#   both ends included, as the "err 7-20" mean of rcs11_windows.txt. Check: model - primary experiment reproduces err7-20.
-# cl20 = centreline eta, mean over x/D 19.5-20.0 (RANS |y/D| < 0.1; experiment rows z/D -6, 0, 6), as "cl x20" of rcs11_windows.txt.
-# mp20 = mid-pitch eta, mean of the 0.1 D bins within x/D 19.5-20.0 on ||y/D| - 2.91| < 0.1 (z folded onto |y| for the experiment
-#   with period 6 D), as fig_eta_x.py / fig_aposteriori.py. The same definition is applied to the 5M wall_plate.csv and to the
-#   experiment maps (exp rows at |y/D| = 3 fall in the band). The experiment mid-pitch is therefore available at all BR.
-# Experiment sets: exp1 = primary (moderate FST, Tu 5.4-5.6 %, id720 BR 0.5, id721 1.0, id722 2.0, id723 3.0; BR 1.5: low FST id727, no
-#   moderate-FST case exists). exp2 = secondary, low FST Tu 0.5 % (id724, 726, 728, 730; none at BR 1.5 other than the primary).
+# DEFINITIONS (NEW columns)
+# eb4-10, eb10-20, eb4-20 = span-averaged eta, plain mean of the span-averaged line (RANS: lateral_mean in 0.1 D x bins; experiment: mean over
+#   z/D -9..9 per x) over x/D 4-10, 10-20, 4-20, both ends included (the method of the "err 7-20" mean of rcs11_windows.txt, other limits).
+# err4-20 = eb4-20 of the model minus eb4-20 of the primary experiment at the same BR (positive = model above the data); not formed for experiment rows.
+#   Primary experiment: moderate FST (Tu 5.4-5.6 %), id720 BR 0.5, id721 1.0, id722 2.0, id723 3.0; at BR 1.5 the low-FST id727 (Tu 0.5 %),
+#   no moderate-FST case exists there. exp1 = primary, exp2 = secondary (low FST id724, 726, 728, 730; none at BR 1.5 other than the primary).
+# cl5, cl10, cl20 = centreline eta (RANS |y/D| < 0.1; experiment rows z/D -6, 0, 6), mean over x/D 4.75-5.25, 9.75-10.25, 19.5-20.0
+#   (windows of rcs11_windows.txt; the aposteriori table uses +-0.26 D at x/D 5 and 10, a difference of the order of 1e-3).
+# mp5, mp10, mp20 = mid-pitch eta, ||y/D| - 2.91| < 0.1 in 0.1 D x bins (z folded onto |y| with period 6 D for the experiment, whose rows at
+#   |y/D| = 3 fall in the band), mean of the bins in the same three windows. The same definition on the 5M wall_plate.csv and on the experiment maps.
+# OLD columns (kept for audit): ebold7-20 = span-averaged eta over x/D 7-20; errold7-20 = its model - primary experiment (rcs11_windows.txt "err7-20").
+#   cl20 and mp20 are unchanged by the rebuild (same station window).
 # BR = actual blowing ratio of the run. BR 0.5 RANS runs: SST 0.528, QCR+Pr_t 0.4 0.525, local Pr_t 0.527 (tune stalled, accepted);
 #   experiment at the nominal BR. BR 1.0, 1.5, 2.0, 3.0 runs within 0.2 % of the target.
 # Keys: base = SST (Pr_t 0.9); pr04 = SST + local Pr_t 0.4 near the hole; qcr04 = QCR + Pr_t 0.4.
 # flag PROVISIONAL: BR 3.0 base and pr04, not converged (pre-continuation state; eta drift 6.8 % and 1.1 % over 2000 iterations).
-# Checks: max |model - primary exp - err7-20| = 0.0e+00; max |cl x20 - table| = 4.7e-05 (table has 4 decimals).
+# Checks (old quantities): max |model - primary exp - err7-20 of rcs11_windows.txt| = 0.0e+00; max |cl x20 - rcs11_windows.txt| = 4.7e-05 (that file has 4 decimals).
+# GAP FILLING (all NEW columns and the OLD ebold/errold are NOT filled): empty 0.1 D bins of a line (RANS wall cells too coarse downstream) are filled by
+#   linear interpolation in x between the first and last finite bin before any region mean, station value or error; no extrapolation. Finite-bin means weight
+#   x/D 4-10 more than 10-20 and bias the RANS high; they are kept in the AUDIT block below the table, with the empty-bin counts. OLD columns = finite-bin.
+# Missing sources: none (no nan cell except err4-20 / errold7-20 of experiment rows, which are not formed).
 # Reference at BR 1.5 (50M, aposteriori_table.txt): base cl20 0.497, mp20 0.006; the 5M values are in the BR 1.5 rows below.
 #
-BR_nom key   BR_act set     id/model   eta_bar    cl20    mp20  flag
-   0.5 exp1   0.500 modFST  id720       0.1260  0.1514  0.0312  
-   0.5 exp2   0.500 lowFST  id724       0.1395  0.1795  0.0292  
-   0.5 base   0.528 RANS5M  sst         0.2052  0.3699  0.0058  
-   0.5 pr04   0.527 RANS5M  prtlocal    0.1766  0.2973  0.0082  
-   0.5 qcr04  0.525 RANS5M  qcrprt04    0.1775  0.2006  0.0102  
-   1.0 exp1   1.000 modFST  id721       0.2000  0.2699  0.0495  
-   1.0 exp2   1.000 lowFST  id726       0.2130  0.3076  0.0387  
-   1.0 base   1.000 RANS5M  sst         0.2324  0.5198  0.0059  
-   1.0 pr04   1.000 RANS5M  prtlocal    0.2206  0.4264  0.0082  
-   1.0 qcr04  1.000 RANS5M  qcrprt04    0.2329  0.3040  0.0105  
-   1.5 exp1   1.500 lowFST  id727       0.2321  0.4217  0.0348  
-   1.5 base   1.500 RANS5M  sst         0.1774  0.5213  0.0058  
-   1.5 pr04   1.500 RANS5M  prtlocal    0.1979  0.4766  0.0080  
-   1.5 qcr04  1.500 RANS5M  qcrprt04    0.2350  0.4160  0.0099  
-   2.0 exp1   2.000 modFST  id722       0.2146  0.4157  0.0376  
-   2.0 exp2   2.000 lowFST  id728       0.2084  0.4256  0.0282  
-   2.0 base   2.000 RANS5M  sst         0.1004  0.3761  0.0058  
-   2.0 pr04   2.000 RANS5M  prtlocal    0.1330  0.4061  0.0080  
-   2.0 qcr04  2.000 RANS5M  qcrprt04    0.1862  0.4534  0.0101  
-   3.0 exp1   3.000 modFST  id723       0.1630  0.3626  0.0263  
-   3.0 exp2   3.000 lowFST  id730       0.1634  0.3854  0.0210  
-   3.0 base   3.000 RANS5M  sst         0.0447  0.1088  0.0057  PROVISIONAL
-   3.0 pr04   3.000 RANS5M  prtlocal    0.0666  0.1817  0.0077  PROVISIONAL
-   3.0 qcr04  3.000 RANS5M  qcrprt04    0.0962  0.3570  0.0115  
+BR_nom key   BR_act set     id/model   eb4-10  eb10-20  eb4-20  err4-20     cl5    cl10    cl20     mp5    mp10    mp20 ebold7-20 errold7-20  flag
+   0.5 exp1   0.500 modFST  id720      0.1891   0.1147  0.1426      nan  0.4977  0.2836  0.1514  0.0337  0.0294  0.0312    0.1260        nan  
+   0.5 exp2   0.500 lowFST  id724      0.2021   0.1283  0.1560      nan  0.5310  0.3157  0.1795  0.0368  0.0310  0.0292    0.1395        nan  
+   0.5 base   0.528 RANS5M  sst        0.2788   0.1749  0.2139  +0.0713  0.8421  0.5913  0.3706  0.0051  0.0054  0.0058    0.2052    +0.0793  
+   0.5 pr04   0.527 RANS5M  prtlocal   0.2355   0.1558  0.1857  +0.0431  0.6390  0.4208  0.2977  0.0068  0.0078  0.0082    0.1766    +0.0506  
+   0.5 qcr04  0.525 RANS5M  qcrprt04   0.2461   0.1510  0.1866  +0.0440  0.6582  0.3705  0.2010  0.0067  0.0079  0.0102    0.1775    +0.0516  
+   1.0 exp1   1.000 modFST  id721      0.2646   0.1871  0.2161      nan  0.6927  0.4743  0.2699  0.0377  0.0364  0.0495    0.2000        nan  
+   1.0 exp2   1.000 lowFST  id726      0.2756   0.2005  0.2286      nan  0.7156  0.5046  0.3076  0.0393  0.0360  0.0387    0.2130        nan  
+   1.0 base   1.000 RANS5M  sst        0.2971   0.2063  0.2404  +0.0242  0.9342  0.7665  0.5207  0.0051  0.0053  0.0059    0.2324    +0.0324  
+   1.0 pr04   1.000 RANS5M  prtlocal   0.2819   0.1983  0.2296  +0.0135  0.8340  0.5996  0.4270  0.0065  0.0074  0.0082    0.2206    +0.0206  
+   1.0 qcr04  1.000 RANS5M  qcrprt04   0.3031   0.2038  0.2410  +0.0249  0.8415  0.5500  0.3047  0.0065  0.0075  0.0105    0.2329    +0.0329  
+   1.5 exp1   1.500 lowFST  id727      0.2718   0.2240  0.2419      nan  0.7627  0.6031  0.4217  0.0368  0.0332  0.0348    0.2321        nan  
+   1.5 base   1.500 RANS5M  sst        0.2290   0.1595  0.1855  -0.0564  0.8705  0.6925  0.5219  0.0051  0.0053  0.0058    0.1774    -0.0547  
+   1.5 pr04   1.500 RANS5M  prtlocal   0.2550   0.1765  0.2059  -0.0360  0.8598  0.6458  0.4770  0.0065  0.0073  0.0080    0.1979    -0.0342  
+   1.5 qcr04  1.500 RANS5M  qcrprt04   0.2898   0.2129  0.2418  -0.0001  0.8856  0.6523  0.4168  0.0065  0.0075  0.0099    0.2350    +0.0029  
+   2.0 exp1   2.000 modFST  id722      0.2524   0.2070  0.2240      nan  0.7770  0.6106  0.4157  0.0379  0.0329  0.0376    0.2146        nan  
+   2.0 exp2   2.000 lowFST  id728      0.2462   0.2009  0.2179      nan  0.7687  0.6062  0.4256  0.0374  0.0314  0.0282    0.2084        nan  
+   2.0 base   2.000 RANS5M  sst        0.1348   0.0904  0.1071  -0.1170  0.7013  0.5473  0.3765  0.0051  0.0054  0.0058    0.1004    -0.1141  
+   2.0 pr04   2.000 RANS5M  prtlocal   0.1833   0.1146  0.1403  -0.0837  0.7863  0.5995  0.4067  0.0066  0.0075  0.0080    0.1330    -0.0816  
+   2.0 qcr04  2.000 RANS5M  qcrprt04   0.2288   0.1708  0.1926  -0.0315  0.8374  0.6529  0.4540  0.0065  0.0077  0.0101    0.1862    -0.0283  
+   3.0 exp1   3.000 modFST  id723      0.2045   0.1551  0.1736      nan  0.7527  0.5583  0.3626  0.0372  0.0280  0.0263    0.1630        nan  
+   3.0 exp2   3.000 lowFST  id730      0.2077   0.1548  0.1746      nan  0.7537  0.5603  0.3854  0.0375  0.0280  0.0210    0.1634        nan  
+   3.0 base   3.000 RANS5M  sst        0.0465   0.0436  0.0447  -0.1289  0.3647  0.1804  0.1090  0.0052  0.0055  0.0057    0.0447    -0.1184  PROVISIONAL
+   3.0 pr04   3.000 RANS5M  prtlocal   0.0777   0.0616  0.0676  -0.1060  0.5696  0.3931  0.1822  0.0070  0.0081  0.0077    0.0666    -0.0964  PROVISIONAL
+   3.0 qcr04  3.000 RANS5M  qcrprt04   0.1040   0.0966  0.0993  -0.0743  0.7004  0.5221  0.3574  0.0070  0.0086  0.0115    0.0962    -0.0668  
+#
+# AUDIT: finite-bin values (no gap filling; the first version of the NEW columns)
+# BR_nom key    ebf4-10  ebf10-20  ebf4-20  errf4-20    clf5   clf10   clf20    mpf5   mpf10   mpf20
+#    0.5 exp1    0.1891    0.1147   0.1426       nan  0.4977  0.2836  0.1514  0.0337  0.0294  0.0312
+#    0.5 exp2    0.2021    0.1283   0.1560       nan  0.5310  0.3157  0.1795  0.0368  0.0310  0.0292
+#    0.5 base    0.2788    0.1796   0.2368   +0.0942  0.8421  0.5913  0.3699  0.0051  0.0054  0.0058
+#    0.5 pr04    0.2355    0.1591   0.2032   +0.0606  0.6390  0.4208  0.2973  0.0068  0.0078  0.0082
+#    0.5 qcr04   0.2461    0.1551   0.2076   +0.0650  0.6582  0.3705  0.2006  0.0067  0.0079  0.0102
+#    1.0 exp1    0.2646    0.1871   0.2161       nan  0.6927  0.4743  0.2699  0.0377  0.0364  0.0495
+#    1.0 exp2    0.2756    0.2005   0.2286       nan  0.7156  0.5046  0.3076  0.0393  0.0360  0.0387
+#    1.0 base    0.2971    0.2103   0.2604   +0.0442  0.9342  0.7665  0.5198  0.0051  0.0053  0.0059
+#    1.0 pr04    0.2819    0.2016   0.2479   +0.0318  0.8340  0.5996  0.4264  0.0065  0.0074  0.0082
+#    1.0 qcr04   0.3031    0.2083   0.2630   +0.0469  0.8415  0.5500  0.3040  0.0065  0.0075  0.0105
+#    1.5 exp1    0.2718    0.2240   0.2419       nan  0.7627  0.6031  0.4217  0.0368  0.0332  0.0348
+#    1.5 base    0.2290    0.1619   0.2006   -0.0413  0.8705  0.6925  0.5213  0.0051  0.0053  0.0058
+#    1.5 pr04    0.2550    0.1795   0.2230   -0.0189  0.8598  0.6458  0.4766  0.0065  0.0073  0.0080
+#    1.5 qcr04   0.2898    0.2164   0.2587   +0.0168  0.8856  0.6523  0.4160  0.0065  0.0075  0.0099
+#    2.0 exp1    0.2524    0.2070   0.2240       nan  0.7770  0.6106  0.4157  0.0379  0.0329  0.0376
+#    2.0 exp2    0.2462    0.2009   0.2179       nan  0.7687  0.6062  0.4256  0.0374  0.0314  0.0282
+#    2.0 base    0.1348    0.0917   0.1166   -0.1075  0.7013  0.5473  0.3761  0.0051  0.0054  0.0058
+#    2.0 pr04    0.1833    0.1171   0.1553   -0.0688  0.7863  0.5995  0.4061  0.0066  0.0075  0.0080
+#    2.0 qcr04   0.2288    0.1731   0.2052   -0.0188  0.8374  0.6529  0.4534  0.0065  0.0077  0.0101
+#    3.0 exp1    0.2045    0.1551   0.1736       nan  0.7527  0.5583  0.3626  0.0372  0.0280  0.0263
+#    3.0 exp2    0.2077    0.1548   0.1746       nan  0.7537  0.5603  0.3854  0.0375  0.0280  0.0210
+#    3.0 base    0.0465    0.0439   0.0454   -0.1283  0.3647  0.1804  0.1088  0.0052  0.0055  0.0057
+#    3.0 pr04    0.0777    0.0625   0.0712   -0.1024  0.5696  0.3931  0.1817  0.0070  0.0081  0.0077
+#    3.0 qcr04   0.1040    0.0963   0.1007   -0.0729  0.7004  0.5221  0.3570  0.0070  0.0086  0.0115
+#
+# EMPTY 0.1 D bins per run and line: in x/D 4-20 | in x/D 10-20 | region 4-20 covered after the fill (the RANS 5M lines end at x/D 20, last bin 19.95 may stay empty)
+# BR_nom key   line           4-20     10-20 covered
+#    0.5 exp1  span         0/160     0/100  yes
+#    0.5 exp1  centre       0/160     0/100  yes
+#    0.5 exp1  midpitch     0/160     0/100  yes
+#    0.5 exp2  span         0/160     0/100  yes
+#    0.5 exp2  centre       0/160     0/100  yes
+#    0.5 exp2  midpitch     0/160     0/100  yes
+#    0.5 base  span        56/160    56/100  yes
+#    0.5 base  centre      56/160    56/100  yes
+#    0.5 base  midpitch    56/160    56/100  yes
+#    0.5 pr04  span        56/160    56/100  yes
+#    0.5 pr04  centre      56/160    56/100  yes
+#    0.5 pr04  midpitch    56/160    56/100  yes
+#    0.5 qcr04 span        56/160    56/100  yes
+#    0.5 qcr04 centre      56/160    56/100  yes
+#    0.5 qcr04 midpitch    56/160    56/100  yes
+#    1.0 exp1  span         0/160     0/100  yes
+#    1.0 exp1  centre       0/160     0/100  yes
+#    1.0 exp1  midpitch     0/160     0/100  yes
+#    1.0 exp2  span         0/160     0/100  yes
+#    1.0 exp2  centre       0/160     0/100  yes
+#    1.0 exp2  midpitch     0/160     0/100  yes
+#    1.0 base  span        56/160    56/100  yes
+#    1.0 base  centre      56/160    56/100  yes
+#    1.0 base  midpitch    56/160    56/100  yes
+#    1.0 pr04  span        56/160    56/100  yes
+#    1.0 pr04  centre      56/160    56/100  yes
+#    1.0 pr04  midpitch    56/160    56/100  yes
+#    1.0 qcr04 span        56/160    56/100  yes
+#    1.0 qcr04 centre      56/160    56/100  yes
+#    1.0 qcr04 midpitch    56/160    56/100  yes
+#    1.5 exp1  span         0/160     0/100  yes
+#    1.5 exp1  centre       0/160     0/100  yes
+#    1.5 exp1  midpitch     0/160     0/100  yes
+#    1.5 base  span        56/160    56/100  yes
+#    1.5 base  centre      56/160    56/100  yes
+#    1.5 base  midpitch    56/160    56/100  yes
+#    1.5 pr04  span        56/160    56/100  yes
+#    1.5 pr04  centre      56/160    56/100  yes
+#    1.5 pr04  midpitch    56/160    56/100  yes
+#    1.5 qcr04 span        56/160    56/100  yes
+#    1.5 qcr04 centre      56/160    56/100  yes
+#    1.5 qcr04 midpitch    56/160    56/100  yes
+#    2.0 exp1  span         0/160     0/100  yes
+#    2.0 exp1  centre       0/160     0/100  yes
+#    2.0 exp1  midpitch     0/160     0/100  yes
+#    2.0 exp2  span         0/160     0/100  yes
+#    2.0 exp2  centre       0/160     0/100  yes
+#    2.0 exp2  midpitch     0/160     0/100  yes
+#    2.0 base  span        56/160    56/100  yes
+#    2.0 base  centre      56/160    56/100  yes
+#    2.0 base  midpitch    56/160    56/100  yes
+#    2.0 pr04  span        56/160    56/100  yes
+#    2.0 pr04  centre      56/160    56/100  yes
+#    2.0 pr04  midpitch    56/160    56/100  yes
+#    2.0 qcr04 span        56/160    56/100  yes
+#    2.0 qcr04 centre      56/160    56/100  yes
+#    2.0 qcr04 midpitch    56/160    56/100  yes
+#    3.0 exp1  span         0/160     0/100  yes
+#    3.0 exp1  centre       0/160     0/100  yes
+#    3.0 exp1  midpitch     0/160     0/100  yes
+#    3.0 exp2  span         0/160     0/100  yes
+#    3.0 exp2  centre       0/160     0/100  yes
+#    3.0 exp2  midpitch     0/160     0/100  yes
+#    3.0 base  span        56/160    56/100  yes
+#    3.0 base  centre      56/160    56/100  yes
+#    3.0 base  midpitch    56/160    56/100  yes
+#    3.0 pr04  span        56/160    56/100  yes
+#    3.0 pr04  centre      56/160    56/100  yes
+#    3.0 pr04  midpitch    56/160    56/100  yes
+#    3.0 qcr04 span        56/160    56/100  yes
+#    3.0 qcr04 centre      56/160    56/100  yes
+#    3.0 qcr04 midpitch    56/160    56/100  yes

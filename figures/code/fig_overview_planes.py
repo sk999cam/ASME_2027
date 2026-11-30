@@ -40,7 +40,7 @@ def build():
     top, bot = 0.22, 0.36
     H = top + 3 * hc + 2 * gy + bot
     fig = plt.figure(figsize=(W, H))
-    rows = [(1, '193M 3DNS'), (2, '20M LES'), (0, 'RANS 50M')]   # resolution ladder, top to bottom
+    rows = [(1, '193M DNS'), (2, '20M LES'), (0, 'RANS 50M')]   # resolution ladder, top to bottom
     for ir, (wh, nm) in enumerate(rows):
         for ic, xp in enumerate((2, 4, 10)):
             x0 = xl0 + ic * (wc + gx)

@@ -53,7 +53,7 @@ def finish(fig, axa, axb, cax, im, out):
     rt = [0.1, 0.2, 0.5, 1, 2, 5, 10]
     cb.set_ticks(np.log10(rt))
     cb.set_ticklabels([str(t) for t in rt])
-    cb.set_label('ratio to 193M', labelpad=2)
+    cb.set_label('ratio to 193M DNS', labelpad=2)
     fig.savefig(out, dpi=600)
     plt.close(fig)
     print('saved', out)
@@ -182,11 +182,39 @@ def main():
     finish(fig, axa, axb, cax, im, REV + '76c_fig_prt_ratio_merged.png')
 
 
+RHO_INF, P_EXIT, R_GAS = 0.88918, 76596.2, 287.143
+U_INF, DT0 = 86.2812, 300.0 - 199.02
+D_M = 0.00775                                              # hole diameter, m
+WALLDIR = '/mnt/Elements/DNS/analysis/asme2027_figs'
+ZPLUS = 11.0
+
+
+def zplus_limit(xq, width=1.0):
+    """z/D of z+ = 11 of the 193M DNS at the x/D values xq. Viscous length l_nu = nu_w / u_tau from the mean wall shear (C_f, u_e) and the wall temperature (eta of the
+    plate) of the 193M b010, averaged per x slab of `width` D over the span with equal weight per 0.1 D x 0.2 D cell (as wall_units() of fig_prt_classic_span.py, which
+    gives one value per region x/D 3-10 and 10-20), then interpolated linearly in x to the slab centres."""
+    b = np.load(f'{WALLDIR}/bl_extract/c193b_b010.npz')
+    p = np.load(f'{WALLDIR}/fig_eta_wall/plate_193M_b010.npz')
+    Tw = 300.0 - p['e'] * DT0
+    c1 = 2.5e-4 * 296.296 ** -1.5 * (296.296 + 110.4)
+    mu = c1 * Tw ** 1.5 / (Tw + 110.4)
+    rho = P_EXIT / (R_GAS * Tw)
+    tau = b['cf'] * 0.5 * RHO_INF * (b['ue'] * U_INF) ** 2
+    xs, ls = [], []
+    for lo in np.arange(2.0, 20.0, width):
+        s = (b['x'] >= lo) & (b['x'] < lo + width) & (b['cf'] > 0)
+        inv = np.unique(np.floor(b['x'][s] * 10).astype(int) * 100 + np.floor((b['y'][s] + 3) * 5).astype(int), return_inverse=True)[1]
+        cnt = np.bincount(inv)
+        mean = lambda a: (np.bincount(inv, a[s]) / cnt).mean()
+        t_, r_, m_ = mean(tau), mean(rho), mean(mu)
+        xs.append(lo + 0.5 * width)
+        ls.append(m_ / r_ / np.sqrt(t_ / r_) / D_M)
+    return ZPLUS * np.interp(xq, xs, ls)
+
+
 def final_figure(out):
-    """Default Figure 10: ratio maps with merged wall cells. Valid native cells are drawn as they are. Where a cell inside Figure 8's valid region has a
-    non-positive Pr_t (193M or LES), the sums A, B, C, E of the 193M levels from that level upward (LES: the LES levels inside the same height interval, LES sums
-    interpolated linearly in x onto the 193M columns) are added until the merged Pr_t of both runs is positive, with no height limit (up to the top of the
-    valid region of the column). Counts of undefined cells are verified and printed; grey = Figure 8's own grey only."""
+    """Default Figure 10: ratio maps, no merging. A native cell is drawn where it lies in Figure 8's valid region, Pr_t is positive in the 193M DNS (and, in panel b,
+    in the LES) and its centre lies above z+ = 11 of the 193M DNS (zplus_limit()). Every other cell is grey (the grey of Figure 8)."""
     D, L, P_D, P_L0, P_L = PM.native()
     xf, zf, Fc, M8 = PM.fig8_masks()
     xc, zc, xe, ze = D['x_D'], D['z_D'], D['x_edges'], D['z_edges']
@@ -207,6 +235,7 @@ def final_figure(out):
     LS = {k: np.stack([np.interp(xc, xl, L[k][:, j]) for j in range(L[k].shape[1])], 1) for k in ('A', 'B', 'C', 'E')}
     cs = {q: np.cumsum(D[q], axis=1) for q in 'ABCE'}
     nxd, nzd = P_D.shape
+    ZPL = zplus_limit(xc)                                   # z/D of z+ = 11 of the 193M DNS at each cell column
     GREYC = matplotlib.colors.ListedColormap(['#d9d9d9'])
     nrm = Normalize(-1, 1)
     fig, axa, axb, cax = setup()
@@ -224,53 +253,20 @@ def final_figure(out):
                     j += 1
                     continue
                 zlo = 0.0 if j == 1 else ze[j]
-                if v0[i, j]:
+                if v0[i, j] and zc[j] >= ZPL[i]:      # drawn: Pr_t > 0 in the 193M DNS (and the LES in panel b) and cell centre above z+ = 11
                     polys.append([(xe[i], zlo), (xe[i + 1], zlo), (xe[i + 1], ze[j + 1]), (xe[i], ze[j + 1])])
                     cols.append(np.log10(r0[i, j]))
                     cell.append((i, 0.5 * (zlo + ze[j + 1]), (ze[j + 1] - zlo), PX0[i, j], P_D[i, j], f8[i, j], (i, j, j, None, False)))
                     covered[i, j] = True
-                    j += 1
-                    continue
-                j1, done = j, False
-                while j1 < nzd and zc[j1] <= PM.ZMAX and dr[k][i, j1]:
-                    sD = [cs[q][i, j1] - cs[q][i, j - 1] for q in 'ABCE']
-                    with np.errstate(all='ignore'):
-                        pD = (sD[0] / sD[1]) / (sD[2] / sD[3])
-                    zhi = ze[j1 + 1]
-                    if k == 'a':
-                        pX = PM.PRT_RANS
-                        ok = np.isfinite(pD) and pD > 0
-                    else:
-                        sel = np.where((zlc > 0) & (zlc >= zlo - 1e-12) & (zlc < zhi))[0]
-                        if sel.size == 0:
-                            sel = np.array([np.abs(zlc[1:] - 0.5 * (zlo + zhi)).argmin() + 1])
-                        sL = [LS[q][i, sel].sum() for q in 'ABCE']
-                        with np.errstate(all='ignore'):
-                            pX = (sL[0] / sL[1]) / (sL[2] / sL[3])
-                        ok = np.isfinite(pD) and pD > 0 and np.isfinite(pX) and pX > 0
-                    if ok:
-                        done = True
-                        break
-                    j1 += 1
-                if done:
-                    polys.append([(xe[i], zlo), (xe[i + 1], zlo), (xe[i + 1], zhi), (xe[i], zhi)])
-                    cols.append(np.log10(pX / pD))
-                    cell.append((i, 0.5 * (zlo + zhi), zhi - zlo, pX, pD, f8[i, j], (i, j, j1, None if k == 'a' else sel, True)))
-                    covered[i, j:j1 + 1] = True
-                    heights.append(zhi - zlo)
-                    if zhi > ZM:
-                        heights_ext.append((xe[i], zhi))
-                    j = j1 + 1
-                else:
-                    nfail += 1
-                    break
-        grey = dr[k] & box & ~covered
+                j += 1
+        # no merging: every cell that is not drawn stays grey (Pr_t not positive, or centre below z+ = 11 of the 193M DNS)
+        grey = box & ~covered
+        npos = int((dr[k] & ~v0 & box).sum())
+        nzp = int((dr[k] & v0 & (Z < ZPL[:, None]) & box).sum())
         stats[k] = dict(n=len(polys), grey=int(grey.sum()), valid=int((dr[k] & box).sum()), nan=int(np.sum(~np.isfinite(cols))))
-        h = np.array(heights)
-        print(f'panel ({k}): cells of Figure 8 valid region (x/D 4-20, z/D 0-2): {stats[k]["valid"]}; not covered by a drawn cell (grey): {stats[k]["grey"]}; '
-              f'NaN colour values: {stats[k]["nan"]}; columns that failed: {nfail}; merged cells {h.size} of {len(polys)}; thickness z/D median {np.median(h):.3f}, '
-              f'90 % {np.percentile(h, 90):.3f}, max {h.max():.3f}; merged cells reaching above z/D {ZM}: {len(heights_ext)}'
-              + (f' (highest top z/D {max(t for _, t in heights_ext):.3f})' if heights_ext else ''))
+        print(f'panel ({k}): cells in x/D 4-20, z/D 0-2: {int(box.sum())}; of Figure 8 valid region {stats[k]["valid"]}; drawn {len(polys)}; grey {stats[k]["grey"]} '
+              f'(of the valid region: Pr_t not positive {npos}, below z+ = 11 {nzp}); NaN colour values {stats[k]["nan"]}')
+        ax.set_facecolor(GREYC.colors[0])
         ax.pcolormesh(xe, ze1, np.ma.masked_where(dr[k][:, 1:], np.ones((nxd, nzd - 1))).T, cmap=GREYC, rasterized=True)     # Figure 8's own grey
         pc = PolyCollection(polys, array=np.array(cols), cmap='bwr', norm=nrm, edgecolors='face', linewidths=0.15, rasterized=True)
         ax.add_collection(pc)
@@ -280,8 +276,8 @@ def final_figure(out):
     finish(fig, axa, axb, cax, im, out)
     # table on the final cells (ratio of sums over the drawn cells of the layer, w = dx dz f)
     T = ['# Pr_t of the RANS 50M and the 20M LES against the 193M reference (b010): ratio below and above z_x, x/D 4-20  (Figure 10, final cells)',
-         '# Cells: 193M native cells (exact-station sums upstream of x/D 10.25, mesh-bin sums downstream); where Pr_t is not positive (193M or LES) the sums of neighbouring',
-         '# z levels are added from that level upward until the merged Pr_t of both runs is positive (merged cell = one cell, no height limit). RANS 50M: Pr_t = 0.9.',
+         '# Cells: 193M native cells (exact-station sums upstream of x/D 10.25, mesh-bin sums downstream); no merging: cells with Pr_t not positive (193M or LES) or',
+         '# with the centre below z+ = 11 of the 193M DNS (zplus_limit()) are not drawn and are dropped from the sums. RANS 50M: Pr_t = 0.9.',
          '# ratio = sum(w Pr_X) / sum(w Pr_193) over the cells of the layer (cell centre below / above z_x), w = dx dz f (dz = cell thickness, f = Figure 8 valid fraction),',
          '# slabs of 1 D in x (|x - centre| < 0.5 D); mean 4-20 = one slab. z_x = data/near_wall_boundary_zx.txt.',
          '# SE = delete-one jackknife, SE = sqrt((n-1)/n sum (theta_i - mean)^2), theta = the ratio recomputed per delete-one sample with the cell set, merged cells, w and z_x of the',

@@ -1,6 +1,6 @@
 # Pr_t of the RANS 50M and the 20M LES against the 193M reference (b010): ratio below and above z_x, x/D 4-20  (Figure 10, final cells)
-# Cells: 193M native cells (exact-station sums upstream of x/D 10.25, mesh-bin sums downstream); where Pr_t is not positive (193M or LES) the sums of neighbouring
-# z levels are added from that level upward until the merged Pr_t of both runs is positive (merged cell = one cell, no height limit). RANS 50M: Pr_t = 0.9.
+# Cells: 193M native cells (exact-station sums upstream of x/D 10.25, mesh-bin sums downstream); no merging: cells with Pr_t not positive (193M or LES) or
+# with the centre below z+ = 11 of the 193M DNS (zplus_limit()) are not drawn and are dropped from the sums. RANS 50M: Pr_t = 0.9.
 # ratio = sum(w Pr_X) / sum(w Pr_193) over the cells of the layer (cell centre below / above z_x), w = dx dz f (dz = cell thickness, f = Figure 8 valid fraction),
 # slabs of 1 D in x (|x - centre| < 0.5 D); mean 4-20 = one slab. z_x = data/near_wall_boundary_zx.txt.
 # SE = delete-one jackknife, SE = sqrt((n-1)/n sum (theta_i - mean)^2), theta = the ratio recomputed per delete-one sample with the cell set, merged cells, w and z_x of the
@@ -10,10 +10,10 @@
 
 BELOW z_x (near-wall layer): ratio of sums, jackknife SE
         x/D        RANS 50M / 193M      SE   20M LES / 193M   SE(193M)   SE(LES)   SE(total)   max cells dropped in a sample: RANS-193M, LES-193M, LES-LES
-         5.0            3.067    0.566            6.256      1.158     1.797       2.138        0      0    369
-        10.0            0.470    1.072            1.239      1.948     3.106       3.666       98     55    247
-        19.5            0.350    0.668            1.060      1.003     0.977       1.400       43      6     12
-   mean 4-20            0.453    0.617            0.934      1.042     0.421       1.124      342    149   1127
+         5.0            3.072    0.586            1.433      0.273     1.299       1.328        0      0    169
+        10.0            1.677    0.230            0.753      0.103     0.115       0.155        0      0      7
+        19.5            0.904    0.244            0.846      0.166     0.133       0.213       12      5     17
+   mean 4-20            1.559    0.136            1.006      0.072     0.173       0.188       22     13    631
 
 ABOVE z_x (to z/D = 2): ratio of sums, jackknife SE
         x/D        RANS 50M / 193M      SE   20M LES / 193M   SE(193M)   SE(LES)   SE(total)   max cells dropped in a sample: RANS-193M, LES-193M, LES-LES

@@ -152,7 +152,7 @@ def panel_a(ax, out, les=None):
     ax.set_ylabel(r'$\Gamma/(U_\infty D)$')
     ax.set_ylim(0, 0.2)
     ax.text(0.97, 0.62, 'CRVP', transform=ax.transAxes, ha='right', va='center')
-    ax.text(9.5, 0.047, 'wall vortex', ha='center', va='center')
+    ax.text(9.5, 0.047, 'HV legs', ha='center', va='center')
 
 
 def panel_b(ax):
@@ -182,9 +182,9 @@ def panel_c(ax, d, dl=None):
     x = d['x_D']
     # plain-language legend: solid = a simulation's own flux; dashed = one field taken from the other simulation
     combos = [('RANS', 'RANS', CRANS, '-', 'RANS'),
-              ('RANS', '193', CRANS, '--', 'RANS velocity, 193M coolant'),
-              ('193', 'RANS', C193, '--', '193M velocity, RANS coolant'),
-              ('193', '193', C193, '-', '193M')]
+              ('RANS', '193', CRANS, '--', 'RANS velocity, 193M DNS coolant'),
+              ('193', 'RANS', C193, '--', '193M DNS velocity, RANS coolant'),
+              ('193', '193', C193, '-', '193M DNS')]
     for a, b, col, ls, lab in combos:
         j = d['swap_w%s_c%s_J' % (a, b)]
         se = d['swap_w%s_c%s_J_se' % (a, b)]
@@ -250,7 +250,7 @@ def draw(layout, out, d, pdf=None, les=None, dl=None):
         a.text(0.0, 1.02, '(%s)' % t, transform=a.transAxes, ha='left', va='bottom')
     fs = plt.rcParams['font.size'] - 1
     fig.tight_layout(pad=0.3, w_pad=0.5, h_pad=0.6, rect=(0, 0.1 if layout == 'row' else 0.06, 1, 1))
-    handles = [Line2D([], [], color=C193, ls='-', label='193M 3DNS'), Line2D([], [], color=CRANS, ls='-', label='RANS 50M')]
+    handles = [Line2D([], [], color=C193, ls='-', label='193M DNS'), Line2D([], [], color=CRANS, ls='-', label='RANS 50M')]
     if les is not None:
         handles.append(Line2D([], [], color=CLES, ls='-', label='20M LES'))
     handles += [Line2D([], [], color='gray', ls='-', label='mean-flow (b, d)'), Line2D([], [], color='gray', ls='--', label='turbulent (b, d)')]

@@ -287,7 +287,7 @@ def make(out, check=None):
         rt = [0.1, 0.2, 0.5, 1, 2, 5, 10]
         cb.set_ticks(np.log10(rt))
         cb.set_ticklabels([str(t) for t in rt])
-        cb.set_label('ratio to 193M', labelpad=2)
+        cb.set_label('ratio to 193M DNS', labelpad=2)
         fig.savefig(check if chk else out, dpi=600 if not chk else 300)
         plt.close(fig)
     print(f'figsize {FW} x {FH:.2f} in, axes {AXW} x {AXH:.2f} in each; saved', out)

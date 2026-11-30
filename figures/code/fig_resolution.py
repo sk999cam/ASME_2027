@@ -28,10 +28,10 @@ SRC = '/mnt/Elements/DNS/analysis/asme2027_figs/directional_c193b/length_hist_x2
 # label, file tag, colour, line style (colours and styles of fig_eta_x.py STYLE)
 RUNS = [('RANS 5M', 'RANS5_p0dns', '#CC79A7', '--'),
         ('20M LES', 'C20bW_b006', '#E69F00', '-.'),
-        ('50M 3DNS, RANS', 'C50b_b006', '#D55E00', ':'),
-        ('100M', 'C100b_b006', '#009E73', '--'),
-        ('193M', 'c193b_b010', '#000000', '-')]
-REGIONS = [('domain_x20', 'whole domain\n' + r'$x/D\leq20$'), ('film_z4', 'film\n' + r'$x/D$ 2.36–20')]
+        ('50M ILES, RANS 50M', 'C50b_b006', '#D55E00', ':'),
+        ('100M DNS', 'C100b_b006', '#009E73', '--'),
+        ('193M DNS', 'c193b_b010', '#000000', '-')]
+REGIONS = [('domain_x20', 'above the plate\n' + r'$x/D\leq20$'), ('film_z4', 'film\n' + r'$x/D$ 2.36–20')]
 
 # Drawn at the printed size for one column (3.56 in; include width=\columnwidth, scale 1); body text 10 pt.
 set_mpl_params(10 / 22, grid_on=True)
@@ -44,8 +44,8 @@ for n, (ax, (reg, name)) in enumerate(zip(axs, REGIONS)):
         h, e = d[reg + '_Delta_eta'], d['edges_Delta_eta']
         above = 1 - np.concatenate([[0], np.cumsum(h)]) / h.sum()   # volume fraction above the edge
         ax.plot(e, above, color=c, ls=ls, label=lab)
-    ax.axvline(2, color='0.5', lw=0.8, ls='--')
-    ax.text(0.97, 0.95, f'({"ab"[n]}) {name}', transform=ax.transAxes, ha='right', va='top', linespacing=1.1)
+    ax.axvline(2, ymax=1.05 / 1.5, color='0.5', lw=0.8, ls='--')      # stops below the panel label
+    ax.text(0.04, 0.97, f'({"ab"[n]}) {name}', transform=ax.transAxes, ha='left', va='top', linespacing=1.1)
     ax.set_xlim(0, 4)
     ax.set_xticks([0, 1, 2, 3, 4])
     ax.set_ylim(0, 1.5)   # head room for the two-line panel label

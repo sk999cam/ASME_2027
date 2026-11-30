@@ -1,8 +1,8 @@
 """Generalisation across blowing ratio: corrected RANS 5M against experiment at BR 0.5-3.0 (paper Section 4.3).
 
-Usage: python3 fig_generalisability.py   (writes figures/fig_generalisability.pdf and planning/review/81_fig_generalisability_interim.png)
+Usage: python3 fig_generalisability.py   (writes figures/fig_generalisability.pdf and planning/review/9B_fig_generalisability_fb1130.png)
 
-Panels: (a) area-mean eta-bar over x/D 4-20, (b) centreline eta at x/D 20, (c) mid-pitch eta at x/D 20, each against BR.
+Panels: (a) span-averaged eta-bar over x/D 4-20 (column eb4-20; the 4-20 error of the table is the offset of each curve from the experiment), (b) centreline eta at x/D 20, (c) mid-pitch eta at x/D 20, each against BR.
 Data: DATA_FILE, a plain text table (format in the header of the file). The shipped file holds INTERIM PLACEHOLDER VALUES.
 To use real results: point DATA_FILE at a table of the same format and set INTERIM = False.
 Styles follow fig_aposteriori.py (base blue solid, Pr_t 0.4 light blue dashed, QCR + Pr_t 0.4 pink dotted, experiment open circles).
@@ -24,7 +24,7 @@ INTERIM_FILE = '/home/sk999/Documents/ASME_2027/figures/code/data/generalisabili
 INTERIM = False     # True: read INTERIM_FILE and draw a grey diagonal "INTERIM" behind each panel; False: real table, no mark
 SECONDARY = False   # True: draw the secondary (low-FST) experiment as grey open squares
 OUT = '/home/sk999/Documents/ASME_2027/figures/fig_generalisability.pdf'
-PREVIEW = '/home/sk999/Documents/ASME_2027/planning/review/83_fig_generalisability_real.png'
+PREVIEW = '/home/sk999/Documents/ASME_2027/planning/review/9B_fig_generalisability_fb1130.png'
 OKABE_ITO = ['#000000', '#E69F00', '#56B4E9', '#009E73', '#F0E442', '#0072B2', '#D55E00', '#CC79A7']
 
 # (key in the table, colour, line style, label); colours and styles as in fig_aposteriori.py
@@ -33,7 +33,7 @@ SERIES = [
     ('pr04', '#56B4E9', '--', r'$\Pr_t$ 0.4 near the hole'),
     ('qcr04', '#CC79A7', ':', r'QCR, $\Pr_t$ 0.4'),
 ]
-YLABELS = {'a': r'$\bar{\eta}$', 'b': r'$\eta$ (centreline)', 'c': r'$\eta$ (mid-pitch)'}
+YLABELS = {'a': r'$\bar{\eta}$ ($x/D$ 4--20)', 'b': r'$\eta$ (centreline)', 'c': r'$\eta$ (mid-pitch)'}
 
 
 def read_table(path):
@@ -57,13 +57,17 @@ def read_table(path):
                 out[cur][parts[0]] = (br, v, np.zeros(len(v), bool))
         return out
     rows = {}
+    cols = None
     for line in open(path):
-        if not line.strip() or line.startswith('#') or line.split()[0] == 'BR_nom':
+        if not line.strip() or line.startswith('#'):
             continue
         t = line.split()
+        if t[0] == 'BR_nom':
+            cols = [t.index(c) for c in ('eb4-20', 'cl20', 'mp20')]      # panel (a): span-averaged eta over x/D 4-20; (b), (c): x/D 20
+            continue
         key = t[1]
-        for p, col in zip('abc', (5, 6, 7)):
-            rows.setdefault((p, key), []).append((float(t[2]), float(t[col]), len(t) > 8 and t[8] == 'PROVISIONAL'))
+        for p, col in zip('abc', cols):
+            rows.setdefault((p, key), []).append((float(t[2]), float(t[col]), t[-1] == 'PROVISIONAL'))
     for (p, key), v in rows.items():
         v.sort()
         out[p][key] = tuple(np.array(c) for c in zip(*v))

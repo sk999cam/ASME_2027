@@ -1,13 +1,165 @@
-Table T2: a posteriori runs, RANS 50M against the 193M b010 (fig_aposteriori.py)
-eta = (T0,fs - T_w)/(T0,fs - T0,c). eta-bar: spanwise-weighted lateral mean (bl_post.lateral_mean), mean of the 0.1 D bins
-over x/D 2.5-7, 7-15, 15-20. Centreline |y/D| < 0.1, mid-pitch ||y/D| - 2.91| < 0.1, bins of 0.1 D in x; value at x/D 5, 10, 15
-= mean of the bins within +-0.26 D, at x/D 20 = bins 19.5-20.0 (fig_eta_x.at). Nothing beyond x/D 20.
-Difference = run - 193M b010. Iteration and residual from convergence/convergence.md (largest normalised residual of the
-nine equations at that iteration); BR from the same file.
+Table T2: a posteriori runs, RANS 50M against the 193M DNS (fig_aposteriori.py; rebuilt 2026-11-30 on the regions and stations of the owner decision)
+DEFINITIONS (NEW columns)
+ eta = (T0,fs - T_w)/(T0,fs - T0,c).
+ etab(a-b) = span-averaged effectiveness over x/D a-b: plain mean of the 0.1 D bins (x/D a <= x <= b, both ends included) of the
+   spanwise-weighted lateral mean (bl_post.lateral_mean; 193M DNS and 20M LES: eta_lateral.txt of the stat3 batch; experiment: span mean of the map).
+   Regions: 4-10, 10-20, 4-20. Nothing beyond x/D 20.
+ cl(s), mp(s) = centreline (|y/D| < 0.1) and mid-pitch (||y/D| - 2.91| < 0.1) eta at station s = 5, 10, 20: bins of 0.1 D in x; s = 5, 10 = mean of the
+   bins within +-0.26 D, s = 20 = bins 19.5-20.0 (fig_eta_x.at).
+ rec(4-20) = recovered share of the 193M DNS deficit in span-averaged eta over x/D 4-20 = 1 - [sum of (193M - run) over the windows 4-10 and 10-20] /
+   [sum of (193M - base) over the same windows] = same definition as the old rec(7-20), windows 7-15 and 15-20 replaced by 4-10 and 10-20. base = RANS 50M SST Pr_t 0.9.
+   rec(4-20 single) = the same ratio with the single window 4-20 instead of the two windows (listed for audit only; not the owner definition).
+ Lateral profile (panel c) = per 0.1 D bin of |y/D| over x/D 10-20 (was 15-20): plate points averaged in 0.1 D bins of x, empty x bins filled by linear
+   interpolation, bins averaged (x-uniform; the plain face mean of the old 15-20 profile weights x by the local density of faces/vertices and was higher by
+   up to 0.015-0.025 near the centreline over 10-20); max|run - 193M| over the 29 bins. OLD profile columns keep the plain face mean over 15-20.
+ Difference = run - 193M DNS. 20M LES = C20bW stat3 b006 (fig_eta_x definitions and plate-vertex cache). Experiment = id727, 7-7-7, DR 1.5, BR 1.5, Tu 0.5 % (low FST).
+ Iteration and residual from convergence/convergence.md (largest normalised residual of the nine equations); BR from the same file.
+ Intermittency-1 run (key g1F): rans_50M_Lm25b_BR15_FST_ZPG_p0dns_g1F, wall_plate.csv processed as the other RANS runs; its compare/g1F_eta_windows_x20.txt
+   (old windows only) is reproduced to 3 decimals by the old columns below. Run key gamma1 (folder _gamma1) does not exist and is not used.
+ Rows prtloc (Pr_t 0.4 near the hole, _prtlocal) and qcrloc (QCR, Pr_t 0.4 near the hole, _qcr_prtlocal) are new in this file.
+ Missing sources: none (no nan cell).
+ GAP FILLING (all NEW columns): empty 0.1 D bins of a line (RANS wall cells too coarse downstream) are filled by linear interpolation in x between the
+   first and last finite bin before any region mean, station value, recovered share or difference; no extrapolation. A mean over the finite bins only weights
+   x/D 4-10 more than 10-20 and biases the RANS high. The finite-bin values are kept in the audit table below. Empty-bin counts per run and line are listed
+   at the end of the NEW section. OLD columns are unchanged (finite-bin means).
+   Edge: the RANS span line has finite bins beyond x/D 20 (buffer), so its last bin of the region (x/D 19.95) is interpolated between 19.85 and a bin beyond 20;
+   the centreline and mid-pitch lines end at x/D 20 (last finite bin 19.85), so their bin 19.95 stays empty (covered = NO): the x/D 20 station is the mean
+   of the finite bins 19.55-19.85 (2 of 5 bins empty: 19.65-ish and 19.95), and the 4-20 region means of those lines are not used in any column.
 
-Values (eta)
+NEW columns: values (eta)
+      run  etab4-10 etab10-20  etab4-20       cl5      cl10      cl20       mp5      mp10      mp20   description
+193M DNS      0.268     0.218     0.237     0.804     0.567     0.387     0.004     0.007     0.024
+exp id727     0.270     0.223     0.241     0.758     0.599     0.419     0.037     0.033     0.035   experiment (low FST)
+base          0.213     0.146     0.171     0.848     0.668     0.497     0.005     0.005     0.006   SST, Pr_t 0.9 (base)
+pr05          0.240     0.171     0.197     0.868     0.658     0.460     0.006     0.007     0.008   Pr_t 0.5
+pr04          0.248     0.176     0.203     0.853     0.634     0.423     0.007     0.008     0.010   Pr_t 0.4
+pr03          0.255     0.178     0.207     0.811     0.584     0.361     0.007     0.009     0.012   Pr_t 0.3
+prtloc        0.246     0.168     0.197     0.854     0.640     0.469     0.007     0.007     0.008   Pr_t 0.4 near the hole
+P1            0.230     0.165     0.189     0.878     0.658     0.430     0.005     0.006     0.008   Pr_t 0.4 in the film
+g1F           0.215     0.149     0.174     0.832     0.672     0.503     0.005     0.005     0.005   intermittency 1 behind the hole
+qcr           0.266     0.196     0.222     0.914     0.729     0.524     0.005     0.005     0.006   QCR
+qcr04         0.287     0.212     0.240     0.885     0.658     0.427     0.007     0.007     0.010   QCR, Pr_t 0.4
+qcrloc        0.286     0.212     0.239     0.885     0.664     0.475     0.007     0.007     0.008   QCR, Pr_t 0.4 near the hole
+C             0.251     0.200     0.219     0.709     0.492     0.339     0.004     0.010     0.037   resolved heat flux
+P2            0.243     0.192     0.211     0.831     0.564     0.360     0.005     0.011     0.031   resolved heat flux in the film
+B             0.229     0.186     0.202     0.483     0.332     0.227     0.004     0.010     0.035   resolved stresses and heat flux
+A             0.184     0.137     0.155     0.552     0.308     0.174     0.004     0.003    -0.006   resolved stresses
+LES 20M       0.264     0.212     0.232     0.773     0.527     0.365     0.004     0.006     0.028   20M LES (no correction)
+
+NEW columns: differences from the 193M DNS (run - 193M)
+      run  etab4-10 etab10-20  etab4-20       cl5      cl10      cl20       mp5      mp10      mp20
+base         -0.055    -0.072    -0.066    +0.044    +0.100    +0.111    +0.001    -0.001    -0.019
+pr05         -0.028    -0.047    -0.040    +0.064    +0.090    +0.074    +0.002    +0.000    -0.016
+pr04         -0.020    -0.042    -0.034    +0.049    +0.067    +0.036    +0.002    +0.001    -0.015
+pr03         -0.013    -0.040    -0.030    +0.007    +0.016    -0.026    +0.003    +0.002    -0.012
+prtloc       -0.022    -0.050    -0.039    +0.050    +0.073    +0.082    +0.002    +0.001    -0.016
+P1           -0.038    -0.053    -0.047    +0.074    +0.091    +0.044    +0.001    -0.001    -0.016
+g1F          -0.054    -0.069    -0.063    +0.028    +0.104    +0.116    +0.001    -0.001    -0.019
+qcr          -0.002    -0.022    -0.015    +0.110    +0.161    +0.138    +0.001    -0.001    -0.018
+qcr04        +0.019    -0.006    +0.003    +0.081    +0.091    +0.040    +0.002    +0.001    -0.015
+qcrloc       +0.018    -0.006    +0.003    +0.081    +0.096    +0.088    +0.002    +0.001    -0.016
+C            -0.018    -0.017    -0.017    -0.095    -0.076    -0.048    +0.000    +0.004    +0.012
+P2           -0.026    -0.026    -0.026    +0.027    -0.004    -0.026    +0.001    +0.004    +0.007
+B            -0.039    -0.031    -0.034    -0.321    -0.236    -0.160    +0.000    +0.004    +0.011
+A            -0.084    -0.081    -0.082    -0.252    -0.260    -0.212    +0.000    -0.004    -0.031
+LES 20M      -0.004    -0.006    -0.005    -0.031    -0.041    -0.021    -0.000    -0.000    +0.004
+
+NEW column: recovered share of the 193M DNS deficit in span-averaged eta, x/D 4-20 (two windows 4-10 and 10-20), with the OLD x/D 7-20 share beside it
+  run        rec(4-20)   single  OLD 7-20
+  pr05          40.7 %   39.0 %    36.0 %
+  pr04          51.2 %   48.6 %    44.1 %
+  pr03          57.9 %   54.1 %    47.5 %
+  prtloc        43.4 %   39.9 %    34.1 %
+  P1            28.1 %   27.6 %    26.8 %
+  g1F            3.7 %    4.0 %     4.6 %
+  qcr           80.5 %   77.4 %    72.1 %
+  qcr04        110.3 %  105.2 %    96.5 %
+  qcrloc       109.0 %  104.2 %    95.9 %
+  C             72.5 %   73.4 %    76.3 %
+  P2            59.2 %   60.4 %    63.5 %
+  B             44.5 %   47.7 %    54.8 %
+  A            -30.0 %  -25.1 %   -16.2 %
+  LES 20M       92.2 %   92.1 %    91.9 %  (no correction)
+
+AUDIT: finite-bin values (no gap filling; the first version of the NEW columns)
+      run  etab4-10 etab10-20  etab4-20       cl5      cl10      cl20       mp5      mp10      mp20
+193M DNS      0.268     0.218     0.237     0.804     0.567     0.387     0.004     0.007     0.024
+exp id727     0.270     0.223     0.241     0.758     0.599     0.419     0.037     0.033     0.035
+base          0.213     0.147     0.177     0.848     0.668     0.497     0.005     0.005     0.006
+pr05          0.240     0.172     0.203     0.868     0.658     0.460     0.006     0.007     0.008
+pr04          0.248     0.178     0.210     0.853     0.634     0.422     0.007     0.008     0.010
+pr03          0.255     0.180     0.214     0.811     0.584     0.361     0.007     0.009     0.012
+prtloc        0.246     0.170     0.205     0.854     0.640     0.469     0.007     0.007     0.008
+P1            0.230     0.166     0.195     0.878     0.658     0.430     0.005     0.006     0.008
+g1F           0.215     0.151     0.180     0.832     0.672     0.503     0.005     0.005     0.005
+qcr           0.266     0.197     0.229     0.914     0.729     0.524     0.005     0.005     0.006
+qcr04         0.287     0.214     0.247     0.885     0.658     0.426     0.007     0.007     0.010
+qcrloc        0.286     0.214     0.246     0.885     0.664     0.475     0.007     0.007     0.008
+C             0.251     0.202     0.224     0.709     0.492     0.339     0.004     0.010     0.037
+P2            0.243     0.193     0.216     0.831     0.564     0.360     0.005     0.011     0.031
+B             0.229     0.188     0.207     0.483     0.332     0.227     0.004     0.010     0.035
+A             0.184     0.138     0.159     0.552     0.308     0.174     0.004     0.003    -0.006
+LES 20M       0.264     0.212     0.232     0.773     0.527     0.365     0.004     0.006     0.028
+
+Empty 0.1 D bins per run and line: in x/D 4-20 (of the bins there) | in x/D 10-20 | region 4-20 fully covered by finite bins after the fill
+  run        line           4-20     10-20  covered
+  193M DNS   span         0/160     0/100       yes
+  193M DNS   centre       0/160     0/100       yes
+  193M DNS   midpitch     0/160     0/100       yes
+  base       span        28/160    28/100       yes
+  base       centre      28/160    28/100        NO
+  base       midpitch    28/160    28/100        NO
+  pr04       span        28/160    28/100       yes
+  pr04       centre      28/160    28/100        NO
+  pr04       midpitch    28/160    28/100        NO
+  pr05       span        28/160    28/100       yes
+  pr05       centre      28/160    28/100        NO
+  pr05       midpitch    28/160    28/100        NO
+  pr03       span        28/160    28/100       yes
+  pr03       centre      28/160    28/100        NO
+  pr03       midpitch    28/160    28/100        NO
+  qcr        span        28/160    28/100       yes
+  qcr        centre      28/160    28/100        NO
+  qcr        midpitch    28/160    28/100        NO
+  qcr04      span        28/160    28/100       yes
+  qcr04      centre      28/160    28/100        NO
+  qcr04      midpitch    28/160    28/100        NO
+  C          span        28/160    28/100       yes
+  C          centre      28/160    28/100        NO
+  C          midpitch    28/160    28/100        NO
+  B          span        28/160    28/100       yes
+  B          centre      28/160    28/100        NO
+  B          midpitch    28/160    28/100        NO
+  P2         span        28/160    28/100       yes
+  P2         centre      28/160    28/100        NO
+  P2         midpitch    28/160    28/100        NO
+  A          span        28/160    28/100       yes
+  A          centre      28/160    28/100        NO
+  A          midpitch    28/160    28/100        NO
+  P1         span        28/160    28/100       yes
+  P1         centre      28/160    28/100        NO
+  P1         midpitch    28/160    28/100        NO
+  prtloc     span        28/160    28/100       yes
+  prtloc     centre      28/160    28/100        NO
+  prtloc     midpitch    28/160    28/100        NO
+  qcrloc     span        28/160    28/100       yes
+  qcrloc     centre      28/160    28/100        NO
+  qcrloc     midpitch    28/160    28/100        NO
+  g1F        span        28/160    28/100       yes
+  g1F        centre      28/160    28/100        NO
+  g1F        midpitch    28/160    28/100        NO
+  LES 20M    span         0/160     0/100       yes
+  LES 20M    centre      29/160    29/100       yes
+  LES 20M    midpitch    29/160    29/100       yes
+  exp id727  span         0/160     0/100       yes
+  exp id727  centre       0/160     0/100       yes
+  exp id727  midpitch     0/160     0/100       yes
+
+OLD columns (kept for audit; windows 2.5-7, 7-15, 15-20 and stations 5, 10, 15, 20; superseded by the NEW columns above)
+
+OLD values (eta)
       run  bar2.5-7   bar7-15  bar15-20       cl5      cl10      cl15      cl20       mp5      mp10      mp15      mp20
-193M b010     0.304     0.237     0.208     0.804     0.567     0.456     0.387     0.004     0.007     0.014     0.024
+193M DNS      0.304     0.237     0.208     0.804     0.567     0.456     0.387     0.004     0.007     0.014     0.024
 exp id727     0.293     0.243     0.212     0.758     0.599     0.491     0.419     0.037     0.033     0.033     0.035   (7-7-7, DR 1.5, BR 1.5, Tu 0.5 %; fig_eta_x definitions; no iteration/residual)
 base          0.272     0.168     0.138     0.848     0.668     0.560     0.497     0.005     0.005     0.006     0.006
 pr04          0.305     0.202     0.164     0.853     0.634     0.508     0.422     0.007     0.008     0.009     0.010
@@ -20,34 +172,43 @@ B             0.262     0.204     0.178     0.483     0.332     0.266     0.227 
 P2            0.287     0.211     0.183     0.831     0.564     0.434     0.360     0.005     0.011     0.021     0.031
 A             0.225     0.152     0.130     0.552     0.308     0.229     0.174     0.004     0.003    -0.001    -0.006
 P1            0.284     0.188     0.155     0.878     0.658     0.520     0.430     0.005     0.006     0.007     0.008
+prtloc        0.305     0.196     0.157     0.854     0.640     0.529     0.469     0.007     0.007     0.008     0.008
+qcrloc        0.340     0.239     0.200     0.885     0.664     0.542     0.475     0.007     0.007     0.008     0.008
+g1F           0.272     0.171     0.140     0.832     0.672     0.566     0.503     0.005     0.005     0.005     0.005
 LES 20M       0.301     0.231     0.202     0.773     0.527     0.419     0.365     0.004     0.006     0.017     0.028   (20M LES C20bW stat3 b006, fig_eta_x definitions and plate-vertex cache; no iteration/residual)
 
-Differences from the 193M b010 (run - 193M)
+OLD differences from the 193M DNS (run - 193M)
       run  bar2.5-7   bar7-15  bar15-20       cl5      cl10      cl15      cl20       mp5      mp10      mp15      mp20
 base         -0.032    -0.069    -0.070    +0.044    +0.100    +0.104    +0.110    +0.001    -0.001    -0.009    -0.019
-pr04         +0.001    -0.035    -0.043    +0.049    +0.067    +0.052    +0.036    +0.002    +0.001    -0.006    -0.015
 pr05         -0.006    -0.042    -0.047    +0.064    +0.090    +0.083    +0.073    +0.002    +0.000    -0.007    -0.016
+pr04         +0.001    -0.035    -0.043    +0.049    +0.067    +0.052    +0.036    +0.002    +0.001    -0.006    -0.015
 pr03         +0.008    -0.030    -0.043    +0.007    +0.016    -0.007    -0.026    +0.003    +0.002    -0.004    -0.012
+prtloc       +0.001    -0.041    -0.051    +0.050    +0.073    +0.073    +0.082    +0.002    +0.001    -0.007    -0.016
+P1           -0.020    -0.049    -0.053    +0.074    +0.091    +0.064    +0.043    +0.001    -0.001    -0.007    -0.016
+g1F          -0.032    -0.065    -0.067    +0.028    +0.104    +0.110    +0.116    +0.001    -0.001    -0.009    -0.019
 qcr          +0.015    -0.016    -0.023    +0.110    +0.161    +0.148    +0.138    +0.001    -0.001    -0.009    -0.018
 qcr04        +0.036    +0.005    -0.009    +0.081    +0.091    +0.062    +0.040    +0.002    +0.001    -0.006    -0.015
+qcrloc       +0.036    +0.002    -0.008    +0.081    +0.096    +0.086    +0.088    +0.002    +0.001    -0.007    -0.016
 C            -0.012    -0.016    -0.017    -0.095    -0.076    -0.058    -0.048    +0.000    +0.004    +0.009    +0.012
-B            -0.042    -0.033    -0.030    -0.321    -0.236    -0.189    -0.160    +0.000    +0.004    +0.006    +0.011
 P2           -0.017    -0.026    -0.025    +0.027    -0.004    -0.022    -0.027    +0.001    +0.004    +0.007    +0.007
+B            -0.042    -0.033    -0.030    -0.321    -0.236    -0.189    -0.160    +0.000    +0.004    +0.006    +0.011
 A            -0.079    -0.084    -0.077    -0.252    -0.260    -0.227    -0.212    +0.000    -0.004    -0.016    -0.031
-P1           -0.020    -0.049    -0.053    +0.074    +0.091    +0.064    +0.043    +0.001    -0.001    -0.007    -0.016
 LES 20M      -0.003    -0.006    -0.006    -0.031    -0.041    -0.036    -0.021    -0.000    -0.000    +0.002    +0.004
 
-Recovered share of the 193M deficit in eta-bar, x/D 7-20 (sum of the 7-15 and 15-20 window differences), relative to base:
-  pr04       44.1 %
+OLD: recovered share of the 193M deficit in eta-bar, x/D 7-20 (sum of the 7-15 and 15-20 window differences), relative to base:
   pr05       36.0 %
+  pr04       44.1 %
   pr03       47.5 %
+  prtloc     34.1 %
+  P1         26.8 %
+  g1F         4.6 %
   qcr        72.1 %
   qcr04      96.5 %
+  qcrloc     95.9 %
   C          76.3 %
-  B          54.8 %
   P2         63.5 %
+  B          54.8 %
   A         -16.2 %
-  P1         26.8 %
   LES 20M    91.9 % (no correction)
 
 Plate wall temperature and negative eta (wall_plate.csv faces; T = T0,fs - eta (T0,fs - T0,c), T0,fs = 300.0 K, T0,c = 199.0 K;
@@ -58,43 +219,51 @@ A             302.2  -0.0220  20.50   1.81 |     302.2  -0.0218  19.89   1.80 | 
 B             302.2  -0.0215  22.79   2.71 |     299.6   0.0043   5.14   2.74 |       0.00 %  95713
 C             300.0   0.0002 -14.93   2.50 |     299.6   0.0043   4.00   2.83 |       0.00 %  95713
 
-Lateral profile x/D 15-20 (panel c), max |run - 193M| over the 29 bins of |y/D| (eta):
-  base      0.159
-  pr04      0.088
-  pr05      0.105
-  pr03      0.073
-  qcr       0.141
-  qcr04     0.048
-  C         0.051
-  B         0.172
-  P2        0.043
-  A         0.226
-  P1        0.118
-  LES 20M   0.029
+Lateral profile (panel c), max |run - 193M| over the 29 bins of |y/D| (eta): NEW x/D 10-20, OLD x/D 15-20
+  run        10-20    OLD
+  base       0.166  0.159
+  pr05       0.105  0.105
+  pr04       0.084  0.088
+  pr03       0.069  0.073
+  prtloc     0.100  0.102
+  P1         0.123  0.118
+  g1F        0.161  0.156
+  qcr        0.150  0.141
+  qcr04      0.064  0.048
+  qcrloc     0.089  0.085
+  C          0.061  0.051
+  P2         0.045  0.043
+  B          0.191  0.172
+  A          0.229  0.226
+  LES 20M    0.034  0.029
 
 Convergence and what each run changes
 run       iteration max resid.      equation      BR  what the run changes
 base         122686   1.31e-04 Intermittency  1.5925  none (baseline)  | notes: -
-pr04         140417   1.34e-04 Intermittency  1.5945  Pr_t 0.4, whole domain  | notes: -
 pr05         142686   1.37e-04 Intermittency  1.5942  Pr_t 0.5, whole domain  | notes: -
+pr04         140417   1.34e-04 Intermittency  1.5945  Pr_t 0.4, whole domain  | notes: -
 pr03         140856   1.31e-04 Intermittency  1.5945  Pr_t 0.3, whole domain  | notes: -
+prtloc       140891   1.36e-04 Intermittency  1.5946  Pr_t 0.4, x/D < 7.5 (local field)  | notes: -
+P1           141521   1.24e-04 Intermittency  1.5922  Pr_t 0.4 in the film only (x/D >= 3), 0.9 upstream and in the hole  | notes: Pr_t 0.9 to 0.4 by tanh centred at x/D 2.75 (0.401 at x/D 3); p0dns, no QCR
+g1F          143186   1.61e-04 Intermittency  1.5930  intermittency gamma = 1 above the plate, x > 0, z > 0  | notes: -
 qcr          140201   2.08e-04 Intermittency  1.5613  stress relation (QCR 2000)  | notes: -
 qcr04        158008   1.75e-04 Intermittency  1.5631  QCR and Pr_t 0.4, whole domain  | notes: -
-C            143186   1.55e-04 Intermittency  1.5868  50M 3DNS heat flux imposed, all regions  | notes: imposes 50M 3DNS inputs (C50b b006)
-B            142621   5.97e-04 Intermittency  1.4161  50M 3DNS stresses and heat flux imposed, all regions  | notes: imposes 50M 3DNS inputs (C50b b006); BR 1.416; T up to 303.6 K outside x/D 0-20; approach layer changed
-P2           140994   1.33e-04 Intermittency  1.5923  50M 3DNS heat flux imposed, x/D 3-25 only  | notes: imposes 50M 3DNS inputs (C50b b006)
-A            139710   7.53e-04 Intermittency  1.4198  50M 3DNS stresses imposed, all regions, SST heat flux  | notes: imposes 50M 3DNS inputs (C50b b006); BR 1.420; T up to 302.2 K, mid-pitch eta negative at x/D 20; approach layer changed
-P1           141521   1.24e-04 Intermittency  1.5922  Pr_t 0.4 in the film only (x/D >= 3), 0.9 upstream and in the hole  | notes: Pr_t 0.9 to 0.4 by tanh centred at x/D 2.75 (0.401 at x/D 3); p0dns, no QCR
+qcrloc       158502   1.75e-04 Intermittency  1.5632  QCR and Pr_t 0.4, x/D < 7.5 (local field)  | notes: -
+C            143186   1.55e-04 Intermittency  1.5868  50M ILES heat flux imposed, all regions  | notes: imposes 50M ILES inputs (C50b b006)
+P2           140994   1.33e-04 Intermittency  1.5923  50M ILES heat flux imposed, x/D 3-25 only  | notes: imposes 50M ILES inputs (C50b b006)
+B            142621   5.97e-04 Intermittency  1.4161  50M ILES stresses and heat flux imposed, all regions  | notes: imposes 50M ILES inputs (C50b b006); BR 1.416; T up to 303.6 K outside x/D 0-20; approach layer changed
+A            139710   7.53e-04 Intermittency  1.4198  50M ILES stresses imposed, all regions, SST heat flux  | notes: imposes 50M ILES inputs (C50b b006); BR 1.420; T up to 302.2 K, mid-pitch eta negative at x/D 20; approach layer changed
 
 Run keys: base = rans_50M_Lm25b_BR15_FST_ZPG_p0dns; pr04/pr05/pr03 = _prt04/_prt05/_prt03; qcr = _qcr; qcr04 = _qcr_prt04;
-B = _substB (3DNS stresses and heat flux, 50M C50b b006); P2 = _substCfilm (3DNS heat flux in regions 5 and 6, x/D 3-25).
-C = _substC (3DNS heat flux, all regions). P1 = _prtfilm (Pr_t 0.4 in the film, x/D >= 3).
-A = _substA (3DNS stresses only, SST heat flux).
-Run gamma = 1 is not finished and is absent; the figure draws base, pr04, qcr04, P2, P1, A only.
+prtloc = _prtlocal; qcrloc = _qcr_prtlocal; g1F = _g1F (intermittency 1 above the plate behind the hole).
+B = _substB (50M ILES stresses and heat flux, C50b b006); P2 = _substCfilm (50M ILES heat flux in regions 5 and 6, x/D 3-25).
+C = _substC (50M ILES heat flux, all regions). P1 = _prtfilm (Pr_t 0.4 in the film, x/D >= 3).
+A = _substA (50M ILES stresses only, SST heat flux).
+The figure draws base, pr04, qcr04, P2, P1, the 20M LES, the 193M DNS and the experiment only; the other runs are in the table only.
 
 Flags
 0. Run A has BR 1.420 (SST base 1.5925): the stresses alone cut the coolant flow by 10.8 %; run A is not at the blowing ratio of the other runs.
-1. Runs A, B and P2 impose stresses / heat flux from the 50M 3DNS (C50b b006), not the 193M; all differences are against the 193M b010.
+1. Runs A, B and P2 impose stresses / heat flux from the 50M ILES (C50b b006), not the 193M DNS; all differences are against the 193M DNS (batch b010).
 2. STAR tables (substB_eta_windows_x20.txt etc.) use mid-pitch ||y/D| - 2.91| < 0.15 and centreline |y/D| < 0.1, x/D 5 and 10 windows
    +-0.25; this table follows fig_eta_x (mid-pitch +-0.1, x/D 5, 10, 15 windows +-0.26). Mid-pitch values differ by a few 1e-4 to 1e-3.
 3. qcr_prt04/compare/qcr_prt04_eta_windows.txt is an older table: its x/D 20 window differs (baseline centreline 0.4936 against

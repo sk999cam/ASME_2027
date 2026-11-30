@@ -687,7 +687,7 @@ if _short:
     rt = [0.1, 1, 10]
 cb.set_ticks(np.log10(rt))
 cb.set_ticklabels([str(v) for v in rt])
-cb.set_label('ratio RANS / 193M of the span means' if PANELS == 'abcd' else ('ratio' if _short else ('ratio to 193M' if LES else 'RANS / 193M')), labelpad=2)
+cb.set_label('ratio RANS / 193M of the span means' if PANELS == 'abcd' else ('ratio' if _short else ('ratio to 193M DNS' if LES else 'RANS / 193M')), labelpad=2)
 # panel letters only (the caption explains the grey); the single-panel figure has none
 if PANELS == 'abcd':
     for ax, t in ((axa, '(a)'), (axb, '(b)'), (axc, '(c)'), (axd, '(d)')):

@@ -51,6 +51,8 @@ BATCH = 6
 BATCHES = {'193M': 10}
 EXP = '/mnt/Tank/777_Film_Cooling_Database/ETA_CAzeroStudies/'
 EXP_FILE = 'eta_SmoothHoles_lowFST_DR1p5_M1p5__id727.txt'
+EXP_FILE_HI = 'eta_SmoothHoles_highFST_DR1p5_M1p5__id637.txt'      # same grid (181 x 434, x_D.txt, z_D.txt) and coverage as id727
+LABEL = {'193M': '193M DNS', '100M': '100M DNS', '50M': '50M ILES'}   # legend names of the runs (STYLE keys stay as they are)
 
 # label, colour, style
 STYLE = {'193M': ('#000000', '-'), '100M': ('#009E73', '--'), '50M': ('#D55E00', ':'),      # RANS 50M is #0072B2 in all paper figures; 100M takes the freed green
@@ -110,10 +112,10 @@ def rans_points(rung):
     return w['X'] / D, w['Y'] / D, eta_of(w['Temperature'])
 
 
-def exp_points():
+def exp_points(fn=EXP_FILE):
     x = np.loadtxt(EXP + 'x_D.txt').ravel()
     z = np.loadtxt(EXP + 'z_D.txt').ravel()
-    e = np.loadtxt(EXP + EXP_FILE).ravel()
+    e = np.loadtxt(EXP + fn).ravel()
     ok = np.isfinite(e)
     return x[ok], np.abs(np.mod(z + 3.0, 6.0) - 3.0)[ok], e[ok]
 
@@ -160,12 +162,14 @@ def main():
     set_mpl_params(10 / 22, grid_on=True)
     plt.rcParams['axes.prop_cycle'] = cycler(color=OKABE_ITO)
     FS = plt.rcParams['font.size']
-    fig, axs = plt.subplots(3, 1, figsize=(3.2, 6.6), sharex=True)
+    fig, axs = plt.subplots(3, 1, figsize=(3.2, 7.3), sharex=True)
     xe = np.loadtxt(EXP + 'x_D.txt')[0]
     ee = np.nanmean(np.loadtxt(EXP + EXP_FILE), axis=0)
     ex, ey, ev = exp_points()
     xl, cl, mp = lines(ex, ey, ev)
     exp_lines = (xl, cl, mp)
+    ee_hi = np.nanmean(np.loadtxt(EXP + EXP_FILE_HI), axis=0)
+    xl_hi, cl_hi, mp_hi = lines(*exp_points(EXP_FILE_HI))
     mid = {}
     out = ['window means of eta-bar (x/D 2.5-7, 7-15, 15-20):']
     for r in ORDER:
@@ -174,7 +178,7 @@ def main():
         xc, cl_, mp_ = lines(x, y, e)
         xb, lat = lateral(r)
         s = np.isfinite(lat) & (xb > 2.36) & (xb <= XMAX)
-        axs[0].plot(xb[s], lat[s], color=c, ls=ls, label=r)
+        axs[0].plot(xb[s], lat[s], color=c, ls=ls, label=LABEL.get(r, r))
         m = np.isfinite(cl_) & (xc > 2.36) & (xc <= XMAX)
         axs[1].plot(xc[m], cl_[m], color=c, ls=ls)
         m = np.isfinite(mp_) & (xc > 2.36) & (xc <= XMAX)
@@ -187,13 +191,17 @@ def main():
                + '   centreline x/D 10/20: ' + ' '.join(f'{at(exp_lines[0], exp_lines[1], q):.3f}' for q in (10, 20))
                + '   mid-pitch x/D 10/20: ' + ' '.join(f'{at(exp_lines[0], exp_lines[2], q):.3f}' for q in (10, 20)))
     print('\n'.join(out))
-    kw = dict(marker='o', ls='none', color='k', mfc='none', ms=3.5, label='experiment')
+    kw = dict(marker='o', ls='none', color='k', mfc='none', ms=3.5, label='experiment, low FST')
+    kw_hi = dict(kw, marker='s', label='experiment, high FST')
     s = (xe >= 2.2) & (xe <= XMAX) & np.isfinite(ee)
     axs[0].plot(xe[s][::8], ee[s][::8], **kw)
+    s = (xe >= 2.2) & (xe <= XMAX) & np.isfinite(ee_hi)
+    axs[0].plot(xe[s][::8], ee_hi[s][::8], **kw_hi)
     for ax, i in ((axs[1], 1), (axs[2], 2)):
-        xx, vv = exp_lines[0], exp_lines[i]
-        m = np.isfinite(vv) & (xx >= 2.2) & (xx <= XMAX)
-        ax.plot(xx[m][::4], vv[m][::4], **kw)
+        for ln_, k_ in ((exp_lines, kw), ((xl_hi, cl_hi, mp_hi), kw_hi)):
+            xx, vv = ln_[0], ln_[i]
+            m = np.isfinite(vv) & (xx >= 2.2) & (xx <= XMAX)
+            ax.plot(xx[m][::4], vv[m][::4], **k_)
     # gamma_mid(x) of the 193M on a secondary axis of panel (c)
     G = GV.load_z010('c193b')['gamma']                         # (x, y), high-pass v-stress detector, policy threshold
     jm = np.where(np.abs(GV.YG) >= 2.81 - 1e-9)[0]
@@ -204,7 +212,7 @@ def main():
     xg_old = GX.XG
     ok = xg <= XMAX + 1e-9
     ax2 = axs[2].twinx()
-    ax2.plot(xg[ok], gmid[ok], color='0.5', ls='--', lw=axs[2].lines[0].get_linewidth(), label=r'$\gamma_{mid}$ (193M)')
+    ax2.plot(xg[ok], gmid[ok], color='0.5', ls='--', lw=axs[2].lines[0].get_linewidth(), label=r'$\gamma_{mid}$ (193M DNS)')
     fr_ = GV.load('c193b', 'z010')['frac'][1]
     lt_ = GV.policy_logth('c193b')
     gb_ = [GV.gamma_at(fr_, lt_ + np.log10(f))[:, jm].mean(1) for f in GV.FAC]      # threshold x0.5 (upper), x2 (lower)
@@ -216,7 +224,7 @@ def main():
     print('gamma_mid at threshold x0.5 / x2, x/D 5 10 15 20: ' + ' | '.join(
         f'{np.interp(q, xg, gb_[0]):.3f} / {np.interp(q, xg, gb_[1]):.3f}' for q in (5, 10, 15, 20)))
     ax2.set_ylim(0, 1)
-    ax2.set_ylabel(r'$\gamma_{mid}$ (193M)', color='0.35')
+    ax2.set_ylabel(r'$\gamma_{mid}$ (193M DNS)', color='0.35')
     ax2.tick_params(axis='y', colors='0.35')
     ax2.grid(False)
     # numbers for the report
@@ -239,15 +247,15 @@ def main():
     print('  old |du/dt| detector: first > 0.8 at x/D', xg_old[lo_[0]] if len(lo_) else None)
     axs[0].set_ylim(0, 0.45)
     axs[1].set_ylim(0.0, 0.9)         # lower limit lowered from 0.2 to make room for the body-size legend
-    axs[2].set_ylim(0, 0.06)
+    axs[2].set_ylim(0, 0.11)          # raised from 0.06: the high-FST experiment reaches 0.10 at x/D 20
     axs[2].set_xlim(0, XMAX)
     for ax, lab, yl in zip(axs, '(a) (b) (c)'.split(), (r'$\bar{\eta}$', r'$\eta$ (centreline)', r'$\eta$ (mid-pitch)')):
         ax.set_ylabel(yl)
         ax.text(0.02, 0.92, lab, transform=ax.transAxes, va='top', ha='left')
     axs[2].set_xlabel(r'$x/D$')
-    axs[1].legend(*axs[0].get_legend_handles_labels(), loc='lower left', frameon=False, ncol=2, fontsize=FS - 1,
-                  handlelength=1.5, columnspacing=0.8)
-    fig.tight_layout(pad=0.3)
+    fig.legend(*axs[0].get_legend_handles_labels(), loc='upper center', frameon=False, ncol=2, fontsize=FS - 1,
+               handlelength=1.5, columnspacing=0.8, bbox_to_anchor=(0.5, 1.0))     # above the panels: eight entries would cover the data
+    fig.tight_layout(pad=0.3, rect=(0, 0, 1, 0.9))
     fig.savefig(OUT)
     fig.savefig('/home/sk999/Documents/ASME_2027/planning/review/60_fig_eta_x.png', dpi=200)
 

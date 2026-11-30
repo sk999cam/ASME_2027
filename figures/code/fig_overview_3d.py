@@ -586,7 +586,7 @@ def compose_wide(res, c):
     ax.set_ylim(r1, r0)
     ax.axis('off')
     hs, c1p, c2p, t2, t4, t10, t20, tcl, s2p, s1p, s10p = an
-    ax.text(0.0, 0.995, '193M 3DNS', transform=ax.transAxes, va='top', ha='left')
+    ax.text(0.0, 0.995, '193M DNS', transform=ax.transAxes, va='top', ha='left')
     ax.annotate('HV', xy=hs, xytext=(hs[0] - 150, hs[1] + 90), va='center', ha='center', arrowprops=dict(arrowstyle='->', lw=1.0, color='k'))
     mid = 0.5 * (c1p + c2p)
     lx, ly = mid[0] + c['cvp_dx'], mid[1] + c['cvp_dy']
@@ -630,7 +630,7 @@ def compose_wide(res, c):
         ia.set_ylabel(r'$z/D$', labelpad=1)
         ia.text(0.0, 1.04, r'$x/D=%d$' % xp, transform=ia.transAxes, ha='left', va='bottom')
         for kind, q, side_ in label_items(1, xp, c):
-            ia.annotate('WV', xy=(q[0], q[1] + 0.03), xytext=(q[0], c['wv_z']), ha='center', va='center', zorder=6,
+            ia.annotate('HV legs', xy=(q[0], q[1] + 0.03), xytext=(q[0], c['wv_z']), ha='center', va='center', zorder=6,
                         bbox=dict(facecolor='w', edgecolor='none', alpha=0.8, pad=0.8),
                         arrowprops=dict(arrowstyle='-|>', lw=0.6, color='k', mutation_scale=6, shrinkA=0, shrinkB=0))
     cb = c['cb_box']                                    # (x, y, w, h, gap) in inches of the first bar; second bar above it
@@ -925,7 +925,7 @@ def compose_stack(res, c, order=(1, 2, 0), mode='three', W=5.6):
     from matplotlib import cm
     from matplotlib.colors import Normalize
     K = c.get('ss', 1)
-    names = {1: '193M 3DNS', 2: '20M LES', 0: 'RANS 50M'}
+    names = {1: '193M DNS', 2: '20M LES', 0: 'RANS 50M'}
     rl = [(res[w][0], res[w][1] / K) for w in order]
     cols = [np.where((im < 250).any((0, 2)))[0] / K for im, _ in rl]
     c0, c1 = min(q.min() for q in cols) - 10, max(q.max() for q in cols) + 10

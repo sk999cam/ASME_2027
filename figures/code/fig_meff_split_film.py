@@ -163,7 +163,7 @@ for a_, vals, lab in ((ax2, (rk, rl, rc), r'below $z_x$'), (ax3, (rka, rla, rca)
     a_.set_ylim(0, 3.2)
     a_.set_xlim(4, 20)
     a_.text(0.04, 0.96, lab, transform=a_.transAxes, ha='left', va='top')
-ax2.set_ylabel('ratio RANS / 193M')
+ax2.set_ylabel('ratio RANS / 193M DNS')
 ax2.legend(handles=[Line2D([], [], color=c_, ls=ls, lw=0.8, label=l_) for c_, ls, l_ in fac], loc='upper right',
            fontsize=plt.rcParams['font.size'] - 1, handlelength=2.2, borderaxespad=0.3, labelspacing=0.2, frameon=False)
 for a_, t in ((ax, '(a)'), (ax2, '(b)'), (ax3, '(c)')):

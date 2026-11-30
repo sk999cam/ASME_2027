@@ -35,7 +35,7 @@ OUT = '/home/sk999/Documents/ASME_2027/figures/fig_spots.png'
 OKABE_ITO = ['#000000', '#E69F00', '#56B4E9', '#009E73', '#F0E442', '#0072B2', '#D55E00', '#CC79A7']
 XL = (-3.0, 20.0)
 XH = (-1.0, 2.35)
-CASES = [('c193b', '193M 3DNS'), ('c20bw', '20M LES')]
+CASES = [('c193b', '193M DNS'), ('c20bw', '20M LES')]
 TWIN = 40.0                    # length of the (x, t) window, D/U
 NSNAP = 4
 FW = 7.5                       # printed width: figure* at \textwidth, scale 1 (height computed in main); font 10 pt = body size
@@ -231,7 +231,7 @@ def main():
             print(f'     first x/D with mid-pitch gamma > 0.8 ({nm_}): ' + (f'{o_[m_][0]:.2f}' if m_.any() else 'none'))
         if tag == 'c193b':
             i = np.argmin(np.abs(GV.XG - 14.0))
-            ag.annotate('193M 3DNS', xy=(GV.XG[i], gl[i]), xytext=(12.2, 0.93), color=sty[tag][0], ha='center',
+            ag.annotate('193M DNS', xy=(GV.XG[i], gl[i]), xytext=(12.2, 0.93), color=sty[tag][0], ha='center',
                         va='center', arrowprops=dict(arrowstyle='->', color=sty[tag][0], lw=0.8))
         else:
             i = np.argmin(np.abs(GV.XG - 10.5))
