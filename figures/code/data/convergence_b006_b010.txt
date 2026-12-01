@@ -1,0 +1,43 @@
+# Convergence of the 193M DNS between stat3 batches b006 and b010, and averaging lengths of the 3DNS runs.
+# Made by figures/code/convergence_b006_b010.py (numpy, pandas; reads the run folders read-only). Definitions below.
+# FT = 40 D / U_inf = 40 x 7.75 mm / 86.28 m/s = 3.5930 ms (manuscript Section 2.1).
+# b006 and b010 are cumulative averages from the same start: b006 = first 6 FT of b010 (not independent).
+# Change = (b010 - b006) / b006.
+
+## 1(i) Blowing ratio of the 193M DNS
+# Table 1 definition: median over diffuser sections s/D -3.0 to -0.8 (hole_loss.sections, 0.2 D) of mdot / 3.664e-3 kg/s;
+# sections cached in figures/code/data/hole_sections_c193b_b0NN.csv (computed from stat3 hole blocks).
+  b006: BR 1.5208  (median mdot 5.57219 g/s over 11 sections; min/max section 5.56950/5.57544 g/s)
+  b010: BR 1.5197  (median mdot 5.56814 g/s over 11 sections; min/max section 5.56543/5.57138 g/s)
+  change b006 -> b010: -0.0011 = -0.073 %
+# Second definition: coolant-face mass flow of monitor_dns.dat over the batch window / 3.664e-3 kg/s
+  b006: BR 1.5286  (15780 monitor samples, window 4.4126-25.9701 ms = 6.000 FT)
+  b010: BR 1.5273  (26300 monitor samples, window 4.4130-40.3421 ms = 10.000 FT)
+  change b006 -> b010: -0.0012 = -0.081 %
+
+## 1(ii) Span-averaged effectiveness (eta_lateral.txt, 0.1 D bins, bin centres in [x0, x1])
+# window      n bins  eta(b006)  eta(b010)  b010-b006   change
+  x/D 4-20      160   0.23588    0.23672    +0.00084   +0.355 %
+  x/D 4-10       60   0.26703    0.26821    +0.00118   +0.442 %
+  x/D 10-20     100   0.21720    0.21783    +0.00063   +0.291 %
+  largest |b010 - b006| in one 0.1 D bin, x/D 4-20: 0.00200 at x/D 4.05 (0.64 % of the local b006 value)
+
+## 2 Averaging length of every 3DNS simulation (stat3_batches.txt of each run: column 2 = averaging time of the batch file)
+# RANS 5M and 50M are steady (converged iterations), no averaging time.
+# simulation          batch used  averaging time (ms)  FT (= time / 3.5930 ms)  Table 1  batches in file
+  20M LES (C20bW)      b006         21.5576             6.000                   6 FT    6 (last b006, 6.00 FT)
+  50M ILES (C50b)      b006         21.5575             6.000                   6 FT    6 (last b006, 6.00 FT)
+  100M DNS (C100b)     b006         21.5575             6.000                   6 FT    6 (last b006, 6.00 FT)
+  193M DNS (C193b)     b010         35.9291            10.000                  10 FT    10 (last b010, 10.00 FT)
+
+## 3 Blowing ratio of every simulation, Table 1 definition (hole_discharge/results/summary.txt; 193M recomputed above)
+# simulation        BR (this check)  BR (Table 1)  difference   batch
+  RANS 5M            1.5909           1.591         -0.0001      steady
+  RANS 50M           1.5919           1.592         -0.0001      steady
+  20M LES (C20bW)    1.4981           1.498         +0.0001      b006
+  50M ILES (C50b)    1.5161           1.516         +0.0001      b006
+  100M DNS (C100b)   1.5260           1.526         +0.0000      b006
+  193M DNS (C193b)   1.5197           1.521         -0.0013      b010
+# STAR-CCM+ BR above the 193M DNS (b010 value, this check / Table 1 value 1.521):
+  RANS 5M: +4.69 % (b010 1.5197);  +4.60 % (Table 1 values 1.591 / 1.521);  against b006 1.5208: +4.61 %
+  RANS 50M: +4.75 % (b010 1.5197);  +4.67 % (Table 1 values 1.592 / 1.521);  against b006 1.5208: +4.68 %

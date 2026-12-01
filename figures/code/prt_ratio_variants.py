@@ -187,6 +187,7 @@ U_INF, DT0 = 86.2812, 300.0 - 199.02
 D_M = 0.00775                                              # hole diameter, m
 WALLDIR = '/mnt/Elements/DNS/analysis/asme2027_figs'
 ZPLUS = 11.0
+OUTLINE_LEVEL = 3.0            # ratio level of the dashed outline round the near-hole region in panel (a) of Figure 10
 
 
 def zplus_limit(xq, width=1.0):
@@ -271,6 +272,22 @@ def final_figure(out):
         pc = PolyCollection(polys, array=np.array(cols), cmap='bwr', norm=nrm, edgecolors='face', linewidths=0.15, rasterized=True)
         ax.add_collection(pc)
         frame(ax, lab, zx)
+        if k == 'a':
+            # thin dashed contour of the ratio at OUTLINE_LEVEL round the near-hole region of high ratio (connected region of drawn cells
+            # with ratio >= level that contains the ratio maximum); the mean ratio inside (area-weighted over the drawn cells) is printed
+            from scipy import ndimage
+            rr = np.where(covered, r0, 0.0)
+            lab_, _ = ndimage.label(rr >= OUTLINE_LEVEL)
+            seed = np.unravel_index(np.nanargmax(np.where(covered, r0, -np.inf)), rr.shape)
+            comp = lab_ == lab_[seed]
+            ax.contour(xc, zc, np.where(comp, 1.0, 0.0).T, levels=[0.5], colors='k', linewidths=0.5, linestyles='--', zorder=6)
+            xw = np.diff(xe)
+            dzr = np.r_[0.0, ze[2:nzd + 1] - np.r_[0.0, ze[2:nzd]]]      # thickness of row j (row 1 starts at the wall); row 0 has no area
+            w_in = comp * xw[:, None] * dzr[None, :]
+            m_in = (w_in * np.where(comp, r0, 0.0)).sum() / w_in.sum()
+            print(f'OUTLINE panel (a): level {OUTLINE_LEVEL}; region x/D {xc[comp.any(1)].min():.2f}-{xc[comp.any(1)].max():.2f}, '
+                  f'z/D {zc[comp.any(0)].min():.2f}-{zc[comp.any(0)].max():.2f}; area {w_in.sum():.3f} D^2; cells {int(comp.sum())}; '
+                  f'area-weighted mean ratio {m_in:.2f}; geometric mean {np.exp((w_in * np.log(np.where(comp, r0, 1.0))).sum() / w_in.sum()):.2f}')
         cells[k] = cell
         im = pc
     finish(fig, axa, axb, cax, im, out)

@@ -48,6 +48,29 @@ def load():
     return a[:, 0], a[:, 1]
 
 
+SILF = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'hole_plan_silhouette.txt')
+
+
+def silhouette():
+    """Plan-view silhouette of the whole hole (all wall vertices projected on z = 0), x/D, y/D, closed polygon.
+    Upper envelope y_max(x) of the hole-wall vertices in bins of 0.04 D, mirrored about y = 0 (the hole is symmetric)."""
+    if os.path.exists(SILF):
+        a = np.loadtxt(SILF)
+        return a[:, 0], a[:, 1]
+    w = pd.read_csv(SRC)
+    x, y = (w[k + ' (m)'].to_numpy() / D for k in 'XY')
+    xe = np.arange(x.min(), x.max() + 0.04, 0.04)
+    b = np.clip(np.digitize(x, xe) - 1, 0, len(xe) - 2)
+    xm = 0.5 * (xe[:-1] + xe[1:])
+    ym = np.array([np.abs(y[b == i]).max() if (b == i).any() else np.nan for i in range(len(xm))])
+    ok = ~np.isnan(ym)
+    xm, ym = xm[ok], ym[ok]
+    px = np.r_[x.min(), xm, x.max(), xm[::-1], x.min()]
+    py = np.r_[0.0, ym, 0.0, -ym[::-1], 0.0]
+    np.savetxt(SILF, np.c_[px, py], fmt='%.5f', header='hole plan silhouette x/D y/D (closed); source ' + SRC)
+    return px, py
+
+
 if __name__ == '__main__':
     px, py = build()
     print('x/D', px.min(), px.max(), 'y/D', py.min(), py.max())

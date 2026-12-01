@@ -1,0 +1,45 @@
+# Mean wall y+ on the plate, x/D 4-20, whole pitch, six simulations of Table 1 (plate cells with centre 4 <= x/D <= 20).
+# Made by figures/code/wall_yplus_table.py from the node files of wall_yplus_dns.py and wall_yplus_star.py (see their docstrings).
+# Each simulation uses its own mean wall shear stress. Conventions in the docstring of wall_yplus_table.py.
+
+## A. y+ at the first point off the wall (STAR: centroid of the wall-adjacent cell; 3DNS: first grid node above the plate)
+RANS 5M:  source starccm/rans_5M_Lm25_BR15_FST_ZPG_p0dns/post_run1/wall_plate.csv (Wall Y+, tau) + /mnt/Tank/DNS/analysis/res_rans5/cells.npz (z_c)
+   exported STAR field "Wall Y+" (cell centroid, STAR definition): 0.2712  (min 0.0328, max 0.5315, n 17456)
+   z_c u_tau / nu_w from own face shear and centroid height z_c: 0.2854  (min 0.0197, max 0.5806, n 17456)   [convention used in the column: cell centre]
+   mean z_c = 20.01 um = 0.00258 D; mean tau_w = 13.449 Pa; ratio exported / computed = 0.966
+   cell-height based (2 z_c u_tau / nu_w): 0.5707  (min 0.0395, max 1.1612, n 17456)
+   span-weighted mean (0.5 D x-bins) of z_c u_tau / nu_w: 0.2795
+RANS 50M:  source starccm/rans_50M_Lm25b_BR15_FST_ZPG_p0dns/post_run1/wall_plate.csv (Wall Y+, tau) + /mnt/Tank/STARCCM/film_cooling/rans_50M_Lm25b_BR15_FST_ZPG_p0dns/cells_rans_p0dns_full.csv (z_c)
+   exported STAR field "Wall Y+" (cell centroid, STAR definition): 0.2617  (min 0.0106, max 0.5339, n 95713)
+   z_c u_tau / nu_w from own face shear and centroid height z_c: 0.2731  (min 0.0095, max 0.5827, n 95713)   [convention used in the column: cell centre]
+   mean z_c = 20.01 um = 0.00258 D; mean tau_w = 12.729 Pa; ratio exported / computed = 0.973
+   cell-height based (2 z_c u_tau / nu_w): 0.5462  (min 0.0189, max 1.1654, n 95713)
+   span-weighted mean (0.5 D x-bins) of z_c u_tau / nu_w: 0.2788
+20M LES:  source /mnt/Tank/DNS/film_cooling/C20bW_BR15 stat3_<n>_b006 (+ grid_<n>)
+   dz u_tau / nu_w, dz = first node distance, own tau_w   [convention used in the column: first point]: 0.6613  (min 0.3808, max 0.9447, n 54699)
+   area-weighted (dx dy) mean: 0.6974;  mean dz = 0.00516 D; mean tau_w = 16.389 Pa; mean dx+ 8.87, dy+ 3.49
+50M ILES:  source /mnt/Tank/DNS/film_cooling/C50b_BR15 stat3_<n>_b006 (+ grid_<n>)
+   dz u_tau / nu_w, dz = first node distance, own tau_w   [convention used in the column: first point]: 0.6635  (min 0.3841, max 0.9398, n 97098)
+   area-weighted (dx dy) mean: 0.7046;  mean dz = 0.00516 D; mean tau_w = 16.389 Pa; mean dx+ 6.95, dy+ 2.55
+100M DNS:  source /mnt/Elements/DNS/film_cooling/C100b_BR15 stat3_<n>_b006 (+ grid_<n>)
+   dz u_tau / nu_w, dz = first node distance, own tau_w   [convention used in the column: first point]: 0.6569  (min 0.3593, max 0.9420, n 159900)
+   area-weighted (dx dy) mean: 0.6979;  mean dz = 0.00516 D; mean tau_w = 16.114 Pa; mean dx+ 5.27, dy+ 1.99
+193M DNS (b010):  source /mnt/Elements/DNS/film_cooling/C193b_BR15 stat3_<n>_b010 (+ grid_<n>)
+   dz u_tau / nu_w, dz = first node distance, own tau_w   [convention used in the column: first point]: 0.6546  (min 0.3741, max 0.9381, n 237244)
+   area-weighted (dx dy) mean: 0.7044;  mean dz = 0.00516 D; mean tau_w = 16.229 Pa; mean dx+ 4.26, dy+ 1.67
+
+## Column for Table 1, mean over the plate, x/D 4-20. Two conventions:
+# A: y+ at the first point (STAR cell centroid z_c = 20.0 um; 3DNS first node dz = 40.0 um, 0.00516 D). Not the same physical height.
+# B: y+ at the same physical height, 40 um: STAR cell height 2 z_c (top face of the first cell), 3DNS first node. Heights of the
+#    two solvers coincide (STAR 5M and 50M first layer 2 z_c = 40.0 um; 3DNS dz mean 0.00516 D = 40.0 um), so B compares like with like.
+# simulation        A: y+ (mean)  A: weighted   B: y+ (mean)  B: weighted   max y+ in x/D 4-20 (convention A for STAR, node for 3DNS)
+  RANS 5M          0.29          0.28         0.57          0.56         0.58 (B max 1.16)
+  RANS 50M         0.27          0.28         0.55          0.56         0.58 (B max 1.17)
+  20M LES          0.66          0.70         0.66          0.70         0.94
+  50M ILES         0.66          0.70         0.66          0.70         0.94
+  100M DNS         0.66          0.70         0.66          0.70         0.94
+  193M DNS (b010)  0.65          0.70         0.65          0.70         0.94
+
+# The exported STAR field "Wall Y+" (not used in the column) gives: RANS 5M 0.271, RANS 50M 0.262.
+# RANS 5M: maximum of the exported "Wall Y+" over all plate faces (whole plate, x/D -15 to 25): 0.930 (manuscript Section 2.2 quotes a maximum y+ of 1.1)
+# RANS 50M: maximum of the exported "Wall Y+" over all plate faces (whole plate, x/D -15 to 25): 1.112 (manuscript Section 2.2 quotes a maximum y+ of 1.1)

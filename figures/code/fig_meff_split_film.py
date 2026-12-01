@@ -141,15 +141,21 @@ set_mpl_params(10 / 22, grid_on=False)
 plt.rcParams['axes.prop_cycle'] = cycler(color=OKABE_ITO)
 fig, (ax, ax2, ax3) = plt.subplots(1, 3, figsize=(7.5, 2.55))
 series = [tot] + [p4[:, i] for i in range(4)]
-# direct labels inside (a): (offset above or below the line end)
-voff = {'total': 'bottom', r'$\rho$': 'bottom', r'$k^{1/2}$': 'bottom', r'$L_\mathrm{eff}$': 'top', r'$\cos\theta$': 'bottom'}
-if LES:
-    voff[r'$\rho$'] = 'top'                 # the LES line runs above the rho line at the right end; the rho label goes below its line
+# direct labels in (a), each with a leader line ending in a dot on its curve: name -> (text x, text y, x on the curve, va)
+LAB = {'total': (11.0, -0.46, 11.0, 'bottom'), r'$\rho$': (15.0, -0.14, 13.0, 'top'),
+       r'$k^{1/2}$': (17.5, -0.34, 17.0, 'top'), r'$L_\mathrm{eff}$': (13.0, -0.88, 13.0, 'top'),
+       r'$\cos\theta$': (16.0, 0.62, 15.0, 'bottom')}
+# lighter colours on top of darker ones (by lightness): total, cos, L_eff, rho, k^(1/2), 20M LES
+ZO = {'total': 2, r'$\cos\theta$': 3, r'$L_\mathrm{eff}$': 4, r'$\rho$': 5, r'$k^{1/2}$': 6}
 for s, n_, c_, ls in zip(series, names, cols, styles):
-    ax.plot(x, s, color=c_, ls=ls, lw=1.5 if n_ == 'total' else 0.8)
-    ax.text(19.8, s[-1] + (0.02 if voff[n_] == 'bottom' else -0.02), n_, color=c_, ha='right', va=voff[n_])
+    ax.plot(x, s, color=c_, ls=ls, lw=1.5 if n_ == 'total' else 0.8, zorder=ZO[n_])
+    tx, ty, px, va_ = LAB[n_]
+    py = float(np.interp(px, x, s))
+    ax.plot([px], [py], 'o', color=c_, ms=2.5, mew=0, zorder=ZO[n_] + 0.1)
+    ax.annotate(n_, xy=(px, py), xytext=(tx, ty), color=c_, ha='center', va=va_, zorder=ZO[n_] + 0.1,
+                arrowprops=dict(arrowstyle='-', color=c_, lw=0.5, shrinkA=1, shrinkB=0))
 if LES:
-    ax.plot(x, tot_les, color='#E69F00', ls='-.', lw=1.5, label='20M LES')            # total only, not the factor split
+    ax.plot(x, tot_les, color='#E69F00', ls='-.', lw=1.5, label='20M LES', zorder=7)            # total only, not the factor split
     ax.legend(loc='upper left', frameon=False, handlelength=2.2, borderaxespad=0.3, fontsize=plt.rcParams['font.size'] - 1)
 ax.axhline(0, color='k', lw=0.5)
 ax.set_xlim(4, 20)
@@ -157,8 +163,8 @@ ax.set_ylim(-0.85, 0.75 if LES else 0.6)
 ax.set_ylabel(r'$\ln(\mu/\mu_{193\mathrm{M}})$' if LES else r'$\ln(\mu_\mathrm{RANS}/\mu_{193\mathrm{M}})$')
 fac = ((cols[2], styles[2], r'$k^{1/2}$'), (cols[3], styles[3], r'$L$'), (cols[4], styles[4], r'$1/\cos\theta$'))
 for a_, vals, lab in ((ax2, (rk, rl, rc), r'below $z_x$'), (ax3, (rka, rla, rca), r'above $z_x$')):
-    for s, (c_, ls, _) in zip(vals, fac):
-        a_.plot(x, s, color=c_, ls=ls, lw=0.8)
+    for s, (c_, ls, _), z_ in zip(vals, fac, (4, 3, 2)):      # sky blue above green above vermilion
+        a_.plot(x, s, color=c_, ls=ls, lw=0.8, zorder=z_)
     a_.axhline(1, color='k', lw=0.5)
     a_.set_ylim(0, 3.2)
     a_.set_xlim(4, 20)
@@ -173,5 +179,4 @@ for a_, t in ((ax, '(a)'), (ax2, '(b)'), (ax3, '(c)')):
 fig.tight_layout(pad=0.3, w_pad=0.6)
 print('axes box (w, h) in:', [(round(a_.get_position().width * 7.5, 2), round(a_.get_position().height * 2.55, 2)) for a_ in (ax, ax2, ax3)])
 fig.savefig(OUT)
-fig.savefig(PNG, dpi=200)
 print('saved', OUT)

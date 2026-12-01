@@ -44,6 +44,8 @@ C             0.251     0.200     0.219     0.709     0.492     0.339     0.004 
 P2            0.243     0.192     0.211     0.831     0.564     0.360     0.005     0.011     0.031   resolved heat flux in the film
 B             0.229     0.186     0.202     0.483     0.332     0.227     0.004     0.010     0.035   resolved stresses and heat flux
 A             0.184     0.137     0.155     0.552     0.308     0.174     0.004     0.003    -0.006   resolved stresses
+hf1_5M        0.255     0.172     0.203     0.744     0.499     0.293     0.008     0.009     0.013   HF.1 heat-flux model, RANS 5M
+ggdh_5M       0.258     0.183     0.211     0.876     0.656     0.430     0.006     0.007     0.009   GGDH heat-flux model, RANS 5M
 LES 20M       0.264     0.212     0.232     0.773     0.527     0.365     0.004     0.006     0.028   20M LES (no correction)
 
 NEW columns: differences from the 193M DNS (run - 193M)
@@ -62,6 +64,8 @@ C            -0.018    -0.017    -0.017    -0.095    -0.076    -0.048    +0.000 
 P2           -0.026    -0.026    -0.026    +0.027    -0.004    -0.026    +0.001    +0.004    +0.007
 B            -0.039    -0.031    -0.034    -0.321    -0.236    -0.160    +0.000    +0.004    +0.011
 A            -0.084    -0.081    -0.082    -0.252    -0.260    -0.212    +0.000    -0.004    -0.031
+hf1_5M       -0.014    -0.046    -0.034    -0.060    -0.069    -0.094    +0.004    +0.003    -0.011
+ggdh_5M      -0.011    -0.035    -0.026    +0.072    +0.089    +0.043    +0.002    +0.001    -0.015
 LES 20M      -0.004    -0.006    -0.005    -0.031    -0.041    -0.021    -0.000    -0.000    +0.004
 
 NEW column: recovered share of the 193M DNS deficit in span-averaged eta, x/D 4-20 (two windows 4-10 and 10-20), with the OLD x/D 7-20 share beside it
@@ -79,6 +83,8 @@ NEW column: recovered share of the 193M DNS deficit in span-averaged eta, x/D 4-
   P2            59.2 %   60.4 %    63.5 %
   B             44.5 %   47.7 %    54.8 %
   A            -30.0 %  -25.1 %   -16.2 %
+  hf1_5M           n/a   (RANS 5M run: not on the 50M base, no recovered share)
+  ggdh_5M          n/a   (RANS 5M run: not on the 50M base, no recovered share)
   LES 20M       92.2 %   92.1 %    91.9 %  (no correction)
 
 AUDIT: finite-bin values (no gap filling; the first version of the NEW columns)
@@ -99,6 +105,8 @@ C             0.251     0.202     0.224     0.709     0.492     0.339     0.004 
 P2            0.243     0.193     0.216     0.831     0.564     0.360     0.005     0.011     0.031
 B             0.229     0.188     0.207     0.483     0.332     0.227     0.004     0.010     0.035
 A             0.184     0.138     0.159     0.552     0.308     0.174     0.004     0.003    -0.006
+hf1_5M        0.255     0.176     0.221     0.744     0.499     0.292     0.008     0.009     0.013
+ggdh_5M       0.258     0.186     0.227     0.876     0.656     0.429     0.006     0.007     0.009
 LES 20M       0.264     0.212     0.232     0.773     0.527     0.365     0.004     0.006     0.028
 
 Empty 0.1 D bins per run and line: in x/D 4-20 (of the bins there) | in x/D 10-20 | region 4-20 fully covered by finite bins after the fill
@@ -148,6 +156,12 @@ Empty 0.1 D bins per run and line: in x/D 4-20 (of the bins there) | in x/D 10-2
   g1F        span        28/160    28/100       yes
   g1F        centre      28/160    28/100        NO
   g1F        midpitch    28/160    28/100        NO
+  hf1_5M     span        56/160    56/100       yes
+  hf1_5M     centre      56/160    56/100       yes
+  hf1_5M     midpitch    56/160    56/100       yes
+  ggdh_5M    span        56/160    56/100       yes
+  ggdh_5M    centre      56/160    56/100       yes
+  ggdh_5M    midpitch    56/160    56/100       yes
   LES 20M    span         0/160     0/100       yes
   LES 20M    centre      29/160    29/100       yes
   LES 20M    midpitch    29/160    29/100       yes
@@ -175,6 +189,8 @@ P1            0.284     0.188     0.155     0.878     0.658     0.520     0.430 
 prtloc        0.305     0.196     0.157     0.854     0.640     0.529     0.469     0.007     0.007     0.008     0.008
 qcrloc        0.340     0.239     0.200     0.885     0.664     0.542     0.475     0.007     0.007     0.008     0.008
 g1F           0.272     0.171     0.140     0.832     0.672     0.566     0.503     0.005     0.005     0.005     0.005
+hf1_5M        0.314     0.208     0.157     0.744     0.499     0.370     0.292     0.008     0.009     0.011     0.013
+ggdh_5M       0.314     0.214     0.170     0.876     0.656     0.521     0.429     0.006     0.007     0.008     0.009
 LES 20M       0.301     0.231     0.202     0.773     0.527     0.419     0.365     0.004     0.006     0.017     0.028   (20M LES C20bW stat3 b006, fig_eta_x definitions and plate-vertex cache; no iteration/residual)
 
 OLD differences from the 193M DNS (run - 193M)
@@ -193,6 +209,8 @@ C            -0.012    -0.016    -0.017    -0.095    -0.076    -0.058    -0.048 
 P2           -0.017    -0.026    -0.025    +0.027    -0.004    -0.022    -0.027    +0.001    +0.004    +0.007    +0.007
 B            -0.042    -0.033    -0.030    -0.321    -0.236    -0.189    -0.160    +0.000    +0.004    +0.006    +0.011
 A            -0.079    -0.084    -0.077    -0.252    -0.260    -0.227    -0.212    +0.000    -0.004    -0.016    -0.031
+hf1_5M       +0.010    -0.029    -0.050    -0.060    -0.069    -0.086    -0.095    +0.004    +0.003    -0.003    -0.011
+ggdh_5M      +0.010    -0.023    -0.037    +0.072    +0.089    +0.065    +0.042    +0.002    +0.001    -0.006    -0.015
 LES 20M      -0.003    -0.006    -0.006    -0.031    -0.041    -0.036    -0.021    -0.000    -0.000    +0.002    +0.004
 
 OLD: recovered share of the 193M deficit in eta-bar, x/D 7-20 (sum of the 7-15 and 15-20 window differences), relative to base:
@@ -235,6 +253,8 @@ Lateral profile (panel c), max |run - 193M| over the 29 bins of |y/D| (eta): NEW
   P2         0.045  0.043
   B          0.191  0.172
   A          0.229  0.226
+  hf1_5M     0.088  0.093
+  ggdh_5M    0.079  0.080
   LES 20M    0.034  0.029
 
 Convergence and what each run changes
@@ -253,13 +273,16 @@ C            143186   1.55e-04 Intermittency  1.5868  50M ILES heat flux imposed
 P2           140994   1.33e-04 Intermittency  1.5923  50M ILES heat flux imposed, x/D 3-25 only  | notes: imposes 50M ILES inputs (C50b b006)
 B            142621   5.97e-04 Intermittency  1.4161  50M ILES stresses and heat flux imposed, all regions  | notes: imposes 50M ILES inputs (C50b b006); BR 1.416; T up to 303.6 K outside x/D 0-20; approach layer changed
 A            139710   7.53e-04 Intermittency  1.4198  50M ILES stresses imposed, all regions, SST heat flux  | notes: imposes 50M ILES inputs (C50b b006); BR 1.420; T up to 302.2 K, mid-pitch eta negative at x/D 20; approach layer changed
+hf1_5M            -          -             -   1.500  RANS 5M: HF.1 heat-flux model (Sandberg et al. 2018)  | notes: RANS 5M (rans_5M_Lm25_BR15_FST_ZPG_p0dns_hf1), not RANS 50M; BR 1.500; same BR 1.5 run as fig_generalisability.py
+ggdh_5M           -          -             -   1.500  RANS 5M: GGDH heat-flux model (Daly and Harlow 1970)  | notes: RANS 5M (rans_5M_Lm25_BR15_FST_ZPG_p0dns_m3), not RANS 50M; BR 1.500; same BR 1.5 run as fig_generalisability.py
 
 Run keys: base = rans_50M_Lm25b_BR15_FST_ZPG_p0dns; pr04/pr05/pr03 = _prt04/_prt05/_prt03; qcr = _qcr; qcr04 = _qcr_prt04;
 prtloc = _prtlocal; qcrloc = _qcr_prtlocal; g1F = _g1F (intermittency 1 above the plate behind the hole).
 B = _substB (50M ILES stresses and heat flux, C50b b006); P2 = _substCfilm (50M ILES heat flux in regions 5 and 6, x/D 3-25).
 C = _substC (50M ILES heat flux, all regions). P1 = _prtfilm (Pr_t 0.4 in the film, x/D >= 3).
 A = _substA (50M ILES stresses only, SST heat flux).
-The figure draws base, pr04, qcr04, P2, P1, the 20M LES, the 193M DNS and the experiment only; the other runs are in the table only.
+hf1_5M = rans_5M_Lm25_BR15_FST_ZPG_p0dns_hf1 (HF.1), ggdh_5M = rans_5M_Lm25_BR15_FST_ZPG_p0dns_m3 (GGDH): RANS 5M mesh, not RANS 50M.
+The figure draws base, pr04, qcr04, P2, P1, hf1_5M, ggdh_5M, the 20M LES, the 193M DNS and the experiment only; the other runs are in the table only.
 
 Flags
 0. Run A has BR 1.420 (SST base 1.5925): the stresses alone cut the coolant flow by 10.8 %; run A is not at the blowing ratio of the other runs.

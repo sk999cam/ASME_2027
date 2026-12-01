@@ -41,6 +41,12 @@ SERIES_HF = [
 YLABELS = {'a': r'$\bar{\eta}$ ($x/D$ 4--20)', 'b': r'$\eta$ (centreline)', 'c': r'$\eta$ (mid-pitch)'}
 
 
+def lum(c):
+    """Relative luminance of a hex colour; lighter colours are drawn on top of darker ones."""
+    r, g, b = (int(c[i:i + 2], 16) / 255 for i in (1, 3, 5))
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b
+
+
 def read_table(path):
     """Return {panel: {key: (BR array, value array, provisional flag array)}}.
     Real table: one row per run (BR_nom key BR_act set id eta_bar cl20 mp20 flag), BR_act is plotted.
@@ -90,20 +96,17 @@ def main(hf=False, out=None):
     for ax, p in zip(axs, 'abc'):
         d = tab[p]
         top = 0.0
-        for key, col, ls, lab in SERIES:
+        # lighter colours on top of darker ones: zorder by relative luminance of the colour (experiment, black, below all)
+        ser = [(k, c_, l_, 'o', b_) for k, c_, l_, b_ in SERIES] + [(k, c_, l_, m_, b_) for k, c_, l_, m_, b_ in (SERIES_HF if hf else [])]
+        zo = {s[0]: 3 + 2 * i for i, s in enumerate(sorted(ser, key=lambda s: lum(s[1])))}
+        for key, col, ls, mk, lab in ser:
             br, v, prov = d[key]
-            ax.plot(br, v, color=col, ls=ls, marker='o', ms=3.5, label=lab)
+            ax.plot(br, v, color=col, ls=ls, marker=mk, ms=3.5, label=lab, zorder=zo[key])
             if prov.any():      # provisional runs: open markers of the same colour, line kept
-                ax.plot(br[prov], v[prov], color=col, ls='none', marker='o', ms=3.5, mfc='white', zorder=4)
-            top = max(top, v.max())
-        for key, col, ls, mk, lab in (SERIES_HF if hf else []):
-            br, v, prov = d[key]
-            ax.plot(br, v, color=col, ls=ls, marker=mk, ms=3.5, label=lab)
-            if prov.any():
-                ax.plot(br[prov], v[prov], color=col, ls='none', marker=mk, ms=3.5, mfc='white', zorder=4)
+                ax.plot(br[prov], v[prov], color=col, ls='none', marker=mk, ms=3.5, mfc='white', zorder=zo[key] + 1)
             top = max(top, v.max())
         br, v, _ = d[exp1]
-        ax.plot(br, v, marker='o', ls='none', color='k', mfc='none', ms=3.5, label='experiment', zorder=3)
+        ax.plot(br, v, marker='o', ls='none', color='k', mfc='none', ms=3.5, label='experiment', zorder=2)
         top = max(top, v.max())
         if SECONDARY and exp2 in d:
             br, v, _ = d[exp2]
@@ -122,14 +125,10 @@ def main(hf=False, out=None):
     fig.tight_layout(pad=0.3, rect=(0, 0.22 if hf else 0.14, 1, 1))     # six entries: two legend rows
     fig.legend(h, l, loc='lower center', ncol=4, frameon=False, handlelength=2.0, columnspacing=0.8, labelspacing=0.25,
                fontsize=plt.rcParams['font.size'] - 1, bbox_to_anchor=(0.5, 0.0))
-    if out is None:
-        pdf, png = OUT, PREVIEW
-    else:
-        pdf, png = out, os.path.splitext(out)[0] + '.png'
+    pdf = OUT if out is None else out
     os.makedirs(os.path.dirname(pdf), exist_ok=True)
-    fig.savefig(pdf)
-    os.makedirs(os.path.dirname(png), exist_ok=True)
-    fig.savefig(png, dpi=150)
+    fig.savefig(pdf)       # no preview .png: the paper figure is the PDF only
+    print('saved', pdf, fig.get_size_inches())
 
 
 if __name__ == '__main__':

@@ -38,6 +38,8 @@ SIZE = {'row': (7.5, 2.0), '2x2': (7.5, 6.5)}
 OKABE_ITO = ['#000000', '#E69F00', '#56B4E9', '#009E73', '#F0E442', '#0072B2', '#D55E00', '#CC79A7']
 C193, CRANS = OKABE_ITO[0], OKABE_ITO[5]
 CLES = '#E69F00'     # 20M LES, paper-wide colour (owner 2026-11-28)
+ZO = {'193': 2.0, 'rans': 3.0, 'les': 4.0}   # drawing order: lighter colours on top of darker ones (193M black < RANS blue < LES orange); bands 0.1 below their line
+ZC = {C193: ZO['193'], CRANS: ZO['rans'], CLES: ZO['les']}
 WB = '/mnt/Elements/DNS/analysis/asme2027_figs/wall_balance/'
 SURF_LES, SURF_C50 = WB + 'n7_surface_c193b_b010_les20_zxpt.npz', WB + 'n7_surface_c193b_b010_c50b_zxpt.npz'
 SWAP_LES, SWAP_C50 = WB + 'n7_swap_lateral_les20.npz', WB + 'n7_swap_lateral_c50b.npz'
@@ -133,26 +135,30 @@ def panel_a(ax, out, les=None):
     if les is not None:
         L = circulation_les(les)
         x, m = L['crvp']
-        ax.plot(x, m, '-', color=CLES, marker='o', ms=2.5)
+        ax.plot(x, m, '-', color=CLES, marker='o', ms=2.5, zorder=ZC[CLES])
         x, m, op = L['wv']
-        ax.plot(x, m, '-.', color=CLES, lw=0.8)
+        ax.plot(x, m, '-.', color=CLES, lw=0.8, zorder=ZC[CLES])
         for xv, gv, o_ in zip(x, m, op):
-            ax.plot([xv], [gv], 's', color=CLES, mfc='none' if o_ else CLES, ms=3)
+            ax.plot([xv], [gv], 's', color=CLES, mfc='none' if o_ else CLES, ms=3, zorder=ZC[CLES])
     for nm, col in (('dns', C193), ('rans', CRANS)):
+        zo = ZC[col]
         x, m, lo, hi = R[nm]['crvp']
-        ax.plot(x, m, '-', color=col, marker='o', ms=2.5)
+        ax.plot(x, m, '-', color=col, marker='o', ms=2.5, zorder=zo)
         if nm == 'dns':
-            ax.fill_between(x, lo, hi, color=col, alpha=0.2, lw=0)
+            ax.fill_between(x, lo, hi, color=col, alpha=0.2, lw=0, zorder=zo - 0.1)
         x, m, lo, hi, op = R[nm]['wv']
-        ax.plot(x, m, '-.', color=col, lw=0.8)
+        ax.plot(x, m, '-.', color=col, lw=0.8, zorder=zo)
         for xv, gv, o_ in zip(x, m, op):
-            ax.plot([xv], [gv], 's', color=col, mfc='none' if o_ else col, ms=3)
+            ax.plot([xv], [gv], 's', color=col, mfc='none' if o_ else col, ms=3, zorder=zo)
         if nm == 'dns':
-            ax.fill_between(x, lo, hi, color=col, alpha=0.2, lw=0)
+            ax.fill_between(x, lo, hi, color=col, alpha=0.2, lw=0, zorder=zo - 0.1)
+        if nm == 'rans':        # the RANS 50M horseshoe-vortex legs exist at x/D 4 only (one station): arrow to that point
+            ax.annotate('HV legs: present, short', xy=(x[0], m[0]), xytext=(4.5, 0.0365), color=col, ha='left', va='center',
+                        arrowprops=dict(arrowstyle='-|>', color=col, lw=0.7, shrinkA=1, shrinkB=1, mutation_scale=7), zorder=zo)
     ax.set_ylabel(r'$\Gamma/(U_\infty D)$')
     ax.set_ylim(0, 0.2)
     ax.text(0.97, 0.62, 'CRVP', transform=ax.transAxes, ha='right', va='center')
-    ax.text(9.5, 0.047, 'HV legs', ha='center', va='center')
+    ax.text(15.5, 0.036, 'HV legs', ha='center', va='center')
 
 
 def panel_b(ax):
@@ -162,17 +168,17 @@ def panel_b(ax):
     x = Z['x_D']
     for key, ls in ((FE.KEY_M, '-'), (FE.KEY_T, '--')):
         j, se, jr = Z['193_' + key], Z['193_' + key + '_se'], Z['rans_' + key]
-        ax.plot(x, j, ls, color=C193)
-        ax.plot(x, jr, ls, color=CRANS)
-        ax.fill_between(x, np.clip(j - se, 1e-3, None), np.clip(j + se, 1e-3, None), color=C193, alpha=0.25, lw=0)
+        ax.plot(x, j, ls, color=C193, zorder=ZC[C193])
+        ax.plot(x, jr, ls, color=CRANS, zorder=ZC[CRANS])
+        ax.fill_between(x, np.clip(j - se, 1e-3, None), np.clip(j + se, 1e-3, None), color=C193, alpha=0.25, lw=0, zorder=ZC[C193] - 0.1)
     if os.path.exists(SURF_LES):                          # 20M LES: mean and turbulent (resolved + mean SGS) vertical flux, band = jackknife SE (6 batches)
         L0 = np.load(SURF_LES)
         ml = L0['x_D'] >= XMIN
         xl = L0['x_D'][ml]
         for key, tag, ls in (('Jm_w', 'les20_Jm_w', '-'), ('Jt_w', 'les20_Jt_w_tot', '--')):
             j, se = L0[tag][ml], L0['les20_' + key + '_se'][ml]       # SE of the resolved part (the SGS part has no SE)
-            ax.plot(xl, j, ls, color=CLES)
-            ax.fill_between(xl, j - se, j + se, color=CLES, alpha=0.25, lw=0)      # negative LES mean flux is drawn, not clipped
+            ax.plot(xl, j, ls, color=CLES, zorder=ZC[CLES])
+            ax.fill_between(xl, j - se, j + se, color=CLES, alpha=0.25, lw=0, zorder=ZC[CLES] - 0.1)      # negative LES mean flux is drawn, not clipped
     ax.axhline(0.0, color='gray', lw=0.7)
     ax.set_ylim(*YLIM_NEG)   # same limits as panel (c)
     ax.set_ylabel(r'$J_w$ / g s$^{-1}$m$^{-1}$')
@@ -188,16 +194,16 @@ def panel_c(ax, d, dl=None):
     for a, b, col, ls, lab in combos:
         j = d['swap_w%s_c%s_J' % (a, b)]
         se = d['swap_w%s_c%s_J_se' % (a, b)]
-        ax.plot(x, j, ls, color=col, label=lab)
+        ax.plot(x, j, ls, color=col, label=lab, zorder=ZC[col])
         if np.any(se > 0):
-            ax.fill_between(x, np.clip(j - se, 1e-3, None), j + se, color=col, alpha=0.25, lw=0)
+            ax.fill_between(x, np.clip(j - se, 1e-3, None), j + se, color=col, alpha=0.25, lw=0, zorder=ZC[col] - 0.1)
     if dl is not None:                                    # 20M LES counterparts: J[w_L, c_193], J[w_193, c_L] (dashed, swapped), J[w_L, c_L] (solid)
         xl = dl['x_D']
         for a, b, ls, lab in (('les20', 'les20', '-', 'LES'),):      # LES total only; the two swapped LES values are in coolant_budget_les_table.txt
             j, se = dl['swap_w%s_c%s_J' % (a, b)], dl['swap_w%s_c%s_J_se' % (a, b)]
-            ax.plot(xl, j, ls, color=CLES, label=lab)
+            ax.plot(xl, j, ls, color=CLES, label=lab, zorder=ZC[CLES])
             if np.any(se > 0):
-                ax.fill_between(xl, j - se, j + se, color=CLES, alpha=0.25, lw=0)
+                ax.fill_between(xl, j - se, j + se, color=CLES, alpha=0.25, lw=0, zorder=ZC[CLES] - 0.1)
     ax.axhline(0.0, color='gray', lw=0.7)
     ax.set_ylim(*YLIM_NEG)
     ax.set_ylabel(r'$J_w$ / g s$^{-1}$m$^{-1}$')
@@ -212,15 +218,15 @@ def panel_d(ax, d, dl=None):
         for k, ls in (('mean', '-'), ('turb', '--')):
             v = dl['lat_zx_les20_%s_ye0.5' % k] + (dl['lat_zx_les20_sgs_ye0.5'] if k == 'turb' else 0.0)
             se = dl['lat_zx_les20_%s_ye0.5_se' % k]
-            ax.plot(dl['x_D'], v, ls, color=CLES)
-            ax.fill_between(dl['x_D'], v - se, v + se, color=CLES, alpha=0.25, lw=0)
+            ax.plot(dl['x_D'], v, ls, color=CLES, zorder=ZC[CLES])
+            ax.fill_between(dl['x_D'], v - se, v + se, color=CLES, alpha=0.25, lw=0, zorder=ZC[CLES] - 0.1)
     for r, col in (('193', C193), ('rans', CRANS)):
         for k, ls in (('mean', '-'), ('turb', '--')):
             v = d['lat_zx_%s_%s_ye0.5' % (r, k)]
-            ax.plot(x, v, ls, color=col)
+            ax.plot(x, v, ls, color=col, zorder=ZC[col])
             if r == '193':
                 se = d['lat_zx_193_%s_ye0.5_se' % k]
-                ax.fill_between(x, v - se, v + se, color=col, alpha=0.25, lw=0)
+                ax.fill_between(x, v - se, v + se, color=col, alpha=0.25, lw=0, zorder=ZC[col] - 0.1)
     ax.set_ylabel(r'$J_y$ / g s$^{-1}$m$^{-1}$')
     fs = plt.rcParams['font.size'] - 1
     ax.set_ylim(-14.5, 8)

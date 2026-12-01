@@ -73,13 +73,19 @@ RUNS = [
     ('prtloc', '_prtlocal', '#E69F00', '--', r'$\Pr_t$ 0.4 near the hole', 'Pr_t 0.4, x/D < 7.5 (local field)', None, False),
     ('qcrloc', '_qcr_prtlocal', '#CC79A7', '--', r'QCR, $\Pr_t$ 0.4 near the hole', 'QCR and Pr_t 0.4, x/D < 7.5 (local field)', None, False),
     ('g1F', '_g1F', '#D55E00', '-', r'$\gamma=1$ behind the hole', 'intermittency gamma = 1 above the plate, x > 0, z > 0', None, False),
+    # published heat-flux models on the RANS 5M mesh (BR 1.5 runs of fig_generalisability.py; absolute folder; colours and styles as there; GGDH = case _m3)
+    ('hf1_5M', REPO + '/starccm/rans_5M_Lm25_BR15_FST_ZPG_p0dns_hf1', '#D55E00', '-.', 'HF.1 (5M)', 'RANS 5M: HF.1 heat-flux model (Sandberg et al. 2018)', None, True),
+    ('ggdh_5M', REPO + '/starccm/rans_5M_Lm25_BR15_FST_ZPG_p0dns_m3', '#009E73', (0, (3, 1, 1, 1, 1, 1)), 'GGDH (5M)', 'RANS 5M: GGDH heat-flux model (Daly and Harlow 1970)', None, True),
 ]
+FIVE_M = ('hf1_5M', 'ggdh_5M')            # RANS 5M runs: not on the 50M base, no convergence.md, no recovered share against the 50M base
+MARK = {'hf1_5M': 's', 'ggdh_5M': '^'}    # markers as in fig_generalisability.py (they separate GGDH from run P2, which has the same colour and dash pattern)
 # row order of the table (the paper's Table 2); keys not listed are appended
-TABLE_ORDER = ['base', 'pr05', 'pr04', 'pr03', 'prtloc', 'P1', 'g1F', 'qcr', 'qcr04', 'qcrloc', 'C', 'P2', 'B', 'A']
+TABLE_ORDER = ['base', 'pr05', 'pr04', 'pr03', 'prtloc', 'P1', 'g1F', 'qcr', 'qcr04', 'qcrloc', 'C', 'P2', 'B', 'A', 'hf1_5M', 'ggdh_5M']
 LABELS = {'base': 'SST, Pr_t 0.9 (base)', 'pr05': 'Pr_t 0.5', 'pr04': 'Pr_t 0.4', 'pr03': 'Pr_t 0.3', 'prtloc': 'Pr_t 0.4 near the hole',
           'P1': 'Pr_t 0.4 in the film', 'g1F': 'intermittency 1 behind the hole', 'qcr': 'QCR', 'qcr04': 'QCR, Pr_t 0.4',
           'qcrloc': 'QCR, Pr_t 0.4 near the hole', 'C': 'resolved heat flux', 'P2': 'resolved heat flux in the film',
-          'B': 'resolved stresses and heat flux', 'A': 'resolved stresses'}
+          'B': 'resolved stresses and heat flux', 'A': 'resolved stresses',
+          'hf1_5M': 'HF.1 heat-flux model, RANS 5M', 'ggdh_5M': 'GGDH heat-flux model, RANS 5M'}
 # regions and stations of every quoted number (owner decision 2026-11-30)
 REGIONS = ((4, 10), (10, 20), (4, 20))
 ST = (5, 10, 20)
@@ -88,14 +94,16 @@ NOTES = {'A': 'imposes 50M ILES inputs (C50b b006); BR 1.420; T up to 302.2 K, m
          'B': 'imposes 50M ILES inputs (C50b b006); BR 1.416; T up to 303.6 K outside x/D 0-20; approach layer changed',
          'C': 'imposes 50M ILES inputs (C50b b006)',
          'P2': 'imposes 50M ILES inputs (C50b b006)',
-         'P1': 'Pr_t 0.9 to 0.4 by tanh centred at x/D 2.75 (0.401 at x/D 3); p0dns, no QCR'}
-RUNS = [r for r in RUNS if os.path.exists(STAR + r[1] + '/post_run1/wall_plate.csv')
-        and os.path.exists(STAR + r[1] + '/convergence/convergence.md')]
-REF_NAME = '193M DNS'
-
-
+         'P1': 'Pr_t 0.9 to 0.4 by tanh centred at x/D 2.75 (0.401 at x/D 3); p0dns, no QCR',
+         'hf1_5M': 'RANS 5M (rans_5M_Lm25_BR15_FST_ZPG_p0dns_hf1), not RANS 50M; BR 1.500; same BR 1.5 run as fig_generalisability.py',
+         'ggdh_5M': 'RANS 5M (rans_5M_Lm25_BR15_FST_ZPG_p0dns_m3), not RANS 50M; BR 1.500; same BR 1.5 run as fig_generalisability.py'}
 def folder(r):
-    return STAR + r[1]
+    return r[1] if r[1].startswith('/') else STAR + r[1]
+
+
+RUNS = [r for r in RUNS if os.path.exists(folder(r) + '/post_run1/wall_plate.csv')
+        and (r[0] in FIVE_M or os.path.exists(folder(r) + '/convergence/convergence.md'))]
+REF_NAME = '193M DNS'
 
 
 def plate(r):
@@ -149,6 +157,8 @@ def wall_stats(x, y, e):
 
 
 def convergence(r):
+    if r[0] in FIVE_M:
+        return None       # the RANS 5M runs carry no convergence.md; BR 1.500 from generalisability_table.txt
     t = open(folder(r) + '/convergence/convergence.md').read()
     it = int(re.search(r'at iteration (\d+)', t).group(1))
     res = [(m.group(1), float(m.group(2))) for m in re.finditer(r'^\| (\S+) \| ([0-9.e+-]+) \| [0-9.]+ \| [+-][0-9.]+ \|', t, re.M)]
@@ -219,12 +229,18 @@ def main():
     ref_file = zf['eta'][list(zf['labels']).index('193M 3DNS (C193b b010)')]
     print('193M profile 15-20, max |computed - STAR file|: %.2e' % np.nanmax(np.abs(ref_prof_old - ref_file)))
 
-    def draw(xb_, lat_, xc_, cl_, mp_, prof, **kw):
+    # lighter colours on top of darker ones: zorder by relative luminance of the colour (reference black is zorder 1)
+    LES_COL = FX.STYLE['20M LES'][0]
+    order = sorted([r[0] for r in RUNS if r[7]] + ['LES'], key=lambda k: FX.lum(LES_COL if k == 'LES' else [r for r in RUNS if r[0] == k][0][2]))
+    ZO = {k: 3 + i for i, k in enumerate(order)}
+
+    def draw(xb_, lat_, xc_, cl_, mp_, prof, marker=None, **kw):
         s = np.isfinite(lat_) & (xb_ > 2.36) & (xb_ <= XMAX)
-        ax_bar.plot(xb_[s], lat_[s], **kw)
+        mk = (lambda n: dict(marker=marker, ms=3.5, markevery=(n // 2, n))) if marker else (lambda n: {})
+        ax_bar.plot(xb_[s], lat_[s], **mk(25), **kw)
         m = np.isfinite(mp_) & (xc_ > 2.36) & (xc_ <= XMAX)
-        ax_mp.plot(xc_[m], mp_[m], **kw)
-        ax_pr.plot(YC, prof, **kw)
+        ax_mp.plot(xc_[m], mp_[m], **mk(25), **kw)
+        ax_pr.plot(YC, prof, **mk(4), **kw)
 
     # RANS runs
     for r in RUNS:
@@ -245,7 +261,7 @@ def main():
         if key in WALL_STATS:
             data[key]['wall'] = wall_stats(x, y, e)
         if infig:
-            draw(xb, lat, xc, cl, mp, prof, color=col, ls=ls, label=lab)
+            draw(xb, lat, xc, cl, mp, prof, marker=MARK.get(key), color=col, ls=ls, label=lab, zorder=ZO[key])
 
     # 20M LES (resolution ladder, owner 2026-11-27): same definitions and caches as fig_eta_x ('20M LES', batch b006, plate-vertex cache);
     # style of fig_eta_x ('#E69F00', dash-dot), which is also the style of run P2 in this figure (clash, kept as ruled).
@@ -256,7 +272,7 @@ def main():
     les_prof = profile_uniform(x, y, e)
     data['LES'] = dict(quantities(xb, lat, xc, cl, mp, 'LES 20M'), prof=les_prof, prof_old=profile_plain(x, y, e, (15, 20)))
     lc, ls_ = FX.STYLE[LES_KEY]
-    draw(xb, lat, xc, cl, mp, les_prof, color=lc, ls=ls_, label=LES_KEY)
+    draw(xb, lat, xc, cl, mp, les_prof, color=lc, ls=ls_, label=LES_KEY, zorder=ZO['LES'])
 
     # reference drawn last, thick black
     xb, lat = FX.lateral('193M')
@@ -301,7 +317,6 @@ def main():
     fig.legend(h, l, loc='lower center', ncol=4, frameon=False, handlelength=2.0, columnspacing=0.8, labelspacing=0.25,
                fontsize=plt.rcParams['font.size'] - 1, bbox_to_anchor=(0.5, 0.0))
     fig.savefig(OUT)
-    fig.savefig('/home/sk999/Documents/ASME_2027/planning/review/9A_fig_aposteriori_fb1130.png', dpi=150)
 
     ref['prof_old'] = ref_prof_old
     write_table(ref, ref_prof, data, exp)
@@ -361,9 +376,13 @@ def write_table(ref, ref_prof, data, exp):
     L += ['', 'NEW column: recovered share of the 193M DNS deficit in span-averaged eta, x/D 4-20 (two windows 4-10 and 10-20), with the OLD x/D 7-20 share beside it',
           f'  {"run":9s} {"rec(4-20)":>10s} {"single":>8s} {"OLD 7-20":>9s}']
     for r in ordered:
-        if r[0] != 'base':
-            d = data[r[0]]
-            L.append(f'  {r[0]:9s} {100 * rcn(d):8.1f} % {100 * rcs(d):6.1f} % {100 * rco(d):7.1f} %')
+        if r[0] == 'base':
+            continue
+        if r[0] in FIVE_M:
+            L.append(f'  {r[0]:9s} {"n/a":>10s}   (RANS 5M run: not on the 50M base, no recovered share)')
+            continue
+        d = data[r[0]]
+        L.append(f'  {r[0]:9s} {100 * rcn(d):8.1f} % {100 * rcs(d):6.1f} % {100 * rco(d):7.1f} %')
     d = data['LES']
     L.append(f'  {"LES 20M":9s} {100 * rcn(d):8.1f} % {100 * rcs(d):6.1f} % {100 * rco(d):7.1f} %  (no correction)')
     L += ['', 'AUDIT: finite-bin values (no gap filling; the first version of the NEW columns)']
@@ -399,7 +418,7 @@ def write_table(ref, ref_prof, data, exp):
     # OLD recovered share: definition of prt_sweep_eta.deficit_recovered (PLAN RC-24): sum of the two window differences (7-15, 15-20), unweighted
     rc = rco
     L += ['', 'OLD: recovered share of the 193M deficit in eta-bar, x/D 7-20 (sum of the 7-15 and 15-20 window differences), relative to base:']
-    L += [f'  {r[0]:9s} {100 * rc(data[r[0]]):5.1f} %' for r in ordered if r[0] != 'base'] + [f'  {"LES 20M":9s} {100 * rc(data["LES"]):5.1f} % (no correction)']
+    L += [f'  {r[0]:9s} {100 * rc(data[r[0]]):5.1f} %' for r in ordered if r[0] != 'base' and r[0] not in FIVE_M] + [f'  {"LES 20M":9s} {100 * rc(data["LES"]):5.1f} % (no correction)']
     L += ['', 'Plate wall temperature and negative eta (wall_plate.csv faces; T = T0,fs - eta (T0,fs - T0,c), T0,fs = %.1f K, T0,c = %.1f K;'
           % (FX.T0_FS, FX.T0_C), 'eta < 0 means a wall above T0,fs). Share = faces of x/D 4-20 with eta < 0 over all faces of x/D 4-20 (face count, not area).',
           f'{"run":9s} {"Tmax all":>9s} {"eta min":>8s} {"x/D":>6s} {"|y|/D":>6s} | {"Tmax 4-20":>9s} {"eta min":>8s} {"x/D":>6s} {"|y|/D":>6s} | {"share eta<0":>11s}  faces']
@@ -415,6 +434,9 @@ def write_table(ref, ref_prof, data, exp):
     L += ['', 'Convergence and what each run changes',
           f'{"run":9s} {"iteration":>9s} {"max resid.":>10s} {"equation":>13s} {"BR":>7s}  what the run changes']
     for r in ordered:
+        if data[r[0]]['conv'] is None:
+            L.append(f'{r[0]:9s} {"-":>9s} {"-":>10s} {"-":>13s} {"1.500":>7s}  {r[5]}  | notes: {NOTES.get(r[0], "-")}')
+            continue
         it, (eq, rv), br = data[r[0]]['conv']
         L.append(f'{r[0]:9s} {it:9d} {rv:10.2e} {eq:>13s} {br:7.4f}  {r[5]}  | notes: {NOTES.get(r[0], "-")}')
     L += ['', 'Run keys: base = rans_50M_Lm25b_BR15_FST_ZPG_p0dns; pr04/pr05/pr03 = _prt04/_prt05/_prt03; qcr = _qcr; qcr04 = _qcr_prt04;',
@@ -422,7 +444,8 @@ def write_table(ref, ref_prof, data, exp):
           'B = _substB (50M ILES stresses and heat flux, C50b b006); P2 = _substCfilm (50M ILES heat flux in regions 5 and 6, x/D 3-25).',
           'C = _substC (50M ILES heat flux, all regions). P1 = _prtfilm (Pr_t 0.4 in the film, x/D >= 3).',
           'A = _substA (50M ILES stresses only, SST heat flux).',
-          'The figure draws base, pr04, qcr04, P2, P1, the 20M LES, the 193M DNS and the experiment only; the other runs are in the table only.', '',
+          'hf1_5M = rans_5M_Lm25_BR15_FST_ZPG_p0dns_hf1 (HF.1), ggdh_5M = rans_5M_Lm25_BR15_FST_ZPG_p0dns_m3 (GGDH): RANS 5M mesh, not RANS 50M.',
+          'The figure draws base, pr04, qcr04, P2, P1, hf1_5M, ggdh_5M, the 20M LES, the 193M DNS and the experiment only; the other runs are in the table only.', '',
           'Flags']
     L += FLAGS
     os.makedirs(os.path.dirname(TABLE), exist_ok=True)

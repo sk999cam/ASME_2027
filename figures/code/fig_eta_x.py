@@ -46,6 +46,9 @@ from bl_post import D, T0_FS, T0_C, read_csv, lateral_mean  # noqa: E402
 
 OKABE_ITO = ['#000000', '#E69F00', '#56B4E9', '#009E73', '#F0E442', '#0072B2', '#D55E00', '#CC79A7']
 OUT = '/home/sk999/Documents/ASME_2027/figures/fig_eta_x.pdf'
+TABLE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'eta_y15_table.txt')
+PREVIEW = '/tmp/claude-1001/-home-sk999-Documents-ASME-2027/f4c92ceb-6df8-4254-96c3-6552d15d0ecf/scratchpad/s2/fig_eta_x_preview.png'
+Y15_MAX = 0.35       # y-limit of panel (c)
 CACHE = '/mnt/Elements/DNS/analysis/asme2027_figs/fig_eta_x'
 BATCH = 6
 BATCHES = {'193M': 10}
@@ -135,6 +138,17 @@ def lines(x, y, e):
     return xc, cl, mp
 
 
+def line15(x, y, e):
+    """Effectiveness on the lines y/D = +-1.5: |y/D| = 1.5 +- 0.1 (both sides folded, mean of the two), bins of 0.1 D in x."""
+    return binned(x, e, XE, np.abs(np.abs(y) - 1.5) < 0.1)
+
+
+def lum(c):
+    """Relative luminance of a hex colour; lighter colours are drawn on top of darker ones."""
+    r, g, b = (int(c[i:i + 2], 16) / 255 for i in (1, 3, 5))
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b
+
+
 def lateral(rung):
     """x/D and eta-bar."""
     if rung in RANS:
@@ -157,12 +171,57 @@ def at(x, e, q):
     return np.nanmean(e[m])
 
 
+def write_table(curves, exp_lines, y15_lo, xl_hi, cl_hi, mp_hi, y15_hi, ee, ee_hi, xe):
+    """data/eta_y15_table.txt: eta at x/D 5, 10, 20 (centreline, y/D = +-1.5, mid-pitch, span average), regional means of the y/D = +-1.5 curve,
+    model-minus-193M-DNS differences."""
+    QS, REG = (5, 10, 20), ((4, 10), (10, 20), (4, 20))
+    rows = {}
+    for r in ORDER:
+        c = curves[r]
+        v = [at(c['x'], c[k], q) for k in ('cl', 'y15', 'mid') for q in QS] + [at(c['xb'], c['lat'], q) for q in QS]
+        v += [np.nanmean(c['y15'][(c['x'] >= a) & (c['x'] <= b)]) for a, b in REG]
+        rows[LABEL.get(r, r)] = np.array(v)
+    xl = exp_lines[0]
+    ex = {}
+    for nm, (xx, cl_, mp_, y15_, e_) in (('experiment, low FST', (xl, exp_lines[1], exp_lines[2], y15_lo, ee)),
+                                          ('experiment, high FST', (xl_hi, cl_hi, mp_hi, y15_hi, ee_hi))):
+        v = [at(xx, a_, q) for a_ in (cl_, y15_, mp_) for q in QS] + [at(xe, e_, q) for q in QS]
+        v += [np.nanmean(y15_[(xx >= a) & (xx <= b)]) for a, b in REG]
+        ex[nm] = np.array(v)
+    hdr = ('centreline 5', 'centreline 10', 'centreline 20', 'y15 5', 'y15 10', 'y15 20', 'midpitch 5', 'midpitch 10', 'midpitch 20',
+           'span 5', 'span 10', 'span 20', 'y15 mean 4-10', 'y15 mean 10-20', 'y15 mean 4-20')
+    L = ['# Adiabatic effectiveness eta at x/D 5, 10, 20 and regional means of the y/D = +-1.5 curve, from fig_eta_x.py (python3 fig_eta_x.py).',
+         '# centreline: |y/D| < 0.1; y15: mean of the lines y/D = +1.5 and -1.5, ||y/D| - 1.5| < 0.1 (both sides folded); mid-pitch: ||y/D| - 2.91| < 0.1;',
+         '# span: laterally averaged eta-bar over one pitch. Bins 0.1 D in x; value at x/D q = mean of the bins within +-0.26 D, at x/D 20 the bins 19.5-20.0.',
+         '# Regional means: mean of the 0.1 D bins of the y15 curve over x/D 4-10, 10-20, 4-20 (empty bins skipped). 193M DNS = batch b010, other 3DNS rungs b006.',
+         '# Experiment: id727 (low FST), id637 (high FST), 7-7-7, BR 1.5, DR 1.5; the three pitches of the map folded onto one (holes at z/D 0, +-6).',
+         '', 'VALUES']
+    L.append('%-22s' % 'simulation' + ''.join('%16s' % h for h in hdr))
+    for nm, v in list(rows.items()) + list(ex.items()):
+        L.append('%-22s' % nm + ''.join('%16.4f' % q for q in v))
+    L += ['', 'MODEL MINUS 193M DNS (absolute difference in eta)']
+    L.append('%-22s' % 'simulation' + ''.join('%16s' % h for h in hdr))
+    ref = rows['193M DNS']
+    for nm, v in rows.items():
+        if nm != '193M DNS':
+            L.append('%-22s' % nm + ''.join('%16.4f' % q for q in v - ref))
+    L += ['', 'MODEL MINUS 193M DNS (percent of the 193M DNS value)']
+    L.append('%-22s' % 'simulation' + ''.join('%16s' % h for h in hdr))
+    for nm, v in rows.items():
+        if nm != '193M DNS':
+            L.append('%-22s' % nm + ''.join('%16.1f' % q for q in 100 * (v - ref) / ref))
+    open(TABLE, 'w').write('\n'.join(L) + '\n')
+    print('\n'.join(L))
+
+
 def main():
     # Drawn at the printed size (0.9 column = 3.2 in, include scale 1); body text 10 pt -> sf = 10/22.
     set_mpl_params(10 / 22, grid_on=True)
     plt.rcParams['axes.prop_cycle'] = cycler(color=OKABE_ITO)
     FS = plt.rcParams['font.size']
-    fig, axs = plt.subplots(3, 1, figsize=(3.2, 7.3), sharex=True)
+    fig, axs = plt.subplots(2, 2, figsize=(7.5, 5.6), sharex=True)
+    axs = axs.ravel()                  # (a) span average, (b) centreline, (c) y/D = +-1.5, (d) mid-pitch
+    A_LAT, A_CL, A_15, A_MID = axs
     xe = np.loadtxt(EXP + 'x_D.txt')[0]
     ee = np.nanmean(np.loadtxt(EXP + EXP_FILE), axis=0)
     ex, ey, ev = exp_points()
@@ -170,20 +229,30 @@ def main():
     exp_lines = (xl, cl, mp)
     ee_hi = np.nanmean(np.loadtxt(EXP + EXP_FILE_HI), axis=0)
     xl_hi, cl_hi, mp_hi = lines(*exp_points(EXP_FILE_HI))
+    _, y15_lo = line15(*exp_points(EXP_FILE))
+    _, y15_hi = line15(*exp_points(EXP_FILE_HI))
     mid = {}
+    curves = {}                        # rung -> dict of x, centreline, y15, mid, span average (for the table)
+    zo = {r: 3 + k for k, r in enumerate(sorted(ORDER, key=lambda q: lum(STYLE[q][0])))}   # lighter colour -> higher zorder
+    LWH = 2.0 * plt.rcParams['lines.linewidth']      # RANS 5M: heavier line in all panels
     out = ['window means of eta-bar (x/D 2.5-7, 7-15, 15-20):']
     for r in ORDER:
         c, ls = STYLE[r]
+        lw = LWH if r == 'RANS 5M' else plt.rcParams['lines.linewidth']
         x, y, e = rans_points(r) if r in RANS else plate_points(r)
         xc, cl_, mp_ = lines(x, y, e)
+        _, y15_ = line15(x, y, e)
         xb, lat = lateral(r)
         s = np.isfinite(lat) & (xb > 2.36) & (xb <= XMAX)
-        axs[0].plot(xb[s], lat[s], color=c, ls=ls, label=LABEL.get(r, r))
+        A_LAT.plot(xb[s], lat[s], color=c, ls=ls, lw=lw, zorder=zo[r], label=LABEL.get(r, r))
         m = np.isfinite(cl_) & (xc > 2.36) & (xc <= XMAX)
-        axs[1].plot(xc[m], cl_[m], color=c, ls=ls)
+        A_CL.plot(xc[m], cl_[m], color=c, ls=ls, lw=lw, zorder=zo[r])
+        m = np.isfinite(y15_) & (xc > 2.36) & (xc <= XMAX)
+        A_15.plot(xc[m], y15_[m], color=c, ls=ls, lw=lw, zorder=zo[r])
         m = np.isfinite(mp_) & (xc > 2.36) & (xc <= XMAX)
-        axs[2].plot(xc[m], mp_[m], color=c, ls=ls)
+        A_MID.plot(xc[m], mp_[m], color=c, ls=ls, lw=lw, zorder=zo[r])
         mid[r] = (xc, mp_)
+        curves[r] = dict(x=xc, cl=cl_, y15=y15_, mid=mp_, xb=xb, lat=lat)
         out.append(f'{r:10s} ' + ' '.join(f'{v:.3f}' for v in window_means(xb, lat))
                    + '   centreline x/D 10/20: ' + ' '.join(f'{at(xc, cl_, q):.3f}' for q in (10, 20))
                    + '   mid-pitch x/D 10/20: ' + ' '.join(f'{at(xc, mp_, q):.3f}' for q in (10, 20)))
@@ -194,14 +263,14 @@ def main():
     kw = dict(marker='o', ls='none', color='k', mfc='none', ms=3.5, label='experiment, low FST')
     kw_hi = dict(kw, marker='s', label='experiment, high FST')
     s = (xe >= 2.2) & (xe <= XMAX) & np.isfinite(ee)
-    axs[0].plot(xe[s][::8], ee[s][::8], **kw)
+    A_LAT.plot(xe[s][::8], ee[s][::8], zorder=2, **kw)
     s = (xe >= 2.2) & (xe <= XMAX) & np.isfinite(ee_hi)
-    axs[0].plot(xe[s][::8], ee_hi[s][::8], **kw_hi)
-    for ax, i in ((axs[1], 1), (axs[2], 2)):
-        for ln_, k_ in ((exp_lines, kw), ((xl_hi, cl_hi, mp_hi), kw_hi)):
+    A_LAT.plot(xe[s][::8], ee_hi[s][::8], zorder=2, **kw_hi)
+    for ax, i in ((A_CL, 1), (A_15, 3), (A_MID, 2)):
+        for ln_, k_ in ((exp_lines + (y15_lo,), kw), ((xl_hi, cl_hi, mp_hi, y15_hi), kw_hi)):
             xx, vv = ln_[0], ln_[i]
             m = np.isfinite(vv) & (xx >= 2.2) & (xx <= XMAX)
-            ax.plot(xx[m][::4], vv[m][::4], **k_)
+            ax.plot(xx[m][::4], vv[m][::4], zorder=2, **k_)
     # gamma_mid(x) of the 193M on a secondary axis of panel (c)
     G = GV.load_z010('c193b')['gamma']                         # (x, y), high-pass v-stress detector, policy threshold
     jm = np.where(np.abs(GV.YG) >= 2.81 - 1e-9)[0]
@@ -211,8 +280,8 @@ def main():
     gmid_old = Go[:, jm].mean(1)
     xg_old = GX.XG
     ok = xg <= XMAX + 1e-9
-    ax2 = axs[2].twinx()
-    ax2.plot(xg[ok], gmid[ok], color='0.5', ls='--', lw=axs[2].lines[0].get_linewidth(), label=r'$\gamma_{mid}$ (193M DNS)')
+    ax2 = A_MID.twinx()
+    ax2.plot(xg[ok], gmid[ok], color='0.5', ls='--', lw=plt.rcParams['lines.linewidth'], label=r'$\gamma_{mid}$ (193M DNS)')
     fr_ = GV.load('c193b', 'z010')['frac'][1]
     lt_ = GV.policy_logth('c193b')
     gb_ = [GV.gamma_at(fr_, lt_ + np.log10(f))[:, jm].mean(1) for f in GV.FAC]      # threshold x0.5 (upper), x2 (lower)
@@ -245,19 +314,22 @@ def main():
     print('gamma_mid first > 0.8 at x/D', xg[ok][ls_[0]] if len(ls_) else None)
     lo_ = np.where(gmid_old[xg_old <= XMAX + 1e-9] > 0.8)[0]
     print('  old |du/dt| detector: first > 0.8 at x/D', xg_old[lo_[0]] if len(lo_) else None)
-    axs[0].set_ylim(0, 0.45)
-    axs[1].set_ylim(0.0, 0.9)         # lower limit lowered from 0.2 to make room for the body-size legend
-    axs[2].set_ylim(0, 0.11)          # raised from 0.06: the high-FST experiment reaches 0.10 at x/D 20
-    axs[2].set_xlim(0, XMAX)
-    for ax, lab, yl in zip(axs, '(a) (b) (c)'.split(), (r'$\bar{\eta}$', r'$\eta$ (centreline)', r'$\eta$ (mid-pitch)')):
+    A_LAT.set_ylim(0, 0.45)
+    A_CL.set_ylim(0.0, 0.9)         # lower limit lowered from 0.2 to make room for the body-size legend
+    A_15.set_ylim(0, Y15_MAX)
+    A_MID.set_ylim(0, 0.11)          # raised from 0.06: the high-FST experiment reaches 0.10 at x/D 20
+    A_MID.set_xlim(0, XMAX)
+    for ax, lab, yl in zip(axs, '(a) (b) (c) (d)'.split(), (r'$\bar{\eta}$', r'$\eta$ (centreline)', r'$\eta$ ($y/D=\pm1.5$)', r'$\eta$ (mid-pitch)')):
         ax.set_ylabel(yl)
         ax.text(0.02, 0.92, lab, transform=ax.transAxes, va='top', ha='left')
-    axs[2].set_xlabel(r'$x/D$')
-    fig.legend(*axs[0].get_legend_handles_labels(), loc='upper center', frameon=False, ncol=2, fontsize=FS - 1,
+    A_15.set_xlabel(r'$x/D$')
+    A_MID.set_xlabel(r'$x/D$')
+    fig.legend(*A_LAT.get_legend_handles_labels(), loc='upper center', frameon=False, ncol=4, fontsize=FS - 1,
                handlelength=1.5, columnspacing=0.8, bbox_to_anchor=(0.5, 1.0))     # above the panels: eight entries would cover the data
     fig.tight_layout(pad=0.3, rect=(0, 0, 1, 0.9))
     fig.savefig(OUT)
-    fig.savefig('/home/sk999/Documents/ASME_2027/planning/review/60_fig_eta_x.png', dpi=200)
+    fig.savefig(PREVIEW, dpi=200)
+    write_table(curves, exp_lines, y15_lo, xl_hi, cl_hi, mp_hi, y15_hi, ee, ee_hi, xe)
 
 
 if __name__ == '__main__':
