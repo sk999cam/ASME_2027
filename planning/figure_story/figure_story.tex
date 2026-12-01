@@ -312,7 +312,7 @@ narrow, not lifted off. & Figs.~4, 6 \\
 scale that the assumed alignment partly offsets. Above that layer the factor errors cancel. & Figs.~8, 9 \\
 5 & The turbulent Prandtl number of the 193M DNS in the film is 0.24--0.43, well below the RANS setting, and its
 lateral heat diffusivity on the film flanks exceeds the wall-normal one, which no scalar $\Prt$ gives. &
-Fig.~10, text \\
+Fig.~10, Fig.~A \\
 6 & A lower $\Prt$ corrects the centreline and not the spread. The QCR with $\Prt=0.4$ matches $\etab$ far from
 the hole with a film that is too narrow, so a span-mean match alone does not show a correct film. & Fig.~11,
 Table~2 \\
@@ -331,5 +331,19 @@ Table~2 \\
 Figure 6 gives its transport, and Figure 7 a candidate cause that the test of Section 4.3.4 rules out in one run.
 Figures 8 to 10 measure the two inputs of the RANS heat flux. Figures 11 and 12 test the corrections and bound
 where they hold.
+
+%======================================================================================================
+\figpage{5}{Figure A: lateral against wall-normal diffusivity}{Not in the draft; values in Section 4.2.3}
+{fig_spanwise_diffusivity.pdf}{1.0}
+{The ratio of the lateral to the wall-normal eddy diffusivity on the film flanks ($|y|/D\geq1.5$, $z/D\geq0.3$)
+along the plate: (a) for heat, (b) for momentum. The RANS is the line at 1, since a scalar $\Prt$ gives the same
+heat diffusivity in every direction.}
+{It is the evidence for the second half of conclusion 5 and the reason the heat flux was imposed in the RANS
+(Figure 11). In the 193M DNS the lateral heat diffusivity on the flanks is 3.43 times the wall-normal one over
+$x/D$ of 4--10 and 2.12 times over 10--20, so no single $\Prt$ gives both. For momentum the ratio is near or
+below 1, so the anisotropy is one of the heat flux and not of the stress.}
+{Each diffusivity is a least-squares fit of a flux to its gradient in bins of $2D$ along the plate; bands are one
+jackknife standard error. The figure was removed from the draft on 28 November and its values are quoted in the
+text. The legend still has the earlier names: 193M 3DNS is the 193M DNS and 50M 3DNS is the 50M ILES.}
 
 \end{document}
