@@ -439,6 +439,13 @@ coarser mesh with little modelling; and the 193M DNS, against which both are com
 ($\Tu=13.2$\,\%).}\label{fig:etax}
 \end{figure*}
 
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_eta_lateral.pdf}
+\caption{Lateral profiles of $\eta$ across one pitch at $x/D$ of (a) 4, (b) 10 and (c) 20; simulations and
+experiments as in Figure~\ref{fig:etax}. Experiments phase-averaged from three pitches onto one.}\label{fig:etalat}
+\end{figure*}
+
 \subsection{Coolant Flow}\label{sec:coolant}
 
 The three simulations share the vortex system of the jet and differ downstream in the strength of the CRVP and
@@ -475,14 +482,21 @@ $\BR=1.5$, one at low FST ($\Tu=0.5$\,\%)~\cite{schroeder2014} and one at high F
 low-FST experiment, and above the high-FST experiment; over $x/D$ of 4--20 their $\etab$ agrees with the 193M DNS
 within 0.006, a quarter of the experimental uncertainty of $\pm0.024$~\cite{schroeder2014}. The two RANS curves
 coincide and fall away from $x/D\sim4$, 21\,\% low over $x/D$ of 4--10 and 33\,\% low over 10--20. The RANS
-centreline $\eta$ lies above the 193M DNS along the whole plate (panel b) and its mid-pitch $\eta$ stays near
-zero (panel d). The RANS error is therefore one of distribution: too much coolant on the centreline and almost
-none between the jets.
+$\eta$ lies above that of the 193M DNS on the centreline along the whole plate (panel b), and below it at
+$y/D=\pm1.5$ and at mid-pitch (panels c and d). At $x/D=20$ the RANS 50M gives 0.056 at $y/D=\pm1.5$, against
+0.201 in the 193M DNS. The surplus coolant of the RANS therefore sits inside $|y/D|<1.5$, and its lateral profile
+is narrower at every station (Figure~\ref{fig:etalat}). The RANS error is one of distribution: too much coolant
+on the centreline, and too little at $y/D=\pm1.5$ and between the jets.
 
-The mid-pitch $\eta$ of both experiments lies above that of the simulations (panel d): at $x/D=10$ it is 0.033
-in the low-FST experiment against 0.007 in the 193M DNS. The mid-pitch $\eta$ of the 193M DNS rises to 0.024 at
-$x/D=20$ with its mid-pitch intermittency ($\gamma$, defined in Section~\ref{sec:layer}; grey, right axis). On the centreline the 193M DNS lies 0.03 below the
-low-FST experiment at $x/D$ of 10 and 20 (panel b). Both experiments have a tripped turbulent approach layer and
+Across the pitch (Figure~\ref{fig:etalat}), the 193M DNS lies above the low-FST experiment on the flanks of the
+film, 0.249 against 0.137 at $|y/D|=1.5$ and $x/D=4$ (Figure~\ref{fig:etax}c), and below both experiments between
+the jets, 0.007 against 0.033 at mid-pitch at $x/D=10$ (Figure~\ref{fig:etax}d). On the centreline it lies above
+the experiment at $x/D=4$ and below it from $x/D=10$, 0.384 against 0.420 at $x/D=20$, where its profile is
+wider. These differences offset in the span average, which agrees within 0.015 at every station: at $x/D=4$ the
+band $0.75\leq|y/D|\leq2.25$ adds 0.025 to that of the 193M DNS, and the centre and mid-pitch bands remove 0.010.
+The mid-pitch $\eta$ of the 193M DNS rises to 0.024 at $x/D=20$ with its mid-pitch
+intermittency ($\gamma$, defined in Section~\ref{sec:layer}; grey, right axis of Figure~\ref{fig:etax}d). Both
+experiments have a tripped turbulent approach layer and
 an FST of 0.5\,\% or 13.2\,\%; the simulations have a laminar approach layer under an FST of 5.5\,\%. Since all
 scale-resolving simulations agree, the gaps to the experiments are attributed to these differences of
 configuration and not to the model or the resolution. The FST mismatch and the initially laminar approach layer
