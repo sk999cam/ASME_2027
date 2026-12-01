@@ -146,7 +146,37 @@ Reynolds-averaged Navier-Stokes (RANS) simulation is the go-to simulation for de
 %% Section outline follows 4dns_filmcooled/write_up/framework/paper_structure.tex.
 
 \section{Introduction}\label{sec:intro}
+In the high pressure turbine (HPT) gas temperatures exceed the material limit of the blade and film cooling with compressor bleed air protects it. Every unit of coolant costs cycle efficiency so designers try to minimise the cooling requirements. Shaped holes lower the exit momentum of ejected coolant reducing losses caused by lift-off and widens the coverage so they are able to achieve a higher adiabatic effectiveness ($\eta$) when compared to cylindrical holes \cite{bogard2006}. Designs rely on steady Reynolds-averaged Navier-Stokes (RANS) simulations with turbulence and transition models because of their low computational costs and high speeds and are expected to remain the design tool \cite{milani2017}. Therefore, the accuracy of the simulations limits the performance of designs. Current models under predict coolant spread and over predict centreline effectiveness resulting in a inaccurate span-averaged effectiveness ($\overline{\eta}$) \cite{harrison2008}.\\
 
+\noindent
+Schtoder and Thole \cite{schroeder2014} have crated a data base for the baseline 7-7-7 hole. The hole has a $30^\circ$ inclination, $7^\circ$ forward and lateral expansion, a length of $6D$, an area ratio of 2.5 and a pitch of $6D$, where $D$ is the diameter of the cylindrical metering section. The database includes experimental flow and thermal fields at low and high free stream turbulence (FST) which will be used as validation in this study. The $\overline{\eta}$ peaks near a blowing ration ($BR$) of $1.5$ and density ratio ($DR$) of $1.5$ on a zero pressure gradient flat plate. Large eddy simulations (LES)\cite{oliver2017}, \cite{oliver2019} and direct numerical simulations (DNS)\cite{bin2024} have been performed on the same set-up which has been adopted in this study.\\
+
+\noindent
+Steady RANS with the $k-\omega$ shear-stress transport (SST) model, used in the present study, over predicts the centreline effectiveness in the film by $\sim 25\%$ \cite{laroche2023}. The errors are traced to two closure assumptions. Firstly, is the Boussinesq relation,
+\begin{equation}\label{eq:boussinesq}
+-\bar\rho\,\widetilde{u_i''u_j''}=2\mu_t S^*_{ij}-\tfrac{2}{3}\bar\rho k\,\delta_{ij},
+\end{equation}
+in which one sclar eddy viscosity ($\mu_t$) alines the mean stress and deviatoric mean strain $S^*_{ij} = =\tfrac12(\partial_j\tilde u_i+\partial_i\tilde u_j)-\tfrac13\delta_{ij}\partial_k\tilde u_k$ where $k$ is the turbulent kinetic energy, and over bar is a Reynolds average and a tilde is a Favre average. Secondly, is the gradient diffusion hypothesis for turbulent heat flux,
+\begin{equation}\label{eq:gdh}
+-\bar\rho\,\widetilde{u_j''T''}=\frac{\mu_t}{\Pr\nolimits_t}\,\frac{\partial\tilde T}{\partial x_j},
+\end{equation}
+with a constant turbulent Prandtl number ($Pr_t$) of $\sim 0.9$. Experimental measurements show that eddy viscosity is highly non-uniform and anisotropic \cite{kaszeta2000} and LES shows that the counter rotating vortex pair (CRVP) of the ejection jet is over predicted by SST turbulence models. The Boussinesq relation does not hold in the hole, jet or along the wall and the $Pr_t$ in the flowfield lies well below $0.9$ \cite{stratton2019}.\\
+
+%maybe some scope to expand the compare and contrast paragraph, find more references that lean one way or another need to show that the physics changes with BR and potentially DR so exact quantities for general universial film cooling case not pinable. maybe split into two paragraphs...
+\noindent
+Implicit LES of the 7-7-7 hole in Oliver et. al. \cite{oliver2017} found the peak mean turbulent heat flux to be $\sim 15\%$ of peak mean convective flux by the CRVP. Schroeder and Thole \cite{schroeder2016} found that coolant is carried mainly my the mean flow at the top of the 7-7-7 jet at a $BR$ of 3. In contrast, Coletti et al. \cite{coletti2013} found turbulent transport to dominate beyond $\sim3D$ downstream of an inclined round jet. Milani et.al. \cite{milani2020} found an isotropic gradient diffusion over spreads the coolant and Foroutan
+and Yavuzkurt \cite{foroutan2014} for wall normal heat flux of RANS close to that of a detached eddy simulation on the centre plane. The studies reviewed attribute the errors in the RANS prediction to mean flow in some cases and turbulence in others. No study gives the share of RANS error that each carries against a reference fully resolved simulation. Additionally jets in cross flow carry a horseshoe vortex on the windward side of the jet and the instantaneous flows carry Kelvin-Helmholtz roll-ups and hairpin vorticies. Fawcett et. al. \cite{fawcett2013} found these coherent structures behind shaped cooling holes only when the velocity ratio ($VR = BR/DR$)  across the jet shear layer was large. The present case, as simulated, has $VR\sim 1$ for which mixing is expected to be mostly turbulence, which \autoref{eq:boussinesq} and \autoref{eq:gdh} assume, giving them the best conditions for accuracy.\\
+
+%maybe scope to add a little more justification for the differences in sim set-up in the present study
+\noindent
+Most studies and experiments of the 7-7-7 hole use a turbulent approach boundary layer. On the suction surface of a cooled HPT the boundary layer is fully turbulent when $Re_x>10^6$. Smaller engine cores with lower $Re_x\sim 3 \times 10^5$ have transitional or even laminar approach layers \cite{clark2024}. Cooling was found to trip the boundary layer at high $Re_x$ \cite{goldstein1982} but the at lower $Re_x$ the size, spacing and position of the perturbation influences the behaviour of the boundary layer \cite{kar2026}. In the present simulations a laminar approach layer is used, held laminar by the $\gamma-Re_\theta$ transition model \cite{langtry2009}. With this set-up the present study budgets the known RANS deficits against a resolved validated DNS reference case. The 7-7-7 hole is simulated on a flat plate at zero pressure gradient on on mesh family ranging from 5-193 million cells, with steady RANS, LES and DNS under the same boundary conditions.
+
+\section{Research Aims}
+The aims of the present study are listed below:
+\begin{enumerate}
+    \item Quantify the resolution of meshes of various sizes and validate the results from each mesh against a fully resolved 193M cell DNS mesh and experiment to establish the minimum resolution required to capture the flow physics accurately.
+\end{enumerate}
+\clearpage
 \section{Methods}\label{sec:methods}
 \subsection{Configuration and Operating Point}\label{sec:config}
 \subsection{The Simulation Ladder}\label{sec:ladder}
