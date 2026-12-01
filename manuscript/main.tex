@@ -203,12 +203,16 @@ Together these studies show that the fraction of transport attributed to mean fl
 
 %maybe scope to add a little more justification for the differences in sim set-up in the present study
 \noindent
-Most studies and experiments of the 7-7-7 hole use a turbulent approach boundary layer. On the suction surface of a cooled HPT the boundary layer is fully turbulent when $Re_x>10^6$. Smaller engine cores with lower $Re_x\sim 3 \times 10^5$ have transitional or even laminar approach layers \cite{clark2024}. Cooling was found to trip the boundary layer at high $Re_x$ \cite{goldstein1982} but the at lower $Re_x$ the size, spacing and position of the perturbation influences the behaviour of the boundary layer \cite{kar2026}. In the present simulations a laminar approach layer is used, held laminar by the $\gamma-Re_\theta$ transition model \cite{langtry2009}. With this set-up the present study budgets the known RANS deficits against a resolved validated DNS reference case. The 7-7-7 hole is simulated on a flat plate at zero pressure gradient on on mesh family ranging from 5-193 million cells, with steady RANS, LES and DNS under the same boundary conditions.
+Most simulations and experiments of the 7-7-7 hole use a turbulent approach boundary layer. On the suction surface of a cooled HPT the boundary layer is fully turbulent when $Re_x>10^6$. Smaller engine cores with lower $Re_x$ have transitional or laminar approach layers \cite{clark2024}. The inlet boundary layer size is set for a HPT blade with global $Re_x\sim3 \times 10^5$. Cooling was found to trip the boundary layer at high $Re_x$ \cite{goldstein1982}, but the at lower $Re_x$ the size, spacing and position of the perturbation influences the behaviour of the boundary layer \cite{kar2026}. In the present simulations the approach layer is laminar; held laminar in RANS by the $\gamma-Re_\theta$ transition model \cite{langtry2009}. A laminar approach layer also tests the accuracy of the model predicted transition of the boundary layer between the jets. With this set-up the present study budgets the known RANS deficits against a resolved validated DNS reference case. The experiments have a tripped turbulent approach layer, so the validation is made in span averaged effectiveness at the same density and blowing ratios. In this paper the 7-7-7 hole is simulated on a flat plate at zero pressure gradient, on on mesh family ranging from 5 to 193 million cells, with steady RANS, LES and DNS under the same boundary conditions.
 
 \section{Research Aims}
 The aims of the present study are listed below:
 \begin{enumerate}
-    \item Quantify the resolution of meshes of various sizes and validate the results from each mesh against a fully resolved 193M cell DNS mesh and experiment to establish the minimum resolution required to capture the flow physics accurately.
+    \item Quantify the resolution of meshes of various sizes and validate the results from each mesh against a fully resolved 193M cell DNS mesh and experiment to establish the minimum resolution required to capture flow physics accurately.
+    \item Budget the coolant transport of the 50M RANS against the 193M DNS and compare the wall normal and lateral mean advective and turbulent fluxes.
+    \item Compare the turbulent heat flux, modelled in the RANS and LES to the reference DNS through the $\mu_t$ and $Pr_t$ described in \autoref{eq:boussinesq} and \autoref{eq:gdh}.
+    \item To test RANS corrections, state what each changes in the film and to test the germinability of the corrections at other blowing ratios.
+    
 \end{enumerate}
 \clearpage
 \section{Methods}\label{sec:methods}
