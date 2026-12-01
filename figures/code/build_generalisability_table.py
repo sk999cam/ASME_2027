@@ -24,8 +24,10 @@ OUTFILE = '/home/sk999/Documents/ASME_2027/figures/code/data/generalisability_ta
 WIN_FILE = '/home/sk999/Documents/4dns_filmcooled/starccm/rc_s11_brsweep/rcs11_windows.txt'
 XE = np.arange(-2.0, 20.05, 0.1)
 IDS = W.IDS
-RUN_BR = {'0.5': {'sst': 0.528, 'qcrprt04': 0.525, 'prtlocal': 0.527}}   # README of rc_s11_brsweep (30 Nov)
-MODELS = [('base', 'sst'), ('pr04', 'prtlocal'), ('qcr04', 'qcrprt04')]
+RUN_BR = {'0.5': {'sst': 0.528, 'qcrprt04': 0.525, 'prtlocal': 0.527,    # README of rc_s11_brsweep (30 Nov)
+                  'hf1': 0.5265, 'm3': 0.5276}}                          # hf1, m3 (GGDH): mdot_coolant of post_run1/reports.txt / (3.664e-3 kg/s x 0.5)
+# (key, case tag); the GGDH cases are named _m3 (Daly & Harlow 1970, macro HfM3.java)
+MODELS = [('base', 'sst'), ('pr04', 'prtlocal'), ('qcr04', 'qcrprt04'), ('hf1', 'hf1'), ('ggdh', 'm3')]
 REGIONS = ((4.0, 10.0), (10.0, 20.0), (4.0, 20.0))     # span-averaged eta, owner decision 2026-11-30
 OLD_WIN = (7.0, 20.0)                                  # the old error window, kept
 ST = (5, 10, 20)
@@ -142,12 +144,13 @@ def main():
         if line.startswith('#') or len(t) < 8 or not t[0][0].isdigit():
             continue
         ref[(t[0], t[1])] = t
-    names = {'base': 'SST', 'pr04': 'SST+localPrt', 'qcr04': 'QCR+Prt0.4'}
+    names = {'base': 'SST', 'pr04': 'SST+localPrt', 'qcr04': 'QCR+Prt0.4', 'hf1': 'SST+HF.1', 'ggdh': 'SST+GGDH'}
     de, dc = [], []
     for r in rows:
         if r['key'] in names:
             t = ref[(r['br'], names[r['key']])]
-            de.append(abs(round(r['olderr'], 4) - float(t[5])))
+            k = 2 if t[2].startswith('(') else 0     # the HF.1 label has three words: its numeric fields are shifted by 2
+            de.append(abs(round(r['olderr'], 4) - float(t[5 + k])))
             dc.append(abs(r['clfin'][2] - last_float(t)))
         else:
             t = [v for (b, n), v in ref.items() if b == r['br'] and n.startswith('exp_' + r['set'])][0]
@@ -173,8 +176,12 @@ def main():
          '#   cl20 and mp20 are unchanged by the rebuild (same station window).',
          '# BR = actual blowing ratio of the run. BR 0.5 RANS runs: SST 0.528, QCR+Pr_t 0.4 0.525, local Pr_t 0.527 (tune stalled, accepted);',
          '#   experiment at the nominal BR. BR 1.0, 1.5, 2.0, 3.0 runs within 0.2 % of the target.',
-         '# Keys: base = SST (Pr_t 0.9); pr04 = SST + local Pr_t 0.4 near the hole; qcr04 = QCR + Pr_t 0.4.',
-         '# flag PROVISIONAL: BR 3.0 base and pr04, not converged (pre-continuation state; eta drift 6.8 % and 1.1 % over 2000 iterations).',
+         '# Keys: base = SST (Pr_t 0.9); pr04 = SST + local Pr_t 0.4 near the hole; qcr04 = QCR + Pr_t 0.4;',
+         '#   hf1 = SST + HF.1 (Sandberg et al. 2018, Eq. 17a, field-function Pr_t; cases _hf1); ggdh = SST + GGDH (Daly & Harlow 1970, C_theta 0.3;',
+         '#   isotropic Pr_t field function plus anisotropic energy source; cases _m3). hf1 and ggdh BR 0.5: BR_act 0.527 and 0.528 (mdot_coolant of reports.txt).',
+         '#   The M2 (Azzi & Lakehal) runs did not converge and are not in the table.',
+         '# flag PROVISIONAL: BR 3.0 base and pr04, not converged (unsteady after one continuation; the rows hold the end state of post_run1, written 1 Dec;',
+         '#   eta_plate over the last 2000 iterations: base 0.0282-0.0300, pr04 0.0438-0.0468). BR 3.0 qcr04, hf1, ggdh converged (hf1: continuity residual rising).',
          f'# Checks (old quantities): {chk}.',
          '# GAP FILLING (all NEW columns and the OLD ebold/errold are NOT filled): empty 0.1 D bins of a line (RANS wall cells too coarse downstream) are filled by',
          '#   linear interpolation in x between the first and last finite bin before any region mean, station value or error; no extrapolation. Finite-bin means weight',

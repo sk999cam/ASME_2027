@@ -33,6 +33,11 @@ SERIES = [
     ('pr04', '#56B4E9', '--', r'$\Pr_t$ 0.4 near the hole'),
     ('qcr04', '#CC79A7', ':', r'QCR, $\Pr_t$ 0.4'),
 ]
+# extra series, drawn only with --hf (preview of the figure with the two further heat-flux models)
+SERIES_HF = [
+    ('hf1', '#D55E00', '-.', 's', 'HF.1'),
+    ('ggdh', '#009E73', (0, (3, 1, 1, 1, 1, 1)), '^', 'GGDH'),
+]
 YLABELS = {'a': r'$\bar{\eta}$ ($x/D$ 4--20)', 'b': r'$\eta$ (centreline)', 'c': r'$\eta$ (mid-pitch)'}
 
 
@@ -74,7 +79,9 @@ def read_table(path):
     return out
 
 
-def main():
+def main(hf=False, out=None):
+    """hf: also draw HF.1 and GGDH; out: output .pdf path (a .png of the same name is written beside it).
+    Default (hf False, out None): the paper figure OUT and PREVIEW, as before."""
     set_mpl_params(10 / 22, grid_on=True)
     plt.rcParams['axes.prop_cycle'] = cycler(color=OKABE_ITO)
     tab = read_table(INTERIM_FILE if INTERIM else DATA_FILE)
@@ -88,6 +95,12 @@ def main():
             ax.plot(br, v, color=col, ls=ls, marker='o', ms=3.5, label=lab)
             if prov.any():      # provisional runs: open markers of the same colour, line kept
                 ax.plot(br[prov], v[prov], color=col, ls='none', marker='o', ms=3.5, mfc='white', zorder=4)
+            top = max(top, v.max())
+        for key, col, ls, mk, lab in (SERIES_HF if hf else []):
+            br, v, prov = d[key]
+            ax.plot(br, v, color=col, ls=ls, marker=mk, ms=3.5, label=lab)
+            if prov.any():
+                ax.plot(br[prov], v[prov], color=col, ls='none', marker=mk, ms=3.5, mfc='white', zorder=4)
             top = max(top, v.max())
         br, v, _ = d[exp1]
         ax.plot(br, v, marker='o', ls='none', color='k', mfc='none', ms=3.5, label='experiment', zorder=3)
@@ -106,13 +119,23 @@ def main():
     h, l = axs[0].get_legend_handles_labels()
     o = sorted(range(len(l)), key=lambda i: (l[i] != 'experiment', i))
     h, l = [h[i] for i in o], [l[i] for i in o]
-    fig.tight_layout(pad=0.3, rect=(0, 0.14, 1, 1))
+    fig.tight_layout(pad=0.3, rect=(0, 0.22 if hf else 0.14, 1, 1))     # six entries: two legend rows
     fig.legend(h, l, loc='lower center', ncol=4, frameon=False, handlelength=2.0, columnspacing=0.8, labelspacing=0.25,
                fontsize=plt.rcParams['font.size'] - 1, bbox_to_anchor=(0.5, 0.0))
-    fig.savefig(OUT)
-    os.makedirs(os.path.dirname(PREVIEW), exist_ok=True)
-    fig.savefig(PREVIEW, dpi=150)
+    if out is None:
+        pdf, png = OUT, PREVIEW
+    else:
+        pdf, png = out, os.path.splitext(out)[0] + '.png'
+    os.makedirs(os.path.dirname(pdf), exist_ok=True)
+    fig.savefig(pdf)
+    os.makedirs(os.path.dirname(png), exist_ok=True)
+    fig.savefig(png, dpi=150)
 
 
 if __name__ == '__main__':
-    main()
+    import argparse
+    ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
+    ap.add_argument('--hf', action='store_true', help='also draw HF.1 and GGDH (needs the table rows hf1 and ggdh)')
+    ap.add_argument('--out', default=None, help='output .pdf path (png beside it); default: the paper figure paths')
+    a = ap.parse_args()
+    main(hf=a.hf, out=a.out)
