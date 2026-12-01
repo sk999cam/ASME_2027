@@ -53,6 +53,38 @@
 \newcommand*{\cosNearStart}{2.5}% near-wall layer: 1/cos(theta) of the 193M near the hole
 \newcommand*{\cosNearEnd}{1.7}%  near-wall layer: 1/cos(theta) of the 193M at x/D = 20
 
+
+  \makeatletter
+  % author names for \citea, read from the .bbl (asmeconf.bst gives natbib no names)
+  \let\citea@mark\relax
+  \newif\ifcitea@many
+  \def\citea@first#1,#2\@nil{\def\citea@a{#1}}
+  \def\citea@count#1,#2,#3#4\@nil{\ifx#3\citea@mark\citea@manyfalse\else\citea@manytrue\fi}
+  \def\citea@and#1 and #2\@nil#3{%
+    \citea@first#1,\@nil
+    \def\citea@b{#2}%
+    \ifx\citea@b\@empty
+      \edef\citea@name{\unexpanded\expandafter{\citea@a}}%
+    \else
+      \citea@count#1,\citea@mark,\citea@mark\@nil
+      \ifcitea@many
+        \edef\citea@name{\unexpanded\expandafter{\citea@a} et al.}%
+      \else
+        \let\citea@c\citea@a
+        \citea@first#2,\@nil
+        \edef\citea@name{\unexpanded\expandafter{\citea@c} and \unexpanded\expandafter{\citea@a}}%
+      \fi
+    \fi
+    \expandafter\global\expandafter\let\csname citea@#3\endcsname\citea@name}
+  \AtBeginDocument{\begingroup
+    \def\thebibliography#1{}\def\endthebibliography{}%
+    \def\bibitem#1#2\newblock{\citea@and#2 and \@nil{#1}}%
+    \setbox\z@\vbox{\InputIfFileExists{\jobname.bbl}{}{}}%
+    \endgroup}
+  \newcommand{\citea}[1]{\@ifundefined{citea@#1}{\textbf{?}}{\csname citea@#1\endcsname}~\cite{#1}}
+  \makeatother
+
+
 \begin{document}
 
 %% OPEN: confirm conference date and city from the Turbo Expo 2027 call (owner).
@@ -149,7 +181,7 @@ Reynolds-averaged Navier-Stokes (RANS) simulation is the go-to simulation for de
 In the high pressure turbine (HPT) gas temperatures exceed the material limit of the blade and film cooling with compressor bleed air protects it. Every unit of coolant costs cycle efficiency so designers try to minimise the cooling requirements. Shaped holes lower the exit momentum of ejected coolant reducing losses caused by lift-off and widens the coverage so they are able to achieve a higher adiabatic effectiveness ($\eta$) when compared to cylindrical holes \cite{bogard2006}. Designs rely on steady Reynolds-averaged Navier-Stokes (RANS) simulations with turbulence and transition models because of their low computational costs and high speeds and are expected to remain the design tool \cite{milani2017}. Therefore, the accuracy of the simulations limits the performance of designs. Current models under predict coolant spread and over predict centreline effectiveness resulting in a inaccurate span-averaged effectiveness ($\overline{\eta}$) \cite{harrison2008}.\\
 
 \noindent
-Schtoder and Thole \cite{schroeder2014} have crated a data base for the baseline 7-7-7 hole. The hole has a $30^\circ$ inclination, $7^\circ$ forward and lateral expansion, a length of $6D$, an area ratio of 2.5 and a pitch of $6D$, where $D$ is the diameter of the cylindrical metering section. The database includes experimental flow and thermal fields at low and high free stream turbulence (FST) which will be used as validation in this study. The $\overline{\eta}$ peaks near a blowing ration ($BR$) of $1.5$ and density ratio ($DR$) of $1.5$ on a zero pressure gradient flat plate. Large eddy simulations (LES)\cite{oliver2017}, \cite{oliver2019} and direct numerical simulations (DNS)\cite{bin2024} have been performed on the same set-up which has been adopted in this study.\\
+Schtoder and Thole \cite{schroeder2014} have crated a data base for the baseline 7-7-7 hole. The hole has a $30^\circ$ inclination, $7^\circ$ forward and lateral expansion, a length of $6D$, an area ratio of 2.5 and a pitch of $6D$, where $D$ is the diameter of the cylindrical metering section. The database includes experimental flow and thermal fields at low and high free stream turbulence (FST) which will be used as validation in this study. The $\overline{\eta}$ peaks near a blowing ration ($\BR$) of $1.5$ and density ratio ($\DR$) of $1.5$ on a zero pressure gradient flat plate. Large eddy simulations (LES)\cite{oliver2017}, \cite{oliver2019} and direct numerical simulations (DNS)\cite{bin2024} have been performed on the same set-up which has been adopted in this study.\\
 
 \noindent
 Steady RANS with the $k-\omega$ shear-stress transport (SST) model, used in the present study, over predicts the centreline effectiveness in the film by $\sim 25\%$ \cite{laroche2023}. The errors are traced to two closure assumptions. Firstly, is the Boussinesq relation,
@@ -164,8 +196,10 @@ with a constant turbulent Prandtl number ($Pr_t$) of $\sim 0.9$. Experimental me
 
 %maybe some scope to expand the compare and contrast paragraph, find more references that lean one way or another need to show that the physics changes with BR and potentially DR so exact quantities for general universial film cooling case not pinable. maybe split into two paragraphs...
 \noindent
-Implicit LES of the 7-7-7 hole in Oliver et. al. \cite{oliver2017} found the peak mean turbulent heat flux to be $\sim 15\%$ of peak mean convective flux by the CRVP. Schroeder and Thole \cite{schroeder2016} found that coolant is carried mainly my the mean flow at the top of the 7-7-7 jet at a $BR$ of 3. In contrast, Coletti et al. \cite{coletti2013} found turbulent transport to dominate beyond $\sim3D$ downstream of an inclined round jet. Milani et.al. \cite{milani2020} found an isotropic gradient diffusion over spreads the coolant and Foroutan
-and Yavuzkurt \cite{foroutan2014} for wall normal heat flux of RANS close to that of a detached eddy simulation on the centre plane. The studies reviewed attribute the errors in the RANS prediction to mean flow in some cases and turbulence in others. No study gives the share of RANS error that each carries against a reference fully resolved simulation. Additionally jets in cross flow carry a horseshoe vortex on the windward side of the jet and the instantaneous flows carry Kelvin-Helmholtz roll-ups and hairpin vorticies. Fawcett et. al. \cite{fawcett2013} found these coherent structures behind shaped cooling holes only when the velocity ratio ($VR = BR/DR$)  across the jet shear layer was large. The present case, as simulated, has $VR\sim 1$ for which mixing is expected to be mostly turbulence, which \autoref{eq:boussinesq} and \autoref{eq:gdh} assume, giving them the best conditions for accuracy.\\
+Implicit LES of the 7-7-7 hole by \citea{oliver2017} found the peak mean turbulent heat flux to be $\sim 15\%$ of peak mean convective flux by the CRVP at a $\BR\sim2$. \citea{schroeder2016b} found that coolant is carried mainly by mean flow convection at the top of the 7-7-7 jet at a $\BR$ of 3. Behind round holes at $\BR\sim0.5-1$ \citea{stratton2019} found that CRVP doiminates the near wall interaction between the jet and cross flow and \citea{coletti2013} found its footprint up to $\sim3D$ downstream at $\BR=1$. Beyond $\sim3D$, \citea{coletti2013} found turbulent transport to dominate over advection. \citea{kohli2005} found that between $2D-4D$ downstream of the hole turbulent flux is around twice that of a typical boundary layer and suggested that it may account for the strong dispersion. With LES stresses and velocity imposed, \citea{ling2015} showed that all heat-flux models over predicted centreline effectiveness and a lower value ($Pr_t \sim 0.6$ is needed around the hole and the wall. In contrast, \citea{milani2020} found an isotropic gradient diffusion over spreads the coolant of a round jet at $\VR=1$ and under-predicts its decay at $\VR=2$. \citea{kaszeta2000} measured a lateral diffusivity of momentum $\sim2$ times the wall normal behind round holes and \citea{laroche2023} improved the predictions of $\overline{\eta}$ by RANS using a anisotropic heat flux model.\\
+
+\noindent
+Together these studies show that the fraction of transport attributed to mean flow against turbulence changes with $\BR$, $\VR=\BR/\DR$, hole shape and distance from the hole. On the 7-7-7 hole at intermediate $\BR\sim 1.5$ \citea{schroeder2016b} could not ascertain the mean flow transport. The studies reviewed therefore attribute the coolant transport to mean flow in some cases and turbulence in others. No study gives the share of RANS error that each carries against a reference fully resolved simulation. Additionally, jets in cross flow carry a horseshoe vortex on the windward side of the jet and the instantaneous flows carry Kelvin-Helmholtz roll-ups and hairpin vorticies \cite{fric1994}. On plenum-fed shaped holes \citea{fawcett2013} found these structures only when the velocity difference ratio across the jet shear layer was large, and did not find them when ($\VR\sim1$). The present case is fed by a patch of constant stagnation pressure and has $\VR\sim 1$ for which mixing is expected to be mostly by turbulence, which gives \autoref{eq:boussinesq} and \autoref{eq:gdh} the best conditions for accuracy.\\
 
 %maybe scope to add a little more justification for the differences in sim set-up in the present study
 \noindent
