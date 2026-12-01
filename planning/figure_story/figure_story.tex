@@ -244,20 +244,18 @@ the 193M DNS and red above; grey marks points where the strain is too weak for a
 \begin{center}\includegraphics{fig_coolant_budget.pdf}\end{center}
 \vspace{-8pt}
 \begin{center}
-{\scriptsize\textbf{Table 2.} Integrands $q_j$ of the coolant budget (Figure 8): coolant mass flux per unit area in
-kg\,m$^{-2}$\,s$^{-1}$, integrated over the surface $S_w$ ($j=z$) or $S_y$ ($j=y$) as in Equation 9. Fields are
-those of the simulation itself unless named; $\Delta h_0=h_{0,\infty}-h_{0,c}$; $^a$\,20M LES: plus its subgrid
-part $-(\mu_{sgs}/0.9)\,\partial\tilde c/\partial x_j$, $\mu_{sgs}$ the subgrid viscosity. Panel (c) has no
-turbulent term and is evaluated at the station itself, the limit $\Delta x\to0$; $^b$\,$S_y$ in panel (d)
-only.\par\smallskip
+{\scriptsize\textbf{Table 2.} Terms of the integrand of Equation 9; $j=z$ on $S_w$ gives $J_w$ (panels b, c), $j=y$
+on $S_y$ gives $J_y$ (panel d).\par\smallskip
 \begin{tabular}{@{}l l l l@{}}
 \toprule
-Panel(s) & Curve & Integrand $q_j$ & Surface \\
+Term & Curve & Expression & Panels \\
 \midrule
-(b)--(d) & mean-flow & $\bar\rho\tilde u_j\tilde c$ & $S_w$, $S_y$\,$^b$ \\
-(b), (d) & turbulent: 193M DNS, 20M LES & $-(\overline{\rho u_jh_0}-\bar\rho\tilde u_j\tilde h_0)/\Delta h_0$\,$^a$ & $S_w$, $S_y$ \\
-(b), (d) & turbulent: RANS 50M & $-(\mu_t/\Prt)\,\partial\tilde c/\partial x_j$, $\Prt=0.9$ & $S_w$, $S_y$ \\
-(c) & swap test: velocity of $A$, coolant of $B$; $A$, $B$: RANS, 193M DNS & $(\bar\rho\tilde w)_A\,\tilde c_B$, $A\neq B$ & $S_w$ \\
+$q_j^{\mathrm{m}}$ & mean-flow & $\bar\rho\tilde u_j\tilde c$ & (b)--(d) \\
+\addlinespace
+$q_j^{\mathrm{t}}$ & turbulent: 193M DNS, 20M LES & $-(\overline{\rho u_jh_0}-\bar\rho\tilde u_j\tilde h_0)/\Delta h_0$ & (b), (d) \\
+ & turbulent: RANS 50M & $-(\mu_t/\Prt)\,\partial\tilde c/\partial x_j$ & (b), (d) \\
+\addlinespace
+$q_z^{\mathrm{m}}$ & swap test: velocity of $A$, coolant of $B$ & $(\bar\rho\tilde w)_A\,\tilde c_B$ & (c) \\
 \bottomrule
 \end{tabular}}
 \end{center}
@@ -266,7 +264,7 @@ Panel(s) & Curve & Integrand $q_j$ & Surface \\
 {\item (a) Vortex circulation of the CRVP and the HV legs (arrow ``HV legs: present, short''), (b) coolant mass
 flow per unit streamwise length through $S_w$ ($z=z_x$), $J_w$, mean-flow and turbulent parts, (c) the mean-flow
 part with the swap test, (d) the same through $S_y$ ($y/D=\pm0.5$ below $z_x$), $J_y$. Panel names go in the caption
-only; Table 2 gives the integrand and surface behind each curve.}
+only; Table 2 gives the term and expression behind each curve.}
 {\item The central figure. Turbulence carries more coolant than the mean flow from $x/D\sim4.5$ in the 193M DNS
 and never in the RANS; the RANS CRVP is 1.29 times as strong at $x/D=10$ and its mean flow carries too much coolant
 upwards and inwards, so the film is too narrow, not lifted off.
@@ -276,13 +274,17 @@ them to $x/D=20$.
 absence of spreading: with the same faces, the 193M DNS gives $-4.75$\,g\,s$^{-1}$\,m$^{-1}$ at $x/D=5$ from the wall to $z_x$ and
 $+3.14$ from the wall to $z/D=2$. The layer below $z_x$ holds 53--60\,\% of the coolant flow to $z/D=2$ in the 193M
 DNS and 49--56\,\% in the RANS 50M.}
-{\item Control volume as dashed in Figure 4. Each curve is its integrand $q_j$ (Table 2) integrated over an area,
-a strip of the surface of length $\Delta x=0.5D$ centred on the station (Equation 9):
+{\item Control volume as dashed in Figure 4. The integrand is $q_j=q_j^{\mathrm{m}}+q_j^{\mathrm{t}}$, the mean-flow
+and turbulent parts of the coolant mass flux per unit area (kg\,m$^{-2}$\,s$^{-1}$), each looked up in Table 2. Each
+curve is its term integrated over an area, a strip of the surface of length $\Delta x=0.5D$ centred on the station
+(Equation 9):
 $J_w=\frac{1}{\Delta x}\iint_{S_w(x)}q_z\,\mathrm{d}A$ over one pitch, positive away from the wall, and
 $J_y=\frac{1}{2\Delta x}[\iint_{S_y^+}q_y\,\mathrm{d}A-\iint_{S_y^-}q_y\,\mathrm{d}A]$ over the planes $y=\pm0.5D$
 from the wall to $z_x$, the mean of the two sides, positive away from the centreline. The double integral is the
 coolant mass flow through the strip in kg\,s$^{-1}$; divided by $\Delta x$ it is plotted in g\,s$^{-1}$\,m$^{-1}$, so
-curves at different $x$ compare directly. Panel (c) is evaluated at the station itself ($\Delta x\to0$).
+curves at different $x$ compare directly. Panel (c) uses $q_z^{\mathrm{m}}$ alone and is evaluated at the station
+itself ($\Delta x\to0$). The 20M LES $q_j^{\mathrm{t}}$ includes its subgrid part $-(\mu_{sgs}/0.9)\,\partial\tilde
+c/\partial x_j$; $\Delta h_0=h_{0,\infty}-h_{0,c}$; RANS $\Prt=0.9$.
 \item The coolant flux is the mass flux times $c$, with no threshold, since the mean total-enthalpy equation is
 conservative and $c$ is linear in $h_0$. As a check, the coolant flow to $z/D=2$ stays at 5.5--5.8\,g\,s$^{-1}$
 from $x/D$ of 4 to 20 in the 193M DNS and RANS 50M (last page).

@@ -90,7 +90,7 @@ F14 & 4.3 & RANS 5M sweep against BR (0.53, 1.0, 1.5, 2.0, 3.0) at DR 1.5, one r
 ID & section & content \\
 \midrule
 T1 & 3.1 & simulations and meshes: $s$, cells, solver, model, filter, BR (193M DNS 1.520), mean wall $y^+$ on the plate over $x/D$ 4--20, evaluated 40\,\textmu m from the wall in both solvers (top face of the first cell in STAR-CCM+, first node in 3DNS; height convention in the caption), averaging [rungs] \\
-T2 & 4.1 & integrands $q_j$ of the coolant budget, with F8, one column: panel(s), curve, integrand $q_j$ (kg\,m$^{-2}$\,s$^{-1}$, integrated as in E9), surface ($S_w$, $S_y$); rows grouped by shared integrand: mean-flow $\bar\rho\tilde u_j\tilde c$ ((b)--(d)); turbulent, 193M DNS and 20M LES, $-(\overline{\rho u_jh_0}-\bar\rho\tilde u_j\tilde h_0)/\Delta h_0$ (20M LES plus its subgrid part $-(\mu_{sgs}/0.9)\partial\tilde c/\partial x_j$) ((b), (d)); turbulent, RANS 50M, $-(\mu_t/\Pr_t)\partial\tilde c/\partial x_j$ with $\Pr_t$ 0.9 ((b), (d)); swap test $(\bar\rho\tilde w)_A\tilde c_B$, $A\neq B$ from RANS and 193M DNS ((c), $S_w$ only, no turbulent term); $S_y$ in (d) only [fluxterms] \\
+T2 & 4.1 & terms of the integrand of E9, with F8, one column, a lookup of the symbols of E9: term, curve, expression, panels; $q_j^{\mathrm{m}}$, mean-flow, $\bar\rho\tilde u_j\tilde c$ ((b)--(d)); $q_j^{\mathrm{t}}$, turbulent, 193M DNS and 20M LES $-(\overline{\rho u_jh_0}-\bar\rho\tilde u_j\tilde h_0)/\Delta h_0$ and RANS 50M $-(\mu_t/\Pr_t)\partial\tilde c/\partial x_j$ ((b), (d)); $q_z^{\mathrm{m}}$, swap test $(\bar\rho\tilde w)_A\tilde c_B$ ((c)); caption of about 20 words: $j=z$ on $S_w$ gives $J_w$ (panels b, c), $j=y$ on $S_y$ gives $J_y$ (panel d); subgrid part, $\Delta h_0$, $\Pr_t$ 0.9, units and the station evaluation of (c) in the text [fluxterms] \\
 T3 & 4.3 & a posteriori runs (including $\Pr_t$ 0.4 in the film, $x/D\ge3$, $\gamma=1$ behind the hole ($x>0$, $z>0$; 4\,\%, 0.503, 0.005, 0.149), and the resolved stresses alone, footnoted for BR 1.420 and $\eta<0$ over 21\,\% of the plate), rows HF.1 (5M) and GGDH (5M) from the RANS 5M mesh (footnoted, no recovered share against the RANS 50M base), with a 20M LES row and the low-FST experiment: input changed, recovered share over $x/D$ 4--20 (windows 4--10 and 10--20), centreline and mid-pitch $\eta$ at $x/D=20$, $\etab$ over $x/D$ 10--20; gap-filled NEW columns of aposteriori\_table.txt (keys hf1\_5M, ggdh\_5M for the two models) [apost] \\
 \bottomrule
 \end{tabularx}\par}
@@ -109,7 +109,7 @@ E5 & 3.2 & point count per class $N(s)$ \\
 E6 & 3.2 & point placement $\xi_m$ \\
 E7 & 3.3 & resolution criterion $\deta\le2$ \\
 E8 & 4.1 & point-wise optimal eddy viscosity $\mu_{\mathrm{eff}}$, $a^\perp$ (near-wall layer) \\
-E9 & 4.1 & coolant mass flow per unit streamwise length $J_w$, $J_y$: area integral of $q_j$ (T2) over strips $S_w$, $S_y^\pm$ of length $\Delta x=0.5D$, divided by $\Delta x$ \\
+E9 & 4.1 & $q_j=q_j^{\mathrm{m}}+q_j^{\mathrm{t}}$ (terms in T2); coolant mass flow per unit streamwise length $J_w$, $J_y$: area integral of $q_j$ over strips $S_w$, $S_y^\pm$ of length $\Delta x=0.5D$, divided by $\Delta x$ \\
 E10 & 4.1 & regional least-squares classic $\Pr_{t,R}$ \\
 E11 & 4.2 & $\mu_{\mathrm{eff}}=\bar\rho k^{1/2}L_{\mathrm{eff}}\cos\theta$ \\
 E12 & 4.2 & exact log split into density, energy, length, alignment \\
@@ -318,15 +318,19 @@ threshold by $c=(h_{0,\infty}-h_0)/(h_{0,\infty}-h_{0,c})$ of the Favre-mean sta
 (the compressible form of the usual dimensionless temperature), the coolant flux being the mass flux times $c$;
 justified in one sentence: the mean stagnation-enthalpy equation is conservative and $c$ is linear in $h_0$, so $c$
 is a conserved scalar; checked by the coolant flow through the section up to $z/D=2$, which stays constant along the
-plate in the 193M DNS and the RANS 50M; the coolant mass flux per unit area $q_j$ split into a mean-flow and a
-turbulent part in one sentence; RANS turbulent part $-(\mu_t/\Pr_t)\partial\tilde c/\partial x_j$ with $\Pr_t$ 0.9;
-LES subgrid part negligible, with no table pointer on that clause; surfaces as strips of length $\Delta x=0.5D$
+plate in the 193M DNS and the RANS 50M; the coolant mass flux per unit area $q_j$ (kg\,m$^{-2}$\,s$^{-1}$) as the
+sum of the named parts $q_j^{\mathrm{m}}=\bar\rho\tilde u_j\tilde c$ and $q_j^{\mathrm{t}}=\bar\rho\widetilde{u_j''c''}$,
+from the fields of each simulation, with $\Delta h_0$ defined with $c$; RANS $q_j^{\mathrm{t}}$
+$-(\mu_t/\Pr_t)\partial\tilde c/\partial x_j$ with $\Pr_t$ 0.9; 20M LES subgrid part in $q_j^{\mathrm{t}}$, negligible,
+with no table pointer on that clause; surfaces as strips of length $\Delta x=0.5D$
 centred on each station, $S_w(x)$ ($z=z_x$, $|y|\le3D$) and $S_y^\pm(x)$ ($y=\pm0.5D$, wall to $z_x$); E9 gives
 $J_w$ and $J_y$ as area (double) integrals of $q_j$ over the strips, the coolant mass flow through the strip in
 kg\,s$^{-1}$, divided by $\Delta x$ into the coolant mass flow per unit streamwise length, so that curves at
-different $x$ compare directly, called the flux through $S_w$ or $S_y$ afterwards; panel (c) at the station itself
-($\Delta x\to0$, one clause in the T2 caption); signs in one clause ($J_w$ positive away from the wall; $J_y$ the mean of the two sides, positive away
-from the centreline); integrand and surface of each curve in T2. F8 caption names $J_w$ and $J_y$ in the same
+different $x$ compare directly, called the flux through $S_w$ or $S_y$ afterwards; E9 opens with
+$q_j=q_j^{\mathrm{m}}+q_j^{\mathrm{t}}$, so the eye goes from the integral to the two symbols and from them to T2;
+signs in one clause ($J_w$ positive away from the wall; $J_y$ the mean of the two sides, positive away from the
+centreline); T2 gives the expression of each term for each curve; panel (c) uses $q_z^{\mathrm{m}}$ alone with $A$,
+$B$ the RANS and the 193M DNS, at the station itself ($\Delta x\to0$), in the text. F8 caption names $J_w$ and $J_y$ in the same
 words.}{F4, E9, T2, F8}{coolant flow to $z/D=2$: 5.5--5.8\,g\,s$^{-1}$ from $x/D=4$ to 20
 (planning/figure\_story/check\_coolant\_in\_cv\_table.txt); $J$ in g\,s$^{-1}$\,m$^{-1}$; $q_j$ in
 kg\,m$^{-2}$\,s$^{-1}$.}{none}
