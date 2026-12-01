@@ -550,7 +550,9 @@ stagnation-enthalpy equation is conservative and $c$ is linear in $h_0$, $c$ is 
 and the RANS 50M the coolant flow through the section up to $z/D=2$ stays at 5.5--5.8\,g\,s$^{-1}$ from $x/D=4$
 to 20. The coolant mass flux per unit area, $q_j$ in kg\,m$^{-2}$\,s$^{-1}$, is the sum of a mean-flow part
 $q_j^{\mathrm{m}}=\bar\rho\tilde u_j\tilde c$ and a turbulent part $q_j^{\mathrm{t}}=\bar\rho\widetilde{u_j''c''}$,
-each formed from the fields of the simulation itself. The RANS models $q_j^{\mathrm{t}}$ as
+each formed from the fields of the simulation itself. In the scale-resolving simulations $q_j^{\mathrm{t}}$ is
+resolved: it is the mean of the product, $\overline{\rho u_jc}$, less the product of the means,
+$\bar\rho\tilde u_j\tilde c$. The RANS models $q_j^{\mathrm{t}}$ as
 $-(\mu_t/\Pr_t)\,\partial\tilde c/\partial x_j$ with $\Pr_t=0.9$. In the 20M LES, $q_j^{\mathrm{t}}$ includes the
 subgrid part $-(\mu_{sgs}/0.9)\,\partial\tilde c/\partial x_j$, with $\mu_{sgs}$ the subgrid viscosity, which is
 negligible. The surfaces of the control volume are
@@ -584,8 +586,8 @@ Term & Curve & Expression & Panels \\
 \midrule
 $q_j^{\mathrm{m}}$ & \raggedright mean-flow & $\bar\rho\tilde u_j\tilde c$ & (b)--(d) \\
 \addlinespace
-$q_j^{\mathrm{t}}$ & \raggedright turbulent: 193M DNS, 20M LES & $\overline{\rho u_jc}-\bar\rho\tilde u_j\tilde c$ & (b), (d) \\
- & \raggedright turbulent: RANS 50M & $-(\mu_t/\Pr_t)\,\partial\tilde c/\partial x_j$ & (b), (d) \\
+$q_j^{\mathrm{t}}$ & \raggedright turbulent: 193M DNS, 20M LES & $\bar\rho\widetilde{u_j''c''}$, resolved & (b), (d) \\
+ & \raggedright turbulent: RANS 50M & $-(\mu_t/\Pr_t)\,\partial\tilde c/\partial x_j$, modelled & (b), (d) \\
 \addlinespace
 $q_z^{\mathrm{m}}$ & \raggedright swap test: velocity of $A$, coolant of $B$ & $(\bar\rho\tilde w)_A\,\tilde c_B$ & (c) \\
 \bottomrule
