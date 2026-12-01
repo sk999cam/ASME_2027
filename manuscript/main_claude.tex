@@ -261,9 +261,8 @@ The aims are:
 \begin{figure*}[t]
 \centering
 \includegraphics[width=0.9\textwidth]{fig_config_regions.pdf}
-\caption{Configuration and regions: (a) side view of the domain on the centre plane, to scale, with $x/D$ marked
-above it ($x$ streamwise, $z$ wall-normal, $y$ spanwise into the page); (b) plan view and (c) side view of the
-hole, $D$ the metering diameter. Hatched: buffer zones of the scale-resolving simulations.}\label{fig:config}
+\caption{Domain and regions: (a) side view on the centre plane, to scale; (b) plan view and (c) side view of the
+hole. Hatched: buffer zones.}\label{fig:config}
 \end{figure*}
 
 The baseline 7-7-7 hole was simulated with $D=7.75$\,mm, an inclination of $30^\circ$ and a pitch ($P$) of
@@ -381,8 +380,8 @@ volume-weighted mean of its per-line ratios, which range from 0.20 to 0.46.
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{fig_resolution.pdf}
-\caption{Fraction of the volume above a given grid size $\deta$: (a) above the plate, $x/D\leq20$, (b) film, $x/D$ of
-2.36--20 and $z/D\leq4$, (c) in the hole, metering section and diffuser. 50M: mesh of the 50M ILES and the RANS 50M. Dashed: $\deta=2$.}\label{fig:resolution}
+\caption{Fraction of the volume above a given grid size $\deta$: (a) above the plate, (b) in the film, (c) in the
+hole. Dashed: $\deta=2$.}\label{fig:resolution}
 \end{figure*}
 
 %% figure* floats are placed in the source about one page ahead of their first reference, so that each lands on
@@ -391,18 +390,15 @@ volume-weighted mean of its per-line ratios, which range from 0.20 to 0.46.
 \centering
 \includegraphics{fig_overview_3d.png}
 \caption{Mean flow of (a) the 193M DNS, (b) the 20M LES and (c) the RANS 50M: isosurface $Q(D/\Uinf)^2=0.005$
-(grey) over the plate coloured by $\eta$, with the plate seen from above at the right; planes:
-$\bar\omega_xD/\Uinf$ and in-plane streamlines at the stations of Figure~\ref{fig:planes}. Fields of (a) and (b)
-Gaussian-filtered over $0.05D$ ($Q$) and $0.06D$ (planes).}\label{fig:overview}
+(grey) over the plate coloured by $\eta$, planes of $\bar\omega_xD/\Uinf$ at $x/D$ of 2, 4 and 10, and the plate
+seen from above (right).}\label{fig:overview}
 \end{figure*}
 
 \begin{figure*}[t]
 \centering
 \includegraphics{fig_overview_planes.png}
 \caption{Mean $\bar\omega_xD/\Uinf$ and in-plane streamlines at $x/D$ of 2, 4 and 10, looking downstream: 193M
-DNS (top), 20M LES (middle), RANS 50M (bottom); colour limits set per station. Dashed: control volume of
-the coolant budget, $z=z_x$ over the pitch and the planes $y/D=\pm0.5$ from the wall to $z_x$; none at $x/D=2$,
-since the budget starts at $x/D=4$. 193M DNS and 20M LES smoothed over three grid cells.}\label{fig:planes}
+DNS (top), 20M LES (middle), RANS 50M (bottom). Dashed: control volume of the coolant budget.}\label{fig:planes}
 \end{figure*}
 
 The resolution of each mesh is stated as the ratio of its grid size to the Kolmogorov length of the 193M DNS
@@ -417,7 +413,8 @@ DNS~\cite{pope2000}, which gives $\Delta/\eta_K\le\pi/1.5\sim2.1$. One $\eta_K$ 
 so that differences come from the mesh alone.
 
 Figure~\ref{fig:resolution} shows the fraction of the volume above a given $\deta$ above the plate up to $x/D=20$
-(a), for the film (b) and in the hole (c), with the bound of 2 dashed. Above the plate, the share of the volume above the bound is
+(a), for the film, $x/D$ of 2.36--20 and $z/D\leq4$ (b), and in the hole, metering section and diffuser (c), with
+the bound of 2 dashed; the 50M ILES and the RANS 50M share one mesh. Above the plate, the share of the volume above the bound is
 0.24\,\% on the 193M mesh, 5.2\,\% on the 100M, 24\,\% on the 50M, 44\,\% on the 20M and 92\,\% on the RANS 5M
 mesh. In the film it is 1.1\,\%, 5.1\,\%, 18\,\%, 30\,\% and 90\,\%, with a median $\deta$ of 0.80 on the 193M
 mesh. In the hole (panel c), 26\,\% of the volume of the 193M mesh is above the bound, and 34\,\% of the
@@ -437,24 +434,24 @@ coarser mesh with little modelling; and the 193M DNS, against which both are com
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{fig_eta_x.pdf}
-\caption{Effectiveness: (a) $\etab$, (b) centreline $\eta$, (c) mean $\eta$ of the lines $y/D=+1.5$ and $-1.5$,
-(d) mid-pitch $\eta$ and $\gamma$ (right axis). Experiments at low FST ($\Tu=0.5$\,\%) and at high FST
-($\Tu=13.2$\,\%).}\label{fig:etax}
+\caption{Effectiveness along the plate: (a) $\etab$, (b) centreline $\eta$, (c) mean $\eta$ of the lines
+$y/D=+1.5$ and $-1.5$, (d) mid-pitch $\eta$ and $\gamma$ (right axis).}\label{fig:etax}
 \end{figure*}
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{fig_eta_lateral.pdf}
-\caption{Lateral profiles of $\eta$ across one pitch at $x/D$ of (a) 4, (b) 10 and (c) 20; simulations and
-experiments as in Figure~\ref{fig:etax}. Experiments phase-averaged from three pitches onto one.}\label{fig:etalat}
+\caption{Lateral profiles of $\eta$ across one pitch at $x/D$ of (a) 4, (b) 10 and (c) 20.}\label{fig:etalat}
 \end{figure*}
 
 \subsection{Coolant Flow}\label{sec:coolant}
 
 The three simulations share the vortex system of the jet and differ downstream in the strength of the CRVP and
-in the legs of the horseshoe vortex (Figure~\ref{fig:overview}). In all three, a horseshoe vortex (HV) wraps the
-hole and the CRVP leaves the exit; the legs of the HV (HV legs) lie on the plate outboard of the CRVP, with the
-opposite sign (Figure~\ref{fig:planes}). The LES has the CRVP and the HV legs at every station, as the 193M DNS,
+in the legs of the horseshoe vortex (Figure~\ref{fig:overview}, with the fields of the 193M DNS and the 20M LES
+Gaussian-filtered for display over $0.05D$ for $Q$ and $0.06D$ on the planes). In all three, a horseshoe vortex
+(HV) wraps the hole and the CRVP leaves the exit; the legs of the HV (HV legs) lie on the plate outboard of the
+CRVP, with the opposite sign (Figure~\ref{fig:planes}, the 193M DNS and the 20M LES smoothed over three grid cells
+and the colour limits set per station). The LES has the CRVP and the HV legs at every station, as the 193M DNS,
 while the RANS has no HV legs at $x/D=10$. The RANS film is narrow, and the LES film matches that of the 193M DNS:
 over $x/D$ of 4--20 the mean absolute difference in $\eta$ from the map of the 193M DNS is 33\,\% of its plate
 mean for the RANS and 5\,\% for the LES.
@@ -491,7 +488,8 @@ $y/D=\pm1.5$ and at mid-pitch (panels c and d). At $x/D=20$ the RANS 50M gives 0
 is narrower at every station (Figure~\ref{fig:etalat}). The RANS error is one of distribution: too much coolant
 on the centreline, and too little at $y/D=\pm1.5$ and between the jets.
 
-Across the pitch (Figure~\ref{fig:etalat}), the 193M DNS lies above the low-FST experiment on the flanks of the
+Across the pitch (Figure~\ref{fig:etalat}, with the experiments phase-averaged from three pitches onto one), the
+193M DNS lies above the low-FST experiment on the flanks of the
 film, 0.249 against 0.137 at $|y/D|=1.5$ and $x/D=4$ (Figure~\ref{fig:etax}c), and below both experiments between
 the jets, 0.007 against 0.033 at mid-pitch at $x/D=10$ (Figure~\ref{fig:etax}d). On the centreline it lies above
 the experiment at $x/D=4$ and below it from $x/D=10$, 0.384 against 0.420 at $x/D=20$, where its profile is
@@ -525,12 +523,9 @@ closure is compared below and above it (Section~\ref{sec:breakdown}).
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{fig_coolant_budget.pdf}
-\caption{Coolant budget of the RANS 50M and the 20M LES against the 193M DNS: (a) vortex circulation of the CRVP
-and the HV legs (arrow: HV legs of the RANS 50M, present but short), (b) coolant mass flow per unit streamwise
-length through $S_w$ ($z=z_x$), $J_w$, (c) its mean-flow part (dashed: velocity of one simulation with the coolant
-field of the other), (d) coolant mass flow per unit streamwise length through $S_y$ ($y/D=\pm0.5$ below $z_x$),
-$J_y$ (Equation~\ref{eq:J}). Control volume in Figure~\ref{fig:planes}; integrands in Table~\ref{tab:fluxterms}. Bands: range of the two sides (a) or one jackknife standard error (b--d); open
-markers: below the detection threshold.}\label{fig:budget}
+\caption{Coolant budget against the 193M DNS: (a) circulation of the CRVP and the HV legs, (b) $J_w$, (c) its
+mean-flow part (dashed: swap test), (d) $J_y$. Bands: range of the two sides (a), one jackknife standard error
+(b--d); open markers: below the detection threshold.}\label{fig:budget}
 \end{figure*}
 
 \subsubsection{The Jet and the Vortex Pair}\label{sec:jet}
@@ -545,7 +540,8 @@ windward shear layer rolls up from the lip and breaks down by $x/D\sim3$.
 \subsubsection{Coolant Budget}
 
 The budget separates the coolant transport of the mean flow from that of the turbulence in the control volume
-drawn dashed in Figure~\ref{fig:planes}. The coolant is identified, with no threshold, by the scalar
+drawn dashed in Figure~\ref{fig:planes} at $x/D$ of 4 and 10, and not at $x/D=2$, upstream of the budget. The
+coolant is identified, with no threshold, by the scalar
 $c=(h_{0,\infty}-h_0)/(h_{0,\infty}-h_{0,c})$ of the Favre-mean stagnation enthalpy, the compressible form of
 the usual dimensionless temperature, and the coolant flux is the mass flux times $c$. Since the mean
 stagnation-enthalpy equation is conservative and $c$ is linear in $h_0$, $c$ is a conserved scalar; in the 193M DNS
@@ -623,8 +619,7 @@ is 0.75 of that of the 193M DNS, while the height of the coolant centroid agrees
 \centering
 \includegraphics[width=0.8\columnwidth]{fig_spanwise_diffusivity.pdf}
 \caption{Ratio of the lateral to the wall-normal eddy diffusivity of the coolant, $\alpha_y/\alpha_z$, on the
-film flanks ($|y/D|\geq1.5$, $z/D\geq0.3$) in bins of $2D$: 193M DNS, 50M ILES and 20M LES; RANS 50M: 1 by
-construction. Bands: one jackknife standard error (193M DNS, 20M LES).}\label{fig:latdiff}
+film flanks. Bands: one jackknife standard error.}\label{fig:latdiff}
 \end{figure}
 
 \subsubsection{Lateral Diffusion}\label{sec:latdiff}
@@ -632,7 +627,8 @@ construction. Bands: one jackknife standard error (193M DNS, 20M LES).}\label{fi
 Overall, the turbulence diffuses the coolant laterally at a higher rate in the 193M DNS than in the RANS
 (Figure~\ref{fig:latdiff}). A scalar $\Pr_t$ gives the same eddy diffusivity of the coolant in the lateral
 ($\alpha_y$) and the wall-normal ($\alpha_z$) directions, so $\alpha_y/\alpha_z=1$ in the RANS 50M by
-construction. In the 193M DNS the ratio falls from 3.6 at $x/D=5$ to 1.7 at $x/D=19$; the LES gives a lower ratio
+construction. On the film flanks ($|y/D|\geq1.5$, $z/D\geq0.3$, bins of $2D$), the ratio of the 193M DNS falls
+from 3.6 at $x/D=5$ to 1.7 at $x/D=19$, with jackknife bands for the 193M DNS and the 20M LES; the LES gives a lower ratio
 near the hole and is close to the 193M DNS downstream. The lateral diffusivity $\alpha_y$ itself, which
 Figure~\ref{fig:latdiff} does not plot, is 1.8--4.3 times the value implied by the RANS 50M closure in the
 193M DNS, the highest on the film flanks over $x/D$ of 4--10, and the $\alpha_y$ of the 20M LES and the 50M ILES is
@@ -643,7 +639,7 @@ therefore give both the wall-normal and the lateral heat diffusivity of the 193M
 \centering
 \includegraphics[width=\textwidth]{fig_spots.png}
 \caption{Detector $\log_{10}d$ of the 193M DNS at $z/D=0.1$: plan views at $t_1$ and $t_2$ (left) and space-time
-diagram in $(t-t_0)\Uinf/D$ on the mid-pitch line (right). White: threshold; dashed: mid-pitch; dotted: hole exit;
+diagram on the mid-pitch line (right). White: threshold; dashed: mid-pitch; dotted: hole exit;
 triangle: tracked patch.}\label{fig:spots}
 \end{figure*}
 
@@ -669,9 +665,8 @@ stays at 0.02.
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{fig_meff_split_film.pdf}
-\caption{Eddy viscosity against the 193M DNS: (a) $\ln(\mu/\meff^{193})$ below $z_x$ for the RANS 50M with its
-split (Equation~\ref{eq:logsplit}) and the 20M LES, each curve labelled; RANS factor ratios (b) below and (c)
-above $z_x$.}\label{fig:meffsplit}
+\caption{Eddy viscosity against the 193M DNS: (a) $\ln(\mu/\meff^{193})$ below $z_x$, RANS 50M with its split
+and 20M LES; RANS factor ratios (b) below and (c) above $z_x$.}\label{fig:meffsplit}
 \end{figure*}
 
 \subsubsection{From the Flow to the Closure}
@@ -734,10 +729,11 @@ RANS has little turbulence outside the jet and a thicker band of short length al
 
 \subsubsection{Turbulent Prandtl Number}
 
-The RANS setting of $\Pr_t=0.9$ is too high above $z_x$ (Figure~\ref{fig:prtmap}a). The setting is
+The RANS setting of $\Pr_t=0.9$ is too high above $z_x$ (Figure~\ref{fig:prtmap}a, $\Pr_t$ of
+Equation~\ref{eq:prtR} per cell). The setting is
 representative of flat-plate log layers~\cite{kays1994}; the free-shear value is $\sim0.5$~\cite{schlichting2017}.
 With an adiabatic wall, the temperature gradient and the heat flux both vanish at the wall, so $\Pr_t$ cannot be
-measured there. The ratio is highest in the high-ratio region, which lies mostly below $z_x$, enclosed by the dashed contour of ratio 3
+measured there; these cells, and those masked as in Figure~\ref{fig:meff}, are grey. The ratio is highest in the high-ratio region, which lies mostly below $z_x$, enclosed by the dashed contour of ratio 3
 in panel (a) over $x/D$ of 4.0--14.1 and $z/D$ of 0.25--0.68, where the RANS setting is 5.0 times the 193M DNS on
 average and the $\Pr_t$ of the 193M DNS is lowest. Above $z_x$
 the RANS setting is $1.33\pm0.03$ times the 193M DNS in the mean over $x/D$ of 4--20 (one jackknife standard
@@ -746,9 +742,8 @@ error), and the LES 1.04 times (panel b). One setting therefore cannot hold acro
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{fig_prt_classic_span.png}
-\caption{Ratio to the 193M DNS of $\Pr_t$ (Equation~\ref{eq:prtR}): (a) RANS 50M, (b) 20M LES; vertical scale
-doubled. Black line: $z_x$; dashed: ratio of 3, bounding the high-ratio region; grey: masked as in
-Figure~\ref{fig:meff} or not resolved at the wall.}\label{fig:prtmap}
+\caption{Ratio to the 193M DNS of $\Pr_t$: (a) RANS 50M, (b) 20M LES; vertical scale doubled. Black line: $z_x$;
+dashed: high-ratio region; grey: masked.}\label{fig:prtmap}
 \end{figure*}
 
 Over the volume for $z/D\geq0.3$, $\Pr_{t,R}$ of the 193M DNS is $0.24\pm0.01$ over $x/D$ of 4--10 and
@@ -758,9 +753,8 @@ correction, gives 0.22 and 0.43.
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{fig_aposteriori.pdf}
-\caption{Corrected RANS 50M runs, the heat-flux models HF.1 (5M) and GGDH (5M) on the RANS 5M mesh, and the
-20M LES: (a) $\etab$, (b) mid-pitch $\eta$, (c) lateral $\eta$ profile
-over $x/D$ of 10--20. Experiment: low-FST case ($\Tu=0.5$\,\%).}\label{fig:apost}
+\caption{Corrected RANS 50M runs, HF.1 (5M), GGDH (5M) and the 20M LES: (a) $\etab$, (b) mid-pitch $\eta$, (c)
+lateral $\eta$ profile over $x/D$ of 10--20.}\label{fig:apost}
 \end{figure*}
 
 \begin{table*}[t]
@@ -803,7 +797,8 @@ Experiment, low FST~\cite{schroeder2014} & & & 0.419 & 0.035 & 0.223 \\
 \subsection{A Posteriori Tests}\label{sec:aposteriori}
 
 Corrections were tested in the RANS 50M, each run changing one input of the converged base
-(Table~\ref{tab:apost}, Figure~\ref{fig:apost}); the imposed heat fluxes and stresses are those of the 50M ILES.
+(Table~\ref{tab:apost}, Figure~\ref{fig:apost}, with the low-FST experiment); the imposed heat fluxes and stresses
+are those of the 50M ILES.
 The quadratic constitutive relation (QCR)~\cite{spalart2000} adds to the Boussinesq stress a term quadratic in the
 velocity gradient, which gives the unequal normal stresses on which the lateral spreading depends. The recovered
 share of the deficit in span-averaged effectiveness ($\etab$) over $x/D$ of 4--20 measures the amount of coolant
@@ -865,8 +860,7 @@ one run.
 \centering
 \includegraphics[width=\textwidth]{fig_generalisability.pdf}
 \caption{RANS 5M runs against $\BR$ at $\DR=1.5$: (a) $\etab$ over $x/D$ of 4--20, (b) centreline and (c)
-mid-pitch $\eta$ at $x/D=20$. Black circles: experiment~\cite{schroeder2014}; open coloured markers: not
-converged.}\label{fig:general}
+mid-pitch $\eta$ at $x/D=20$. Black circles: experiment; open coloured markers: not converged.}\label{fig:general}
 \end{figure*}
 
 \subsubsection{Generalisation across Blowing Ratio}\label{sec:general}

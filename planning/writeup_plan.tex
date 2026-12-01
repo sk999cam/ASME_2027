@@ -252,12 +252,10 @@ above the plate: 193M 0.24\,\%, 100M 5.2\,\%, 50M 24\,\%, 20M 44\,\%, RANS 5M 92
 (max) $\Delta x^+$ 3.7 (13.9), $\Delta y^+$ 1.6 (6.5), first cell 0.7 on average (kept on every mesh; T1 gives the mean wall $y^+$ of each); hole cross-section
 0.4--2.5 wall units (100M, 193M) (figures/code/data/resolution\_table.txt).}{Pope 2000.}
 
-\planfig{fig_config_regions.pdf}{0.65}{F1. (a) Side view of the domain on the centre plane, to scale, with $x/D$
-marked above it ($x$ streamwise, $z$ wall-normal, $y$ spanwise into the page); (b) plan view and (c) side view of
-the hole, $D$ the metering diameter. Hatched: buffer zones of the scale-resolving simulations.}
+\planfig{fig_config_regions.pdf}{0.65}{F1. Domain and regions: (a) side view on the centre plane, to scale; (b) plan
+view and (c) side view of the hole. Hatched: buffer zones.}
 \planfig{fig_resolution.pdf}{1.0}{F2. Fraction of the volume above a given grid size $\deta$: (a) above the
-plate, $x/D\leq20$, (b) film, $x/D$ of 2.36--20 and $z/D\leq4$, (c) in the hole, metering section and diffuser.
-50M: mesh of the 50M ILES and the RANS 50M. Dashed: $\deta=2$.}
+plate, (b) in the film, (c) in the hole. Dashed: $\deta=2$.}
 
 %=====================================================================================================
 \section*{4\quad Results}
@@ -388,30 +386,24 @@ wall-normal eddy diffusivities of momentum and heat, over a region from gradient
 procedure beyond the equation.}{E10}{regional values for $z/D\ge0.3$.}{Kohli and Bogard 2005.}
 
 \planfig{fig_overview_3d.png}{1.0}{F3. Mean flow of (a) the 193M DNS, (b) the 20M LES and (c) the RANS 50M:
-isosurface $Q(D/U_\infty)^2=0.005$ (grey) over the plate coloured by $\eta$, with the plate seen from above at the
-right; planes: $\bar\omega_xD/U_\infty$ and in-plane streamlines at the stations of F4. Fields of (a) and (b)
-Gaussian-filtered over $0.05D$ ($Q$) and $0.06D$ (planes).}
+isosurface $Q(D/U_\infty)^2=0.005$ (grey) over the plate coloured by $\eta$, planes of $\bar\omega_xD/U_\infty$ at
+$x/D$ of 2, 4 and 10, and the plate seen from above (right).}
 \planfig{fig_overview_planes.png}{1.0}{F4. Mean $\bar\omega_xD/U_\infty$ and in-plane streamlines at $x/D$ of 2, 4
-and 10, looking downstream: 193M DNS (top), 20M LES (middle), RANS 50M (bottom); colour limits set per station.
-Dashed: control volume of the coolant budget, $z=z_x$ over the pitch and the planes $y/D=\pm0.5$ from the wall to
-$z_x$; none at $x/D=2$, since the budget starts at $x/D=4$. 193M and LES smoothed over three grid cells.}
-\planfig{fig_eta_x.pdf}{1.0}{F5. Effectiveness: (a) $\etab$, (b) centreline $\eta$, (c) mean $\eta$ of the lines
-$y/D=+1.5$ and $-1.5$, (d) mid-pitch $\eta$ and $\gamma$ (right axis). Experiments at low FST ($Tu=0.5$\,\%) and at
-high FST ($Tu=13.2$\,\%).}
+and 10, looking downstream: 193M DNS (top), 20M LES (middle), RANS 50M (bottom). Dashed: control volume of the
+coolant budget.}
+\planfig{fig_eta_x.pdf}{1.0}{F5. Effectiveness along the plate: (a) $\etab$, (b) centreline $\eta$, (c) mean $\eta$
+of the lines $y/D=+1.5$ and $-1.5$, (d) mid-pitch $\eta$ and $\gamma$ (right axis).}
 \planfig{fig_eta_lateral.pdf}{1.0}{F6. Lateral profiles of $\eta$ across one pitch at $x/D$ of (a) 4, (b) 10 and (c)
-20; simulations and experiments as in F5. Experiments phase-averaged from three pitches onto one.}
+20.}
 \planfig{fig_meff_maps.png}{1.0}{F7. Ratio to the 193M DNS of the conditional span mean of the eddy viscosity: (a)
 RANS 50M, (b) 20M LES; vertical scale doubled. Black line: $z_x$; grey: masked.}
-\planfig{fig_coolant_budget.pdf}{1.0}{F8. Coolant budget of the RANS 50M and the 20M LES against the 193M DNS: (a)
-vortex circulation of the CRVP and the HV legs (arrow: HV legs of the RANS 50M, present but short), (b) coolant mass
-flow per unit streamwise length through $S_w$ ($z=z_x$), $J_w$, (c) its mean-flow part (dashed: velocity of one
-simulation with the coolant field of the other), (d) coolant mass flow per unit streamwise length through $S_y$
-($y/D=\pm0.5$ below $z_x$), $J_y$ (E9). Control volume in F4; integrands in T2.}
+\planfig{fig_coolant_budget.pdf}{1.0}{F8. Coolant budget against the 193M DNS: (a) circulation of the CRVP and the HV
+legs, (b) $J_w$, (c) its mean-flow part (dashed: swap test), (d) $J_y$. Bands: range of the two sides (a), one
+jackknife standard error (b--d); open markers: below the detection threshold.}
 \planfig{fig_spanwise_diffusivity.pdf}{0.42}{F9. Ratio of the lateral to the wall-normal eddy diffusivity of the
-coolant, $\alpha_y/\alpha_z$, on the film flanks ($|y/D|\geq1.5$, $z/D\geq0.3$) in bins of $2D$: 193M DNS, 50M ILES
-and 20M LES; RANS 50M: 1 by construction. Bands: one jackknife standard error (193M DNS, 20M LES).}
-\planfig{fig_spots.png}{1.0}{F10. Detector $\log_{10}d$ of the 193M DNS at $z/D=0.1$: plan views at $t_1$ and $t_2$ and
-space-time diagram in $(t-t_0)U_\infty/D$ on the mid-pitch line. White: threshold; dashed: mid-pitch; dotted: hole
+coolant, $\alpha_y/\alpha_z$, on the film flanks. Bands: one jackknife standard error.}
+\planfig{fig_spots.png}{1.0}{F10. Detector $\log_{10}d$ of the 193M DNS at $z/D=0.1$: plan views at $t_1$ and $t_2$
+(left) and space-time diagram on the mid-pitch line (right). White: threshold; dashed: mid-pitch; dotted: hole
 exit; triangle: tracked patch.}
 
 \subsection*{4.2\quad Breakdown of Model Differences}
@@ -452,11 +444,9 @@ $0.24\pm0.01$ ($x/D$ 4--10), $0.43\pm0.01$ (10--20); 20M LES 0.22 and 0.43 (N8).
 Gersten 2017.}
 
 \planfig{fig_meff_split_film.pdf}{1.0}{F11. Eddy viscosity against the 193M DNS: (a) $\ln(\mu/\mu_{\mathrm{eff}}^{193})$
-below $z_x$ for the RANS 50M with its split (E12) and the 20M LES, each curve labelled; RANS factor ratios (b) below
-and (c) above $z_x$.}
-\planfig{fig_prt_classic_span.png}{1.0}{F12. Ratio to the 193M DNS of $\Pr_t$ (E10): (a) RANS 50M, (b) 20M LES;
-vertical scale doubled. Black line: $z_x$; dashed: ratio of 3, bounding the high-ratio region; grey: masked as in
-F7 or not resolved at the wall.}
+below $z_x$, RANS 50M with its split and 20M LES; RANS factor ratios (b) below and (c) above $z_x$.}
+\planfig{fig_prt_classic_span.png}{1.0}{F12. Ratio to the 193M DNS of $\Pr_t$: (a) RANS 50M, (b) 20M LES; vertical
+scale doubled. Black line: $z_x$; dashed: high-ratio region; grey: masked.}
 
 \subsection*{4.3\quad A Posteriori Tests}
 
@@ -496,9 +486,8 @@ test, caveat of one run. Takeaway: the laminar layer of the RANS is not what kee
 No pointer back.}{T3 ($\gamma=1$ row)}{mid-pitch $\gamma$ at $x/D=10$ 0.92 against 0.02 in the base; recovered
 4\,\%; mid-pitch $\eta$ 0.005 at $x/D=20$ (N10; aposteriori\_table.txt).}{none}
 
-\planfig{fig_aposteriori.pdf}{1.0}{F13. Corrected RANS 50M runs, the heat-flux models HF.1 (5M) and GGDH (5M) on the
-RANS 5M mesh, and the 20M LES: (a) $\etab$, (b) mid-pitch $\eta$, (c) lateral $\eta$ profile over $x/D$ of 10--20.
-Experiment: low-FST case ($Tu=0.5$\,\%).}
+\planfig{fig_aposteriori.pdf}{1.0}{F13. Corrected RANS 50M runs, HF.1 (5M), GGDH (5M) and the 20M LES: (a) $\etab$,
+(b) mid-pitch $\eta$, (c) lateral $\eta$ profile over $x/D$ of 10--20.}
 
 \blk{Generalisation across BR}{Opens on the claim: from BR 0.5 to 3.0 no tested setting restores the coolant
 between the holes, and a span-mean match at one BR does not carry to another. Base SST, $\Pr_t$ 0.4 near the hole,
