@@ -73,11 +73,11 @@ F5 & 4.1 & $2\times2$ grid at full width against $x/D$: (a) $\etab$, (b) centrel
 \begin{tabularx}{\textwidth}{@{}l l X l l@{}}
 F6 & 4.1 & lateral profiles of $\eta$ across one pitch ($y/D$ $-3$ to 3) at $x/D$ (a) 4, (b) 10, (c) 20, one row of three at full width, $7.5\times3.15$\,in; six simulations and both experiments, styles as F5; experiment maps of three pitches phase-averaged onto one; shows why the 193M DNS and the low-FST experiment agree in $\etab$ while they differ on the centreline and at mid-pitch [etalat] & \texttt{fig\_eta\_lateral.pdf} & \texttt{fig\_eta\_lateral.py} \\
 F7 & 4.1 & ratio maps of the eddy viscosity to the 193M, (a) RANS 50M, (b) 20M LES, same scale, $7.5\times3.8$\,in, $x/D$ 4--20, with $z_x(x)$ and the strain mask (invalid regions grey); vertical scale doubled; lays out where the analysis is done, below and above $z_x$; full width [meff] & \texttt{fig\_meff\_maps.png} & \texttt{fig\_meff\_maps.py} \\
-F8 & 4.1 & coolant budget, RANS 50M and 20M LES (orange) against 193M, one $z_x$ for all three, $x/D$ 4--20, linear axes, $2\times2$ grid at full width: (a) top left, vortex circulation of the CRVP and the HV legs, arrow ``HV legs: present, short'' at the RANS 50M; (b) top right, coolant mass flux through $z_x$, mean-flow and turbulent parts, 0--50\,g\,s$^{-1}$\,m$^{-1}$; (c) bottom left, swap test of the mean-flow flux for the RANS, with the LES total only, same range; (d) bottom right, lateral coolant mass flux below $z_x$ through $y/D=\pm0.5$; control volume of F4, flux terms in T2; panel names in the caption only [budget] & \texttt{fig\_coolant\_budget.pdf} & \texttt{fig\_coolant\_budget.py} \\
+F8 & 4.1 & coolant budget, RANS 50M and 20M LES (orange) against 193M, one $z_x$ for all three, $x/D$ 4--20, linear axes, $2\times2$ grid at full width: (a) top left, vortex circulation of the CRVP and the HV legs, arrow ``HV legs: present, short'' at the RANS 50M; (b) top right, coolant mass flow per unit streamwise length through $S_w$, $J_w$ (E9), mean-flow and turbulent parts, 0--50\,g\,s$^{-1}$\,m$^{-1}$; (c) bottom left, swap test of the mean-flow flux for the RANS, with the LES total only, same range; (d) bottom right, the same through $S_y$ ($y/D=\pm0.5$ below $z_x$), $J_y$; control volume of F4, flux terms in T2; panel names in the caption only [budget] & \texttt{fig\_coolant\_budget.pdf} & \texttt{fig\_coolant\_budget.py} \\
 F9 & 4.1 & single panel, ratio of the lateral to the wall-normal eddy diffusivity of the coolant, $\alpha_y/\alpha_z$, on the film flanks ($|y/D|\ge1.5$, $z/D\ge0.3$) in bins of $2D$ over $x/D$ 4--20: 193M DNS and 20M LES with one-jackknife-SE bands, 50M ILES; RANS 50M 1 by construction; one column [latdiff] & \texttt{fig\_spanwise\_diffusivity.pdf} & \texttt{fig\_spanwise\_diffusivity.py} \\
 F10 & 4.1 & 193M detector $\log_{10}d$ at $z/D=0.1$: plan views at $t_1$ and $t_2$ and a space-time diagram in $(t-t_0)U_\infty/D$ on the mid-pitch line; dotted: hole exit; full width [spots] & \texttt{fig\_spots.png} & \texttt{fig\_spots.py} \\
 F11 & 4.2 & one row of three: (a) exact log split of the RANS eddy-viscosity ratio below $z_x$, with the 20M LES total dash-dot, every curve labelled directly; RANS factor ratios (b) below and (c) above $z_x$; full width [meffsplit] & \texttt{fig\_meff\_split\_film.pdf} & \texttt{fig\_meff\_split\_film.py} \\
-F12 & 4.2 & ratio maps of $\Pr_t$ to the 193M, drawn as F7: (a) RANS 50M (0.9 over the 193M value), (b) 20M LES (interpolated onto the 193M cells); log scale 0.1--10, bwr; $7.5\times3.8$\,in, $x/D$ 4--20, $z/D$ 0--2, vertical scale doubled; least-squares $\Pr_t$ (E9) per cell from masked span sums at exact stations upstream of $x/D=10.25$, valid region of F7; no merged cells: cells below the resolved limit at the wall ($z^+=11$ of the 193M) or with $\Pr_t$ not positive are grey; $z_x$; grey above the film; dashed contour at ratio 3 in (a) bounding the high-ratio region ($x/D$ 4.0--14.1, $z/D$ 0.25--0.68); full width [prtmap] & \texttt{fig\_prt\_classic\_span.png} & \texttt{fig\_prt\_classic\_span.py} \\
+F12 & 4.2 & ratio maps of $\Pr_t$ to the 193M, drawn as F7: (a) RANS 50M (0.9 over the 193M value), (b) 20M LES (interpolated onto the 193M cells); log scale 0.1--10, bwr; $7.5\times3.8$\,in, $x/D$ 4--20, $z/D$ 0--2, vertical scale doubled; least-squares $\Pr_t$ (E10) per cell from masked span sums at exact stations upstream of $x/D=10.25$, valid region of F7; no merged cells: cells below the resolved limit at the wall ($z^+=11$ of the 193M) or with $\Pr_t$ not positive are grey; $z_x$; grey above the film; dashed contour at ratio 3 in (a) bounding the high-ratio region ($x/D$ 4.0--14.1, $z/D$ 0.25--0.68); full width [prtmap] & \texttt{fig\_prt\_classic\_span.png} & \texttt{fig\_prt\_classic\_span.py} \\
 F13 & 4.3 & corrected RANS runs, HF.1 (5M) and GGDH (5M) on the RANS 5M mesh, and the 20M LES (orange dash-dot; film heat flux green dash-dot-dot; $\Pr_t$ 0.4 in the film vermilion long dash; legend in four columns), one row of three, $7.5\times2.4$\,in: (a) $\etab$, (b) mid-pitch $\eta$, (c) lateral profile over $x/D$ 10--20 (x-uniform mean) [apost] & \texttt{fig\_aposteriori.pdf} & \texttt{fig\_aposteriori.py} \\
 F14 & 4.3 & RANS 5M sweep against BR (0.53, 1.0, 1.5, 2.0, 3.0) at DR 1.5, one row of three, full width: (a) $\etab$ over $x/D$ 4--20, (b) centreline $\eta$ and (c) mid-pitch $\eta$ at $x/D=20$; experiment black open circles (Tu 5.4--5.6\,\%; BR 1.5 low FST, Tu 0.5\,\%), base SST dark-blue solid, $\Pr_t$ 0.4 near the hole light-blue dashed, QCR with $\Pr_t$ 0.4 pink dotted, HF.1 vermilion dash-dot squares, GGDH green dash-dot-dot triangles; open coloured markers: not converged (BR 3.0 base and near-hole $\Pr_t$, unsteady after one continuation) [general] & \texttt{fig\_generalisability.pdf} & \texttt{fig\_generalisability.py} \\
 \bottomrule
@@ -90,7 +90,7 @@ F14 & 4.3 & RANS 5M sweep against BR (0.53, 1.0, 1.5, 2.0, 3.0) at DR 1.5, one r
 ID & section & content \\
 \midrule
 T1 & 3.1 & simulations and meshes: $s$, cells, solver, model, filter, BR (193M DNS 1.520), mean wall $y^+$ on the plate over $x/D$ 4--20, evaluated 40\,\textmu m from the wall in both solvers (top face of the first cell in STAR-CCM+, first node in 3DNS; height convention in the caption), averaging [rungs] \\
-T2 & 4.1 & flux terms of the coolant budget, with F8, compact (one column): panel, curve, mass-flux field, coolant field, face; (b) mean-flow, own $\bar\rho\tilde w$ times own $\tilde c$, through $z_x$; (b) turbulent, 193M DNS and 20M LES from the correlation $-(\overline{\rho wh_0}-\bar\rho\tilde w\tilde h_0)/\Delta h_0$ (20M LES plus its subgrid part $-(\mu_{sgs}/0.9)\partial_z\tilde c$), RANS 50M modelled $-(\mu_t/\Pr_t)\partial_z\tilde c$ with $\Pr_t$ 0.9; (c) own fields, and the swap pairs RANS velocity with 193M DNS coolant and 193M DNS velocity with RANS coolant, no fluctuation term; (d) as (b) with $\bar\rho\tilde v$ and $\partial_y$ through $y/D=\pm0.5$, wall to $z_x$ [fluxterms] \\
+T2 & 4.1 & integrands $q_j$ of the coolant budget, with F8, one column: panel(s), curve, integrand $q_j$ (kg\,m$^{-2}$\,s$^{-1}$, integrated as in E9), surface ($S_w$, $S_y$); rows grouped by shared integrand: mean-flow $\bar\rho\tilde u_j\tilde c$ ((b)--(d)); turbulent, 193M DNS and 20M LES, $-(\overline{\rho u_jh_0}-\bar\rho\tilde u_j\tilde h_0)/\Delta h_0$ (20M LES plus its subgrid part $-(\mu_{sgs}/0.9)\partial\tilde c/\partial x_j$) ((b), (d)); turbulent, RANS 50M, $-(\mu_t/\Pr_t)\partial\tilde c/\partial x_j$ with $\Pr_t$ 0.9 ((b), (d)); swap test $(\bar\rho\tilde w)_A\tilde c_B$, $A\neq B$ from RANS and 193M DNS ((c), $S_w$ only, no turbulent term); $S_y$ in (d) only [fluxterms] \\
 T3 & 4.3 & a posteriori runs (including $\Pr_t$ 0.4 in the film, $x/D\ge3$, $\gamma=1$ behind the hole ($x>0$, $z>0$; 4\,\%, 0.503, 0.005, 0.149), and the resolved stresses alone, footnoted for BR 1.420 and $\eta<0$ over 21\,\% of the plate), rows HF.1 (5M) and GGDH (5M) from the RANS 5M mesh (footnoted, no recovered share against the RANS 50M base), with a 20M LES row and the low-FST experiment: input changed, recovered share over $x/D$ 4--20 (windows 4--10 and 10--20), centreline and mid-pitch $\eta$ at $x/D=20$, $\etab$ over $x/D$ 10--20; gap-filled NEW columns of aposteriori\_table.txt (keys hf1\_5M, ggdh\_5M for the two models) [apost] \\
 \bottomrule
 \end{tabularx}\par}
@@ -109,9 +109,10 @@ E5 & 3.2 & point count per class $N(s)$ \\
 E6 & 3.2 & point placement $\xi_m$ \\
 E7 & 3.3 & resolution criterion $\deta\le2$ \\
 E8 & 4.1 & point-wise optimal eddy viscosity $\mu_{\mathrm{eff}}$, $a^\perp$ (near-wall layer) \\
-E9 & 4.1 & regional least-squares classic $\Pr_{t,R}$ \\
-E10 & 4.2 & $\mu_{\mathrm{eff}}=\bar\rho k^{1/2}L_{\mathrm{eff}}\cos\theta$ \\
-E11 & 4.2 & exact log split into density, energy, length, alignment \\
+E9 & 4.1 & coolant mass flow per unit streamwise length $J_w$, $J_y$: integrand $q_j$ (T2) integrated over $S_w$, $S_y$ \\
+E10 & 4.1 & regional least-squares classic $\Pr_{t,R}$ \\
+E11 & 4.2 & $\mu_{\mathrm{eff}}=\bar\rho k^{1/2}L_{\mathrm{eff}}\cos\theta$ \\
+E12 & 4.2 & exact log split into density, energy, length, alignment \\
 \bottomrule
 \end{tabular}\par}
 
@@ -319,13 +320,16 @@ threshold by $c=(h_{0,\infty}-h_0)/(h_{0,\infty}-h_{0,c})$ of the Favre-mean sta
 (the compressible form of the usual dimensionless temperature), the coolant flux being the mass flux times $c$;
 justified in one sentence: the mean stagnation-enthalpy equation is conservative and $c$ is linear in $h_0$, so $c$
 is a conserved scalar; checked by the coolant flow through the section up to $z/D=2$, which stays constant along the
-plate in the 193M DNS and the RANS 50M; flux split into a mean-flow and a turbulent part in one sentence; RANS
-turbulent part $-(\mu_t/\Pr_t)\partial\tilde c/\partial x_j$ with $\Pr_t$ 0.9, the terms of each curve pointed to
-T2 at their definition; LES subgrid part negligible, with no table pointer on that clause;
-faces: (b), (c) through $z=z_x(x)$ over one pitch, per unit streamwise length, positive away from the wall; (d)
-through $y/D=\pm0.5$ from the wall to $z_x$, positive away from the centreline.}{F4, T2, F8}{coolant flow to
-$z/D=2$: 5.5--5.8\,g\,s$^{-1}$ from $x/D=4$ to 20 (planning/figure\_story/check\_coolant\_in\_cv\_table.txt); fluxes in
-g\,s$^{-1}$\,m$^{-1}$.}{none}
+plate in the 193M DNS and the RANS 50M; the coolant mass flux per unit area $q_j$ split into a mean-flow and a
+turbulent part in one sentence; RANS turbulent part $-(\mu_t/\Pr_t)\partial\tilde c/\partial x_j$ with $\Pr_t$ 0.9;
+LES subgrid part negligible, with no table pointer on that clause; surfaces $S_w$ ($z=z_x(x)$, $|y|\le3D$) and
+$S_y$ ($y=\pm0.5D$, wall to $z_x$); E9 integrates $q_j$ along each surface at fixed $x$ into $J_w$ and $J_y$, the
+coolant mass flow per unit streamwise length through the surface, called the flux through $S_w$ or $S_y$
+afterwards; signs in one clause ($J_w$ positive away from the wall; $J_y$ the mean of the two sides, positive away
+from the centreline); integrand and surface of each curve in T2. F8 caption names $J_w$ and $J_y$ in the same
+words.}{F4, E9, T2, F8}{coolant flow to $z/D=2$: 5.5--5.8\,g\,s$^{-1}$ from $x/D=4$ to 20
+(planning/figure\_story/check\_coolant\_in\_cv\_table.txt); $J$ in g\,s$^{-1}$\,m$^{-1}$; $q_j$ in
+kg\,m$^{-2}$\,s$^{-1}$.}{none}
 
 \blk{Wall-normal coolant budget}{Out of the near-wall layer the turbulence carries more coolant than the mean flow
 in the 193M DNS and the LES, and less in the RANS. Takeaway: the RANS lifts coolant away from the wall mainly by
@@ -378,8 +382,8 @@ LES 0.24, 193M 0.20; over $x/D$ 10--20 mean difference 0.047, largest 0.145; RAN
 
 \blk{From the flow to the closure}{Short: the RANS heat flux has two inputs, $\mu_t$ and $\Pr_t$; both are measured
 in the 193M DNS: the eddy viscosity by E8 (defined in the near-wall layer) and the classic $\Pr_t$, the ratio of the
-wall-normal eddy diffusivities of momentum and heat, over a region from gradient-weighted least squares (E9). No
-procedure beyond the equation.}{E9}{regional values for $z/D\ge0.3$.}{Kohli and Bogard 2005.}
+wall-normal eddy diffusivities of momentum and heat, over a region from gradient-weighted least squares (E10). No
+procedure beyond the equation.}{E10}{regional values for $z/D\ge0.3$.}{Kohli and Bogard 2005.}
 
 \planfig{fig_overview_3d.png}{1.0}{F3. Mean flow of (a) the 193M DNS, (b) the 20M LES and (c) the RANS 50M:
 isosurface $Q(D/U_\infty)^2=0.005$ (grey) over the plate coloured by $\eta$, with the plate seen from above at the
@@ -398,8 +402,9 @@ high FST ($Tu=13.2$\,\%).}
 RANS 50M, (b) 20M LES; vertical scale doubled. Black line: $z_x$; grey: masked.}
 \planfig{fig_coolant_budget.pdf}{1.0}{F8. Coolant budget of the RANS 50M and the 20M LES against the 193M DNS: (a)
 vortex circulation of the CRVP and the HV legs (arrow: HV legs of the RANS 50M, present but short), (b) coolant mass
-flux through $z_x$, (c) its mean-flow part (dashed: velocity of one simulation with the coolant field of the
-other), (d) lateral coolant mass flux below $z_x$ through $y/D=\pm0.5$. Control volume in F4; flux terms in T2.}
+flow per unit streamwise length through $S_w$ ($z=z_x$), $J_w$, (c) its mean-flow part (dashed: velocity of one
+simulation with the coolant field of the other), (d) coolant mass flow per unit streamwise length through $S_y$
+($y/D=\pm0.5$ below $z_x$), $J_y$ (E9). Control volume in F4; integrands in T2.}
 \planfig{fig_spanwise_diffusivity.pdf}{0.42}{F9. Ratio of the lateral to the wall-normal eddy diffusivity of the
 coolant, $\alpha_y/\alpha_z$, on the film flanks ($|y/D|\geq1.5$, $z/D\geq0.3$) in bins of $2D$: 193M DNS, 50M ILES
 and 20M LES; RANS 50M: 1 by construction. Bands: one jackknife standard error (193M DNS, 20M LES).}
@@ -409,10 +414,10 @@ exit; triangle: tracked patch.}
 
 \subsection*{4.2\quad Breakdown of Model Differences}
 
-\blk{Eddy viscosity: method}{No announcing opening for 4.2. E10 factors the eddy viscosity into energy, length and
-alignment; E11 splits the ratio exactly; the length and alignment terms share $\ln(1/\cos\theta^{193})$, so they
+\blk{Eddy viscosity: method}{No announcing opening for 4.2. E11 factors the eddy viscosity into energy, length and
+alignment; E12 splits the ratio exactly; the length and alignment terms share $\ln(1/\cos\theta^{193})$, so they
 are read together; the RANS has $\cos\theta=1$ by construction; by the definition of $z_x$ (4.1, near-wall layer)
-the RANS deficit below it holds, and the result is the size of the deficit and its factors.}{E10, E11,
+the RANS deficit below it holds, and the result is the size of the deficit and its factors.}{E11, E12,
 F7}{mask as in 3.1.}{Schmitt 2007.}
 
 \blk{Below $z_x$}{The RANS eddy viscosity is low, mostly through a short length scale; the assumed alignment gives
@@ -445,9 +450,9 @@ $0.24\pm0.01$ ($x/D$ 4--10), $0.43\pm0.01$ (10--20); 20M LES 0.22 and 0.43 (N8).
 Gersten 2017.}
 
 \planfig{fig_meff_split_film.pdf}{1.0}{F11. Eddy viscosity against the 193M DNS: (a) $\ln(\mu/\mu_{\mathrm{eff}}^{193})$
-below $z_x$ for the RANS 50M with its split (E11) and the 20M LES, each curve labelled; RANS factor ratios (b) below
+below $z_x$ for the RANS 50M with its split (E12) and the 20M LES, each curve labelled; RANS factor ratios (b) below
 and (c) above $z_x$.}
-\planfig{fig_prt_classic_span.png}{1.0}{F12. Ratio to the 193M DNS of $\Pr_t$ (E9): (a) RANS 50M, (b) 20M LES;
+\planfig{fig_prt_classic_span.png}{1.0}{F12. Ratio to the 193M DNS of $\Pr_t$ (E10): (a) RANS 50M, (b) 20M LES;
 vertical scale doubled. Black line: $z_x$; dashed: ratio of 3, bounding the high-ratio region; grey: masked as in
 F7 or not resolved at the wall.}
 

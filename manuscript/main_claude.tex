@@ -107,11 +107,14 @@ its shape.
 \entry{$D$}{Metering-hole diameter [m]}
 \entry{$H$}{Boundary-layer shape factor}
 \entry{$h_0$}{Stagnation enthalpy [J\,kg$^{-1}$]}
+\entry{$J_w$, $J_y$}{Coolant mass flow per unit streamwise length through $S_w$, $S_y$ [kg\,s$^{-1}$\,m$^{-1}$]}
 \entry{$k$}{Turbulent kinetic energy [m$^2$\,s$^{-2}$]}
 \entry{$\Leff$}{Effective mixing length [m]}
 \entry{$P$}{Hole pitch, $6D$ [m]}
 \entry{$p$}{Static pressure [Pa]}
+\entry{$q_j$}{Coolant mass flux per unit area [kg\,m$^{-2}$\,s$^{-1}$]}
 \entry{$S^*$}{Deviatoric mean strain-rate tensor [s$^{-1}$]}
+\entry{$S_w$, $S_y$}{Surfaces of the budget control volume}
 \entry{$s$}{Mesh scale factor}
 \entry{$T$}{Temperature [K]}
 \entry{$\Uinf$}{Free-stream velocity [m\,s$^{-1}$]}
@@ -523,10 +526,10 @@ closure is compared below and above it (Section~\ref{sec:breakdown}).
 \centering
 \includegraphics[width=\textwidth]{fig_coolant_budget.pdf}
 \caption{Coolant budget of the RANS 50M and the 20M LES against the 193M DNS: (a) vortex circulation of the CRVP
-and the HV legs (arrow: HV legs of the RANS 50M, present but short), (b) coolant mass flux through $z_x$, (c) its
-mean-flow part (dashed: velocity of one simulation with the coolant field of the other), (d) lateral coolant mass
-flux below $z_x$ through $y/D=\pm0.5$. Control volume in Figure~\ref{fig:planes}; flux terms in
-Table~\ref{tab:fluxterms}. Bands: range of the two sides (a) or one jackknife standard error (b--d); open
+and the HV legs (arrow: HV legs of the RANS 50M, present but short), (b) coolant mass flow per unit streamwise
+length through $S_w$ ($z=z_x$), $J_w$, (c) its mean-flow part (dashed: velocity of one simulation with the coolant
+field of the other), (d) coolant mass flow per unit streamwise length through $S_y$ ($y/D=\pm0.5$ below $z_x$),
+$J_y$ (Equation~\ref{eq:J}). Control volume in Figure~\ref{fig:planes}; integrands in Table~\ref{tab:fluxterms}. Bands: range of the two sides (a) or one jackknife standard error (b--d); open
 markers: below the detection threshold.}\label{fig:budget}
 \end{figure*}
 
@@ -547,30 +550,37 @@ $c=(h_{0,\infty}-h_0)/(h_{0,\infty}-h_{0,c})$ of the Favre-mean stagnation entha
 the usual dimensionless temperature, and the coolant flux is the mass flux times $c$. Since the mean
 stagnation-enthalpy equation is conservative and $c$ is linear in $h_0$, $c$ is a conserved scalar; in the 193M DNS
 and the RANS 50M the coolant flow through the section up to $z/D=2$ stays at 5.5--5.8\,g\,s$^{-1}$ from $x/D=4$
-to 20. The flux splits into a mean-flow part $\bar\rho\tilde u_j\tilde c$ and a turbulent part
-$\bar\rho\widetilde{u_j''c''}$, with the terms of each curve given in Table~\ref{tab:fluxterms}. The RANS models
-the turbulent part as $-(\mu_t/\Pr_t)\,\partial\tilde c/\partial x_j$ with $\Pr_t=0.9$; the subgrid part of the LES
-is negligible. Panels
-(b) and (c) of Figure~\ref{fig:budget} give the flux through the surface $z=z_x(x)$ over one pitch, per unit
-streamwise length and positive away from the wall, and panel (d) the mean flux through the planes $y/D=\pm0.5$
-from the wall to $z_x$, positive away from the centreline, all in g\,s$^{-1}$\,m$^{-1}$.
+to 20. The coolant mass flux per unit area, $q_j$, splits into a mean-flow part $\bar\rho\tilde u_j\tilde c$ and a
+turbulent part $\bar\rho\widetilde{u_j''c''}$. The RANS models the turbulent part as $-(\mu_t/\Pr_t)\,\partial\tilde
+c/\partial x_j$ with $\Pr_t=0.9$; the subgrid part of the LES is negligible. The control volume has two surfaces:
+$S_w$, the surface $z=z_x(x)$ over one pitch ($|y|\leq3D$), and $S_y$, the planes $y=\pm0.5D$ from the wall to
+$z_x$. Integrated along each surface at fixed $x$, the integrand $q_j$ gives the coolant mass flow per unit
+streamwise length through $S_w$ and $S_y$,
+\begin{equation}\label{eq:J}
+\begin{aligned}
+J_w(x)&=\int_{-3D}^{3D}q_z\big(x,y,z_x\big)\,\mathrm{d}y,\\
+J_y(x)&=\tfrac12\int_{0}^{z_x}\big[q_y\big(x,\tfrac{D}{2},z\big)-q_y\big(x,-\tfrac{D}{2},z\big)\big]\,\mathrm{d}z,
+\end{aligned}
+\end{equation}
+called the flux through $S_w$ or $S_y$ below. $J_w$ is positive away from the wall, and $J_y$ is the mean of the
+two sides, positive away from the centreline; both are plotted in g\,s$^{-1}$\,m$^{-1}$. The integrand and the
+surface of each curve are given in Table~\ref{tab:fluxterms}.
 
 \begin{table}[t]
-\caption{Flux terms of the coolant budget (Figure~\ref{fig:budget}). Own: field of the simulation itself;
-$\Delta h_0=h_{0,\infty}-h_{0,c}$; $^a$\,20M LES: plus its subgrid part $-(\mu_{sgs}/0.9)\,\partial_z\tilde c$,
-$\mu_{sgs}$ the subgrid viscosity; $^b$\,from the wall to $z_x$. Panel (c) has no fluctuation term.}\label{tab:fluxterms}
+\caption{Integrands $q_j$ of the coolant budget (Figure~\ref{fig:budget}): coolant mass flux per unit area in
+kg\,m$^{-2}$\,s$^{-1}$, integrated over the surface $S_w$ ($j=z$) or $S_y$ ($j=y$) as in Equation~\ref{eq:J}.
+Fields are those of the simulation itself unless named; $\Delta h_0=h_{0,\infty}-h_{0,c}$; $^a$\,20M LES: plus
+its subgrid part $-(\mu_{sgs}/0.9)\,\partial\tilde c/\partial x_j$, $\mu_{sgs}$ the subgrid viscosity. Panel (c)
+has no turbulent term; $^b$\,$S_y$ in panel (d) only.}\label{tab:fluxterms}
 \centering{\footnotesize
-\begin{tabular}{@{}l p{0.30\columnwidth} l l l@{}}
+\begin{tabular}{@{}l p{0.27\columnwidth} l l@{}}
 \toprule
-Panel & Curve & Mass flux & Coolant & Face \\
+Panel(s) & Curve & Integrand $q_j$ & Surface \\
 \midrule
-(b) & mean-flow & $\bar\rho\tilde w$, own & $\tilde c$, own & $z_x$ \\
-(b) & \raggedright turbulent: 193M DNS, 20M LES & \multicolumn{2}{l}{$-(\overline{\rho wh_0}-\bar\rho\tilde w\,\tilde h_0)/\Delta h_0$\,$^a$} & $z_x$ \\
-(b) & turbulent: RANS 50M & \multicolumn{2}{l}{$-(\mu_t/\Pr_t)\,\partial_z\tilde c$, $\Pr_t=0.9$} & $z_x$ \\
-(c) & \raggedright RANS, 193M DNS, LES & own & own & $z_x$ \\
-(c) & \raggedright RANS velocity, 193M DNS coolant & $(\bar\rho\tilde w)_{\mathrm{RANS}}$ & $\tilde c_{193}$ & $z_x$ \\
-(c) & \raggedright 193M DNS velocity, RANS coolant & $(\bar\rho\tilde w)_{193}$ & $\tilde c_{\mathrm{RANS}}$ & $z_x$ \\
-(d) & \raggedright as (b), with $\bar\rho\tilde v$ and $\partial_y$ & & & $y/D=\pm0.5$,$^b$ \\
+(b)--(d) & \raggedright mean-flow & $\bar\rho\tilde u_j\tilde c$ & $S_w$, $S_y$\,$^b$ \\
+(b), (d) & \raggedright turbulent: 193M DNS, 20M LES & $-(\overline{\rho u_jh_0}-\bar\rho\tilde u_j\tilde h_0)/\Delta h_0$\,$^a$ & $S_w$, $S_y$ \\
+(b), (d) & \raggedright turbulent: RANS 50M & $-(\mu_t/\Pr_t)\,\partial\tilde c/\partial x_j$, $\Pr_t=0.9$ & $S_w$, $S_y$ \\
+(c) & \raggedright swap test: velocity of $A$, coolant of $B$; $A$, $B$: RANS, 193M DNS & $(\bar\rho\tilde w)_A\,\tilde c_B$, $A\neq B$ & $S_w$ \\
 \bottomrule
 \end{tabular}}
 \end{table}
