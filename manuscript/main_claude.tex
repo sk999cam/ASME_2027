@@ -114,7 +114,7 @@ its shape.
 \entry{$p$}{Static pressure [Pa]}
 \entry{$q_j$}{Coolant mass flux per unit area [kg\,m$^{-2}$\,s$^{-1}$]}
 \entry{$S^*$}{Deviatoric mean strain-rate tensor [s$^{-1}$]}
-\entry{$S_w$, $S_y$}{Surfaces of the budget control volume}
+\entry{$S_w$, $S_y$}{Surface strips of the budget control volume, length $0.5D$ in $x$}
 \entry{$s$}{Mesh scale factor}
 \entry{$T$}{Temperature [K]}
 \entry{$\Uinf$}{Free-stream velocity [m\,s$^{-1}$]}
@@ -552,26 +552,31 @@ stagnation-enthalpy equation is conservative and $c$ is linear in $h_0$, $c$ is 
 and the RANS 50M the coolant flow through the section up to $z/D=2$ stays at 5.5--5.8\,g\,s$^{-1}$ from $x/D=4$
 to 20. The coolant mass flux per unit area, $q_j$, splits into a mean-flow part $\bar\rho\tilde u_j\tilde c$ and a
 turbulent part $\bar\rho\widetilde{u_j''c''}$. The RANS models the turbulent part as $-(\mu_t/\Pr_t)\,\partial\tilde
-c/\partial x_j$ with $\Pr_t=0.9$; the subgrid part of the LES is negligible. The control volume has two surfaces:
-$S_w$, the surface $z=z_x(x)$ over one pitch ($|y|\leq3D$), and $S_y$, the planes $y=\pm0.5D$ from the wall to
-$z_x$. Integrated along each surface at fixed $x$, the integrand $q_j$ gives the coolant mass flow per unit
-streamwise length through $S_w$ and $S_y$,
+c/\partial x_j$ with $\Pr_t=0.9$; the subgrid part of the LES is negligible. The surfaces of the control volume are
+taken as strips of length $\Delta x=0.5D$ centred on each station $x$: $S_w(x)$, the strip of the surface
+$z=z_x$ over one pitch ($|y|\leq3D$), and $S_y^\pm(x)$, the strips of the planes $y=\pm0.5D$ from the wall to
+$z_x$. The area integral of $q_j$ over a strip is the coolant mass flow through it, in kg\,s$^{-1}$; divided by
+$\Delta x$, it gives the coolant mass flow per unit streamwise length through $S_w$ and $S_y$,
 \begin{equation}\label{eq:J}
 \begin{aligned}
-J_w(x)&=\int_{-3D}^{3D}q_z\big(x,y,z_x\big)\,\mathrm{d}y,\\
-J_y(x)&=\tfrac12\int_{0}^{z_x}\big[q_y\big(x,\tfrac{D}{2},z\big)-q_y\big(x,-\tfrac{D}{2},z\big)\big]\,\mathrm{d}z,
+J_w(x)&=\frac{1}{\Delta x}\iint_{S_w(x)}q_z\,\mathrm{d}A\\
+&=\frac{1}{\Delta x}\int_{x-\Delta x/2}^{x+\Delta x/2}\int_{-3D}^{3D}q_z\big(x',y,z_x\big)\,\mathrm{d}y\,\mathrm{d}x',\\
+J_y(x)&=\frac{1}{2\Delta x}\Big[\iint_{S_y^+(x)}q_y\,\mathrm{d}A-\iint_{S_y^-(x)}q_y\,\mathrm{d}A\Big],
 \end{aligned}
 \end{equation}
-called the flux through $S_w$ or $S_y$ below. $J_w$ is positive away from the wall, and $J_y$ is the mean of the
-two sides, positive away from the centreline; both are plotted in g\,s$^{-1}$\,m$^{-1}$. The integrand and the
-surface of each curve are given in Table~\ref{tab:fluxterms}.
+with $J_y$ formed from $\mathrm{d}z\,\mathrm{d}x'$ as $J_w$ is from $\mathrm{d}y\,\mathrm{d}x'$. $J_w$ and $J_y$ are
+called the flux through $S_w$ or $S_y$ below, and are plotted in g\,s$^{-1}$\,m$^{-1}$, so that curves at
+different $x$ compare directly. $J_w$ is positive away from the wall, and $J_y$ is the mean of the two sides,
+positive away from the centreline. The integrand and the surface of each curve are given in
+Table~\ref{tab:fluxterms}.
 
 \begin{table}[t]
 \caption{Integrands $q_j$ of the coolant budget (Figure~\ref{fig:budget}): coolant mass flux per unit area in
 kg\,m$^{-2}$\,s$^{-1}$, integrated over the surface $S_w$ ($j=z$) or $S_y$ ($j=y$) as in Equation~\ref{eq:J}.
 Fields are those of the simulation itself unless named; $\Delta h_0=h_{0,\infty}-h_{0,c}$; $^a$\,20M LES: plus
 its subgrid part $-(\mu_{sgs}/0.9)\,\partial\tilde c/\partial x_j$, $\mu_{sgs}$ the subgrid viscosity. Panel (c)
-has no turbulent term; $^b$\,$S_y$ in panel (d) only.}\label{tab:fluxterms}
+has no turbulent term and is evaluated at the station itself, the limit $\Delta x\to0$; $^b$\,$S_y$ in panel (d)
+only.}\label{tab:fluxterms}
 \centering{\footnotesize
 \begin{tabular}{@{}l p{0.27\columnwidth} l l@{}}
 \toprule

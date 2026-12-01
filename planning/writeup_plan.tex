@@ -109,7 +109,7 @@ E5 & 3.2 & point count per class $N(s)$ \\
 E6 & 3.2 & point placement $\xi_m$ \\
 E7 & 3.3 & resolution criterion $\deta\le2$ \\
 E8 & 4.1 & point-wise optimal eddy viscosity $\mu_{\mathrm{eff}}$, $a^\perp$ (near-wall layer) \\
-E9 & 4.1 & coolant mass flow per unit streamwise length $J_w$, $J_y$: integrand $q_j$ (T2) integrated over $S_w$, $S_y$ \\
+E9 & 4.1 & coolant mass flow per unit streamwise length $J_w$, $J_y$: area integral of $q_j$ (T2) over strips $S_w$, $S_y^\pm$ of length $\Delta x=0.5D$, divided by $\Delta x$ \\
 E10 & 4.1 & regional least-squares classic $\Pr_{t,R}$ \\
 E11 & 4.2 & $\mu_{\mathrm{eff}}=\bar\rho k^{1/2}L_{\mathrm{eff}}\cos\theta$ \\
 E12 & 4.2 & exact log split into density, energy, length, alignment \\
@@ -322,10 +322,12 @@ justified in one sentence: the mean stagnation-enthalpy equation is conservative
 is a conserved scalar; checked by the coolant flow through the section up to $z/D=2$, which stays constant along the
 plate in the 193M DNS and the RANS 50M; the coolant mass flux per unit area $q_j$ split into a mean-flow and a
 turbulent part in one sentence; RANS turbulent part $-(\mu_t/\Pr_t)\partial\tilde c/\partial x_j$ with $\Pr_t$ 0.9;
-LES subgrid part negligible, with no table pointer on that clause; surfaces $S_w$ ($z=z_x(x)$, $|y|\le3D$) and
-$S_y$ ($y=\pm0.5D$, wall to $z_x$); E9 integrates $q_j$ along each surface at fixed $x$ into $J_w$ and $J_y$, the
-coolant mass flow per unit streamwise length through the surface, called the flux through $S_w$ or $S_y$
-afterwards; signs in one clause ($J_w$ positive away from the wall; $J_y$ the mean of the two sides, positive away
+LES subgrid part negligible, with no table pointer on that clause; surfaces as strips of length $\Delta x=0.5D$
+centred on each station, $S_w(x)$ ($z=z_x$, $|y|\le3D$) and $S_y^\pm(x)$ ($y=\pm0.5D$, wall to $z_x$); E9 gives
+$J_w$ and $J_y$ as area (double) integrals of $q_j$ over the strips, the coolant mass flow through the strip in
+kg\,s$^{-1}$, divided by $\Delta x$ into the coolant mass flow per unit streamwise length, so that curves at
+different $x$ compare directly, called the flux through $S_w$ or $S_y$ afterwards; panel (c) at the station itself
+($\Delta x\to0$, one clause in the T2 caption); signs in one clause ($J_w$ positive away from the wall; $J_y$ the mean of the two sides, positive away
 from the centreline); integrand and surface of each curve in T2. F8 caption names $J_w$ and $J_y$ in the same
 words.}{F4, E9, T2, F8}{coolant flow to $z/D=2$: 5.5--5.8\,g\,s$^{-1}$ from $x/D=4$ to 20
 (planning/figure\_story/check\_coolant\_in\_cv\_table.txt); $J$ in g\,s$^{-1}$\,m$^{-1}$; $q_j$ in
