@@ -153,6 +153,7 @@ its shape.
 \entry{CRVP}{Counter-rotating vortex pair}
 \entry{FST}{Free-stream turbulence}
 \entry{FT}{Flow-through time, $40D/\Uinf$}
+\entry{GGDH}{Generalised gradient-diffusion hypothesis}
 \entry{HV}{Horseshoe vortex}
 \entry{QCR}{Quadratic constitutive relation}
 \end{nomenclature}
@@ -759,8 +760,6 @@ change: 4\,\% of the deficit is recovered and the mid-pitch $\eta$ at $x/D=20$ i
 The laminar layer is therefore not what keeps the mid-pitch coolant of the RANS near zero, although this rests on
 one run.
 
-%% OPEN: continuation runs pending for BR 3.0 base SST and Pr_t 0.4 near the hole (not converged, open markers in
-%% Figure fig:general); their values at BR 3.0 to be updated when the continuations finish.
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{fig_generalisability.pdf}
@@ -773,12 +772,17 @@ converged.}\label{fig:general}
 
 From $\BR$ of 0.5 to 3.0, no tested setting restores the coolant between the holes, and a span-mean match at
 one blowing ratio does not carry to another (Figure~\ref{fig:general}). The base SST, the setting $\Pr_t=0.4$ near
-the hole and the QCR with $\Pr_t=0.4$ were run on the 5M mesh, with the mesh independence of the RANS shown at
-$\BR=1.5$ only, and compared with the experiment at $\Tu=5.4$\,\% (at low FST for $\BR=1.5$). The experiment has a
-turbulent approach layer, so the comparison tests the guidance and not the budget; two runs at $\BR=3.0$ are not
-converged. All runs give a mid-pitch $\eta$ of 0.006--0.012 at $x/D=20$, against 0.026--0.050 in the experiment
-(panel c). The QCR with $\Pr_t=0.4$ matches $\etab$ at $\BR=1.5$, where it was set, and is 0.07 low at $\BR=3.0$,
-while its centreline stays within 0.05 of the experiment at all five blowing ratios (panels a and b). The error of
+the hole, the QCR with $\Pr_t=0.4$ and two published heat-flux models were run on the 5M mesh, with the mesh
+independence of the RANS shown at $\BR=1.5$ only, and compared with the experiment at $\Tu=5.4$\,\% (at low FST for
+$\BR=1.5$). The two models, an algebraic $\Pr_t$ (HF.1)~\cite{sandberg2018} and the anisotropic generalised
+gradient-diffusion hypothesis (GGDH)~\cite{daly1970}, were run with the SST stresses and were not tuned on this
+geometry. The experiment has a turbulent approach layer, so the comparison tests the guidance and not the budget;
+two runs at $\BR=3.0$ remain unsteady after continuation. All runs, the two heat-flux models included, give a
+mid-pitch $\eta$ of 0.006--0.019 at $x/D=20$, against 0.026--0.050 in the experiment (panel c). The QCR with
+$\Pr_t=0.4$ matches $\etab$ at $\BR=1.5$, where it was set, and is 0.07 low at $\BR=3.0$, while its centreline
+stays within 0.05 of the experiment at all five blowing ratios (panels a and b). HF.1 has the smallest error in
+$\etab$ at $\BR=0.5$ and 3.0, but its centreline at $\BR=1.5$ is 0.293 against 0.422 in the experiment; GGDH gives
+0.430 there, with a mid-pitch $\eta$ of 0.009 (panels a to c). The error of
 the base in $\etab$ changes sign between $\BR=1.0$ and 1.5 (panel a), so the direction of a correction found at
 $\BR=1.5$ does not carry to low blowing ratios.
 
@@ -789,9 +793,10 @@ approach layer and the SST model with $\gamma$--$\Reth$; other blowing ratios we
 only, and turbulent approach layers and curved surfaces were not tested. A lower $\Pr_t$ informs the peak
 centreline temperature and not the coverage between the holes. Agreement in $\etab$ alone does not show that a
 corrected RANS predicts the coverage; the centreline and mid-pitch values need to be checked as well. The
-direction of a correction set at one blowing ratio does not carry to low blowing ratios. Only a correction of the
-turbulent heat flux in the film recovers the film shape, and no model of that flux was tested; no corrected RANS
-run matches both $\etab$ and the centreline.
+direction of a correction set at one blowing ratio does not carry to low blowing ratios. A resolved heat flux
+imposed in the film recovers the film shape in the RANS 50M at $\BR=1.5$, and the two published heat-flux models
+tested do not restore the coverage between the holes. No corrected run of Table~\ref{tab:apost} matches both
+$\etab$ and the centreline of the 193M DNS.
 
 %=======================================================================================================
 \section{Conclusions}\label{sec:conclusions}
@@ -813,7 +818,8 @@ mesh family from 5 to 193 million cells, with RANS, LES and DNS at the same plen
   lateral heat diffusivity on the film flanks exceeds the wall-normal one, which no scalar $\Pr_t$ gives.
 \item A lower $\Pr_t$ corrects the centreline and not the spread. The QCR with $\Pr_t=0.4$ matches $\etab$ far
   from the hole with a film that is too narrow, so a span-mean match alone does not show a correct film.
-\item Against the experiment from $\BR$ of 0.5 to 3.0, no tested setting restores the mid-pitch coolant, and the
+\item Against the experiment from $\BR$ of 0.5 to 3.0, no tested setting, the two published heat-flux models
+  included, restores the mid-pitch coolant, and the
   span-mean match of the QCR with $\Pr_t=0.4$ holds only at $\BR=1.5$.
 \item A turbulent RANS layer between the jets leaves the film unchanged in the one run made, while a resolved heat
   flux imposed in the film recovers the shape of the film with the RANS mean flow unchanged.

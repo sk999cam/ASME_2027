@@ -280,13 +280,16 @@ Experiment, low FST & & & 0.419 & 0.035 & 0.223 \\
 \figpage{6}{Figure 12: generalisation across blowing ratio}{Section 4.3.5}{fig_generalisability.pdf}{1.0}
 {RANS 5M runs against the experiment for blowing ratios of 0.5 to 3.0: (a) span-averaged effectiveness over $x/D$
 of 4--20, (b) centreline and (c) mid-pitch effectiveness at $x/D=20$.}
-{A designer needs to know whether a correction set at one condition holds at another. No tested setting restores
-the mid-pitch coolant at any blowing ratio (0.006--0.012 against 0.026--0.050 in the experiment). The span-mean
-match of the QCR with $\Prt=0.4$ holds only at BR of 1.5, where it was set. The error of the base changes sign
-between BR of 1.0 and 1.5, so the direction of a correction does not carry to low blowing ratios.}
-{The base SST and two corrections are run on the 5M mesh and compared with the experiment, which is the only
-reference away from BR of 1.5. Open coloured markers are runs at BR of 3.0 that are not converged; their
-continuations are pending.}
+{A designer needs to know whether a correction set at one condition holds at another, and whether a published
+heat-flux model does better. No tested setting restores the mid-pitch coolant at any blowing ratio (0.006--0.019
+against 0.026--0.050 in the experiment), including the two published heat-flux models, HF.1 and GGDH. The
+span-mean match of the QCR with $\Prt=0.4$ holds only at BR of 1.5, where it was set. HF.1 has the smallest
+span-mean error at BR of 0.5 and 3.0, with a centreline far below the experiment at BR of 1.5 (0.293 against
+0.422). The error of the base changes sign between BR of 1.0 and 1.5, so the direction of a correction does not
+carry to low blowing ratios.}
+{The base SST, two corrections set at BR of 1.5 and two published heat-flux models are run on the 5M mesh and
+compared with the experiment, which is the only reference away from BR of 1.5. Open coloured markers are the two
+runs at BR of 3.0 that remain unsteady after one continuation.}
 
 %======================================================================================================
 \clearpage\strip{0}
@@ -316,7 +319,7 @@ Fig.~10, Fig.~A \\
 6 & A lower $\Prt$ corrects the centreline and not the spread. The QCR with $\Prt=0.4$ matches $\etab$ far from
 the hole with a film that is too narrow, so a span-mean match alone does not show a correct film. & Fig.~11,
 Table~2 \\
-7 & Against the experiment from BR of 0.5 to 3.0, no tested setting restores the mid-pitch coolant, and the
+7 & Against the experiment from BR of 0.5 to 3.0, no tested setting, the two published heat-flux models included, restores the mid-pitch coolant, and the
 span-mean match of the QCR with $\Prt=0.4$ holds only at BR of 1.5. & Fig.~12 \\
 8 & A turbulent RANS layer between the jets leaves the film unchanged in the one run made, while a resolved heat
 flux imposed in the film recovers the shape of the film with the RANS mean flow unchanged. & Figs.~7, 11,
