@@ -36,8 +36,8 @@ def setup():
     set_mpl_params(10.0 / 22.0, grid_on=False)
     plt.rcParams['axes.prop_cycle'] = cycler(color=OKABE_ITO)
     AXL, AXW, GAP, CBW, AXB, AXT = 0.55, 6.3, 0.12, 0.11, 0.45, 0.08
-    AXH = AXW * PM.ZMAX / (20.0 - PM.XMIN) * 2.0
-    FW, GAPV = 7.5, 0.12
+    AXH = AXW * PM.ZMAX / (20.0 - PM.XMIN) * 1.34       # z stretch 1.34 and gap 0.16 in: as fig_meff_maps.py, figure 2.8 in tall (owner 2026-12-02)
+    FW, GAPV = 7.5, 0.16
     FH = AXB + 2 * AXH + GAPV + AXT
     fig = plt.figure(figsize=(FW, FH))
     axa = fig.add_axes([AXL / FW, (AXB + AXH + GAPV) / FH, AXW / FW, AXH / FH])

@@ -121,8 +121,10 @@ time.}
 the 50M ILES, the 100M DNS and the 193M DNS as reference. The figure fixes the regions ($x/D$ of 4--10, 10--20,
 4--20) on which every later number is quoted, and nothing beyond $x/D=20$ is used.
 \item The blowing ratio is a result of each simulation. The STAR-CCM+ runs carry a BR 4.7\,\% above the 193M DNS
-at the same coolant stagnation pressure (1.591 and 1.592 against 1.520), slightly high but not expected to change
-the physics much.}
+at the same coolant stagnation pressure (1.591 and 1.592 against 1.520). The measured area-averaged
+effectiveness of this hole peaks near BR of 1.5 and varies by less than the measurement uncertainty ($\pm0.024$)
+between BR of 1.0 and 2.0 (Schroeder and Thole 2014), so a few per cent in BR changes the span-averaged
+effectiveness by less than that; the statement covers the averaged effectiveness only.}
 {\item Neither is a result. All meshes come from one family through the scale factor $s$, and all simulations
 have the same stagnation pressure and temperature at the coolant inlet, so that differences come from the mesh
 and the model alone.}
@@ -300,7 +302,9 @@ line at 1 by construction, since a scalar $\Prt$ gives the same diffusivity in e
 lateral diffusivity $\alpha_y$ itself, which the figure does not plot, is 1.8--4.3 times the value implied by the
 RANS 50M closure in the 193M DNS, and the $\alpha_y$ of the 20M LES and 50M ILES is within about 10\,\% of that of
 the 193M DNS. In the plotted ratio the 20M LES lies below the 193M DNS near the hole.
-\item The ratio $\alpha_y/\alpha_z$ of the 193M DNS falls from 3.6 at $x/D=5$ to 1.7 at $x/D=19$. It is the
+\item On the flanks the ratio $\alpha_y/\alpha_z$ of the 193M DNS falls from 3.6 at $x/D=5$ to 1.7 at $x/D=19$;
+over the whole film ($z/D\geq0.3$) it is 1.01 over $x/D$ of 4--20, so the anisotropy is a property of the
+flanks. It is the
 evidence for the second half of conclusion 6 and a reason the heat flux was imposed in the RANS (Figure 13).}
 {\item Each diffusivity is a least-squares fit of a flux to its gradient in bins of $2D$ along the plate; bands
 are one jackknife standard error (193M DNS, 20M LES).

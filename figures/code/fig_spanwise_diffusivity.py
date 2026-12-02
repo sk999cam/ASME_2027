@@ -36,7 +36,7 @@ plt.rcParams['axes.prop_cycle'] = cycler(color=OKABE_ITO)
 A = {r: sd.build(r) for r in sd.RUNGS}
 xc = np.array([0.5 * (a + b) for a, b in sd.BINS])
 ZO = {'193M': 2, 'RANS': 3, '50M 3DNS': 4, '20M LES': 5}      # lighter colours on top of darker ones
-fig, ax = plt.subplots(1, 1, figsize=(3.9, 3.6))
+fig, ax = plt.subplots(1, 1, figsize=(3.4, 2.6))      # single column, 3.4 in wide (owner 2026-12-02)
 kind, ylab = 'h', r'$\alpha_y/\alpha_z$'
 hand = {}
 for r in ('193M', '50M 3DNS', '20M LES'):
@@ -52,8 +52,8 @@ ax.set_ylabel(ylab)
 ax.set_xlim(4, 20)
 ax.set_xticks([4, 8, 12, 16, 20])
 ax.set_ylim(0, 4.6)
-ax.set_box_aspect(1)
-ax.legend(handles=[hand[k] for k in ('193M', '50M 3DNS', '20M LES', 'RANS')], loc='upper right')
+ax.legend(handles=[hand[k] for k in ('193M', '50M 3DNS', '20M LES', 'RANS')], loc='upper right',
+          fontsize=plt.rcParams['font.size'] - 1, handlelength=2.0, labelspacing=0.25, borderaxespad=0.3, frameon=False)
 fig.tight_layout(pad=0.3)
 fig.savefig(PAPER)
 print('saved', PAPER, fig.get_size_inches())

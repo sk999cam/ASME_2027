@@ -80,7 +80,7 @@ CFG = dict(cam=[(-10, -15, 11), (8, 0, 0.3), (0, 0, 1)], zoom=1.0, qlev=0.005, x
            core_thr=0.08, core_sm=2.5, rings=(0.12, 0.25), nring=6, gy=0.5, gz=0.4, cell=0.22, smin=0.4, lw=1.4, arrow=0.1,
            s1=(-1.6, 0.2), inset_cell=0.07,
            hcb=0.95, clear=0.1, cap_dy=0.9, cap_xmax=1.4, cap_clear=0.22, ovl=0.3, inset_pad=0.34, inset_fs=7.0, inset_w=1.4, xs_in=(0.62, 2.65, 4.1), hr=0.25, cell2=2.2, lead2='near', tag_xy=(0.01, 0.99), tag_ha='left', lead_dx=0.1, lead_dy=0.35, zmax_in=2.0, x_first=0.34, clr=0.12, lab_below=2.0, row=0.2, row0=0.06, up10=0.2, gap=0.05, tick_sp=0.78, lab_pad=0.3, lab_clip=2.6, row_dz=0.0, label_thr=0.095, img_w=5.2, w_img=5.35, in_w=1.95, in_right=0.04, in_ys=(2.95, 1.75, 0.55), wv_z=1.4, h_fig=3.9, cb_box=(3.75, 0.22, 1.5, 0.1, 0.5), dpi_wide=300, ss_wide=2, ss_two=3, dpi_two=810, top=1, w_two=6.5,
-           pad_top=40, pad_bot=30, pad_hs=100, cvp_dx=-60, cvp_dy=-250, wi_A=3.0, wi_3=float(os.environ.get('A3_WI', 4.5)), map_x0=3.4, map_w=1.9, map_r=0.05, map_b=0.34, W3=float(os.environ.get('A3_W', 8.0)), map_w3=float(os.environ.get('A3_MW', 2.6)), bar_r=0.97, lab_y=0.80, lab_dy=55, bar_gap=0.06, lab_up_in=float(os.environ.get('A3_LUP', 0.0)))
+           pad_top=40, pad_bot=30, pad_hs=100, cvp_dx=-60, cvp_dy=-250, wi_A=3.0, wi_3=float(os.environ.get('A3_WI', 3.0)), map_x0=3.4, map_w=1.9, map_r=0.05, map_b=0.34, W3=float(os.environ.get('A3_W', 8.0)), map_w3=float(os.environ.get('A3_MW', 3.0)), bar_r=0.97, lab_y=0.80, lab_dy=55, bar_gap=0.06, lab_up_in=float(os.environ.get('A3_LUP', 0.0)))
 
 
 def build_rans():
@@ -524,7 +524,7 @@ def main(cfg=None):
         import fig_overview_les_options as L
         K = c['ss_two']
         wpr = float(os.environ.get('OVERVIEW_W', {'optA': 7.5, 'three': 4.9, 'optA2': 5.6, 'optA3': 7.5}[LAYOUT]))     # printed width (in); text stays 10 pt
-        dw = float(os.environ.get('OVERVIEW_DW', {'optA': 5.547, 'three': 5.398, 'optA2': 5.2, 'optA3': 7.88}[LAYOUT]))   # design width of the nested figure (printed by nest_save), for 10 pt at print
+        dw = float(os.environ.get('OVERVIEW_DW', {'optA': 5.547, 'three': 5.398, 'optA2': 5.2, 'optA3': 6.3}[LAYOUT]))   # optA3: 6.3 gives 8 pt at print (was 7.88 = 10 pt)   # design width of the nested figure (printed by nest_save), for 10 pt at print
         name = {'optA': '63_overview_optionA.png', 'three': '63_overview_optionB2_3d.png', 'optA2': '64_overview_optionA_rev.png',
                 'optA3': '65_overview_optionA_rev2.png'}[LAYOUT]
         c.update(ss=K, win=(2400 * K, 1300 * K), dpi=c['dpi_two'], final_w=int(round(600 * wpr)), clear=(0.04 if LAYOUT == 'optA3' else 0.08), cap_clear=0.15, planes=(), frames=(20,),

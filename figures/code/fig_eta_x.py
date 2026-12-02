@@ -214,13 +214,22 @@ def write_table(curves, exp_lines, y15_lo, xl_hi, cl_hi, mp_hi, y15_hi, ee, ee_h
     print('\n'.join(L))
 
 
-def main():
-    # Drawn at the printed size (0.9 column = 3.2 in, include scale 1); body text 10 pt -> sf = 10/22.
-    set_mpl_params(10 / 22, grid_on=True)
+VARIANTS = '/tmp/claude-1001/-home-sk999-Documents-ASME-2027/f4c92ceb-6df8-4254-96c3-6552d15d0ecf/scratchpad/variants/'
+# layout -> (rows, cols, figsize in, text size pt, output pdf). '2x2' is the version published in figures/ (not rewritten by the candidates).
+LAYOUTS = {'2x2': (2, 2, (7.5, 5.6), 10.0, OUT),
+           'row4': (1, 4, (7.5, 2.55), 8.0, VARIANTS + 'fig_eta_x_row4.pdf'),
+           '2x2low': (2, 2, (7.5, 4.1), 9.0, VARIANTS + 'fig_eta_x_2x2low.pdf')}
+
+
+def main(layout='2x2'):
+    nr, nc, figsize, pt, out_pdf = LAYOUTS[layout]
+    os.makedirs(os.path.dirname(out_pdf), exist_ok=True)
+    # Drawn at the printed size (full width, include scale 1); text pt points at print -> sf = pt/22.
+    set_mpl_params(pt / 22, grid_on=True)
     plt.rcParams['axes.prop_cycle'] = cycler(color=OKABE_ITO)
     FS = plt.rcParams['font.size']
-    fig, axs = plt.subplots(2, 2, figsize=(7.5, 5.6), sharex=True)
-    axs = axs.ravel()                  # (a) span average, (b) centreline, (c) y/D = +-1.5, (d) mid-pitch
+    fig, axs = plt.subplots(nr, nc, figsize=figsize, sharex=True)
+    axs = np.atleast_1d(axs).ravel()   # (a) span average, (b) centreline, (c) y/D = +-1.5, (d) mid-pitch
     A_LAT, A_CL, A_15, A_MID = axs
     xe = np.loadtxt(EXP + 'x_D.txt')[0]
     ee = np.nanmean(np.loadtxt(EXP + EXP_FILE), axis=0)
@@ -288,8 +297,8 @@ def main():
     ax2.fill_between(xg[ok], gb_[1][ok], gb_[0][ok], color='0.5', alpha=0.25, lw=0)
     for ge_ in gb_:
         ax2.plot(xg[ok], ge_[ok], color='0.5', lw=0.5, alpha=0.8)
-    ax2.text(0.14, 0.97, 'band: threshold\nhalved / doubled', transform=ax2.transAxes,
-             fontsize=FS - 1, ha='left', va='top', color='0.3')
+    ax2.text(0.14 if layout != 'row4' else 0.05, 0.97 if layout != 'row4' else 0.84, 'band: threshold\nhalved / doubled', transform=ax2.transAxes,
+             fontsize=FS - 1 if layout == '2x2' else FS, ha='left', va='top', color='0.3')
     print('gamma_mid at threshold x0.5 / x2, x/D 5 10 15 20: ' + ' | '.join(
         f'{np.interp(q, xg, gb_[0]):.3f} / {np.interp(q, xg, gb_[1]):.3f}' for q in (5, 10, 15, 20)))
     ax2.set_ylim(0, 1)
@@ -321,16 +330,37 @@ def main():
     A_MID.set_xlim(0, XMAX)
     for ax, lab, yl in zip(axs, '(a) (b) (c) (d)'.split(), (r'$\bar{\eta}$', r'$\eta$ (centreline)', r'$\eta$ ($y/D=\pm1.5$)', r'$\eta$ (mid-pitch)')):
         ax.set_ylabel(yl)
-        ax.text(0.02, 0.92, lab, transform=ax.transAxes, va='top', ha='left')
-    A_15.set_xlabel(r'$x/D$')
-    A_MID.set_xlabel(r'$x/D$')
-    fig.legend(*A_LAT.get_legend_handles_labels(), loc='upper center', frameon=False, ncol=4, fontsize=FS - 1,
-               handlelength=1.5, columnspacing=0.8, bbox_to_anchor=(0.5, 1.0))     # above the panels: eight entries would cover the data
-    fig.tight_layout(pad=0.3, rect=(0, 0, 1, 0.9))
-    fig.savefig(OUT)
-    fig.savefig(PREVIEW, dpi=200)
+        if layout == '2x2':
+            ax.text(0.02, 0.93, lab, transform=ax.transAxes, va='top', ha='left')
+        elif layout == 'row4' and lab == '(b)':        # row of four: the top-left corner of (b) holds data
+            ax.text(0.05, 0.05, lab, transform=ax.transAxes, va='bottom', ha='left')
+        else:
+            ax.text(0.05, 0.95, lab, transform=ax.transAxes, va='top', ha='left')
+    for ax in axs[-2:] if layout != 'row4' else axs:
+        ax.set_xlabel(r'$x/D$')
+    if layout == 'row4':
+        for ax in axs:
+            ax.set_xticks([0, 5, 10, 15, 20])
+    if layout == '2x2':
+        fig.legend(*A_LAT.get_legend_handles_labels(), loc='upper center', frameon=False, ncol=4, fontsize=FS - 1,
+                   handlelength=1.5, columnspacing=0.8, bbox_to_anchor=(0.5, 1.0))     # above the panels: eight entries would cover the data
+        fig.tight_layout(pad=0.3, rect=(0, 0, 1, 0.9))
+    else:                                                                              # one-line legend, eight entries
+        fig.legend(*A_LAT.get_legend_handles_labels(), loc='upper center', frameon=False, ncol=8, fontsize=FS if layout == 'row4' else FS - 1,
+                   handlelength=1.3, columnspacing=0.7, handletextpad=0.3, borderaxespad=0.1)
+        fig.tight_layout(pad=0.3, w_pad=0.5, h_pad=0.6, rect=(0, 0, 1, 0.92 if layout == 'row4' else 0.94))
+    fig.savefig(out_pdf)
+    if layout == '2x2':
+        fig.savefig(PREVIEW, dpi=200)
+    else:
+        fig.savefig(out_pdf.replace('.pdf', '.png'), dpi=200)
+    print('layout', layout, 'size in', fig.get_size_inches())
     write_table(curves, exp_lines, y15_lo, xl_hi, cl_hi, mp_hi, y15_hi, ee, ee_hi, xe)
 
 
 if __name__ == '__main__':
-    main()
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--layout', choices=sorted(LAYOUTS), default='2x2',
+                    help="'2x2' rewrites figures/fig_eta_x.pdf; 'row4' and '2x2low' write candidates to the scratchpad variants folder")
+    main(ap.parse_args().layout)

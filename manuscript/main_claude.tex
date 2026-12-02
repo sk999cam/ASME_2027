@@ -333,7 +333,11 @@ errors of the 193M DNS are from a delete-one jackknife over its ten batches of 1
 recomputed with one batch left out in turn, and the scatter of these ten values gives the standard error.
 
 The coolant inlet face has the same stagnation pressure ($p_{0,c}$) and stagnation temperature on every
-simulation, so that $\BR$ is a result of each simulation. Turbulence is introduced in the coolant at the inlet
+simulation, so that $\BR$ is a result of each simulation and differs slightly between them, from 1.498 to 1.592
+(Table~\ref{tab:rungs}). The measured area-averaged effectiveness of this hole peaks near $\BR=1.5$ and varies by
+less than the measurement uncertainty of $\pm0.024$ between $\BR$ of 1.0 and 2.0~\cite{schroeder2014}, so
+differences of a few per cent in $\BR$ are expected to change the span-averaged effectiveness by less than that
+uncertainty; this bound applies to the averaged effectiveness only. Turbulence is introduced in the coolant at the inlet
 face. The outlet and the top boundary are held at the free-stream static pressure. In 3DNS these are
 characteristic boundaries with buffer zones at the inlet and the outlet, the FST is fed from a precursor
 box~\cite{martin2023} and the
@@ -466,8 +470,7 @@ vertical scale doubled. Black line: $z_x$; grey: masked.}\label{fig:meff}
 \subsubsection{The Hole}
 
 At the same inlet stagnation pressure, the RANS passes 4.7\,\% more coolant than the 193M DNS, with $\BR$ of 1.591
-and 1.592 against 1.520 (Table~\ref{tab:rungs}). This $\BR$ is slightly high, but the difference is not expected
-to change the physics of the film much. Two separation lobes form on the downstream wall of the diffuser; two diameters inside
+and 1.592 against 1.520 (Table~\ref{tab:rungs}), a difference of the size discussed in Section~\ref{sec:config}. Two separation lobes form on the downstream wall of the diffuser; two diameters inside
 the hole, those of the scale-resolving simulations have about twice the cross-sectional area of those of the
 RANS, so the RANS recovers more pressure along the diffuser. In the 193M DNS the separation is unsteady, and $\BR$
 oscillates with the size of the lobes, with a standard deviation of 1.2\,\% at a Strouhal number ($\St$) of
@@ -612,7 +615,7 @@ is 0.75 of that of the 193M DNS, while the height of the coolant centroid agrees
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.8\columnwidth]{fig_spanwise_diffusivity.pdf}
+\includegraphics{fig_spanwise_diffusivity.pdf}
 \caption{Ratio of the lateral to the wall-normal eddy diffusivity of the coolant, $\alpha_y/\alpha_z$, on the
 film flanks. Bands: one jackknife standard error.}\label{fig:latdiff}
 \end{figure}
@@ -624,7 +627,9 @@ Overall, the turbulence diffuses the coolant laterally at a higher rate in the 1
 ($\alpha_y$) and the wall-normal ($\alpha_z$) directions, so $\alpha_y/\alpha_z=1$ in the RANS 50M by
 construction. On the film flanks ($|y/D|\geq1.5$, $z/D\geq0.3$, bins of $2D$), the ratio of the 193M DNS falls
 from 3.6 at $x/D=5$ to 1.7 at $x/D=19$, with jackknife bands for the 193M DNS and the 20M LES; the LES gives a lower ratio
-near the hole and is close to the 193M DNS downstream. The lateral diffusivity $\alpha_y$ itself, which
+near the hole and is close to the 193M DNS downstream. Over the whole film ($z/D\geq0.3$) the lateral and
+wall-normal diffusivities are close to equal, with a ratio of 1.01 over $x/D$ of 4--20 in the 193M DNS (0.91 in the
+20M LES), so the anisotropy is a property of the flanks. The lateral diffusivity $\alpha_y$ itself, which
 Figure~\ref{fig:latdiff} does not plot, is 1.8--4.3 times the value implied by the RANS 50M closure in the
 193M DNS, the highest on the film flanks over $x/D$ of 4--10, and the $\alpha_y$ of the 20M LES and the 50M ILES is
 within about 10\,\% of that of the 193M DNS. No single value of $\Pr_t$ can
@@ -833,14 +838,17 @@ the mid-pitch coolant: at $x/D=20$ the mid-pitch $\eta$ is 0.013 for HF.1 (5M) a
 
 The QCR raises $\etab$ without correcting the shape of the film, and imposed stresses alone do not recover the
 deficit. The added stress of the QCR has zero contraction with the strain, so it leaves $\meff$ unchanged. Alone
-the QCR recovers 81\,\% of the deficit in $\etab$, with a blowing ratio 2\,\% below that of the base that has an
-unmeasured share in this gain; it moves the centreline further from the 193M DNS than the base and leaves the
+the QCR recovers 81\,\% of the deficit in $\etab$, with a blowing ratio 2\,\% below that of the base, so a small
+part of this gain can come from the blowing ratio, small against the gain itself (Section~\ref{sec:config}); it moves the centreline further from the 193M DNS than the base and leaves the
 mid-pitch unchanged (Table~\ref{tab:apost}). With $\Pr_t=0.4$ it recovers 110\,\%: its $\etab$ matches the 193M
 DNS over $x/D$ of 10--20, 0.212 against 0.218, and is high near the hole (Figure~\ref{fig:apost}a), while its
 mid-pitch $\eta$ stays near zero and its lateral profile remains narrow (panels b and c). The two shares add to
 more than the combined run, so the corrections overlap. Both runs with the stresses of the 50M ILES imposed have a
-blowing ratio 11\,\% below that of the base and a different approach layer, so the low centreline of the run with
-stresses and heat flux is not a result of the closure alone. Imposed alone, the stresses give a share of
+blowing ratio 11\,\% below that of the base and a different approach layer. This blowing ratio lies within the
+range over which the measured area-averaged effectiveness varies by less than the measurement uncertainty
+(Section~\ref{sec:config}), so a small part of their recovered shares can come from it; their centreline is not
+at the blowing ratio of the base, and the low centreline of the run with stresses and heat flux is not a result of
+the closure alone. Imposed alone, the stresses give a share of
 $-30$\,\%, so the recovery of 44\,\% of the run with both is carried by the heat flux.
 
 \subsubsection{Intermittency behind the Hole}\label{sec:gamma1}

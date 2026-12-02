@@ -34,7 +34,9 @@ LAYOUT = '2x2'   # '2x2' (paper, owner 2026-11-27): 2 x 2 grid, 7.5 in wide (fig
 OUT = '/home/sk999/Documents/ASME_2027/figures/fig_coolant_budget.pdf'
 PNG = {'row': '/home/sk999/Documents/ASME_2027/planning/review/46_fig_coolant_budget_row.png',
        '2x2': '/home/sk999/Documents/ASME_2027/planning/review/59_fig_coolant_budget_les.png'}
-SIZE = {'row': (7.5, 2.0), '2x2': (7.5, 6.5)}
+SIZE = {'row': (7.5, 2.0), '2x2': (7.5, 6.5), 'row4': (7.5, 2.9), '2x2low': (7.5, 4.0)}
+VARDIR = '/tmp/claude-1001/-home-sk999-Documents-ASME-2027/f4c92ceb-6df8-4254-96c3-6552d15d0ecf/scratchpad/variants/'      # candidate layouts (python3 fig_coolant_budget.py --layout row4|2x2low)
+VARFILE = {'row4': 'fig_coolant_budget_row4.pdf', '2x2low': 'fig_coolant_budget_2x2low.pdf'}
 OKABE_ITO = ['#000000', '#E69F00', '#56B4E9', '#009E73', '#F0E442', '#0072B2', '#D55E00', '#CC79A7']
 C193, CRANS = OKABE_ITO[0], OKABE_ITO[5]
 CLES = '#E69F00'     # 20M LES, paper-wide colour (owner 2026-11-28)
@@ -129,6 +131,12 @@ def circulation_les(planes):
     return dict(crvp=(np.array(st), g.mean(0)), wv=(np.array(wx), np.array(wm), np.array(wop)))
 
 
+HVTXT = {'2x2': ('HV legs: present, short', (4.5, 0.0365), (15.5, 0.036)),      # arrow label text, its position, position of the plain "HV legs" label
+         'row': ('HV legs: present, short', (4.5, 0.0365), (15.5, 0.036)),
+         'row4': ('HV legs:\npresent, short', (4.4, 0.046), (15.5, 0.036)),
+         '2x2low': ('HV legs: present, short', (4.5, 0.040), (15.5, 0.038))}
+
+
 def panel_a(ax, out, les=None):
     ST = np.array([s for s in MF.STATIONS if s >= XMIN])
     R = circulation(out, ST)
@@ -153,12 +161,13 @@ def panel_a(ax, out, les=None):
         if nm == 'dns':
             ax.fill_between(x, lo, hi, color=col, alpha=0.2, lw=0, zorder=zo - 0.1)
         if nm == 'rans':        # the RANS 50M horseshoe-vortex legs exist at x/D 4 only (one station): arrow to that point
-            ax.annotate('HV legs: present, short', xy=(x[0], m[0]), xytext=(4.5, 0.0365), color=col, ha='left', va='center',
+            txt, xyt, xyh = HVTXT[LAYOUT]
+            ax.annotate(txt, xy=(x[0], m[0]), xytext=xyt, color=col, ha='left', va='center',
                         arrowprops=dict(arrowstyle='-|>', color=col, lw=0.7, shrinkA=1, shrinkB=1, mutation_scale=7), zorder=zo)
     ax.set_ylabel(r'$\Gamma/(U_\infty D)$')
     ax.set_ylim(0, 0.2)
     ax.text(0.97, 0.62, 'CRVP', transform=ax.transAxes, ha='right', va='center')
-    ax.text(15.5, 0.036, 'HV legs', ha='center', va='center')
+    ax.text(HVTXT[LAYOUT][2][0], HVTXT[LAYOUT][2][1], 'HV legs', ha='center', va='center')
 
 
 def J(a, d, b):
@@ -170,7 +179,7 @@ def J(a, d, b):
 
 
 # direct curve labels: (colour, line style, text, x of the dot on the curve, (x, y) of the text); text left-aligned at its x
-LABELS = {
+LAB_2X2 = {
     'b': [(CRANS, '-', J('m', 'w', 'RANS'), 9.5, (12.5, 21.0)), (CRANS, '--', J('t', 'w', 'RANS'), 5.0, (4.1, 1.6)),
           (C193, '-', J('m', 'w', 'DNS'), 8.0, (9.8, 34.0)), (C193, '--', J('t', 'w', 'DNS'), 6.5, (9.8, 40.0)),
           (CLES, '-', J('m', 'w', 'LES'), 9.0, (9.8, 28.0)), (CLES, '--', J('t', 'w', 'LES'), 5.0, (9.8, 46.0))],
@@ -181,9 +190,38 @@ LABELS = {
           (C193, '-', J('m', 'y', 'DNS'), 10.5, (11.5, -9.5)), (C193, '--', J('t', 'y', 'DNS'), 8.0, (5.0, 5.8)),
           (CLES, '-', J('m', 'y', 'LES'), 14.0, (15.0, -8.5)), (CLES, '--', J('t', 'y', 'LES'), 13.0, (10.5, 5.8))],
 }
+# candidate layouts (smaller figure): label positions re-placed per layout
+LAB_ROW4 = {
+    'b': [(CLES, '--', J('t', 'w', 'LES'), 5.0, (9.5, 46.5)), (C193, '--', J('t', 'w', 'DNS'), 6.5, (9.5, 41.0)),
+          (C193, '-', J('m', 'w', 'DNS'), 8.0, (9.5, 35.5)), (CLES, '-', J('m', 'w', 'LES'), 9.0, (9.5, 30.0)),
+          (CRANS, '--', J('t', 'w', 'RANS'), 10.5, (9.5, 24.5)), (CRANS, '-', J('m', 'w', 'RANS'), 9.5, (13.5, 16.0))],
+    'c': [(C193, '--', J('s', 'w', '*'), 5.5, (9.5, 46.5)), (CRANS, '--', J('s', 'w', '#'), 5.5, (9.5, 41.0)),
+          (C193, '-', J('m', 'w', 'DNS'), 5.5, (9.5, 35.5)), (CLES, '-', J('m', 'w', 'LES'), 6.0, (9.5, 30.0)),
+          (CRANS, '-', J('m', 'w', 'RANS'), 8.0, (11.5, 22.5))],
+    'd': [(C193, '--', J('t', 'y', 'DNS'), 8.0, (4.2, 4.8)), (CLES, '--', J('t', 'y', 'LES'), 11.0, (11.5, 4.8)),
+          (CRANS, '--', J('t', 'y', 'RANS'), 7.0, (5.3, -1.9)), (CRANS, '-', J('m', 'y', 'RANS'), 7.0, (8.5, -13.8)),
+          (C193, '-', J('m', 'y', 'DNS'), 10.5, (9.5, -10.6)), (CLES, '-', J('m', 'y', 'LES'), 14.0, (13.2, -7.2))],
+}
+LAB_2X2LOW = {
+    'b': [(CLES, '--', J('t', 'w', 'LES'), 5.0, (11.5, 47.0)), (C193, '--', J('t', 'w', 'DNS'), 6.5, (11.5, 39.4)),
+          (C193, '-', J('m', 'w', 'DNS'), 8.0, (11.5, 31.8)), (CLES, '-', J('m', 'w', 'LES'), 9.0, (11.5, 24.2)),
+          (CRANS, '--', J('t', 'w', 'RANS'), 10.5, (11.5, 16.6)), (CRANS, '-', J('m', 'w', 'RANS'), 14.0, (16.0, 12.0))],
+    'c': [(C193, '--', J('s', 'w', '*'), 5.5, (11.5, 46.0)), (CRANS, '--', J('s', 'w', '#'), 5.5, (11.5, 38.5)),
+          (C193, '-', J('m', 'w', 'DNS'), 5.5, (11.5, 31.0)), (CLES, '-', J('m', 'w', 'LES'), 6.0, (11.5, 23.5)),
+          (CRANS, '-', J('m', 'w', 'RANS'), 10.0, (15.0, 20.0))],
+    'd': [(C193, '--', J('t', 'y', 'DNS'), 8.0, (5.0, 5.8)), (CLES, '--', J('t', 'y', 'LES'), 13.0, (10.5, 5.8)),
+          (CRANS, '--', J('t', 'y', 'RANS'), 7.0, (5.8, -1.8)), (CRANS, '-', J('m', 'y', 'RANS'), 9.0, (9.5, -12.8)),
+          (C193, '-', J('m', 'y', 'DNS'), 10.5, (11.2, -9.4)), (CLES, '-', J('m', 'y', 'LES'), 14.0, (14.5, -9.4))],
+}
+YLIM_D = {'row4': (-18.0, 8.0)}                                   # panel (d) lower limit extended in the row layout to make room below the RANS curve
+MARKS = {'row4': (7.0, -16.6), '2x2low': (4.2, -5.5)}             # y of the "outward" and "inward" marks per layout (default 4.2, -5.0)
+LABELS = {'2x2': LAB_2X2, 'row4': LAB_ROW4, '2x2low': LAB_2X2LOW}
+LAYOUT_SF = {'2x2': 10.0, 'row': 10.0, 'row4': 8.0, '2x2low': 9.0}      # base font size (pt) of the layout
+LAYOUT_LFS = {'2x2': 9.0, 'row': 9.0, 'row4': 8.0, '2x2low': 8.0}       # curve-label font size (pt)
 
 
-STAR_FS, STAR_OFF = 8.0, (-2.5, -5.2)      # asterisk of the swap label: font size (pt), offset from the lower right corner of the label (pt)
+STAR_OFF = (0.0, 0.0)      # asterisk of the swap label: offset (pt) from the lower right corner of the label text, tuned by eye
+LFS = 9.0                    # font size of the curve labels (pt), set per layout in draw()
 
 
 def curve_label(ax, col, ls, text, px, txy):
@@ -193,12 +231,12 @@ def curve_label(ax, col, ls, text, px, txy):
     ax.plot([px], [py], 'o', ms=2.0, color=col, zorder=5, clip_on=False)
     rel = (0.0, 0.5) if px < txy[0] else (0.5, 0.5)      # leader leaves the left edge of the text when the dot lies to its left
     star = text.endswith('*')
-    fs = plt.rcParams['font.size'] - 1
+    fs = LFS
     a1 = ax.annotate(text[:-1] if star else text, xy=(px, py), xytext=txy, color=col, ha='left', va='center', fontsize=fs,
                      arrowprops=dict(arrowstyle='-', color=col, lw=0.5, shrinkA=1, shrinkB=0, relpos=rel), zorder=5)
     if star:                                              # asterisk lowered onto the subscript line, larger than the subscript so its size matches the '#' label
-        ax.annotate('*', xy=(1.0, 0.0), xycoords=lambda r: matplotlib.text.Text.get_window_extent(a1, r),      # text box only, without the leader xytext=STAR_OFF, textcoords='offset points', color=col, ha='left', va='baseline',
-                    fontsize=STAR_FS, zorder=5)
+        ax.annotate('*', xy=(1.0, 0.0), xycoords=lambda r: matplotlib.text.Text.get_window_extent(a1, r),      # box of the text piece only, without the leader
+                    xytext=STAR_OFF, textcoords='offset points', color=col, ha='left', va='baseline', fontsize=LFS, zorder=5)
 
 
 def panel_b(ax):
@@ -222,7 +260,7 @@ def panel_b(ax):
     ax.axhline(0.0, color='gray', lw=0.7)
     ax.set_ylim(*YLIM_NEG)   # same limits as panel (c)
     ax.set_ylabel(r'$J_w$ / g s$^{-1}$m$^{-1}$')
-    for col, ls, sym, px, txy in LABELS['b']:
+    for col, ls, sym, px, txy in LABELS[LAYOUT]['b']:
         curve_label(ax, col, ls, sym, px, txy)
 
 
@@ -249,7 +287,7 @@ def panel_c(ax, d, dl=None):
     ax.axhline(0.0, color='gray', lw=0.7)
     ax.set_ylim(*YLIM_NEG)
     ax.set_ylabel(r'$J_w$ / g s$^{-1}$m$^{-1}$')
-    for col, ls, sym, px, txy in LABELS['c']:
+    for col, ls, sym, px, txy in LABELS[LAYOUT]['c']:
         curve_label(ax, col, ls, sym, px, txy)
 
 
@@ -270,20 +308,23 @@ def panel_d(ax, d, dl=None):
                 se = d['lat_zx_193_%s_ye0.5_se' % k]
                 ax.fill_between(x, v - se, v + se, color=col, alpha=0.25, lw=0, zorder=ZC[col] - 0.1)
     ax.set_ylabel(r'$J_y$ / g s$^{-1}$m$^{-1}$')
-    fs = plt.rcParams['font.size'] - 1
-    for col, ls, sym, px, txy in LABELS['d']:
+    fs = LFS
+    for col, ls, sym, px, txy in LABELS[LAYOUT]['d']:
         curve_label(ax, col, ls, sym, px, txy)
-    ax.set_ylim(-14.5, 8)
-    ax.text(19.8, 4.2, r'$\uparrow$ outward', ha='right', va='center', fontsize=fs, color='0.35')
-    ax.text(19.8, -5.0, r'$\downarrow$ inward', ha='right', va='center', fontsize=fs, color='0.35')
+    ax.set_ylim(*YLIM_D.get(LAYOUT, (-14.5, 8)))
+    yo, yi = MARKS.get(LAYOUT, (4.2, -5.0))
+    ax.text(19.8, yo, r'$\uparrow$ outward', ha='right', va='center', fontsize=fs, color='0.35')
+    ax.text(19.8, yi, r'$\downarrow$ inward', ha='right', va='center', fontsize=fs, color='0.35')
 
 
 def draw(layout, out, d, pdf=None, les=None, dl=None):
     # Drawn at the printed size (row: 7.5 in, figure* width=\textwidth; 2x2: 5.6 in, figure* width=5.6in or 0.75\textwidth), scale 1; body text 10 pt.
-    set_mpl_params(10 / 22, grid_on=True)
+    global LFS
+    LFS = LAYOUT_LFS[layout]
+    set_mpl_params(LAYOUT_SF[layout] / 22, grid_on=True)
     plt.rcParams['axes.prop_cycle'] = cycler(color=OKABE_ITO)
     size = SIZE[layout]
-    if layout == 'row':
+    if layout in ('row', 'row4'):
         fig, axs = plt.subplots(1, 4, figsize=size)
     else:
         fig, axs = plt.subplots(2, 2, figsize=size)
@@ -295,11 +336,11 @@ def draw(layout, out, d, pdf=None, les=None, dl=None):
     for i, (a, t) in enumerate(zip(axs, 'abcd')):
         a.set_xlim(XMIN, 20)
         a.set_xticks([5, 10, 15, 20])
-        if layout == 'row' or i >= 2:
+        if layout in ('row', 'row4') or i >= 2:
             a.set_xlabel(r'$x/D$')
         a.text(0.0, 1.02, '(%s)' % t, transform=a.transAxes, ha='left', va='bottom')
-    fs = plt.rcParams['font.size'] - 1
-    fig.tight_layout(pad=0.3, w_pad=0.5, h_pad=0.6, rect=(0, 0.1 if layout == 'row' else 0.06, 1, 1))
+    fs = LFS
+    fig.tight_layout(pad=0.3, w_pad=0.5, h_pad=0.6, rect=(0, {'row': 0.1, 'row4': 0.1, '2x2low': 0.085}.get(layout, 0.06), 1, 1))
     handles = [Line2D([], [], color=C193, ls='-', label='193M DNS'), Line2D([], [], color=CRANS, ls='-', label='RANS 50M')]
     if les is not None:
         handles.append(Line2D([], [], color=CLES, ls='-', label='20M LES'))
@@ -308,7 +349,10 @@ def draw(layout, out, d, pdf=None, les=None, dl=None):
     print(layout, 'figsize', size, 'axes box w x h in:', [(round(a.get_position().width * size[0], 2), round(a.get_position().height * size[1], 2)) for a in axs])
     if pdf:
         fig.savefig(pdf)
-    fig.savefig(PNG[layout], dpi=200)
+    if layout in VARFILE:
+        fig.savefig(VARDIR + VARFILE[layout].replace('.pdf', '.png'), dpi=150)
+    else:
+        fig.savefig(PNG[layout], dpi=200)
     plt.close(fig)
 
 
@@ -392,10 +436,22 @@ def write_table(out, lvol, lpl, d, dl):
 
 def main():
     warnings.filterwarnings('ignore')
+    global LAYOUT
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--layout', choices=['2x2', 'row4', '2x2low'], default=LAYOUT,
+                    help='2x2 (default, writes figures/fig_coolant_budget.pdf and the table); row4, 2x2low: candidate layouts, written to VARDIR only')
+    a = ap.parse_args()
+    LAYOUT = a.layout
     out = MF.run()
     d = np.load(SL.NPZ)
     dl = np.load(SWAP_LES)
     lvol, lpl = les_analysis()
+    if LAYOUT in VARFILE:
+        os.makedirs(VARDIR, exist_ok=True)
+        draw(LAYOUT, out, d, VARDIR + VARFILE[LAYOUT], les=lpl, dl=dl)
+        print('wrote', VARDIR + VARFILE[LAYOUT])
+        return
     draw(LAYOUT, out, d, OUT, les=lpl, dl=dl)
     write_table(out, lvol, lpl, d, dl)
     print('wrote', OUT)

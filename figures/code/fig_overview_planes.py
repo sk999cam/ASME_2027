@@ -77,10 +77,10 @@ def build():
         lims[xp] = float('%.1g' % p99)
         print('x/D %d: p99 |omega_x D/U| %.4f -> colour limit %g' % (xp, p99, lims[xp]))
     xl0 = 0.95
-    gx, gy = 0.10, 0.22
+    gx, gy = 0.10, 0.10
     wc = (W - xl0 - 2 * gx - 0.06) / 3.0                        # panel columns use the full page width
     hc = wc * ZMAX / 6.0
-    top, bot = 0.78, 0.40                                       # top: colour bar, its tick labels and the x/D title of each column
+    top, bot = 0.66, 0.38                                      # top: colour bar, its tick labels and the x/D title of each column
     H = top + 3 * hc + 2 * gy + bot
     fig = plt.figure(figsize=(W, H))
     for ir, (wh, nm) in enumerate(rows):
@@ -128,7 +128,7 @@ def build():
         cb.ax.tick_params(length=2, pad=1.5, top=True, bottom=False)
         for lab_t, ha_t in zip(cb.ax.get_xticklabels(), ('left', 'center', 'right')):
             lab_t.set_ha(ha_t)
-        fig.text((x0 + 0.5 * wc) / W, (yb + 0.34) / H, r'$x/D=%d$' % xp, ha='center', va='bottom')
+        fig.text((x0 + 0.5 * wc) / W, (yb + 0.30) / H, r'$x/D=%d$' % xp, ha='center', va='bottom')
     fig.text((xl0 - 0.08) / W, (yb + 0.045) / H, r'$\bar{\omega}_x D/U_\infty$', ha='right', va='center')   # quantity label, once
     print('size %.2f x %.2f in; colour limits %s' % (W, H, lims))
     return fig

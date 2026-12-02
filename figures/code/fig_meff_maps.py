@@ -579,11 +579,11 @@ if PANELS == 'abcd':
 else:
     # Flow-field map at full text width (owner 2026-11-27): 7.5 in (figure*, width=\textwidth, scale 1), 10 pt text.
     # F14_ZX = z stretch of the axes (1 = true aspect, equal scales in x and z; at most 2). Default: the version that reads better.
-    ZX_ = float(os.environ.get('F14_ZX', '2'))
+    ZX_ = float(os.environ.get('F14_ZX', '1.34'))        # 1.34: two panels, figure 2.8 in tall (owner 2026-12-02; was 2, 3.8 in)
     AXL_, AXW_, GAP_, CBW_, AXB_, AXT_ = 0.55, 6.3, 0.12, 0.11, 0.45, 0.08
     AXH_ = AXW_ * ZMAX / (20.0 - XMIN) * ZX_
     FW_, FH_ = 7.5, AXB_ + AXH_ + AXT_
-    GAPV_ = 0.12                                              # vertical gap between the RANS and LES panels
+    GAPV_ = 0.16                                             # vertical gap between the RANS and LES panels
     if LES:
         FH_ = AXB_ + 2 * AXH_ + GAPV_ + AXT_
     fig = plt.figure(figsize=(FW_, FH_))

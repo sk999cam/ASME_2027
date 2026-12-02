@@ -45,7 +45,7 @@ HOLE_TAG = {'RANS5_p0dns': 'rans5', 'C20bW_b006': 'c20bW', 'C50b_b006': 'c50b', 
 REGIONS.append(('hole', 'in the hole'))
 
 # One row of three square panels at full width (7.5 in), legend in two centred rows under the panels.
-fig, axs = plt.subplots(1, 3, figsize=(7.5, 3.15), sharex=True, sharey=True)
+fig, axs = plt.subplots(1, 3, figsize=(7.5, 2.4), sharex=True, sharey=True)
 for n, (ax, (reg, name)) in enumerate(zip(axs, REGIONS)):
     for lab, tag, c, ls in RUNS:
         if reg == 'hole':
@@ -64,9 +64,8 @@ for n, (ax, (reg, name)) in enumerate(zip(axs, REGIONS)):
     ax.set_yticks([0, 0.2, 0.4, 0.6, 0.8, 1.0])
     ax.tick_params(labelbottom=True)
     ax.set_xlabel(r'$\Delta_{mesh}/\eta_{K,193M}$')
-    ax.set_box_aspect(1)
 axs[0].set_ylabel(r'volume fraction above $\Delta/\eta$', y=1.0 / 3)   # centred on the 0-1 range of the ticks
-fig.tight_layout(pad=0.3, w_pad=0.4, rect=(0, 0.11, 1, 1))
+fig.tight_layout(pad=0.3, w_pad=0.4, rect=(0, 0.115, 1, 1))
 hs, ls_ = axs[0].get_legend_handles_labels()
 order = [4, 3, 2, 1, 0]   # 193M DNS, 100M DNS, 50M ILES / RANS 50M, 20M LES, RANS 5M
 fig.legend([hs[i] for i in order], [ls_[i] for i in order], loc='lower center', ncol=5, frameon=False,

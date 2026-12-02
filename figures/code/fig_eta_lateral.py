@@ -102,7 +102,7 @@ def exp_map(fn):
 
 
 def main():
-    set_mpl_params(10 / 22, grid_on=True)
+    set_mpl_params(9 / 22, grid_on=True)       # 9 pt text at print (8 pt legend), full-width include at scale 1
     plt.rcParams['axes.prop_cycle'] = cycler(color=FX.OKABE_ITO)
     FS = plt.rcParams['font.size']
     lw0 = plt.rcParams['lines.linewidth']
@@ -136,7 +136,7 @@ def main():
         if len(p) >= 13 and ln[:22].strip() in names:
             tab[ln[:22].strip()] = {10: float(p[-5]), 20: float(p[-4])}
     # ---- figure
-    fig, axs = plt.subplots(1, 3, figsize=(7.5, 3.15), sharey=True)
+    fig, axs = plt.subplots(1, 3, figsize=(7.5, 2.4), sharey=True)
     zo = {nm: 3 + k for k, nm in enumerate(sorted([FX.LABEL.get(r, r) for r in FX.ORDER],
                                                    key=lambda q: FX.lum(FX.STYLE[[k for k in FX.ORDER if FX.LABEL.get(k, k) == q][0]][0])))}
     for n, (ax, q) in enumerate(zip(axs, STATIONS)):
@@ -156,9 +156,8 @@ def main():
         ax.set_ylim(0, 1.0)
         ax.set_xlabel(r'$y/D$')
         ax.text(0.04, 0.96, f'({"abc"[n]}) ' + r'$x/D=%d$' % q, transform=ax.transAxes, ha='left', va='top')
-        ax.set_box_aspect(1)
     axs[0].set_ylabel(r'$\eta$')
-    fig.tight_layout(pad=0.3, w_pad=0.4, rect=(0, 0.1, 1, 1))
+    fig.tight_layout(pad=0.3, w_pad=0.4, rect=(0, 0.12, 1, 1))
     hs, ls_ = axs[0].get_legend_handles_labels()
     fig.legend(hs, ls_, loc='lower center', ncol=8, frameon=False, fontsize=FS - 1, handlelength=1.1, columnspacing=0.5,
                handletextpad=0.3, borderaxespad=0.1)
