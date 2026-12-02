@@ -107,14 +107,13 @@ its shape.
 \entry{$D$}{Metering-hole diameter [m]}
 \entry{$H$}{Boundary-layer shape factor}
 \entry{$h_0$}{Stagnation enthalpy [J\,kg$^{-1}$]}
-\entry{$J_w$, $J_y$}{Coolant mass flow per unit streamwise length through $S_w$, $S_y$; superscripts m, t:
-mean-flow and turbulent parts [kg\,s$^{-1}$\,m$^{-1}$]}
+\entry{$J_{w,b}^a$, $J_{y,b}^a$}{Coolant mass flux per unit streamwise length (flux per unit length), wall-normal
+and lateral; $a$: m, t, s (mean, turbulent, swap), $b$: simulation [kg\,s$^{-1}$\,m$^{-1}$]}
 \entry{$k$}{Turbulent kinetic energy [m$^2$\,s$^{-2}$]}
 \entry{$\Leff$}{Effective mixing length [m]}
 \entry{$P$}{Hole pitch, $6D$ [m]}
 \entry{$p$}{Static pressure [Pa]}
 \entry{$S^*$}{Deviatoric mean strain-rate tensor [s$^{-1}$]}
-\entry{$S_w$, $S_y$}{Surface strips of the budget control volume, length $0.5D$ in $x$}
 \entry{$s$}{Mesh scale factor}
 \entry{$T$}{Temperature [K]}
 \entry{$\Uinf$}{Free-stream velocity [m\,s$^{-1}$]}
@@ -122,7 +121,6 @@ mean-flow and turbulent parts [kg\,s$^{-1}$\,m$^{-1}$]}
 \entry{$z_x$}{Height of the near-wall layer [m]}
 
 \EntryHeading{Greek letters}
-\entry{$\beta$}{Inclination of the surface $z=z_x$ to the wall}
 \entry{$\Gamma$}{Circulation [m$^2$\,s$^{-1}$]}
 \entry{$\gamma$}{Intermittency}
 \entry{$\varepsilon$}{Dissipation rate of $k$ [W\,m$^{-3}$]}
@@ -133,6 +131,7 @@ mean-flow and turbulent parts [kg\,s$^{-1}$\,m$^{-1}$]}
 \entry{$\meff$}{Effective eddy viscosity [Pa\,s]}
 \entry{$\mu_t$}{Eddy viscosity of the model [Pa\,s]}
 \entry{$\rho$}{Density [kg\,m$^{-3}$]}
+\entry{$\phi_b^a$}{Integrand of the flux per unit length, Table~\ref{tab:fluxterms} [kg\,m$^{-2}$\,s$^{-1}$]}
 \entry{$\omega_x$}{Streamwise vorticity [s$^{-1}$]}
 
 \EntryHeading{Dimensionless groups}
@@ -524,11 +523,29 @@ closure is compared below and above it (Section~\ref{sec:breakdown}).
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{fig_coolant_budget.pdf}
-\caption{Coolant budget against the 193M DNS: (a) circulation of the CRVP and the HV legs, (b) $J_w^{\mathrm{m}}$
-and $J_w^{\mathrm{t}}$ (Equations~\ref{eq:Ja}, \ref{eq:Jb}), (c) $J_w^{\mathrm{m}}$ and the swap test (dashed;
-\ref{eq:Ja}, \ref{eq:Je}), (d) $J_y^{\mathrm{m}}$ and $J_y^{\mathrm{t}}$ (\ref{eq:Jc}, \ref{eq:Jd}). Bands: range of the two sides (a), one jackknife standard error
-(b--d); open markers: below the detection threshold.}\label{fig:budget}
+\caption{Coolant budget against the 193M DNS: (a) circulation of the CRVP and the HV legs; fluxes per unit length
+(Equations~\ref{eq:Jw} and~\ref{eq:Jy}, Table~\ref{tab:fluxterms}) (b) $J_w^{\mathrm{m}}$ and $J_w^{\mathrm{t}}$, (c)
+$J_w^{\mathrm{m}}$ and $J_w^{\mathrm{s}}$, (d) $J_y^{\mathrm{m}}$ and $J_y^{\mathrm{t}}$. Bands: range of the two
+sides (a), one jackknife standard error (b--d); open markers: below the detection threshold.}\label{fig:budget}
 \end{figure*}
+
+\begin{table*}[t]
+\caption{Integrands of the coolant fluxes per unit length of Equations~\ref{eq:Jw} and~\ref{eq:Jy}.}\label{tab:fluxterms}
+\centering{\small
+\begin{tabular}{@{}c l l l l@{}}
+\toprule
+$a$ & Flux & $b$ & $\phi_{b}^{a}$ in Eq.~\ref{eq:Jw} & $\phi_{b}^{a}$ in Eq.~\ref{eq:Jy} \\
+\midrule
+m & mean & RANS, LES/DNS & $\bar\rho\,\tilde w\,\tilde c$ & $\bar\rho\,\tilde v\,\tilde c$ \\
+t & turbulent & LES/DNS & $\bar\rho\,\widetilde{w''c''}=\overline{\rho w c}-\bar\rho\,\tilde w\,\tilde c$ & $\bar\rho\,\widetilde{v''c''}=\overline{\rho v c}-\bar\rho\,\tilde v\,\tilde c$ \\
+t & turbulent & RANS & $-\dfrac{\mu_t}{\mathrm{Pr}_t}\,\dfrac{\partial\tilde c}{\partial z}$ & $-\dfrac{\mu_t}{\mathrm{Pr}_t}\,\dfrac{\partial\tilde c}{\partial y}$ \\
+\midrule
+s & swap & RANS & $\big(\bar\rho\,\tilde w\big)_{\mathrm{RANS}}\;\tilde c_{\,\mathrm{DNS}}$ & -- \\
+s & swap & DNS & $\big(\bar\rho\,\tilde w\big)_{\mathrm{DNS}}\;\tilde c_{\,\mathrm{RANS}}$ & -- \\
+\bottomrule
+\end{tabular}\par\smallskip
+\footnotesize In $J_y$: $v$ positive away from the centreline; mean of the two planes $y=\pm D/2$.}
+\end{table*}
 
 \subsubsection{The Jet and the Vortex Pair}\label{sec:jet}
 
@@ -549,56 +566,41 @@ the compressible form of
 the usual dimensionless temperature, and the coolant flux is the mass flux times $c$. Since the mean
 stagnation-enthalpy equation is conservative and $c$ is linear in $h_0$, $c$ is a conserved scalar; in the 193M DNS
 and the RANS 50M the coolant flow through the section up to $z/D=2$ stays at 5.5--5.8\,g\,s$^{-1}$ from $x/D=4$
-to 20. The surfaces of the control volume are taken as strips of length $\Delta x=0.5D$ centred on each station
-$x$. $S_w(x)$ is the strip of the surface $z=z_x(x)$ over one pitch ($|y|\leq3D$), inclined to the wall at
-$\beta$, with $\tan\beta=\mathrm{d}z_x/\mathrm{d}x$, so that $\cos\beta\,\mathrm{d}A=\mathrm{d}x\,\mathrm{d}y$.
-$S_y(x)$ is the pair of strips of the planes $y=\pm0.5D$ from the wall to $z_x$, with
-$\mathrm{d}A=\mathrm{d}x\,\mathrm{d}z$. The area integral of a coolant mass flux over a strip is the coolant mass
-flow through it, in kg\,s$^{-1}$; divided by $\Delta x$, it gives the coolant mass flow per unit streamwise length.
-The mean-flow (m) and turbulent (t) parts through $S_w$ and $S_y$, and the mean-flow flux of the swap test, are
-\begin{subequations}\label{eq:J}
+to 20. Two coolant mass fluxes per unit streamwise length, called fluxes per unit length below, are taken through
+the top of the near-wall layer, $z=z_x$, across one pitch, and through the planes $y=\pm D/2$ from the wall to
+$z_x$,
 \begin{align}
-J_w^{\mathrm{m}}(x)&=\frac{1}{\Delta x}\iint_{S_w(x)}\bar\rho\tilde w\,\tilde c\,\cos\beta\,\mathrm{d}A,\label{eq:Ja}\\
-J_w^{\mathrm{t}}(x)&=\frac{1}{\Delta x}\iint_{S_w(x)}\big(\overline{\rho wc}-\bar\rho\tilde w\,\tilde c\big)\cos\beta\,\mathrm{d}A,\label{eq:Jb}\\
-J_y^{\mathrm{m}}(x)&=\frac{1}{2\Delta x}\iint_{S_y(x)}\bar\rho\tilde v\,\tilde c\,\mathrm{d}A,\label{eq:Jc}\\
-J_y^{\mathrm{t}}(x)&=\frac{1}{2\Delta x}\iint_{S_y(x)}\big(\overline{\rho vc}-\bar\rho\tilde v\,\tilde c\big)\,\mathrm{d}A,\label{eq:Jd}\\
-J_w^{\mathrm{m},AB}(x)&=\frac{1}{\Delta x}\iint_{S_w(x)}(\bar\rho\tilde w)_A\,\tilde c_B\,\cos\beta\,\mathrm{d}A,\label{eq:Je}
+J_{w,b}^{a}(x)&=\int_{-3D}^{3D}\phi_{b}^{a}\big(x,y,z_x\big)\,\mathrm{d}y \label{eq:Jw}\\
+J_{y,b}^{a}(x)&=\int_{0}^{z_x}\phi_{b}^{a}\big(x,\pm\tfrac{D}{2},z\big)\,\mathrm{d}z \label{eq:Jy}
 \end{align}
-\end{subequations}
-each of (\ref{eq:Ja})--(\ref{eq:Jd}) formed from the fields of the simulation itself, with $v$ taken positive away
-from the centreline on each side, so that $J_y$ is the mean of the two sides. The mean of the product less the product of the means is the
-correlation of the fluctuations, $\overline{\rho u_jc}-\bar\rho\tilde u_j\tilde c=\bar\rho\widetilde{u_j''c''}$ for
-any component $j$. $J_w$ counts only the wall-normal flux; the streamwise flux
-across the sloping surface is not included. $J_w$ is positive away from the wall. The fluxes are called the flux
-through $S_w$ or $S_y$ below, and are plotted in g\,s$^{-1}$\,m$^{-1}$, so that curves at different $x$ compare
-directly. The RANS models this turbulent flux as
-$-(\mu_t/\Pr_t)\,\partial\tilde c/\partial x_j$ with $\Pr_t=0.9$. In the 20M LES, the turbulent flux includes the
-subgrid part $-(\mu_{sgs}/0.9)\,\partial\tilde c/\partial x_j$, with $\mu_{sgs}$ the subgrid viscosity, which is
-negligible. The swap test of panel (c), Equation~\ref{eq:Je}, takes the mass flux of simulation $A$ and the
-coolant field of simulation $B$, $A$ and $B$ being the RANS 50M and the 193M DNS; $A=B$ recovers
-Equation~\ref{eq:Ja}. The swap test has no turbulent part and is evaluated at the station itself, the limit
-$\Delta x\to0$.
+where the superscript $a$ is the kind of flux, the subscript $b$ the simulation, and the integrands $\phi_b^a$ are
+given in Table~\ref{tab:fluxterms}. Only the wall-normal component is counted in $J_w$, which is positive away
+from the wall; both are plotted in g\,s$^{-1}$\,m$^{-1}$. The RANS uses $\Pr_t=0.9$. In the 20M LES, the turbulent
+flux includes the subgrid part $-(\mu_{sgs}/0.9)\,\partial\tilde c/\partial x_j$, with $\mu_{sgs}$ the subgrid
+viscosity, which is negligible. The swap rows (s) of Table~\ref{tab:fluxterms} take the mass flux of one
+simulation with the coolant field of the other, and panel (c) compares them with the mean fluxes per unit length.
 
 Out of the near-wall layer, the turbulence carries more coolant than the mean flow in the 193M DNS and the LES,
-and less in the RANS (Figure~\ref{fig:budget}b). The turbulent flux exceeds the mean-flow flux from $x/D\sim4.5$
-in the 193M DNS and from $x/D=4.0$ in the LES, and never in the RANS. At $x/D=10$ the RANS turbulent flux is
-0.45 of that of the 193M DNS, while the LES turbulent flux is 1.11--1.19 times that of the 193M DNS at $x/D$ of
-5, 10 and 20. The RANS therefore lifts coolant away from the wall mainly by its mean flow, the 193M DNS mainly by
+and less in the RANS (Figure~\ref{fig:budget}b). The turbulent flux per unit length, $J_w^{\mathrm{t}}$, exceeds
+the mean one, $J_w^{\mathrm{m}}$, from $x/D\sim4.5$ in the 193M DNS and from $x/D=4.0$ in the LES, and never in
+the RANS. At $x/D=10$ the $J_w^{\mathrm{t}}$ of the RANS is 0.45 of that of the 193M DNS, while that of the LES is
+1.11--1.19 times that of the 193M DNS at $x/D$ of 5, 10 and 20. The RANS therefore lifts coolant away from the wall mainly by its mean flow, the 193M DNS mainly by
 its turbulence.
 
 The mean flow of the RANS carries more coolant upwards than that of the 193M DNS (Figure~\ref{fig:budget}c). The
 excess can come from a faster upward velocity or from more coolant concentrated where the flow moves upwards. The
-swap test separates the two by recomputing the flux with the velocity of one simulation and the coolant field of
-the other (dashed). At $x/D=10$ the RANS velocity alone raises the flux of the 193M DNS by a factor of 2.71, the
+swap test separates the two by recomputing the mean flux per unit length, $J_w^{\mathrm{m}}$, with the velocity of
+one simulation and the coolant field of the other (dashed). At $x/D=10$ the RANS velocity alone raises the
+$J_w^{\mathrm{m}}$ of the 193M DNS by a factor of 2.71, the
 RANS coolant field alone by 2.65, and both together by 5.24. The excess therefore comes in about equal measure
 from a stronger upwash and from coolant concentrated where the upwash is.
 
 Across the pitch, the RANS has a stronger inward mean sweep and, near the hole, a weaker outward turbulent flux
-(Figure~\ref{fig:budget}d). At $x/D=10$ its inward mean flux is 1.56 times that of the 193M DNS and its outward
-turbulent flux 0.70 of it, which reaches the 193M DNS only at $x/D\sim17.5$. The LES lies close to the 193M DNS.
-The net inward flux of the RANS is therefore larger. A net inward flux, which the 193M DNS and the LES also show,
-follows from the control volume and does not mean an absence of spreading: through the same faces, the net flux
-of the 193M DNS at $x/D=5$ is $-4.75$\,g\,s$^{-1}$\,m$^{-1}$ from the wall to $z_x$ and $+3.14$ from the wall to
+per unit length (Figure~\ref{fig:budget}d). At $x/D=10$ its inward $J_y^{\mathrm{m}}$ is 1.56 times that of the
+193M DNS and its outward $J_y^{\mathrm{t}}$ 0.70 of it, which reaches the 193M DNS only at $x/D\sim17.5$. The LES
+lies close to the 193M DNS. The net inward flux per unit length of the RANS is therefore larger. A net inward flux
+per unit length, which the 193M DNS and the LES also show, follows from the control volume and does not mean an
+absence of spreading: through the same planes, the net flux per unit length of the 193M DNS at $x/D=5$ is $-4.75$\,g\,s$^{-1}$\,m$^{-1}$ from the wall to $z_x$ and $+3.14$ from the wall to
 $z/D=2$. The layer below $z_x$ holds 53--60\,\% of the coolant flow up to $z/D=2$ in the 193M DNS and 49--56\,\%
 in the RANS 50M.
 

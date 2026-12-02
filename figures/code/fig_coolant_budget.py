@@ -161,10 +161,10 @@ def panel_a(ax, out, les=None):
     ax.text(15.5, 0.036, 'HV legs', ha='center', va='center')
 
 
-def eq_key(ax, eq_m, eq_t, loc):
-    """Small in-panel key: grey solid = mean-flow, grey dashed = turbulent, with the manuscript equation of each."""
-    ax.legend(handles=[Line2D([], [], color='gray', ls='-', label='mean-flow, ' + eq_m), Line2D([], [], color='gray', ls='--', label='turbulent, ' + eq_t)],
-              loc=loc, fontsize=plt.rcParams['font.size'] - 1, handlelength=1.6, labelspacing=0.25, borderpad=0.2, handletextpad=0.5, borderaxespad=0.2)
+def eq_key(ax, eq, sym, loc):
+    """Small in-panel key: grey solid = mean, grey dashed = turbulent, with the symbol of each; heading = manuscript equation."""
+    ax.legend(handles=[Line2D([], [], color='gray', ls='-', label=r'mean, $J_%s^{\mathrm{m}}$' % sym), Line2D([], [], color='gray', ls='--', label=r'turbulent, $J_%s^{\mathrm{t}}$' % sym)],
+              title=eq, alignment='left', title_fontsize=plt.rcParams['font.size'] - 1, loc=loc, fontsize=plt.rcParams['font.size'] - 1, handlelength=1.6, labelspacing=0.25, borderpad=0.2, handletextpad=0.5, borderaxespad=0.2)
 
 
 def panel_b(ax):
@@ -188,7 +188,7 @@ def panel_b(ax):
     ax.axhline(0.0, color='gray', lw=0.7)
     ax.set_ylim(*YLIM_NEG)   # same limits as panel (c)
     ax.set_ylabel(r'$J_w$ / g s$^{-1}$m$^{-1}$')
-    eq_key(ax, 'Eq. (9a)', 'Eq. (9b)', 'upper right')
+    eq_key(ax, 'Eq. (9)', 'w', 'upper right')
 
 
 def panel_c(ax, d, dl=None):
@@ -213,12 +213,15 @@ def panel_c(ax, d, dl=None):
                 ax.fill_between(xl, j - se, j + se, color=CLES, alpha=0.25, lw=0, zorder=ZC[CLES] - 0.1)
     ax.axhline(0.0, color='gray', lw=0.7)
     ax.set_ylim(*YLIM_NEG)
-    ax.set_ylabel(r'$J_w^{\mathrm{m}}$ / g s$^{-1}$m$^{-1}$')
+    ax.set_ylabel(r'$J_w$ / g s$^{-1}$m$^{-1}$')
     hl, ll = ax.get_legend_handles_labels()
     order = ['RANS', '193M DNS', 'LES', 'RANS velocity, 193M DNS coolant', '193M DNS velocity, RANS coolant']
-    names = {'RANS velocity, 193M DNS coolant': 'RANS velocity, 193M DNS\ncoolant, Eq. (9e)', '193M DNS velocity, RANS coolant': '193M DNS velocity, RANS\ncoolant, Eq. (9e)'}
+    names = {'RANS velocity, 193M DNS coolant': r'swap, $J_{w,\mathrm{RANS}}^{\mathrm{s}}$', '193M DNS velocity, RANS coolant': r'swap, $J_{w,\mathrm{DNS}}^{\mathrm{s}}$'}
     pairs = sorted(zip(hl, ll), key=lambda p: order.index(p[1]))
-    ax.legend([p[0] for p in pairs], [names.get(p[1], p[1]) for p in pairs], title='own fields: Eq. (9a)', alignment='left',
+    hs, ls_ = [p[0] for p in pairs], [names.get(p[1], p[1]) for p in pairs]
+    hs.insert(0, Line2D([], [], lw=0))                     # sub-heading line of the own-field curves
+    ls_.insert(0, r'mean, $J_w^{\mathrm{m}}$')
+    ax.legend(hs, ls_, title='Eq. (9)', alignment='left',
               loc='upper right', fontsize=plt.rcParams['font.size'] - 1, title_fontsize=plt.rcParams['font.size'] - 1, handlelength=1.2,
               labelspacing=0.25, borderpad=0.2, handletextpad=0.5, borderaxespad=0.2)
 
@@ -241,7 +244,7 @@ def panel_d(ax, d, dl=None):
                 ax.fill_between(x, v - se, v + se, color=col, alpha=0.25, lw=0, zorder=ZC[col] - 0.1)
     ax.set_ylabel(r'$J_y$ / g s$^{-1}$m$^{-1}$')
     fs = plt.rcParams['font.size'] - 1
-    eq_key(ax, 'Eq. (9c)', 'Eq. (9d)', 'lower right')
+    eq_key(ax, 'Eq. (10)', 'y', 'lower right')
     ax.set_ylim(-14.5, 8)
     ax.text(19.8, 4.2, r'$\uparrow$ outward', ha='right', va='center', fontsize=fs, color='0.35')
     ax.text(19.8, -5.0, r'$\downarrow$ inward', ha='right', va='center', fontsize=fs, color='0.35')

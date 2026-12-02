@@ -240,41 +240,53 @@ the 193M DNS and red above; grey marks points where the strain is too weak for a
 
 %======================================================================================================
 \clearpage\strip{4}
-{\Large\bfseries Figure 8: coolant budget}\hfill{\small Sections 4.1.4 and 4.1.5}\par\smallskip\hrule
+{\Large\bfseries Figure 8 and Table 2: coolant budget}\hfill{\small Sections 4.1.4 and 4.1.5}\par\smallskip\hrule
 \begin{center}\includegraphics{fig_coolant_budget.pdf}\end{center}
-\vspace{-6pt}
+\vspace{-14pt}
+{\small
+\begin{align*}
+J_{w,b}^{a}(x)&=\int_{-3D}^{3D}\phi_{b}^{a}\big(x,y,z_x\big)\,\mathrm{d}y \tag{9}\\
+J_{y,b}^{a}(x)&=\int_{0}^{z_x}\phi_{b}^{a}\big(x,\pm\tfrac{D}{2},z\big)\,\mathrm{d}z \tag{10}
+\end{align*}}
+\begin{center}
+{\footnotesize\textbf{Table 2.} Integrands of the coolant fluxes per unit length of Equations 9 and 10.\par\smallskip
+\begin{tabular}{@{}c l l l l@{}}
+\toprule
+$a$ & Flux & $b$ & $\phi_{b}^{a}$ in Eq.~9 & $\phi_{b}^{a}$ in Eq.~10 \\
+\midrule
+m & mean & RANS, LES/DNS & $\bar\rho\,\tilde w\,\tilde c$ & $\bar\rho\,\tilde v\,\tilde c$ \\
+t & turbulent & LES/DNS & $\bar\rho\,\widetilde{w''c''}=\overline{\rho w c}-\bar\rho\,\tilde w\,\tilde c$ & $\bar\rho\,\widetilde{v''c''}=\overline{\rho v c}-\bar\rho\,\tilde v\,\tilde c$ \\
+t & turbulent & RANS & $-\dfrac{\mu_t}{\mathrm{Pr}_t}\,\dfrac{\partial\tilde c}{\partial z}$ & $-\dfrac{\mu_t}{\mathrm{Pr}_t}\,\dfrac{\partial\tilde c}{\partial y}$ \\
+\midrule
+s & swap & RANS & $\big(\bar\rho\,\tilde w\big)_{\mathrm{RANS}}\;\tilde c_{\,\mathrm{DNS}}$ & -- \\
+s & swap & DNS & $\big(\bar\rho\,\tilde w\big)_{\mathrm{DNS}}\;\tilde c_{\,\mathrm{RANS}}$ & -- \\
+\bottomrule
+\end{tabular}\par\smallskip
+In $J_y$: $v$ positive away from the centreline; mean of the two planes $y=\pm D/2$.}
+\end{center}
 {\small\wwh
-{\item (a) Vortex circulation of the CRVP and the HV legs (arrow ``HV legs: present, short''), (b) the mean-flow
-and turbulent coolant fluxes through $S_w$, $J_w^{\mathrm{m}}$ and $J_w^{\mathrm{t}}$ (Equations 9a, 9b), (c)
-$J_w^{\mathrm{m}}$ and the swap test (9a, 9e), (d) the same two fluxes through $S_y$, $J_y^{\mathrm{m}}$ and
-$J_y^{\mathrm{t}}$ (9c, 9d). Panel names go in the caption only.}
+{\item (a) Vortex circulation of the CRVP and the HV legs (arrow ``HV legs: present, short''); fluxes per unit
+length: (b) $J_w^{\mathrm{m}}$ and $J_w^{\mathrm{t}}$, (c) $J_w^{\mathrm{m}}$ and $J_w^{\mathrm{s}}$, (d)
+$J_y^{\mathrm{m}}$ and $J_y^{\mathrm{t}}$. Panel names go in the caption only.}
 {\item The central figure. Turbulence carries more coolant than the mean flow from $x/D\sim4.5$ in the 193M DNS
 and never in the RANS; the RANS CRVP is 1.29 times as strong at $x/D=10$ and its mean flow carries too much coolant
 upwards and inwards, so the film is too narrow, not lifted off.
 \item The RANS 50M has HV legs at $x/D=4$ only ($\Gamma/(\Uinf D)$ of 0.021), while the 193M DNS and 20M LES carry
 them to $x/D=20$.
-\item The net-inward flux in (d), also in the 193M DNS and 20M LES, is a property of the control volume and not an
-absence of spreading: with the same faces, the 193M DNS gives $-4.75$\,g\,s$^{-1}$\,m$^{-1}$ at $x/D=5$ from the wall to $z_x$ and
+\item The net-inward flux per unit length in (d), also in the 193M DNS and 20M LES, is a property of the control
+volume and not an absence of spreading: with the same planes, the 193M DNS gives $-4.75$\,g\,s$^{-1}$\,m$^{-1}$ at $x/D=5$ from the wall to $z_x$ and
 $+3.14$ from the wall to $z/D=2$. The layer below $z_x$ holds 53--60\,\% of the coolant flow to $z/D=2$ in the 193M
 DNS and 49--56\,\% in the RANS 50M.}
-{\item Control volume as dashed in Figure 4, taken as strips of length $\Delta x=0.5D$ centred on the station.
-Equations 9a to 9d are four area integrals, each divided by $\Delta x$: the mean-flow flux $\bar\rho\tilde w\tilde c$
-(9a) and the turbulent flux (9b) $\overline{\rho wc}-\bar\rho\tilde w\tilde c$ (the mean of the product less the product of the
-means, which equals the fluctuation correlation $\bar\rho\widetilde{w''c''}$) over the strip $S_w$ of the surface $z=z_x$ (one pitch), each times
-$\cos\beta$, where $\beta$ is the slope of $z_x$, so that only the vertical motion counts and the streamwise flux
-across the sloping surface is not included; and $\bar\rho\tilde v\tilde c$ (9c) and $\overline{\rho vc}-\bar\rho\tilde v\tilde c$ (9d) over the
-strips $S_y$ of the planes $y=\pm0.5D$ from the wall to $z_x$, as the mean of the two sides.
-\item $J_w$ is positive away from the wall and $J_y$ away from the centreline. The double integral is the coolant
-mass flow through the strip in kg\,s$^{-1}$; divided by $\Delta x$ it is plotted in g\,s$^{-1}$\,m$^{-1}$, so curves
-at different $x$ compare directly. The RANS models the turbulent flux with $\Prt=0.9$, and the 20M LES adds its
-subgrid part. The swap test of panel (c) is Equation 9e,
-$J_w^{\mathrm{m},AB}=\frac{1}{\Delta x}\iint_{S_w}(\bar\rho\tilde w)_A\,\tilde c_B\cos\beta\,\mathrm{d}A$, with the mass
-flux of simulation $A$ and the coolant field of simulation $B$ (RANS 50M and 193M DNS); $A=B$ recovers 9a. It has no
-turbulent part and is evaluated at the station itself ($\Delta x\to0$).
+{\item Control volume as dashed in Figure 4. Equation 9 gives the flux per unit length through the top of the
+near-wall layer, $z=z_x$, across one pitch; Equation 10 that through the planes $y=\pm D/2$ from the wall to $z_x$.
+Superscript $a$ is the kind of flux (m mean, t turbulent, s swap), subscript $b$ the simulation; the integrands
+are in Table 2. Only the wall-normal component is counted in $J_w$, positive away from the wall; plotted in
+g\,s$^{-1}$\,m$^{-1}$. RANS $\Prt=0.9$; the 20M LES adds its subgrid part, which is negligible.
 \item The coolant flux is the mass flux times $c$, with no threshold, since the mean total-enthalpy equation is
 conservative and $c$ is linear in $h_0$. As a check, the coolant flow to $z/D=2$ stays at 5.5--5.8\,g\,s$^{-1}$
 from $x/D$ of 4 to 20 in the 193M DNS and RANS 50M (last page).
-\item The swap test recomputes the flux with the velocity of one simulation and the coolant field of the other:
+\item The swap rows (s) of Table 2 recompute the mean flux per unit length with the velocity of one simulation and
+the coolant field of the other:
 the RANS velocity alone gives a factor of 2.71 and its coolant field alone 2.65, so both contribute about
 equally.}}
 
@@ -341,7 +353,7 @@ too high.
 \item Grey at the wall marks where $\Prt$ cannot be measured, since the wall is adiabatic.}
 
 %======================================================================================================
-\figtabpage{6}{Figure 13 and Table 2: corrected RANS runs}{Sections 4.3.1 to 4.3.4}{fig_aposteriori.pdf}{1.0}
+\figtabpage{6}{Figure 13 and Table 3: corrected RANS runs}{Sections 4.3.1 to 4.3.4}{fig_aposteriori.pdf}{1.0}
 {\item Corrected RANS 50M runs, HF.1 (5M), GGDH (5M) and the 20M LES against the 193M DNS: (a) span-averaged
 effectiveness, (b) mid-pitch effectiveness and (c) the lateral profile over $x/D$ of 10--20. The table gives every
 run as four numbers: the recovered share of the deficit, and the centreline,
@@ -356,7 +368,7 @@ LES needs no correction (92\,\%).}
 selection.
 \item The recovered share and panel (a) measure how much coolant is at the wall; the other columns and panels (b)
 and (c) measure where it is, and a run matches the 193M DNS only if all agree.}
-{\scriptsize\renewcommand{\arraystretch}{0.9}\textbf{Table 2.} A posteriori runs on the RANS 50M, HF.1 (5M) and GGDH (5M), and the 20M LES, against
+{\scriptsize\renewcommand{\arraystretch}{0.9}\textbf{Table 3.} A posteriori runs on the RANS 50M, HF.1 (5M) and GGDH (5M), and the 20M LES, against
 the 193M DNS. $^a$\,BR of 1.416 and 1.420 and a different approach layer; $^b$\,share of the RANS deficit absent
 with no correction; $^c$\,$\eta<0$ over 21\,\% of the plate faces; $^d$\,RANS 5M mesh, so no recovered share
 against the RANS 50M base.\par\smallskip
@@ -438,10 +450,10 @@ lateral heat diffusivity on the film flanks exceeds the wall-normal one, which n
 Figs.~9, 12 \\
 7 & 4 & A lower $\Prt$ corrects the centreline and not the spread. The QCR with $\Prt=0.4$ matches $\etab$ far from
 the hole with a film that is too narrow, so a span-mean match alone does not show a correct film. & Fig.~13,
-Table~2 \\
+Table~3 \\
 8 & 4 & A turbulent RANS layer between the jets leaves the film unchanged in the one run made, while a resolved
 heat flux imposed in the film recovers the shape of the film with the RANS mean flow unchanged. & Figs.~10, 13,
-Table~2 \\
+Table~3 \\
 9 & 4 & Against the experiment from BR of 0.5 to 3.0, no tested setting, the two published heat-flux models
 included, restores the mid-pitch coolant, and the span-mean match of the QCR with $\Prt=0.4$ holds only at BR of
 1.5. This setting change needs no new model, and over the five blowing ratios its mean absolute error in $\etab$
