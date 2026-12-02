@@ -245,9 +245,9 @@ the 193M DNS and red above; grey marks points where the strain is too weak for a
 \vspace{-6pt}
 {\small\wwh
 {\item (a) Vortex circulation of the CRVP and the HV legs (arrow ``HV legs: present, short''), (b) the mean-flow
-and turbulent coolant fluxes through $S_w$, $J_w^{\mathrm{m}}$ and $J_w^{\mathrm{t}}$, (c) $J_w^{\mathrm{m}}$ with the
-swap test, (d) the same two fluxes through $S_y$, $J_y^{\mathrm{m}}$ and $J_y^{\mathrm{t}}$. Panel names go in the
-caption only; Equation 9 gives the expression behind each curve.}
+and turbulent coolant fluxes through $S_w$, $J_w^{\mathrm{m}}$ and $J_w^{\mathrm{t}}$ (Equations 9a, 9b), (c)
+$J_w^{\mathrm{m}}$ and the swap test (9a, 9e), (d) the same two fluxes through $S_y$, $J_y^{\mathrm{m}}$ and
+$J_y^{\mathrm{t}}$ (9c, 9d). Panel names go in the caption only.}
 {\item The central figure. Turbulence carries more coolant than the mean flow from $x/D\sim4.5$ in the 193M DNS
 and never in the RANS; the RANS CRVP is 1.29 times as strong at $x/D=10$ and its mean flow carries too much coolant
 upwards and inwards, so the film is too narrow, not lifted off.
@@ -258,17 +258,19 @@ absence of spreading: with the same faces, the 193M DNS gives $-4.75$\,g\,s$^{-1
 $+3.14$ from the wall to $z/D=2$. The layer below $z_x$ holds 53--60\,\% of the coolant flow to $z/D=2$ in the 193M
 DNS and 49--56\,\% in the RANS 50M.}
 {\item Control volume as dashed in Figure 4, taken as strips of length $\Delta x=0.5D$ centred on the station.
-Equation 9 gives four area integrals, each divided by $\Delta x$: the mean-flow flux $\bar\rho\tilde w\tilde c$ and
-the turbulent flux $\overline{\rho wc}-\bar\rho\tilde w\tilde c$ (the mean of the product less the product of the
+Equations 9a to 9d are four area integrals, each divided by $\Delta x$: the mean-flow flux $\bar\rho\tilde w\tilde c$
+(9a) and the turbulent flux (9b) $\overline{\rho wc}-\bar\rho\tilde w\tilde c$ (the mean of the product less the product of the
 means, which equals the fluctuation correlation $\bar\rho\widetilde{w''c''}$) over the strip $S_w$ of the surface $z=z_x$ (one pitch), each times
 $\cos\beta$, where $\beta$ is the slope of $z_x$, so that only the vertical motion counts and the streamwise flux
-across the sloping surface is not included; and $\bar\rho\tilde v\tilde c$ and $\overline{\rho vc}-\bar\rho\tilde v\tilde c$ over the
+across the sloping surface is not included; and $\bar\rho\tilde v\tilde c$ (9c) and $\overline{\rho vc}-\bar\rho\tilde v\tilde c$ (9d) over the
 strips $S_y$ of the planes $y=\pm0.5D$ from the wall to $z_x$, as the mean of the two sides.
 \item $J_w$ is positive away from the wall and $J_y$ away from the centreline. The double integral is the coolant
 mass flow through the strip in kg\,s$^{-1}$; divided by $\Delta x$ it is plotted in g\,s$^{-1}$\,m$^{-1}$, so curves
 at different $x$ compare directly. The RANS models the turbulent flux with $\Prt=0.9$, and the 20M LES adds its
-subgrid part. Panel (c) evaluates $J_w^{\mathrm{m}}$ with the mass flux of one simulation and the coolant field of
-the other, at the station itself ($\Delta x\to0$).
+subgrid part. The swap test of panel (c) is Equation 9e,
+$J_w^{\mathrm{m},AB}=\frac{1}{\Delta x}\iint_{S_w}(\bar\rho\tilde w)_A\,\tilde c_B\cos\beta\,\mathrm{d}A$, with the mass
+flux of simulation $A$ and the coolant field of simulation $B$ (RANS 50M and 193M DNS); $A=B$ recovers 9a. It has no
+turbulent part and is evaluated at the station itself ($\Delta x\to0$).
 \item The coolant flux is the mass flux times $c$, with no threshold, since the mean total-enthalpy equation is
 conservative and $c$ is linear in $h_0$. As a check, the coolant flow to $z/D=2$ stays at 5.5--5.8\,g\,s$^{-1}$
 from $x/D$ of 4 to 20 in the 193M DNS and RANS 50M (last page).

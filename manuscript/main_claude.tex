@@ -525,7 +525,8 @@ closure is compared below and above it (Section~\ref{sec:breakdown}).
 \centering
 \includegraphics[width=\textwidth]{fig_coolant_budget.pdf}
 \caption{Coolant budget against the 193M DNS: (a) circulation of the CRVP and the HV legs, (b) $J_w^{\mathrm{m}}$
-and $J_w^{\mathrm{t}}$, (c) $J_w^{\mathrm{m}}$ (dashed: swap test), (d) $J_y^{\mathrm{m}}$ and $J_y^{\mathrm{t}}$. Bands: range of the two sides (a), one jackknife standard error
+and $J_w^{\mathrm{t}}$ (Equations~\ref{eq:Ja}, \ref{eq:Jb}), (c) $J_w^{\mathrm{m}}$ and the swap test (dashed;
+\ref{eq:Ja}, \ref{eq:Je}), (d) $J_y^{\mathrm{m}}$ and $J_y^{\mathrm{t}}$ (\ref{eq:Jc}, \ref{eq:Jd}). Bands: range of the two sides (a), one jackknife standard error
 (b--d); open markers: below the detection threshold.}\label{fig:budget}
 \end{figure*}
 
@@ -554,17 +555,18 @@ $\beta$, with $\tan\beta=\mathrm{d}z_x/\mathrm{d}x$, so that $\cos\beta\,\mathrm
 $S_y(x)$ is the pair of strips of the planes $y=\pm0.5D$ from the wall to $z_x$, with
 $\mathrm{d}A=\mathrm{d}x\,\mathrm{d}z$. The area integral of a coolant mass flux over a strip is the coolant mass
 flow through it, in kg\,s$^{-1}$; divided by $\Delta x$, it gives the coolant mass flow per unit streamwise length.
-The mean-flow (m) and turbulent (t) parts are, through $S_w$ and $S_y$,
-\begin{equation}\label{eq:J}
-\begin{aligned}
-J_w^{\mathrm{m}}(x)&=\frac{1}{\Delta x}\iint_{S_w(x)}\bar\rho\tilde w\,\tilde c\,\cos\beta\,\mathrm{d}A,\\
-J_w^{\mathrm{t}}(x)&=\frac{1}{\Delta x}\iint_{S_w(x)}\big(\overline{\rho wc}-\bar\rho\tilde w\,\tilde c\big)\cos\beta\,\mathrm{d}A,\\
-J_y^{\mathrm{m}}(x)&=\frac{1}{2\Delta x}\iint_{S_y(x)}\bar\rho\tilde v\,\tilde c\,\mathrm{d}A,\\
-J_y^{\mathrm{t}}(x)&=\frac{1}{2\Delta x}\iint_{S_y(x)}\big(\overline{\rho vc}-\bar\rho\tilde v\,\tilde c\big)\,\mathrm{d}A,
-\end{aligned}
-\end{equation}
-each formed from the fields of the simulation itself, with $v$ taken positive away from the centreline on each
-side, so that $J_y$ is the mean of the two sides. The mean of the product less the product of the means is the
+The mean-flow (m) and turbulent (t) parts through $S_w$ and $S_y$, and the mean-flow flux of the swap test, are
+\begin{subequations}\label{eq:J}
+\begin{align}
+J_w^{\mathrm{m}}(x)&=\frac{1}{\Delta x}\iint_{S_w(x)}\bar\rho\tilde w\,\tilde c\,\cos\beta\,\mathrm{d}A,\label{eq:Ja}\\
+J_w^{\mathrm{t}}(x)&=\frac{1}{\Delta x}\iint_{S_w(x)}\big(\overline{\rho wc}-\bar\rho\tilde w\,\tilde c\big)\cos\beta\,\mathrm{d}A,\label{eq:Jb}\\
+J_y^{\mathrm{m}}(x)&=\frac{1}{2\Delta x}\iint_{S_y(x)}\bar\rho\tilde v\,\tilde c\,\mathrm{d}A,\label{eq:Jc}\\
+J_y^{\mathrm{t}}(x)&=\frac{1}{2\Delta x}\iint_{S_y(x)}\big(\overline{\rho vc}-\bar\rho\tilde v\,\tilde c\big)\,\mathrm{d}A,\label{eq:Jd}\\
+J_w^{\mathrm{m},AB}(x)&=\frac{1}{\Delta x}\iint_{S_w(x)}(\bar\rho\tilde w)_A\,\tilde c_B\,\cos\beta\,\mathrm{d}A,\label{eq:Je}
+\end{align}
+\end{subequations}
+each of (\ref{eq:Ja})--(\ref{eq:Jd}) formed from the fields of the simulation itself, with $v$ taken positive away
+from the centreline on each side, so that $J_y$ is the mean of the two sides. The mean of the product less the product of the means is the
 correlation of the fluctuations, $\overline{\rho u_jc}-\bar\rho\tilde u_j\tilde c=\bar\rho\widetilde{u_j''c''}$ for
 any component $j$. $J_w$ counts only the wall-normal flux; the streamwise flux
 across the sloping surface is not included. $J_w$ is positive away from the wall. The fluxes are called the flux
@@ -572,8 +574,9 @@ through $S_w$ or $S_y$ below, and are plotted in g\,s$^{-1}$\,m$^{-1}$, so that 
 directly. The RANS models this turbulent flux as
 $-(\mu_t/\Pr_t)\,\partial\tilde c/\partial x_j$ with $\Pr_t=0.9$. In the 20M LES, the turbulent flux includes the
 subgrid part $-(\mu_{sgs}/0.9)\,\partial\tilde c/\partial x_j$, with $\mu_{sgs}$ the subgrid viscosity, which is
-negligible. The swap test of panel (c) evaluates $J_w^{\mathrm{m}}$ of Equation~\ref{eq:J} with the mass flux of
-one simulation and the coolant field of the other, the RANS and the 193M DNS, at the station itself, the limit
+negligible. The swap test of panel (c), Equation~\ref{eq:Je}, takes the mass flux of simulation $A$ and the
+coolant field of simulation $B$, $A$ and $B$ being the RANS 50M and the 193M DNS; $A=B$ recovers
+Equation~\ref{eq:Ja}. The swap test has no turbulent part and is evaluated at the station itself, the limit
 $\Delta x\to0$.
 
 Out of the near-wall layer, the turbulence carries more coolant than the mean flow in the 193M DNS and the LES,

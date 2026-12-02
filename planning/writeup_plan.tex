@@ -73,7 +73,7 @@ F5 & 4.1 & $2\times2$ grid at full width against $x/D$: (a) $\etab$, (b) centrel
 \begin{tabularx}{\textwidth}{@{}l l X l l@{}}
 F6 & 4.1 & lateral profiles of $\eta$ across one pitch ($y/D$ $-3$ to 3) at $x/D$ (a) 4, (b) 10, (c) 20, one row of three at full width, $7.5\times3.15$\,in; six simulations and both experiments, styles as F5; experiment maps of three pitches phase-averaged onto one; shows why the 193M DNS and the low-FST experiment agree in $\etab$ while they differ on the centreline and at mid-pitch [etalat] & \texttt{fig\_eta\_lateral.pdf} & \texttt{fig\_eta\_lateral.py} \\
 F7 & 4.1 & ratio maps of the eddy viscosity to the 193M, (a) RANS 50M, (b) 20M LES, same scale, $7.5\times3.8$\,in, $x/D$ 4--20, with $z_x(x)$ and the strain mask (invalid regions grey); vertical scale doubled; lays out where the analysis is done, below and above $z_x$; full width [meff] & \texttt{fig\_meff\_maps.png} & \texttt{fig\_meff\_maps.py} \\
-F8 & 4.1 & coolant budget, RANS 50M and 20M LES (orange) against 193M, one $z_x$ for all three, $x/D$ 4--20, linear axes, $2\times2$ grid at full width: (a) top left, vortex circulation of the CRVP and the HV legs, arrow ``HV legs: present, short'' at the RANS 50M; (b) top right, $J_w^{\mathrm{m}}$ and $J_w^{\mathrm{t}}$ (E9), 0--50\,g\,s$^{-1}$\,m$^{-1}$; (c) bottom left, swap test of the mean-flow flux for the RANS, with the LES total only, same range; (d) bottom right, $J_y^{\mathrm{m}}$ and $J_y^{\mathrm{t}}$ through $S_y$ ($y/D=\pm0.5$ below $z_x$); control volume of F4, expressions in E9; panel names in the caption only [budget] & \texttt{fig\_coolant\_budget.pdf} & \texttt{fig\_coolant\_budget.py} \\
+F8 & 4.1 & coolant budget, RANS 50M and 20M LES (orange) against 193M, one $z_x$ for all three, $x/D$ 4--20, linear axes, $2\times2$ grid at full width: (a) top left, vortex circulation of the CRVP and the HV legs, arrow ``HV legs: present, short'' at the RANS 50M; (b) top right, $J_w^{\mathrm{m}}$ and $J_w^{\mathrm{t}}$ (9a, 9b), 0--50\,g\,s$^{-1}$\,m$^{-1}$; (c) bottom left, $J_w^{\mathrm{m}}$ and the swap test (9a, 9e), with the LES total only, same range; (d) bottom right, $J_y^{\mathrm{m}}$ and $J_y^{\mathrm{t}}$ through $S_y$ ($y/D=\pm0.5$ below $z_x$) (9c, 9d); curves labelled ``Eq.~(9a)'' style in the figure; control volume of F4, expressions in E9; panel names in the caption only [budget] & \texttt{fig\_coolant\_budget.pdf} & \texttt{fig\_coolant\_budget.py} \\
 F9 & 4.1 & single panel, ratio of the lateral to the wall-normal eddy diffusivity of the coolant, $\alpha_y/\alpha_z$, on the film flanks ($|y/D|\ge1.5$, $z/D\ge0.3$) in bins of $2D$ over $x/D$ 4--20: 193M DNS and 20M LES with one-jackknife-SE bands, 50M ILES; RANS 50M 1 by construction; one column [latdiff] & \texttt{fig\_spanwise\_diffusivity.pdf} & \texttt{fig\_spanwise\_diffusivity.py} \\
 F10 & 4.1 & 193M detector $\log_{10}d$ at $z/D=0.1$: plan views at $t_1$ and $t_2$ and a space-time diagram in $(t-t_0)U_\infty/D$ on the mid-pitch line; dotted: hole exit; full width [spots] & \texttt{fig\_spots.png} & \texttt{fig\_spots.py} \\
 F11 & 4.2 & one row of three: (a) exact log split of the RANS eddy-viscosity ratio below $z_x$, with the 20M LES total dash-dot, every curve labelled directly; RANS factor ratios (b) below and (c) above $z_x$; full width [meffsplit] & \texttt{fig\_meff\_split\_film.pdf} & \texttt{fig\_meff\_split\_film.py} \\
@@ -108,7 +108,7 @@ E5 & 3.2 & point count per class $N(s)$ \\
 E6 & 3.2 & point placement $\xi_m$ \\
 E7 & 3.3 & resolution criterion $\deta\le2$ \\
 E8 & 4.1 & point-wise optimal eddy viscosity $\mu_{\mathrm{eff}}$, $a^\perp$ (near-wall layer) \\
-E9 & 4.1 & coolant fluxes $J_w^{\mathrm{m}}$, $J_w^{\mathrm{t}}$ (with $\cos\beta$), $J_y^{\mathrm{m}}$, $J_y^{\mathrm{t}}$: area integrals over strips, divided by $\Delta x$ \\
+E9 & 4.1 & coolant fluxes, area integrals over strips divided by $\Delta x$: (9a) $J_w^{\mathrm{m}}$, (9b) $J_w^{\mathrm{t}}$, (9c) $J_y^{\mathrm{m}}$, (9d) $J_y^{\mathrm{t}}$, (9e) swap $J_w^{\mathrm{m},AB}$ \\
 E10 & 4.1 & regional least-squares classic $\Pr_{t,R}$ \\
 E11 & 4.2 & $\mu_{\mathrm{eff}}=\bar\rho k^{1/2}L_{\mathrm{eff}}\cos\theta$ \\
 E12 & 4.2 & exact log split into density, energy, length, alignment \\
@@ -328,9 +328,10 @@ this equals the fluctuation correlation $\bar\rho\widetilde{u_j''c''}$ for any $
 the wall-normal flux and the streamwise flux across the sloping surface is not included; signs ($J_w$ positive
 away from the wall; $J_y$ the mean of the two sides, positive away from the centreline); called the flux through
 $S_w$ or $S_y$ afterwards; RANS turbulent flux $-(\mu_t/\Pr_t)\partial\tilde c/\partial x_j$ with $\Pr_t$ 0.9;
-20M LES subgrid part, negligible; swap test of panel (c) evaluates $J_w^{\mathrm{m}}$ of E9 with the mass flux of
-one simulation and the coolant field of the other, at the station itself ($\Delta x\to0$). F8 caption names the
-four fluxes.}{F4, E9, F8}{coolant flow to $z/D=2$: 5.5--5.8\,g\,s$^{-1}$ from $x/D=4$ to 20
+20M LES subgrid part, negligible; E9 lettered 9a--9e (subequations, group number 9 kept); swap test of panel (c)
+as 9e, $J_w^{\mathrm{m},AB}$ with the mass flux of simulation $A$ and the coolant field of $B$ (RANS 50M, 193M
+DNS), $A=B$ recovering 9a, no turbulent part, at the station itself ($\Delta x\to0$). F8 caption names the fluxes
+with their sub-equations.}{F4, E9, F8}{coolant flow to $z/D=2$: 5.5--5.8\,g\,s$^{-1}$ from $x/D=4$ to 20
 (planning/figure\_story/check\_coolant\_in\_cv\_table.txt); $J$ in g\,s$^{-1}$\,m$^{-1}$.}{none}
 
 \blk{Wall-normal coolant budget}{Out of the near-wall layer the turbulence carries more coolant than the mean flow
@@ -400,8 +401,8 @@ of the lines $y/D=+1.5$ and $-1.5$, (d) mid-pitch $\eta$ and $\gamma$ (right axi
 \planfig{fig_meff_maps.png}{1.0}{F7. Ratio to the 193M DNS of the conditional span mean of the eddy viscosity: (a)
 RANS 50M, (b) 20M LES; vertical scale doubled. Black line: $z_x$; grey: masked.}
 \planfig{fig_coolant_budget.pdf}{1.0}{F8. Coolant budget against the 193M DNS: (a) circulation of the CRVP and the HV
-legs, (b) $J_w^{\mathrm{m}}$ and $J_w^{\mathrm{t}}$, (c) $J_w^{\mathrm{m}}$ (dashed: swap test), (d) $J_y^{\mathrm{m}}$
-and $J_y^{\mathrm{t}}$. Bands: range of the two sides (a), one
+legs, (b) $J_w^{\mathrm{m}}$ and $J_w^{\mathrm{t}}$ (9a, 9b), (c) $J_w^{\mathrm{m}}$ and the swap test (dashed; 9a,
+9e), (d) $J_y^{\mathrm{m}}$ and $J_y^{\mathrm{t}}$ (9c, 9d). Bands: range of the two sides (a), one
 jackknife standard error (b--d); open markers: below the detection threshold.}
 \planfig{fig_spanwise_diffusivity.pdf}{0.42}{F9. Ratio of the lateral to the wall-normal eddy diffusivity of the
 coolant, $\alpha_y/\alpha_z$, on the film flanks. Bands: one jackknife standard error.}
