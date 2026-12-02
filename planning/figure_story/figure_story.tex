@@ -286,9 +286,13 @@ near-wall layer, $z=z_x$, across one pitch; Equation 10 that through the planes 
 Superscript $a$ is the kind of flux (m mean, t turbulent, s swap), subscript $b$ the simulation; the integrands
 are in Table 2. Only the wall-normal component is counted in $J_w$, positive away from the wall; plotted in
 g\,s$^{-1}$\,m$^{-1}$. RANS $\Prt=0.9$; the 20M LES adds its subgrid part, which is negligible.
-\item The coolant flux is the mass flux times $c$, with no threshold, since the mean total-enthalpy equation is
-conservative and $c$ is linear in $h_0$. As a check, the coolant flow to $z/D=2$ stays at 5.5--5.8\,g\,s$^{-1}$
-from $x/D$ of 4 to 20 in the 193M DNS and RANS 50M (last page).
+\item The coolant flux is the mass flux times $c$, with no threshold; $c$ is the compressible form of the
+dimensionless temperature taken as the coolant concentration in incompressible film cooling (Ling 2016). For
+statistically steady flow over an adiabatic wall, the mean total-enthalpy equation is conservative with no source,
+so $h_0$ is changed only by mixing of two streams that enter with fixed values; as $c$ is linear in $h_0$ and mass
+is conserved, $c$ is the mass fraction of fluid from the hole, and its wall value is the adiabatic effectiveness.
+As a check, the flow of $c$ to $z/D=2$ stays at 5.5--5.8\,g\,s$^{-1}$ from $x/D$ of 4 to 20 in the 193M DNS and
+RANS 50M (last page).
 \item The swap rows (s) of Table 2 recompute the mean flux per unit length with the velocity of one simulation and
 the coolant field of the other:
 the RANS velocity alone gives a factor of 2.71 and its coolant field alone 2.65, so both contribute about

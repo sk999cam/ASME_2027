@@ -320,10 +320,13 @@ carry them to $x/D=20$.}{Laroche 2023 (pair too strong in SST, from contours).}
 
 \blk{Coolant budget: definitions}{Compact: control volume as drawn dashed in F4; coolant identified with no
 threshold by $c=(h_{0,\infty}-h_0)/(h_{0,\infty}-h_{0,c})$ of the Favre-mean stagnation enthalpy, in one clause
-(the compressible form of the usual dimensionless temperature), the coolant flux being the mass flux times $c$;
-justified in one sentence: the mean stagnation-enthalpy equation is conservative and $c$ is linear in $h_0$, so $c$
-is a conserved scalar; checked by the coolant flow through the section up to $z/D=2$, which stays constant along the
-plate in the 193M DNS and the RANS 50M; $\Delta h_0$ defined with $c$; one sentence introducing the two coolant
+(the compressible form of the dimensionless temperature taken as the coolant concentration in incompressible film
+cooling, Ling 2016), the coolant flux being the mass flux times $c$; justified in one sentence: for statistically
+steady flow over an adiabatic wall the mean stagnation-enthalpy equation is conservative with no source, so $h_0$ is
+changed only by mixing of two streams that enter with fixed values, and as $c$ is linear in $h_0$ and mass is
+conserved, $c$ is the mass fraction of fluid from the hole, its wall value the adiabatic effectiveness; checked by
+the flow of $c$ through the section up to $z/D=2$, which stays at 5.5--5.8\,g\,s$^{-1}$ along the plate in the
+193M DNS and the RANS 50M; $\Delta h_0$ defined with $c$; one sentence introducing the two coolant
 mass fluxes per unit streamwise length (called fluxes per unit length; never just ``flux'' when $J$ is meant)
 through the top of the near-wall layer $z=z_x$ across one pitch (E9) and through the planes $y=\pm D/2$ from the
 wall to $z_x$ (E10); superscript $a$ the kind of flux (m, t, s), subscript $b$ the simulation, integrands in T2
@@ -333,7 +336,7 @@ rows s of T2 take the mass flux of one simulation with the coolant field of the 
 with the mean fluxes per unit length. F8 caption: (b) $J_w^{\mathrm{m}}$, $J_w^{\mathrm{t}}$, (c)
 $J_w^{\mathrm{m}}$, $J_w^{\mathrm{s}}$, (d) $J_y^{\mathrm{m}}$, $J_y^{\mathrm{t}}$, citing E9, E10 and T2
 once.}{F4, E9, E10, T2, F8}{coolant flow to $z/D=2$: 5.5--5.8\,g\,s$^{-1}$ from $x/D=4$ to 20
-(planning/figure\_story/check\_coolant\_in\_cv\_table.txt); $J$ in g\,s$^{-1}$\,m$^{-1}$.}{none}
+(planning/figure\_story/check\_coolant\_in\_cv\_table.txt); $J$ in g\,s$^{-1}$\,m$^{-1}$.}{Ling 2016 (ling2015: temperature as coolant concentration, incompressible, DR 1).}
 
 \blk{Wall-normal coolant budget}{Out of the near-wall layer the turbulence carries more coolant than the mean flow
 in the 193M DNS and the LES, and less in the RANS. Takeaway: the RANS lifts coolant away from the wall mainly by

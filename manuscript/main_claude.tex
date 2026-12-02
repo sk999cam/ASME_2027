@@ -567,11 +567,12 @@ The budget separates the coolant transport of the mean flow from that of the tur
 drawn dashed in Figure~\ref{fig:planes} at $x/D$ of 4 and 10, and not at $x/D=2$, upstream of the budget. The
 coolant is identified, with no threshold, by the scalar
 $c=(h_{0,\infty}-h_0)/\Delta h_0$, with $\Delta h_0=h_{0,\infty}-h_{0,c}$, of the Favre-mean stagnation enthalpy,
-the compressible form of
-the usual dimensionless temperature, and the coolant flux is the mass flux times $c$. Since the mean
-stagnation-enthalpy equation is conservative and $c$ is linear in $h_0$, $c$ is a conserved scalar; in the 193M DNS
-and the RANS 50M the coolant flow through the section up to $z/D=2$ stays at 5.5--5.8\,g\,s$^{-1}$ from $x/D=4$
-to 20. Two coolant mass fluxes per unit streamwise length, called fluxes per unit length below, are taken through
+the compressible form of the dimensionless temperature taken as the coolant concentration in incompressible film
+cooling~\cite{ling2015}, and the coolant flux is the mass flux times $c$. For statistically steady flow over an
+adiabatic wall, the mean stagnation-enthalpy equation is conservative with no source, so $h_0$ is changed only by
+mixing of two streams that enter with fixed values; as $c$ is linear in $h_0$ and mass is conserved, $c$ is the
+mass fraction of fluid from the hole, and its wall value is the adiabatic effectiveness. In the 193M DNS and the
+RANS 50M the flow of $c$ through the section up to $z/D=2$ stays at 5.5--5.8\,g\,s$^{-1}$ from $x/D=4$ to 20. Two coolant mass fluxes per unit streamwise length, called fluxes per unit length below, are taken through
 the top of the near-wall layer, $z=z_x$, across one pitch, and through the planes $y=\pm D/2$ from the wall to
 $z_x$,
 \begin{align}
