@@ -161,10 +161,32 @@ def panel_a(ax, out, les=None):
     ax.text(15.5, 0.036, 'HV legs', ha='center', va='center')
 
 
-def eq_key(ax, eq, sym, loc):
-    """Small in-panel key: grey solid = mean, grey dashed = turbulent, with the symbol of each; heading = manuscript equation."""
-    ax.legend(handles=[Line2D([], [], color='gray', ls='-', label=r'mean, $J_%s^{\mathrm{m}}$' % sym), Line2D([], [], color='gray', ls='--', label=r'turbulent, $J_%s^{\mathrm{t}}$' % sym)],
-              title=eq, alignment='left', title_fontsize=plt.rcParams['font.size'] - 1, loc=loc, fontsize=plt.rcParams['font.size'] - 1, handlelength=1.6, labelspacing=0.25, borderpad=0.2, handletextpad=0.5, borderaxespad=0.2)
+def J(a, d, b):
+    return r'$J^{\mathrm{%s}}_{%s,\mathrm{%s}}$' % (a, d, b)
+
+
+# direct curve labels: (colour, line style, text, x of the dot on the curve, (x, y) of the text); text left-aligned at its x
+LABELS = {
+    'b': [(CRANS, '-', J('m', 'w', 'RANS'), 9.5, (12.5, 21.0)), (CRANS, '--', J('t', 'w', 'RANS'), 5.0, (4.1, 1.6)),
+          (C193, '-', J('m', 'w', 'DNS'), 8.0, (9.8, 34.0)), (C193, '--', J('t', 'w', 'DNS'), 6.5, (9.8, 40.0)),
+          (CLES, '-', J('m', 'w', 'LES'), 9.0, (9.8, 28.0)), (CLES, '--', J('t', 'w', 'LES'), 5.0, (9.8, 46.0))],
+    'c': [(CRANS, '-', J('m', 'w', 'RANS'), 8.0, (10.5, 24.0)), (CRANS, '--', J('s', 'w', 'RANS'), 5.5, (9.8, 38.0)),
+          (C193, '--', J('s', 'w', 'DNS'), 5.5, (9.8, 44.0)), (C193, '-', J('m', 'w', 'DNS'), 5.5, (9.8, 32.0)),
+          (CLES, '-', J('m', 'w', 'LES'), 6.0, (4.2, 1.6))],
+    'd': [(CRANS, '-', J('m', 'y', 'RANS'), 7.0, (8.5, -13.0)), (CRANS, '--', J('t', 'y', 'RANS'), 7.0, (5.8, -1.8)),
+          (C193, '-', J('m', 'y', 'DNS'), 10.5, (11.5, -9.5)), (C193, '--', J('t', 'y', 'DNS'), 8.0, (5.0, 5.8)),
+          (CLES, '-', J('m', 'y', 'LES'), 14.0, (15.0, -8.5)), (CLES, '--', J('t', 'y', 'LES'), 13.0, (10.5, 5.8))],
+}
+
+
+def curve_label(ax, col, ls, text, px, txy):
+    """Direct label in the colour of the curve (col, ls pick the line), thin leader ending in a small dot on the curve at x = px."""
+    ln = [l for l in ax.lines if l.get_linestyle() == ls and matplotlib.colors.same_color(l.get_color(), col) and len(l.get_xdata()) > 3][0]
+    py = float(np.interp(px, ln.get_xdata(), ln.get_ydata()))
+    ax.plot([px], [py], 'o', ms=2.0, color=col, zorder=5, clip_on=False)
+    rel = (0.0, 0.5) if px < txy[0] else (0.5, 0.5)      # leader leaves the left edge of the text when the dot lies to its left
+    ax.annotate(text, xy=(px, py), xytext=txy, color=col, ha='left', va='center', fontsize=plt.rcParams['font.size'] - 1,
+                arrowprops=dict(arrowstyle='-', color=col, lw=0.5, shrinkA=1, shrinkB=0, relpos=rel), zorder=5)
 
 
 def panel_b(ax):
@@ -188,7 +210,8 @@ def panel_b(ax):
     ax.axhline(0.0, color='gray', lw=0.7)
     ax.set_ylim(*YLIM_NEG)   # same limits as panel (c)
     ax.set_ylabel(r'$J_w$ / g s$^{-1}$m$^{-1}$')
-    eq_key(ax, 'Eq. (9)', 'w', 'upper right')
+    for col, ls, sym, px, txy in LABELS['b']:
+        curve_label(ax, col, ls, sym, px, txy)
 
 
 def panel_c(ax, d, dl=None):
@@ -214,16 +237,8 @@ def panel_c(ax, d, dl=None):
     ax.axhline(0.0, color='gray', lw=0.7)
     ax.set_ylim(*YLIM_NEG)
     ax.set_ylabel(r'$J_w$ / g s$^{-1}$m$^{-1}$')
-    hl, ll = ax.get_legend_handles_labels()
-    order = ['RANS', '193M DNS', 'LES', 'RANS velocity, 193M DNS coolant', '193M DNS velocity, RANS coolant']
-    names = {'RANS velocity, 193M DNS coolant': r'swap, $J_{w,\mathrm{RANS}}^{\mathrm{s}}$', '193M DNS velocity, RANS coolant': r'swap, $J_{w,\mathrm{DNS}}^{\mathrm{s}}$'}
-    pairs = sorted(zip(hl, ll), key=lambda p: order.index(p[1]))
-    hs, ls_ = [p[0] for p in pairs], [names.get(p[1], p[1]) for p in pairs]
-    hs.insert(0, Line2D([], [], lw=0))                     # sub-heading line of the own-field curves
-    ls_.insert(0, r'mean, $J_w^{\mathrm{m}}$')
-    ax.legend(hs, ls_, title='Eq. (9)', alignment='left',
-              loc='upper right', fontsize=plt.rcParams['font.size'] - 1, title_fontsize=plt.rcParams['font.size'] - 1, handlelength=1.2,
-              labelspacing=0.25, borderpad=0.2, handletextpad=0.5, borderaxespad=0.2)
+    for col, ls, sym, px, txy in LABELS['c']:
+        curve_label(ax, col, ls, sym, px, txy)
 
 
 def panel_d(ax, d, dl=None):
@@ -244,7 +259,8 @@ def panel_d(ax, d, dl=None):
                 ax.fill_between(x, v - se, v + se, color=col, alpha=0.25, lw=0, zorder=ZC[col] - 0.1)
     ax.set_ylabel(r'$J_y$ / g s$^{-1}$m$^{-1}$')
     fs = plt.rcParams['font.size'] - 1
-    eq_key(ax, 'Eq. (10)', 'y', 'lower right')
+    for col, ls, sym, px, txy in LABELS['d']:
+        curve_label(ax, col, ls, sym, px, txy)
     ax.set_ylim(-14.5, 8)
     ax.text(19.8, 4.2, r'$\uparrow$ outward', ha='right', va='center', fontsize=fs, color='0.35')
     ax.text(19.8, -5.0, r'$\downarrow$ inward', ha='right', va='center', fontsize=fs, color='0.35')
