@@ -347,8 +347,8 @@ def draw(layout, out, d, pdf=None, les=None, dl=None):
     if les is not None:
         handles.append(Line2D([], [], color=CLES, ls='-', label='20M LES'))
     if layout == '2x2low':          # legend of the three simulations inside panel (a), upper middle, clear of the CRVP curves and labels
-        axs[0].legend(handles=handles, loc='upper right', bbox_to_anchor=(0.995, 0.99), frameon=True, facecolor='white', framealpha=0.5, fontsize=fs, handlelength=1.2,
-                      labelspacing=0.2, borderpad=0.1, handletextpad=0.5, borderaxespad=0.0)
+        axs[0].legend(handles=handles, loc='upper right', bbox_to_anchor=(1.0, 1.0), frameon=True, facecolor='white', framealpha=0.5, fontsize=fs, handlelength=1.2,
+                      labelspacing=0.2, borderpad=0.1, handletextpad=0.5, borderaxespad=0.9)
     else:
         fig.legend(handles=handles, loc='lower center', ncol=len(handles), frameon=False, fontsize=fs, handlelength=1.8, columnspacing=1.5,
                    bbox_to_anchor=(0.5, 0.0))

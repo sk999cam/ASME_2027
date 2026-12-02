@@ -297,20 +297,15 @@ def main(layout='2x2low'):
     ax2.plot(xg[ok], gles[ok], color=STYLE['20M LES'][0], ls=(0, (4, 1.2, 1, 1.2)), lw=plt.rcParams['lines.linewidth'], label='20M LES')
     print('gamma_mid x/D 10 15 20: 20M LES ' + ' '.join(f'{np.interp(q, xg, gles):.3f}' for q in (10, 15, 20)) + ' | 193M DNS '
           + ' '.join(f'{np.interp(q, xg, gmid):.3f}' for q in (10, 15, 20)) + f' | threshold log10 d = {thr_les:.3f} (d = {10 ** thr_les:.3g} U^2), 193M {GV.policy_logth("c193b"):.3f}')
-    fr_ = GV.load('c193b', 'z010')['frac'][1]
-    lt_ = GV.policy_logth('c193b')
-    gb_ = [GV.gamma_at(fr_, lt_ + np.log10(f))[:, jm].mean(1) for f in GV.FAC]      # threshold x0.5 (upper), x2 (lower)
-    ax2.fill_between(xg[ok], gb_[1][ok], gb_[0][ok], color='0.5', alpha=0.25, lw=0)
-    for ge_ in gb_:
-        ax2.plot(xg[ok], ge_[ok], color='0.5', lw=0.5, alpha=0.8)
-    ax2.text(0.14 if layout != 'row4' else 0.05, 0.97 if layout != 'row4' else 0.84, 'band: threshold\nhalved / doubled', transform=ax2.transAxes,
-             fontsize=FS - 1 if layout == '2x2' else FS, ha='left', va='top', color='0.3')
-    print('gamma_mid at threshold x0.5 / x2, x/D 5 10 15 20: ' + ' | '.join(
-        f'{np.interp(q, xg, gb_[0]):.3f} / {np.interp(q, xg, gb_[1]):.3f}' for q in (5, 10, 15, 20)))
     ax2.set_ylim(0, 1)
     ax2.set_ylabel(r'$\gamma_{mid}$', color='0.35')
-    ax2.legend(loc='upper left', bbox_to_anchor=(0.0, 0.79), frameon=True, facecolor='white', framealpha=0.5, fontsize=FS - 1, handlelength=2.2, labelspacing=0.2,
-               borderaxespad=0.2, handletextpad=0.4)
+    # direct labels of the two intermittency lines: text in the line colour, thin leader in the same colour ending in a dot on the line
+    for gline, col, txt, ty in ((gles, STYLE['20M LES'][0], r'$\gamma_{mid}$, 20M LES', 0.52), (gmid, '0.35', r'$\gamma_{mid}$, 193M DNS', 0.38)):
+        xp_ = 12.2
+        yp_ = float(np.interp(xp_, xg, gline))
+        ax2.annotate(txt, xy=(xp_, yp_), xytext=(13.2, ty), textcoords='data', ha='left', va='center', color=col, fontsize=FS - 1, zorder=8,
+                     arrowprops=dict(arrowstyle='-', color=col, lw=0.6, shrinkA=2, shrinkB=0))
+        ax2.plot([xp_], [yp_], 'o', color=col, ms=2.2, zorder=8)
     ax2.tick_params(axis='y', colors='0.35')
     ax2.grid(False)
     # numbers for the report

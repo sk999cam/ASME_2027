@@ -53,7 +53,7 @@ ax.set_xlim(4, 20)
 ax.set_xticks([4, 8, 12, 16, 20])
 ax.set_ylim(0, 4.6)
 ax.legend(handles=[hand[k] for k in ('193M', '50M 3DNS', '20M LES', 'RANS')], loc='upper right',
-          fontsize=plt.rcParams['font.size'] - 1, handlelength=2.0, labelspacing=0.25, borderaxespad=0.3, frameon=True, facecolor='white', framealpha=0.5)
+          fontsize=plt.rcParams['font.size'] - 1, handlelength=2.0, labelspacing=0.25, borderaxespad=0.8, frameon=True, facecolor='white', framealpha=0.5)
 fig.tight_layout(pad=0.3)
 fig.savefig(PAPER)
 print('saved', PAPER, fig.get_size_inches())
