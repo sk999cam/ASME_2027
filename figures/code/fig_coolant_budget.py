@@ -168,7 +168,7 @@ def panel_a(ax, out, les=None):
                         arrowprops=dict(arrowstyle='-|>', color=col, lw=0.7, shrinkA=1, shrinkB=1, mutation_scale=7), zorder=zo)
     ax.set_ylabel(r'$\Gamma/(U_\infty D)$')
     ax.set_ylim(0, 0.2)
-    ax.text(0.97, 0.62, 'CRVP', transform=ax.transAxes, ha='right', va='center')
+    ax.text(10.0, 0.117, 'CRVP', ha='center', va='center')
     ax.text(HVTXT[LAYOUT][2][0], HVTXT[LAYOUT][2][1], 'HV legs', ha='center', va='center')
 
 
@@ -347,7 +347,7 @@ def draw(layout, out, d, pdf=None, les=None, dl=None):
     if les is not None:
         handles.append(Line2D([], [], color=CLES, ls='-', label='20M LES'))
     if layout == '2x2low':          # legend of the three simulations inside panel (a), upper middle, clear of the CRVP curves and labels
-        axs[0].legend(handles=handles, loc='upper left', bbox_to_anchor=(0.27, 0.99), frameon=False, fontsize=fs, handlelength=1.2,
+        axs[0].legend(handles=handles, loc='upper right', bbox_to_anchor=(0.995, 0.99), frameon=False, fontsize=fs, handlelength=1.2,
                       labelspacing=0.2, borderpad=0.1, handletextpad=0.5, borderaxespad=0.0)
     else:
         fig.legend(handles=handles, loc='lower center', ncol=len(handles), frameon=False, fontsize=fs, handlelength=1.8, columnspacing=1.5,
