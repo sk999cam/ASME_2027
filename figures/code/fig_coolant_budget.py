@@ -162,8 +162,10 @@ def panel_a(ax, out, les=None):
 
 
 def J(a, d, b):
-    if b in ('#', '*'):                       # swap markers: no simulation subscript
-        return r'$J^{\mathrm{%s}}_{%s,%s}$' % (a, d, '\\' + b if b == '#' else b)
+    if b == '*':                              # swap marker: the asterisk is a separate text piece (curve_label), mathtext raises it
+        return r'$J^{\mathrm{%s}}_{%s,}$*' % (a, d)
+    if b == '#':
+        return r'$J^{\mathrm{%s}}_{%s,\#}$' % (a, d)
     return r'$J^{\mathrm{%s}}_{%s,\mathrm{%s}}$' % (a, d, b)
 
 
@@ -181,14 +183,22 @@ LABELS = {
 }
 
 
+STAR_FS, STAR_OFF = 8.0, (-2.5, -5.2)      # asterisk of the swap label: font size (pt), offset from the lower right corner of the label (pt)
+
+
 def curve_label(ax, col, ls, text, px, txy):
     """Direct label in the colour of the curve (col, ls pick the line), thin leader ending in a small dot on the curve at x = px."""
     ln = [l for l in ax.lines if l.get_linestyle() == ls and matplotlib.colors.same_color(l.get_color(), col) and len(l.get_xdata()) > 3][0]
     py = float(np.interp(px, ln.get_xdata(), ln.get_ydata()))
     ax.plot([px], [py], 'o', ms=2.0, color=col, zorder=5, clip_on=False)
     rel = (0.0, 0.5) if px < txy[0] else (0.5, 0.5)      # leader leaves the left edge of the text when the dot lies to its left
-    ax.annotate(text, xy=(px, py), xytext=txy, color=col, ha='left', va='center', fontsize=plt.rcParams['font.size'] - 1,
-                arrowprops=dict(arrowstyle='-', color=col, lw=0.5, shrinkA=1, shrinkB=0, relpos=rel), zorder=5)
+    star = text.endswith('*')
+    fs = plt.rcParams['font.size'] - 1
+    a1 = ax.annotate(text[:-1] if star else text, xy=(px, py), xytext=txy, color=col, ha='left', va='center', fontsize=fs,
+                     arrowprops=dict(arrowstyle='-', color=col, lw=0.5, shrinkA=1, shrinkB=0, relpos=rel), zorder=5)
+    if star:                                              # asterisk lowered onto the subscript line, larger than the subscript so its size matches the '#' label
+        ax.annotate('*', xy=(1.0, 0.0), xycoords=lambda r: matplotlib.text.Text.get_window_extent(a1, r),      # text box only, without the leader xytext=STAR_OFF, textcoords='offset points', color=col, ha='left', va='baseline',
+                    fontsize=STAR_FS, zorder=5)
 
 
 def panel_b(ax):
