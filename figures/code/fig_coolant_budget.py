@@ -35,14 +35,15 @@ OUT = '/home/sk999/Documents/ASME_2027/figures/fig_coolant_budget.pdf'
 PNG = {'row': '/home/sk999/Documents/ASME_2027/planning/review/46_fig_coolant_budget_row.png',
        '2x2': '/home/sk999/Documents/ASME_2027/planning/review/59_fig_coolant_budget_les.png',
        '2x2low': '/home/sk999/Documents/ASME_2027/planning/review/59_fig_coolant_budget_les.png'}
-SIZE = {'row': (7.5, 2.0), '2x2': (7.5, 6.5), 'row4': (7.5, 2.9), '2x2low': (7.5, 4.0)}
+SIZE = {'row': (7.5, 2.0), '2x2': (7.5, 6.5), 'row4': (7.5, 2.9), '2x2low': (7.5, 3.66)}
 VARDIR = '/tmp/claude-1001/-home-sk999-Documents-ASME-2027/f4c92ceb-6df8-4254-96c3-6552d15d0ecf/scratchpad/variants/'      # candidate layouts (python3 fig_coolant_budget.py --layout row4|2x2low)
 VARFILE = {'row4': 'fig_coolant_budget_row4.pdf'}
 OKABE_ITO = ['#000000', '#E69F00', '#56B4E9', '#009E73', '#F0E442', '#0072B2', '#D55E00', '#CC79A7']
 C193, CRANS = OKABE_ITO[0], OKABE_ITO[5]
 CLES = '#E69F00'     # 20M LES, paper-wide colour (owner 2026-11-28)
 ZO = {'193': 2.0, 'rans': 3.0, 'les': 4.0}   # drawing order: lighter colours on top of darker ones (193M black < RANS blue < LES orange); bands 0.1 below their line
-ZC = {C193: ZO['193'], CRANS: ZO['rans'], CLES: ZO['les']}
+CSWP_R, CSWP_D = '#CC79A7', '#009E73'      # panel (c) swapped curves: J^s_{w,#} (RANS mass flux, DNS coolant), J^s_{w,*} (DNS mass flux, RANS coolant); Okabe-Ito
+ZC = {C193: ZO['193'], CRANS: ZO['rans'], CSWP_D: 3.5, CSWP_R: 3.7, CLES: ZO['les']}      # order by lightness: black < blue < green < reddish purple < orange
 WB = '/mnt/Elements/DNS/analysis/asme2027_figs/wall_balance/'
 SURF_LES, SURF_C50 = WB + 'n7_surface_c193b_b010_les20_zxpt.npz', WB + 'n7_surface_c193b_b010_c50b_zxpt.npz'
 SWAP_LES, SWAP_C50 = WB + 'n7_swap_lateral_les20.npz', WB + 'n7_swap_lateral_c50b.npz'
@@ -184,8 +185,8 @@ LAB_2X2 = {
     'b': [(CRANS, '-', J('m', 'w', 'RANS'), 9.5, (12.5, 21.0)), (CRANS, '--', J('t', 'w', 'RANS'), 5.0, (4.1, 1.6)),
           (C193, '-', J('m', 'w', 'DNS'), 8.0, (9.8, 34.0)), (C193, '--', J('t', 'w', 'DNS'), 6.5, (9.8, 40.0)),
           (CLES, '-', J('m', 'w', 'LES'), 9.0, (9.8, 28.0)), (CLES, '--', J('t', 'w', 'LES'), 5.0, (9.8, 46.0))],
-    'c': [(CRANS, '-', J('m', 'w', 'RANS'), 8.0, (10.5, 24.0)), (CRANS, '--', J('s', 'w', '#'), 5.5, (9.8, 38.0)),
-          (C193, '--', J('s', 'w', '*'), 5.5, (9.8, 44.0)), (C193, '-', J('m', 'w', 'DNS'), 5.5, (9.8, 32.0)),
+    'c': [(CRANS, '-', J('m', 'w', 'RANS'), 8.0, (10.5, 24.0)), (CSWP_R, '--', J('s', 'w', '#'), 5.5, (9.8, 38.0)),
+          (CSWP_D, '--', J('s', 'w', '*'), 5.5, (9.8, 44.0)), (C193, '-', J('m', 'w', 'DNS'), 5.5, (9.8, 32.0)),
           (CLES, '-', J('m', 'w', 'LES'), 6.0, (4.2, 1.6))],
     'd': [(CRANS, '-', J('m', 'y', 'RANS'), 7.0, (8.5, -13.0)), (CRANS, '--', J('t', 'y', 'RANS'), 7.0, (5.8, -1.8)),
           (C193, '-', J('m', 'y', 'DNS'), 10.5, (11.5, -9.5)), (C193, '--', J('t', 'y', 'DNS'), 8.0, (5.0, 5.8)),
@@ -196,7 +197,7 @@ LAB_ROW4 = {
     'b': [(CLES, '--', J('t', 'w', 'LES'), 5.0, (9.5, 46.5)), (C193, '--', J('t', 'w', 'DNS'), 6.5, (9.5, 41.0)),
           (C193, '-', J('m', 'w', 'DNS'), 8.0, (9.5, 35.5)), (CLES, '-', J('m', 'w', 'LES'), 9.0, (9.5, 30.0)),
           (CRANS, '--', J('t', 'w', 'RANS'), 10.5, (9.5, 24.5)), (CRANS, '-', J('m', 'w', 'RANS'), 9.5, (13.5, 16.0))],
-    'c': [(C193, '--', J('s', 'w', '*'), 5.5, (9.5, 46.5)), (CRANS, '--', J('s', 'w', '#'), 5.5, (9.5, 41.0)),
+    'c': [(CSWP_D, '--', J('s', 'w', '*'), 5.5, (9.5, 46.5)), (CSWP_R, '--', J('s', 'w', '#'), 5.5, (9.5, 41.0)),
           (C193, '-', J('m', 'w', 'DNS'), 5.5, (9.5, 35.5)), (CLES, '-', J('m', 'w', 'LES'), 6.0, (9.5, 30.0)),
           (CRANS, '-', J('m', 'w', 'RANS'), 8.0, (11.5, 22.5))],
     'd': [(C193, '--', J('t', 'y', 'DNS'), 8.0, (4.2, 4.8)), (CLES, '--', J('t', 'y', 'LES'), 11.0, (11.5, 4.8)),
@@ -207,7 +208,7 @@ LAB_2X2LOW = {
     'b': [(CLES, '--', J('t', 'w', 'LES'), 5.0, (11.5, 47.0)), (C193, '--', J('t', 'w', 'DNS'), 6.5, (11.5, 39.4)),
           (C193, '-', J('m', 'w', 'DNS'), 8.0, (11.5, 31.8)), (CLES, '-', J('m', 'w', 'LES'), 9.0, (11.5, 24.2)),
           (CRANS, '--', J('t', 'w', 'RANS'), 10.5, (11.5, 16.6)), (CRANS, '-', J('m', 'w', 'RANS'), 14.0, (16.0, 12.0))],
-    'c': [(C193, '--', J('s', 'w', '*'), 5.5, (8.5, 46.0)), (CRANS, '--', J('s', 'w', '#'), 5.5, (8.5, 38.5)),
+    'c': [(CSWP_D, '--', J('s', 'w', '*'), 5.5, (8.5, 46.0)), (CSWP_R, '--', J('s', 'w', '#'), 5.5, (8.5, 38.5)),
           (C193, '-', J('m', 'w', 'DNS'), 5.5, (8.5, 31.0)), (CLES, '-', J('m', 'w', 'LES'), 6.0, (8.5, 23.5)),
           (CRANS, '-', J('m', 'w', 'RANS'), 10.0, (15.0, 20.0))],
     'd': [(C193, '--', J('t', 'y', 'DNS'), 8.0, (5.0, 5.8)), (CLES, '--', J('t', 'y', 'LES'), 13.0, (10.5, 5.8)),
@@ -269,8 +270,8 @@ def panel_c(ax, d, dl=None):
     x = d['x_D']
     # plain-language legend: solid = a simulation's own flux; dashed = one field taken from the other simulation
     combos = [('RANS', 'RANS', CRANS, '-', 'RANS'),
-              ('RANS', '193', CRANS, '--', 'RANS velocity, 193M DNS coolant'),
-              ('193', 'RANS', C193, '--', '193M DNS velocity, RANS coolant'),
+              ('RANS', '193', CSWP_R, '--', 'RANS velocity, 193M DNS coolant'),
+              ('193', 'RANS', CSWP_D, '--', '193M DNS velocity, RANS coolant'),
               ('193', '193', C193, '-', '193M DNS')]
     for a, b, col, ls, lab in combos:
         j = d['swap_w%s_c%s_J' % (a, b)]
@@ -341,12 +342,16 @@ def draw(layout, out, d, pdf=None, les=None, dl=None):
             a.set_xlabel(r'$x/D$')
         a.text(0.0, 1.02, '(%s)' % t, transform=a.transAxes, ha='left', va='bottom')
     fs = LFS
-    fig.tight_layout(pad=0.3, w_pad=0.5, h_pad=0.6, rect=(0, {'row': 0.1, 'row4': 0.1, '2x2low': 0.085}.get(layout, 0.06), 1, 1))
+    fig.tight_layout(pad=0.3, w_pad=0.5, h_pad=0.6, rect=(0, {'row': 0.1, 'row4': 0.1, '2x2low': 0.0}.get(layout, 0.06), 1, 1))
     handles = [Line2D([], [], color=C193, ls='-', label='193M DNS'), Line2D([], [], color=CRANS, ls='-', label='RANS 50M')]
     if les is not None:
         handles.append(Line2D([], [], color=CLES, ls='-', label='20M LES'))
-    fig.legend(handles=handles, loc='lower center', ncol=len(handles), frameon=False, fontsize=fs, handlelength=1.8, columnspacing=1.5,
-               bbox_to_anchor=(0.5, 0.0))
+    if layout == '2x2low':          # legend of the three simulations inside panel (a), upper middle, clear of the CRVP curves and labels
+        axs[0].legend(handles=handles, loc='upper left', bbox_to_anchor=(0.27, 0.99), frameon=False, fontsize=fs, handlelength=1.2,
+                      labelspacing=0.2, borderpad=0.1, handletextpad=0.5, borderaxespad=0.0)
+    else:
+        fig.legend(handles=handles, loc='lower center', ncol=len(handles), frameon=False, fontsize=fs, handlelength=1.8, columnspacing=1.5,
+                   bbox_to_anchor=(0.5, 0.0))
     print(layout, 'figsize', size, 'axes box w x h in:', [(round(a.get_position().width * size[0], 2), round(a.get_position().height * size[1], 2)) for a in axs])
     if pdf:
         fig.savefig(pdf)
