@@ -309,7 +309,7 @@ def main(layout='2x2low'):
         f'{np.interp(q, xg, gb_[0]):.3f} / {np.interp(q, xg, gb_[1]):.3f}' for q in (5, 10, 15, 20)))
     ax2.set_ylim(0, 1)
     ax2.set_ylabel(r'$\gamma_{mid}$', color='0.35')
-    ax2.legend(loc='upper left', bbox_to_anchor=(0.0, 0.84), frameon=False, fontsize=FS - 1, handlelength=2.2, labelspacing=0.2,
+    ax2.legend(loc='upper left', bbox_to_anchor=(0.0, 0.79), frameon=True, facecolor='white', framealpha=0.5, fontsize=FS - 1, handlelength=2.2, labelspacing=0.2,
                borderaxespad=0.2, handletextpad=0.4)
     ax2.tick_params(axis='y', colors='0.35')
     ax2.grid(False)

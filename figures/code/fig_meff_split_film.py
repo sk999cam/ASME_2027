@@ -137,7 +137,7 @@ cols = ['#000000', '#CC79A7', '#56B4E9', '#009E73', '#D55E00']      # rho pink: 
 styles = ['-', '--', '-.', ':', (0, (3, 1, 1, 1, 1, 1))]
 
 # Drawn at the printed size for a full column (3.56 in; include width=\columnwidth, scale 1); body text 10 pt -> sf = 10/22.
-set_mpl_params(10 / 22, grid_on=False)
+set_mpl_params(10 / 22, grid_on=True)
 plt.rcParams['axes.prop_cycle'] = cycler(color=OKABE_ITO)
 fig, (ax, ax2, ax3) = plt.subplots(1, 3, figsize=(7.5, 2.55))
 series = [tot] + [p4[:, i] for i in range(4)]
@@ -156,7 +156,7 @@ for s, n_, c_, ls in zip(series, names, cols, styles):
                 arrowprops=dict(arrowstyle='-', color=c_, lw=0.5, shrinkA=1, shrinkB=0))
 if LES:
     ax.plot(x, tot_les, color='#E69F00', ls='-.', lw=1.5, label='20M LES', zorder=7)            # total only, not the factor split
-    ax.legend(loc='upper left', frameon=False, handlelength=2.2, borderaxespad=0.3, fontsize=plt.rcParams['font.size'] - 1)
+    ax.legend(loc='upper left', frameon=True, facecolor='white', framealpha=0.5, handlelength=2.2, borderaxespad=0.3, fontsize=plt.rcParams['font.size'] - 1)
 ax.axhline(0, color='k', lw=0.5)
 ax.set_xlim(4, 20)
 ax.set_ylim(-0.85, 0.75 if LES else 0.6)
@@ -171,7 +171,7 @@ for a_, vals, lab in ((ax2, (rk, rl, rc), r'below $z_x$'), (ax3, (rka, rla, rca)
     a_.text(0.04, 0.96, lab, transform=a_.transAxes, ha='left', va='top')
 ax2.set_ylabel('ratio RANS / 193M DNS')
 ax2.legend(handles=[Line2D([], [], color=c_, ls=ls, lw=0.8, label=l_) for c_, ls, l_ in fac], loc='upper right',
-           fontsize=plt.rcParams['font.size'] - 1, handlelength=2.2, borderaxespad=0.3, labelspacing=0.2, frameon=False)
+           fontsize=plt.rcParams['font.size'] - 1, handlelength=2.2, borderaxespad=0.3, labelspacing=0.2, frameon=True, facecolor='white', framealpha=0.5)
 for a_, t in ((ax, '(a)'), (ax2, '(b)'), (ax3, '(c)')):
     a_.set_xlabel(r'$x/D$')
     a_.set_xticks([5, 10, 15, 20])
