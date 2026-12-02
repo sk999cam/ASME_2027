@@ -216,12 +216,12 @@ def write_table(curves, exp_lines, y15_lo, xl_hi, cl_hi, mp_hi, y15_hi, ee, ee_h
 
 VARIANTS = '/tmp/claude-1001/-home-sk999-Documents-ASME-2027/f4c92ceb-6df8-4254-96c3-6552d15d0ecf/scratchpad/variants/'
 # layout -> (rows, cols, figsize in, text size pt, output pdf). '2x2' is the version published in figures/ (not rewritten by the candidates).
-LAYOUTS = {'2x2': (2, 2, (7.5, 5.6), 10.0, OUT),
+LAYOUTS = {'2x2': (2, 2, (7.5, 5.6), 10.0, VARIANTS + 'fig_eta_x_2x2.pdf'),
            'row4': (1, 4, (7.5, 2.55), 8.0, VARIANTS + 'fig_eta_x_row4.pdf'),
-           '2x2low': (2, 2, (7.5, 4.1), 9.0, VARIANTS + 'fig_eta_x_2x2low.pdf')}
+           '2x2low': (2, 2, (7.5, 4.1), 9.0, OUT)}       # paper figure (owner 2026-12-02): 2 by 2, 7.5 in wide, 9 pt text, 8 pt one-line legend
 
 
-def main(layout='2x2'):
+def main(layout='2x2low'):
     nr, nc, figsize, pt, out_pdf = LAYOUTS[layout]
     os.makedirs(os.path.dirname(out_pdf), exist_ok=True)
     # Drawn at the printed size (full width, include scale 1); text pt points at print -> sf = pt/22.
@@ -279,7 +279,7 @@ def main(layout='2x2'):
         for ln_, k_ in ((exp_lines + (y15_lo,), kw), ((xl_hi, cl_hi, mp_hi, y15_hi), kw_hi)):
             xx, vv = ln_[0], ln_[i]
             m = np.isfinite(vv) & (xx >= 2.2) & (xx <= XMAX)
-            ax.plot(xx[m][::4], vv[m][::4], zorder=2, **k_)
+            ax.plot(xx[m][::8], vv[m][::8], zorder=2, **k_)     # every 0.8 D (panels b-d: half the earlier density)
     # gamma_mid(x) of the 193M on a secondary axis of panel (c)
     G = GV.load_z010('c193b')['gamma']                         # (x, y), high-pass v-stress detector, policy threshold
     jm = np.where(np.abs(GV.YG) >= 2.81 - 1e-9)[0]
@@ -290,7 +290,13 @@ def main(layout='2x2'):
     xg_old = GX.XG
     ok = xg <= XMAX + 1e-9
     ax2 = A_MID.twinx()
-    ax2.plot(xg[ok], gmid[ok], color='0.5', ls='--', lw=plt.rcParams['lines.linewidth'], label=r'$\gamma_{mid}$ (193M DNS)')
+    ax2.plot(xg[ok], gmid[ok], color='0.5', ls='--', lw=plt.rcParams['lines.linewidth'], label='193M DNS')
+    # 20M LES: same detector, same band and Otsu threshold (policy_logth: the 193M intermittent-band threshold applied to both runs), z010 of c20bw b006
+    gles = GV.load_z010('c20bw')['gamma'][:, jm].mean(1)
+    thr_les = GV.policy_logth('c20bw')
+    ax2.plot(xg[ok], gles[ok], color=STYLE['20M LES'][0], ls=(0, (4, 1.2, 1, 1.2)), lw=plt.rcParams['lines.linewidth'], label='20M LES')
+    print('gamma_mid x/D 10 15 20: 20M LES ' + ' '.join(f'{np.interp(q, xg, gles):.3f}' for q in (10, 15, 20)) + ' | 193M DNS '
+          + ' '.join(f'{np.interp(q, xg, gmid):.3f}' for q in (10, 15, 20)) + f' | threshold log10 d = {thr_les:.3f} (d = {10 ** thr_les:.3g} U^2), 193M {GV.policy_logth("c193b"):.3f}')
     fr_ = GV.load('c193b', 'z010')['frac'][1]
     lt_ = GV.policy_logth('c193b')
     gb_ = [GV.gamma_at(fr_, lt_ + np.log10(f))[:, jm].mean(1) for f in GV.FAC]      # threshold x0.5 (upper), x2 (lower)
@@ -302,7 +308,9 @@ def main(layout='2x2'):
     print('gamma_mid at threshold x0.5 / x2, x/D 5 10 15 20: ' + ' | '.join(
         f'{np.interp(q, xg, gb_[0]):.3f} / {np.interp(q, xg, gb_[1]):.3f}' for q in (5, 10, 15, 20)))
     ax2.set_ylim(0, 1)
-    ax2.set_ylabel(r'$\gamma_{mid}$ (193M DNS)', color='0.35')
+    ax2.set_ylabel(r'$\gamma_{mid}$', color='0.35')
+    ax2.legend(loc='upper left', bbox_to_anchor=(0.0, 0.84), frameon=False, fontsize=FS - 1, handlelength=2.2, labelspacing=0.2,
+               borderaxespad=0.2, handletextpad=0.4)
     ax2.tick_params(axis='y', colors='0.35')
     ax2.grid(False)
     # numbers for the report
@@ -350,10 +358,7 @@ def main(layout='2x2'):
                    handlelength=1.3, columnspacing=0.7, handletextpad=0.3, borderaxespad=0.1)
         fig.tight_layout(pad=0.3, w_pad=0.5, h_pad=0.6, rect=(0, 0, 1, 0.92 if layout == 'row4' else 0.94))
     fig.savefig(out_pdf)
-    if layout == '2x2':
-        fig.savefig(PREVIEW, dpi=200)
-    else:
-        fig.savefig(out_pdf.replace('.pdf', '.png'), dpi=200)
+    fig.savefig(PREVIEW if out_pdf == OUT else out_pdf.replace('.pdf', '.png'), dpi=200)      # PNG previews never go into figures/
     print('layout', layout, 'size in', fig.get_size_inches())
     write_table(curves, exp_lines, y15_lo, xl_hi, cl_hi, mp_hi, y15_hi, ee, ee_hi, xe)
 
@@ -361,6 +366,6 @@ def main(layout='2x2'):
 if __name__ == '__main__':
     import argparse
     ap = argparse.ArgumentParser()
-    ap.add_argument('--layout', choices=sorted(LAYOUTS), default='2x2',
-                    help="'2x2' rewrites figures/fig_eta_x.pdf; 'row4' and '2x2low' write candidates to the scratchpad variants folder")
+    ap.add_argument('--layout', choices=sorted(LAYOUTS), default='2x2low',
+                    help="'2x2low' (default) writes figures/fig_eta_x.pdf; '2x2' and 'row4' write alternatives to the scratchpad variants folder")
     main(ap.parse_args().layout)

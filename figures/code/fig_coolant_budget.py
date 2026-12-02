@@ -30,13 +30,14 @@ import fig_mean_features as MF  # noqa: E402
 import fig_flux_eta as FE  # noqa: E402
 import fig_swap_lateral as SL  # noqa: E402
 
-LAYOUT = '2x2'   # '2x2' (paper, owner 2026-11-27): 2 x 2 grid, 7.5 in wide (figure*, \textwidth); 'row': four near-square panels, 7.5 in wide. The chosen one goes to OUT.
+LAYOUT = '2x2low'   # '2x2low' (paper, owner 2026-12-02): 2 x 2 grid, 7.5 x 4.0 in (figure*, \textwidth); '2x2' (7.5 x 6.5 in) and 'row' are earlier layouts; 'row4' is a candidate (written to VARDIR). The chosen one goes to OUT.
 OUT = '/home/sk999/Documents/ASME_2027/figures/fig_coolant_budget.pdf'
 PNG = {'row': '/home/sk999/Documents/ASME_2027/planning/review/46_fig_coolant_budget_row.png',
-       '2x2': '/home/sk999/Documents/ASME_2027/planning/review/59_fig_coolant_budget_les.png'}
+       '2x2': '/home/sk999/Documents/ASME_2027/planning/review/59_fig_coolant_budget_les.png',
+       '2x2low': '/home/sk999/Documents/ASME_2027/planning/review/59_fig_coolant_budget_les.png'}
 SIZE = {'row': (7.5, 2.0), '2x2': (7.5, 6.5), 'row4': (7.5, 2.9), '2x2low': (7.5, 4.0)}
 VARDIR = '/tmp/claude-1001/-home-sk999-Documents-ASME-2027/f4c92ceb-6df8-4254-96c3-6552d15d0ecf/scratchpad/variants/'      # candidate layouts (python3 fig_coolant_budget.py --layout row4|2x2low)
-VARFILE = {'row4': 'fig_coolant_budget_row4.pdf', '2x2low': 'fig_coolant_budget_2x2low.pdf'}
+VARFILE = {'row4': 'fig_coolant_budget_row4.pdf'}
 OKABE_ITO = ['#000000', '#E69F00', '#56B4E9', '#009E73', '#F0E442', '#0072B2', '#D55E00', '#CC79A7']
 C193, CRANS = OKABE_ITO[0], OKABE_ITO[5]
 CLES = '#E69F00'     # 20M LES, paper-wide colour (owner 2026-11-28)
@@ -206,8 +207,8 @@ LAB_2X2LOW = {
     'b': [(CLES, '--', J('t', 'w', 'LES'), 5.0, (11.5, 47.0)), (C193, '--', J('t', 'w', 'DNS'), 6.5, (11.5, 39.4)),
           (C193, '-', J('m', 'w', 'DNS'), 8.0, (11.5, 31.8)), (CLES, '-', J('m', 'w', 'LES'), 9.0, (11.5, 24.2)),
           (CRANS, '--', J('t', 'w', 'RANS'), 10.5, (11.5, 16.6)), (CRANS, '-', J('m', 'w', 'RANS'), 14.0, (16.0, 12.0))],
-    'c': [(C193, '--', J('s', 'w', '*'), 5.5, (11.5, 46.0)), (CRANS, '--', J('s', 'w', '#'), 5.5, (11.5, 38.5)),
-          (C193, '-', J('m', 'w', 'DNS'), 5.5, (11.5, 31.0)), (CLES, '-', J('m', 'w', 'LES'), 6.0, (11.5, 23.5)),
+    'c': [(C193, '--', J('s', 'w', '*'), 5.5, (8.5, 46.0)), (CRANS, '--', J('s', 'w', '#'), 5.5, (8.5, 38.5)),
+          (C193, '-', J('m', 'w', 'DNS'), 5.5, (8.5, 31.0)), (CLES, '-', J('m', 'w', 'LES'), 6.0, (8.5, 23.5)),
           (CRANS, '-', J('m', 'w', 'RANS'), 10.0, (15.0, 20.0))],
     'd': [(C193, '--', J('t', 'y', 'DNS'), 8.0, (5.0, 5.8)), (CLES, '--', J('t', 'y', 'LES'), 13.0, (10.5, 5.8)),
           (CRANS, '--', J('t', 'y', 'RANS'), 7.0, (5.8, -1.8)), (CRANS, '-', J('m', 'y', 'RANS'), 9.0, (9.5, -12.8)),
