@@ -240,50 +240,230 @@ where $\dot m_c$ is the coolant mass flow, $A_m=\pi D^2/4$ the metering cross-se
 where $T_w$ is the wall temperature and $T_{0,\infty}$ and $T_{0,c}$ are the stagnation temperatures of the free stream and the coolant. Using the 7-7-7 database the operating point was chose to match the peak spanwise effectiveness ($\overline{\eta}$) at $BR=1.5$ and $DR=1.5$.\\
 
 \noindent
-All simulations were conducted on a single family of meshes at different resolutions, with the same boundary conditions. They are named by model and mesh size: RANS 5M and RANS 50M, 320M LES, 50M ILES (implicit LES and the 100M and 193M DNS. The 193M DNS averaged over 10 through flows (TF) is the reference for every comparison in this paper. The RANS simulations were run in STAR-CCM+ with a coupled density based solver and the $k-\omega$ SST model \cite{menter1994} with the $\gamma-Re_\theta$ transition model \cite{langtry2009}. Convergence is measured though the fall of residuals by 6-8 decades to a level of $10^{-6}$ on all with the RANS 5M solution and RANS 50M solution agreeing in $\BR$ to within $0.06\%$ and $\overline{\eta}$ averaged between $x/D$ of 4-20 to within $0.1\%$. The scale resolving LES and DNS simulations were run with 3DS, a high order compressible finite difference solver \cite{wheeler2016}, with a seven pint stencil and eighth-order filter \cite{tam1993}. The 20M LES used a wall adapting local eddy viscosity (WALE) subgrid model \cite{nicoud1999}. Each simulation was run until the drift of $\BR$ was less than $1\%$ and then averaged over the number of TF given in \autoref{tab:rungs}. Comparing the 193M DNS at 6TF and 10TF, between the two, $\BR$ changes by $0.07\%$ and $\overline{\eta}$ over $x/D$ 4-20 by $0.36\%$ showing that by 6TF showing convergence of the time average statistics.\\
+All simulations were conducted on a single family of meshes at different resolutions, with the same boundary conditions. They are named by model and mesh size: RANS 5M and RANS 50M, 320M LES, 50M ILES (implicit LES and the 100M DNS and 193M DNS (reference). The 193M DNS averaged over 10 through flows (TF) is the reference for every comparison in this paper. The RANS simulations were run in STAR-CCM+ with a coupled density based solver and the $k-\omega$ SST model \cite{menter1994} with the $\gamma-Re_\theta$ transition model \cite{langtry2009}. Convergence is measured though the fall of residuals by 6-8 decades to a level of $10^{-6}$ on all with the RANS 5M solution and RANS 50M solution agreeing in $\BR$ to within $0.06\%$ and $\overline{\eta}$ averaged between $x/D$ of 4-20 to within $0.1\%$. The scale resolving LES and DNS simulations were run with 3DS, a high order compressible finite difference solver \cite{wheeler2016}, with a seven pint stencil and eighth-order filter \cite{tam1993}. The 20M LES used a wall adapting local eddy viscosity (WALE) subgrid model \cite{nicoud1999}. Each simulation was run until the drift of $\BR$ was less than $1\%$ and then averaged over the number of TF given in \autoref{tab:rungs}. Comparing the 193M DNS at 6TF and 10TF, between the two, $\BR$ changes by $0.07\%$ and $\overline{\eta}$ over $x/D$ 4-20 by $0.36\%$ showing that by 6TF showing convergence of the time average statistics.\\
 
 \noindent
 The coolant inlet has the same stagnation pressure ($p_{0,c}$ and temperature ($T_{0,c}$) of $81110Pa$ and $199K$ applied in every case so the achieved $\BR$ is a result of each simulation. \autoref{tab:rungs} shows the achieved $\BR$ in each simulation ranging from 1.498 to 1.592. The effectiveness measured by \citea{schroeder2014} peaks near $\BR=1.5$ and changes by about its uncertainty between $\BR$ of 1.0 and 2.0, so a difference of a few per cent in $\BR$ is not expected to change the span-averaged effectiveness significantly. FST is introduced in the domain via a precursor box using the method of cite \citea{martin2023} with the domain outlet and top boundary held the free stream static pressure. In 3DNS these are characteristic boundaries with buffer zones at inlet and outlet to avoid acoustic wave reflections and viscosity follows Sutherland's law. in STAR-CCM+ the FST is set as an inlet intensity and viscosity is constant.\\
 
 \noindent
-The domain is subdivided into eight regions for analysis as shown in in \autoref{fig:config}. Inside the hole these are the metering section, the diffuser and the exit, with the split between the metering section and the diffuser $3.5D$ along the the hole axis from the origin.
+The domain is subdivided into eight regions for analysis as shown in in \autoref{fig:config}. Inside the hole these are the metering section, the diffuser and the exit, with the split between the metering section and the diffuser $3.5D$ along the the hole axis from the origin. Above the plate they are the approach layer, the jet, the near film and far film all with $z/D\leq4$ and above that limit is the freestream zone. Due to the 3DNS simulations having a buffer zone beyond $x/D=20$ no data is reported fro these zones in any simulations. Span averages are reported as area-weighted means over the domain pitch. The closure quantities are ratios of a turbulent flux to a mean gradient, so they are undefined or noisy where the mean gradients are small. Field quantities are therefore span-averaged only over the points where the strain rate of the 193M DNS exceeds $0.05U_\infty/D$, the same points for every simulation so that the averages are compared like for like.
 
 \begin{table*}[t]
 \caption{Simulations and meshes. $s$: scale factor of Equation~\ref{eq:count}; $^a$\,see
-Section~\ref{sec:mesh}; $\overline{y^+}$: mean wall $y^+$ on the plate over $x/D$ of 4--20, evaluated 40\,\um\ from
-the wall in both solvers (top face of the first cell in STAR-CCM+, first node in 3DNS).}\label{tab:rungs}
+Section~\ref{sec:mesh}; $\overline{y^+}$: mean wall $y^+$ on the plate over $x/D$ of 4--20.}\label{tab:rungs}
 \centering{%
 \begin{tabular}{@{}l c c l l c c c c@{}}
 \toprule
-Mesh & $s$ & Cells & Solver & Model & Filter coefficient & $\BR$ & $\overline{y^+}$ & Averaging \\
+Mesh & $s$ & Cells & Solver & Model  & $\BR$ & $\overline{y^+}$ & Averaging \\
 \midrule
-5M   & 0.30$^a$ & $5.77\times10^{6}$ & STAR-CCM+ & RANS, SST with $\gamma$--$\Reth$ & -- & 1.591 & 0.57 & steady \\
-20M  & 0.453 & $2.31\times10^{7}$ & 3DNS & LES, WALE & 0.03 & 1.498 & 0.66 & 6\,TF \\
-50M  & 0.628 & $5.31\times10^{7}$ & STAR-CCM+ & RANS, SST with $\gamma$--$\Reth$ & -- & 1.592 & 0.55 & steady \\
-     &       &                    & 3DNS & none (ILES) & 0.05 & 1.516 & 0.66 & 6\,TF \\
-100M & 0.796 & $1.13\times10^{8}$ & 3DNS & none (DNS) & 0.03 & 1.526 & 0.66 & 6\,TF \\
-193M & 1     & $1.92\times10^{8}$ & 3DNS & none (DNS, reference) & 0.03 & 1.520 & 0.65 & 10\,TF \\
+5M   & 0.30$^a$ & $5.77\times10^{6}$ & STAR-CCM+ & RANS, SST with $\gamma$--$\Reth$ & 1.591 & 0.57 & steady \\
+20M  & 0.453 & $2.31\times10^{7}$ & 3DNS & LES, WALE & 1.498 & 0.66 & 6\,TF \\
+50M  & 0.628 & $5.31\times10^{7}$ & STAR-CCM+ & RANS, SST with $\gamma$--$\Reth$ & 1.592 & 0.55 & steady \\
+     &       &                    & 3DNS & none (ILES) & 1.516 & 0.66 & 6\,TF \\
+100M & 0.796 & $1.13\times10^{8}$ & 3DNS & none (DNS) & 1.526 & 0.66 & 6\,TF \\
+193M & 1     & $1.92\times10^{8}$ & 3DNS & none (DNS, reference) & 1.520 & 0.65 & 10\,TF \\
 \bottomrule
 \end{tabular}
 }
 \end{table*}
-\clearpage
 
-\subsection{Configuration and Operating Point}\label{sec:config}
-\subsection{The Simulation Ladder}\label{sec:ladder}
-\subsection{Validation}\label{sec:validation}
-\subsection{Statistics and Sampling}\label{sec:stats}
-\subsection{Analysis Method}\label{sec:analysis}
+\subsection{Mesh Family and Coarsening Method}\label{sec:mesh}
+The meshes share a 23 block structure and differ in resolution only with coarser meshes obtained by downscaling the 193M reference mesh line by line. Since a point count of a line must be propagated to neighbouring blocks as block boundaries must have the same number of points the mesh could be reduced to 13 classes which set the dimension for all blocks. For class with count $N_{193}$ on the 193 mesh using a scalar factor $s$ shown in \autoref{tab:rungs} the count of the coarsend mesh, $N$ can be calculated with, 
+\begin{equation}\label{eq:count}
+N=\operatorname{round}\!\big((N_{193}-1)\,s\big)+1,
+\end{equation}
+so that the number of cells scale as $s^3$. The distribution of N points on every block line was maintained from the 193M mesh. The points of the 193M mesh are numberd from 0 to $N_{193}-1$ and the fractional point number ($\xi_m$) denotes a position between them where $\xi_m$ is found using,
+\begin{equation}\label{eq:place}
+\xi_m=m\,\frac{N_{193}-1}{N-1},\qquad m=0,\dots,N-1,
+\end{equation}
+The points of the coarser mesh were then placed in 3D space using a cubic interpolation through the coordinates $(x,y,z)$ of the four nearest 193M mesh points and evaluated at $\xi_m$. Using this method it is guaranteed that the coarser mesh is clustered in the same places as the 193M mesh. The first cell height on the walls were maintained in all meshes and load balancing for the different HPC systems used meant that some exceptions to the above rules were made. The 5M mesh shares the block structure but its point count was set block by block so its $s$ in \autoref{tab:rungs} is a volume weighted mean with per line $s$ ranging from $0.2-0.46$.
+
+\subsection{Achieved Mesh Resolution}\label{sec:resolution}
+The mesh resolution is given as the ratio of its grid size ($\Delta_{mesh}$ to the Kolmogorov length scale of the 193M DNS simulation ($\eta_{K,193}$),
+\begin{equation}\label{eq:res}
+\frac{\Delta_{\mathrm{mesh}}}{\eta_{K,193}}\le2,\quad \Delta_{\mathrm{mesh}}=|V|^{1/3},\quad
+\eta_{K,193}=\Big(\frac{\nu^3}{\varepsilon/\bar\rho}\Big)^{1/4},
+\end{equation}
+where $|V|$ is the cell volume, $\nu=\bar\mu/\bar\rho$ and $\varepsilon$ is the viscous dissipation in the 193M DNS. The bound of 2 follows the method of \citea{pope2000} which give $\kappa_{max}\eta_K>1.5$ where $\kappa_{max}$ is the largest resolved wave number. Using this we can derive that $\Delta/\eta_K\le\pi/1.5\sim2.1$. One $\eta_K$ field is used for all meshes,
+so that differences come from the mesh alone.\\
+
+\noindent
+\autoref{fig:resolution} shows the fraction of the volume in mesh above a given $\Delta_{mesh}/\eta_{K,193}$. The region above the plate up to $x/D=20$ is shown in (a), the film which lines between $2.36\leq x/D\leq20$ and $z/D\leq4$ shown in (b) and within the hole shown in (c) with the bound of 2 shown as a dashed vertical line. Above the plate in the 193M mesh the share above $\Delta_{mesh}/\eta_{K,193} = 2$ is $0.24\%$, $5.2\%$ on the 100M, $24\%$ on the 50M, $44\%$ on the 20M and $92\%$ on the 5M mesh. in the film it is $1.1\%$, $5.1\%$, $18\%$, $30\%$ and $90\%$ respectively with a median $\Delta_{mesh}/\eta_{K,193}$ of $0.8$ in the 193M. On the 193M reference mesh within the hole $26\%$ is above the bound with the diffuser being the worst resolved region with $34\%$ above caused by the local flow separation ( see \autoref{sec:film_effectiveness}) on the downstream wall. This is acceptable, since the bound concerns the smallest dissipative scales and the cells above it still resolve the scales that carry most of the dissipation and the results, taken mainly in the film, are still well resolved.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_resolution.pdf}
+\caption{Fraction of the volume above a given grid size $\deta$: (a) above the plate, (b) in the film, (c) in the
+hole. Dashed: $\deta=2$.}\label{fig:resolution}
+\end{figure*}
+
+\begin{figure*}[t]% 7.5 x 6.2 in: placed at the top of a page with text below it
+\centering
+\includegraphics{fig_overview_3d.png}
+\caption{Mean flow of (a) the 193M DNS, (b) the 20M LES and (c) the RANS 50M: isosurface $Q(D/\Uinf)^2=0.005$
+(grey) over the plate coloured by $\eta$, planes of $\bar\omega_xD/\Uinf$ at $x/D$ of 2, 4 and 10, and the plate
+seen from above (right).}\label{fig:overview}
+\end{figure*}
 
 \section{Results and Discussion}\label{sec:results}
-\subsection{Film-Cooling Performance Across the Ladder}\label{sec:performance}
-\subsection{Where the Modelled Turbulence Departs from the Resolved Turbulence}\label{sec:departures}
-\subsection{What Sets Each Departure: Energy, Length Scale and Alignment}\label{sec:causes}
-\subsection{Attribution to Flow Structures and Mechanisms}\label{sec:mechanisms}
-\subsection{Which Departures Matter for the Effectiveness}\label{sec:effectiveness}
-\subsection{Resolution Requirements and Cost}\label{sec:cost}
+This study will use three primary simulations to show the effect of resolution and modelling. The RANS 50M on a fine mesh with modelled turbulence, the 20M LES on a coarser mesh with little modelling and finally the reference 193M DNS against which both will be judged. The RANS 5M shows that the RANS result does not change with increased mesh resolution, the 100M DNS shows that the reference is converged, and the 50M ILES, on the same mesh as the RANS 50M, separates the effect of the model from that of the mesh. These cases show that a converged simulation at a finer resolution is not necessarily converged on the correct physics. 
+\begin{figure*}[t]
+\centering
+\includegraphics{fig_overview_planes.png}
+\caption{Mean $\bar\omega_xD/\Uinf$ and in-plane streamlines at $x/D$ of 2, 4 and 10, looking downstream: 193M
+DNS (top), 20M LES (middle), RANS 50M (bottom). Dashed: control volume of the coolant budget.}\label{fig:planes}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_eta_x.pdf}
+\caption{Effectiveness along the plate: (a) $\etab$, (b) centreline $\eta$, (c) mean $\eta$ of the lines
+$y/D=+1.5$ and $-1.5$, (d) mid-pitch $\eta$, and $\gamma$ of the 193M DNS and the 20M LES (right
+axis).}\label{fig:etax}
+\end{figure*}
+
+\subsection{Coolant Flow}\label{sec:coolant_flow}
+The three simulations share a vortex system downstream of the hole but the exact strength and locations of the vorticies differ. \autoref{fig:overview} visualises the vorticies at a $Q(D/U_\infty)^2=0.005$ with the two main features being the CRVP and the horese shoe vorticies (HV). In all three the HV wraps around the hole with the CRVP rolling up as the jet leaves the hole. The legs of the HV sit outboard of the CRVP with circulation of the opposite sign. \autoref{fig:planes} shows the cross-sectional view of streamwise circulation ($\omega_x$) at three streamwise stations. The 20M LES and 193M DNS have similar fields at every station while the HV legs of the RANS are not visible by $x/D=10$. The images at the right of \autoref{fig:overview} shows the surface $\eta$ showing the match between the DNS and LES films with the RANS film $33\%$ narrower on average.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_eta_lateral.pdf}
+\caption{Lateral profiles of $\eta$ across one pitch at $x/D$ of (a) 4, (b) 10 and (c) 20.}\label{fig:etalat}
+\end{figure*}
+
+\subsubsection{Film Effectiveness}\label{sec:film_effectiveness}
+At the same coolant inlet stagnation pressure the 50M RANS is able to pass $4.7\%$ more coolant than the 193M DNS reference with a $\BR$ of $1.592$ compared to $1.520$. This is due to the formation of two separation lobes on the downstream wall of the diffuser. The lobes in the scale resolving simulations have twice the cross sectional area when measured $2D$ along the metering centreline from the origin than the RANS so the RANS is able to recover more pressure in the diffuser. In the 193M DNS and 20M LES the lobes oscillate by exchanging volume at a Strouhal number ($St$) of 0.27 which causes the $\BR$ to oscillate too with a lag.\\
+
+\noindent
+The $\BR$ sets the adiabatic wall effectiveness and in the DNS and LES $\overline{\eta}$ agree with the low FST experimental values over $x/D$ of 2-4. The experimental values, taken from \citea{schroeder2016b}, are conducted at $\BR=1.5$, $\DR=1.5$ and two FST levels low ($Tu\sim0.5\%$) and high ($Tu\sim13.2\%$). Unlike the scale resolved simulations the RANS which is on average $21\%$ lower between $x/D$ 4-10 and $33\%$ lower between 10-20 as shown in \autoref{fig:etax} (a). Panel (b) in the same figure shows the RANS $\eta$ along the centreline ($y/D = 0$) lies above that of the experiment and DNS. At $y/D=\pm1.5$ and mid pitch ($y/D=\pm3$), shown in panels (c) and (d), it lies below the experiment and DNS/LES showing that the RANS is unable to distribute the coolant properly. The simulation retains coolant inside $|y/D|\leq \pm1.5$ and its lateral profile is narrower at every streamwise location.\\
+
+\noindent
+\autoref{fig:etalat} shows the lateral shape of $\eta$ across the pitch (experiments phase averaged from three pitches to one) at $x/D=4,10$ and $20$. At $y/D=\pm1.5$ and $x/D=4$ the DNS and LES have $\eta\sim0.25$ compared to an experimental value of $\sim0.137$ and continue to have a slightly elevated value at $y/D=\pm1.5$ thorughout the domain. At mid pitch they lie below the low-FST experiment for the entire domain with a late rise in $\eta$ downstream of $x/D=10$. On the centreline at $x/D=4$ the DNS $\eta$ lies above the experiment but the latter $x/D=10$ and $20$ stations it lies below as the film gets wider. These difference at in the exact shape explains the match in $\overline{\eta}$ of the scale resolved simulations where the depressed centreline and mid pitch $\eta$ compensates for the elevated $\eta$ at $y/D=\pm1.5$ leading to an overall good match. The pitch wise differences in the $\eta$ profiles can be accounted for by the difference in initial boundary layer state between the experiments and the DNS.\\
+
+\noindent
+Both experiments have a trip upstream of the holes so at the holes the approach boundary layer is already turbulent while in the simulations the approach layer is laminar. The lateral diffusion of the experiments just aft of the hole is highly elevated when compared to the simulations so the experiments can spread coolant laterally faster. \autoref{fig:etax} (c) shows the DNS/LES $\eta$ rising from $x/D\sim10$ to 0.024 for the DNS by $x/D=20$. This follows the state of the mid-pitch boundary layer transitioning from laminar to turbulent indicated by the mid pitch intermittency ($\gamma_{mid}$), calculated following \citea{dellacasagrande2023}, for the DNS (grey) and LES (yellow).\\
+
+\noindent
+The spread of the coolant, in the scale resolved simulations, is governed by the instantaneous motion of turbulent eddies which in RANS simulations is modelled as an eddy viscosity. To compare the RANS and scale resolved DNS/LES and effective eddy viscosity ($\mu_{eff}$) is defined following \cite{wu2018} that calculates a $\mu_{eff}$ that best fits the stress anisotropy ($a$) to the strain using,
+\begin{equation}\label{eq:meff}
+\meff=-\frac{a\!:\!S^{*}}{2|S^{*}|^2},
+\end{equation}
+where $S^*$ is the traceless strain rate tensor and $a:S^* = a_{ij}S^*_{ij}$ is the tensor inner product. Its spanwise mean is following the method described in \autoref{sec:config} and is shown in \autoref{fig:meff} with in valid points greyed out. The black line, $z_x(x)$, is derived using panel (a) as the first point above the wall at which the 50M RANS and the 193M DNS eddy viscosities equal each other rising from $z/D=0.59$ at $x/D=4$ to $z/D=0.94$ at $x/D=20$. Most of the analysis that follows is made below and above this line $z_x$ as above this line there generally a good match between RANS and DNS eddy viscosity but below it the RANS eddy viscosity is much lower. \autoref{fig:meff} (b) shows that the $\mu_{eff}$ of the 20M LES is close to that of the 193M DNS at most locations but $z_x$ is re plotted for reference. The same line of $z_x(x)$ is used for all analysis.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_meff_maps.png}
+\caption{Ratio to the 193M DNS of the conditional span mean of the eddy viscosity: (a) RANS 50M, (b) 20M LES;
+vertical scale stretched. Black line: $z_x$; grey: masked.}\label{fig:meff}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_coolant_budget.pdf}
+\caption{Coolant budget against the 193M DNS: (a) circulation of the CRVP and the HV legs; fluxes per unit length
+(Equations~\ref{eq:Jw} and~\ref{eq:Jy}, Table~\ref{tab:fluxterms}) (b) $J_w^{\mathrm{m}}$ and $J_w^{\mathrm{t}}$, (c)
+$J_w^{\mathrm{m}}$ and $J_w^{\mathrm{s}}$, (d) $J_y^{\mathrm{m}}$ and $J_y^{\mathrm{t}}$. Bands: range of the two
+sides (a), open markers: below the detection threshold.}\label{fig:budget}
+\end{figure*}
+
+\subsubsection{Coolant Budget}\label{sec:coolant_budget}
+The CRVP strength is shown in \autoref{fig:budget} (a). The DNS/LES CRVP strength ($\Gamma/(U_\infty D)$) agree with each other and both are weaker than the RANS which agrees with previously reported results for SST type models in film cooling \cite{laroche2023}. Comparing the vortex strengths initially the RANS is \textbf{X} times higher than the 193M DNS with the differnce reducing with streamwise distance. By $x/D\geq15$ the CRVP strengths between the simulations are within \textbf{X\%} of each other but the fractional difference remain high with the RANS \textbf{X} times stronger than the DNS and \textbf{X} times the LES by $x/D=20$. The HV legs in the DNS and LES also agree and are detectable for the entire length of $x/D$ 4-20 whereas in RANS they are undetectable past $x/D\sim4.1$\\
+
+\begin{table*}[t]
+\caption{Integrands of the coolant fluxes per unit length of Equations~\ref{eq:Jw} and~\ref{eq:Jy}.}\label{tab:fluxterms}
+\centering{\small
+\begin{tabular}{@{}c l l l l@{}}
+\toprule
+$a$ & Flux & $b$ & $\phi_{b}^{a}$ in Eq.~\ref{eq:Jw} & $\phi_{b}^{a}$ in Eq.~\ref{eq:Jy} \\
+\midrule
+m & mean & RANS, LES/DNS & $\bar\rho\,\tilde w\,\tilde c$ & $\bar\rho\,\tilde v\,\tilde c$ \\
+t & turbulent & LES/DNS & $\bar\rho\,\widetilde{w''c''}=\overline{\rho w c}-\bar\rho\,\tilde w\,\tilde c$ & $\bar\rho\,\widetilde{v''c''}=\overline{\rho v c}-\bar\rho\,\tilde v\,\tilde c$ \\
+t & turbulent & RANS & $-\dfrac{\mu_t}{\mathrm{Pr}_t}\,\dfrac{\partial\tilde c}{\partial z}$ & $-\dfrac{\mu_t}{\mathrm{Pr}_t}\,\dfrac{\partial\tilde c}{\partial y}$ \\
+\midrule
+s & swap \textbf{\#} & RANS & $\big(\bar\rho\,\tilde w\big)_{\mathrm{RANS}}\;\tilde c_{\,\mathrm{DNS}}$ & -- \\
+s & swap \raisebox{-0.5ex}{\textbf{*}} & DNS & $\big(\bar\rho\,\tilde w\big)_{\mathrm{DNS}}\;\tilde c_{\,\mathrm{RANS}}$ & -- \\
+\bottomrule
+\end{tabular}\par\smallskip
+\footnotesize In $J_y$: $v$ positive away from the centreline; mean of the two planes $y=\pm D/2$.}
+\end{table*}
+\noindent
+The overall vortex location and strength, particularly of the CRVP, controls the transport of the coolant. This transport can be separated and budgeted for as mean flow transport and turbulent transport in the near wall control volume with the top defined by horizontal plane following $z_x$ and sides by vertical planes at $y/D=\pm0.5$ shown in \autoref{fig:planes} (b) and (c) by the dashed lines. The
+coolant is identified, by the scalar $c=(h_{0,\infty}-h_0)/\Delta h_0$, with $\Delta h_0=h_{0,\infty} h_{0,c}$, of the Favre-mean stagnation enthalpy, the compressible form of the dimensionless temperature taken as the coolant concentration in incompressible film cooling~\cite{ling2015}, and the coolant flux is the mass flux times $c$. For statistically steady flow over an adiabatic wall, the mean stagnation enthalpy equation is conservative with no source, so $h_0$ is changed only by mixing of two streams. As $c$ is linear in $h_0$ and mass is conserved, $c$ is the mass fraction of fluid from the hole. Within the section $z/D\leq2$ and $x/D$ 4-20 in both the 193M DNS and 50M RANS the coolant flow rate stays constant at $\sim5.7gs^{-1}$.\\
+
+\noindent
+Wall normal mass flux per unit length through the top of the control volume ($J_{w,b}^{a}(x)$) and horizontal mass flux per unit length averaged across the two sides ($J_{y,b}^{a}(x)$) are defined in \autoref{eq:Jw} and \autoref{eq:Jy} respectively,
+\begin{align}
+J_{w,b}^{a}(x)&=\int_{-3D}^{3D}\phi_{b}^{a}\big(x,y,z_x\big)\,\mathrm{d}y \label{eq:Jw}\\
+J_{y,b}^{a}(x)&=\int_{0}^{z_x}\phi_{b}^{a}\big(x,\pm\tfrac{D}{2},z\big)\,\mathrm{d}z \label{eq:Jy}
+\end{align}
+where the superscript $a$ is the kind of flux mean ($m$) or turbulent ($t$), the subscript $b$ the type of simulation and the integrands $\phi^a_b$ are given in \autoref{tab:fluxterms}. The 50M RANS uses $Pr_t=0.9$ and in the 20M LES the turbulent flux includes the subgrid component. The swap rows of \autoref{tab:fluxterms} takes the mass flux of the RANS with the coolant field of the 193M DNS and vice-versa and compares them with the mean fluxes per unit length.\\
+
+\noindent
+\autoref{fig:budget} (b) shows the budget of $J_w$ where dashed lines show turbulent transport and solid lines show mean transport. In the DNS and LES turbulence carries more turbulence vertically out of the control volume whereas in the RANS mean advection dominates. $J_w^t>J_w^m$ in the DNS and LES from $x/D=4$ and the same is never true in the RANS at any streamwise location. At $x/D=4,10$ and 20 $J_{w,RANS}^t$ is \textbf{X,0.45} and \textbf{X} lower compared to the DNS. The RANS therefore lifts more coolant away from the wall mainly by its mean flow. This excess can come from either a faster upwards velocity or the concentration of coolant where the flow is moving upwards. The swap test in \autoref{fig:budget} (c) separates these effects. Comparing the results at it is observed that $J_{w,*}^s>J_{w,\#}^s$ at $x/D<10$ shwoing that near the hole the lack of spread of coolant in the RANS is the dominant effect. For $x/D\geq10$ $J_{w,*}^s \sim J_{w,\#}^s$ showing that the stronger up-wash and concentrated coolant have an equal contribution towards the excess $J_{w,RANS}^m$.\\
+
+\noindent
+Across the pitch RANS has a stronger inward mean sweep and weaker outward turbulent flux per unit length compared to DNS for the entire control volume as shown in \autoref{fig:budget} (d). $J_{y,RANS}^m$ peaks at $x/D\sim5$ and falls towards the DNS values but at $x/D=10$ its is still $1.56$ times the DNS value and always remains higher. $J_{y,RANS}^t$ starts initially \textbf{X} times lower than  $J_{y,DNS}^t$ by $x/D=10$ the RANS turbulent outward sweep is 0.7 times that of the DNS with the values match towards the end of the domain at $x/D\sim 17.5$. The LES lies close to the DNS at all locations with a slight deficit in mean flux immediately after the hole. Due to the choice of control volume there is a net inward flux of coolant near the wall which is stronger in the RANS than in the DNS. This, however, does not mean the coolant does not spread. The control volume only extends to a height of $z_x$ where the CRVP sweeps fluid towards the centreline. The outward transport mainly turbulent, occurs above this layer with the net flux per unit length at $x/D = 5$ between the wall and $z/D=2$ being $2gs^{-1}$ outward. Panel (d) therefore only compares the inward sweep within the near-wall layer, and not the spreading of the whole film.\\
+
+\noindent
+These excesses in fluxes match the velocity pattern of a stronger CRVP in RANS as shown in \autoref{fig:budget} (a). In the RANS t $x/D=10$ the centreline up wash at the CRVP core height is $1.66$ times that of the DNS and its inward velocity around $1.89$ times. These budgets are consistent with the narrow film width and by $x/D=20$ the RANS width is $0.75$ that of the DNS. 
+
+\subsubsection{Lateral Spread of Coolant}\label{sec:lateral_spread}
+Overall, the turbulence diffuses the film laterally in both RANS and DNS simulations but is able to do so at a higher rate in the 193M DNS. This is seen in \autoref{fig:latdiff} where ratio of lateral to wall normal diffusivity ($\alpha_y/\alpha_z$) is plotted for $x/D$ 4-20. A scalar $Pr_t$, as used in RANS gives $\alpha_y/\alpha_z=1$ by construction while in reality in the reference the quantity is much higher and varies as the flow develops in the streamwise direction. At the edges of the film $y/D\geq \pm 1.5$ the ratio of $\alpha_y/\alpha_z$ in the DNS falls from $\sim3.6$ initially to $\sim1.7$ by $x/D=19$ while the LES gives a lower ratio near the hole but matches the DNS further downstream. This is an effect of resolution, at the film edges the fluctuation levels of the LES match DNS within about $10\%$, but its wall-normal velocity and temperature fluctuations are more strongly correlated. The coarser mesh lacks the small, weakly correlated scales and therefore LES carries more heat across the edge of the film and has a higher wall-normal diffusivity. Despite this, over the entire film $\alpha_y/\alpha_z$ is $\sim1$ so the anisotropy is concentrated within the edge of the film meaning that no single value of $Pr_t$ can accurately model the wall normal and lateral heat diffusivity.\\
+
+\begin{figure}[h]
+\centering
+\includegraphics{fig_spanwise_diffusivity.pdf}
+\caption{Ratio of the lateral to the wall-normal eddy diffusivity of the coolant, $\alpha_y/\alpha_z$, on the film flanks.}\label{fig:latdiff}
+\end{figure}
+
+\subsection{Breakdown of Model Differences}\label{sec:breakdown}
+\subsubsection{Eddy Viscosity}\label{eddy_viscosity}
+The effictive eddy viscosity, as derived in \autoref{eq:meff}, can be written as the product of the amount of turbulence, the length scale of the turbulence and the alignment of the stress with the strain \cite{schmitt2007}, 
+\begin{equation}\label{eq:factors}
+\meff=\bar\rho\,k^{1/2}\,\Leff\cos\theta,\qquad \Leff=\frac{k^{1/2}|b|}{|S^*|},
+\end{equation}
+where $b=a/(2\bar\rho k)$ and $\theta$ is the angle between $-a$ and $S*$ in tensor space. The difference between the 50M RANS and 20M LES compared to the 193M DNS can be split as follows,
+\begin{multline}\label{eq:logsplit}
+\ln\frac{\meff}{\meff^{193}}=\ln\frac{\bar\rho}{\bar\rho^{193}}+\tfrac12\ln\frac{k}{k^{193}}+\ln\frac{\Leff}{\Leff^{193}}+\ln\frac{\cos\theta}{\cos\theta^{193}}
+\end{multline}
+and can can exactly be compared as differences in density,energy, length scale and alignment. The length and alignment terms are read together as $\Leff$ uses the magnitude of the stress anisotropy ($|b|$), and $\cos\theta$ is the fraction of it that is aligned with the strain. This means $\Leff$ includes stress that dos not contribute towards eddy viscosity which the alignment term compensates for. RANS has $cos \theta =1$ by construction and by definition the RANS eddy viscosity below $z_x$ is lower than that of the DNS simulation. The \textbf{averaged} total eddy viscosity deficit spit into its components above and below $z_x$ is shown in \autoref{fig:meffsplit}.
+
+The split below $z_x$ is shown in \autoref{fig:meffsplit} (a) where the RANS deficit in eddy viscsity is carried by its short length scale (the alignment offsets part of this) and its total amount of turbulent kinetic energy.
+%prompt claude:
+%in fig_meff_split_film.pdf does panel (b) just show the results of pannel (a) without the ln so really we only want to copare it in one way so do the following remove the 20M LES line we can just say the mueff matches well make it a stacked 2 panel figure so it can fit into one column of the text showing the ln differences including total mu/mueff both below z_x in (a) and above z_x in (b) i like the belo z_x and above z_x text labels on the tops of the current (b) and (c) so keep that for the new figure
+
+%i also think its worth discussing in a little bit more detail what could be causing the misalignmen of the stress and straisn near the wall, the low leff and low k so essentiall expand on the last paragraph in the section and go into a little more detail about each individual thing
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_meff_split_film.pdf}
+\caption{Eddy viscosity against the 193M DNS: (a) $\ln(\mu/\meff^{193})$ below $z_x$, RANS 50M with its split
+and 20M LES; RANS factor ratios (b) below and (c) above $z_x$.}\label{fig:meffsplit}
+\end{figure*}
+
+\clearpage
+\subsubsection{Turbulent Prandtl Number}\label{turb_prandtl}
+%use \cite{kohli2005} when describing ho simulation Pr_t is calculated
+
+
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_prt_classic_span.png}
+\caption{Ratio to the 193M DNS of $\Pr_t$: (a) RANS 50M, (b) 20M LES; vertical scale stretched. Black line: $z_x$;
+dashed: high-ratio region; grey: masked.}\label{fig:prtmap}
+\end{figure*}
+
+\clearpage
+\subsection{A Posteriori Tests}
+
+
+
+
+
 
 \section{Conclusions}\label{sec:conclusions}
+
 
 \section*{Acknowledgments}
 
