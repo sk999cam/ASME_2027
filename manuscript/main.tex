@@ -214,8 +214,61 @@ The aims of the present study are listed below:
     \item To test RANS corrections, state what each changes in the film and to test the germinability of the corrections at other blowing ratios.
     
 \end{enumerate}
-\clearpage
 \section{Methods}\label{sec:methods}
+\subsection{Simulation Configuration and Computational Methods}\label{sec:config}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.9\textwidth]{fig_config_regions.pdf}
+\caption{Domain and regions: (a) side view on the centre plane, to scale; (b) plan view and (c) side view of the
+hole. Hatched: buffer zones.}\label{fig:config}
+\end{figure*}
+
+In this paper a single 7-7-7 hole was simulated with $D = 7.75mm$, an inclination of $30^\circ$ and a pitch ($P$) of $6D$ \cite{schroeder2014} with spanwise periodic boundary conditions. The coolant was fed at the inlet face of the metering section through a patch of constant stagnation pressure (\autoref{fig:config}). The domain was set with a right-handed coordinate system with $x$ streamwise, $y$ spanwise and $z$ wall normal with the origin lying where the extended centre line of the metering meets the plate surface on the centre plane. The domain extends from $x/D=-15$ to 25 and to $z/D=10$ ove one pitch of $6D$ in $y$.\\
+
+\noindent
+The flow conditions follow a transitional HPT \cite{clark2024}.The inlet to the domain is set with a constant stagnation pressure of $80,000Pa$ and stagnation temperature ( $T_{0,\infty}$) of $300K$. Additionally at the inlet a Blasius boundary layer with a momentum thickness Reynolds number ($Re_\theta$) of $\sim140$ is imposed which grows to $Re_\theta \sim 180$ at the hole. The inlet freestream Mach number is 0.25 with a turbulence intensity ($Tu$) of $5.5\%$ at a length scale of $0.43D$. The inlet density, velocity and reference viscosity are $\rho_\infty=0.9003$\,kg\,m$^{-3}$, $\Uinf=86.28$\,m\,s$^{-1}$ and $\mu_\infty=2.5\times10^{-4}$\,Pa\,s. All walls in the domain are adiabatic and no-slip with the top boundary being a characteristic free stream boundary condition used with zero pressure gradient. The operating point is defined as in the experiment through,
+\begin{equation}\label{eq:br}
+\BR=\frac{\dot m_c/A_m}{\rho_\infty\Uinf},\qquad \DR=\frac{\rho_c}{\rho_\infty},\qquad
+\VR=\frac{\BR}{\DR},
+\end{equation}
+where $\dot m_c$ is the coolant mass flow, $A_m=\pi D^2/4$ the metering cross-section and $\rho_c$ the coolant density. The performance of cooling is measured though adiabatic wall effectiveness and its pitch average which are,
+\begin{equation}\label{eq:eta}
+\eta=\frac{T_{0,\infty}-T_w}{T_{0,\infty}-T_{0,c}},\qquad
+\etab(x)=\frac{1}{P}\int_{-P/2}^{P/2}\eta\,\mathrm{d}y,
+\end{equation}
+where $T_w$ is the wall temperature and $T_{0,\infty}$ and $T_{0,c}$ are the stagnation temperatures of the free stream and the coolant. Using the 7-7-7 database the operating point was chose to match the peak spanwise effectiveness ($\overline{\eta}$) at $BR=1.5$ and $DR=1.5$.\\
+
+\noindent
+All simulations were conducted on a single family of meshes at different resolutions, with the same boundary conditions. They are named by model and mesh size: RANS 5M and RANS 50M, 320M LES, 50M ILES (implicit LES and the 100M and 193M DNS. The 193M DNS averaged over 10 through flows (TF) is the reference for every comparison in this paper. The RANS simulations were run in STAR-CCM+ with a coupled density based solver and the $k-\omega$ SST model \cite{menter1994} with the $\gamma-Re_\theta$ transition model \cite{langtry2009}. Convergence is measured though the fall of residuals by 6-8 decades to a level of $10^{-6}$ on all with the RANS 5M solution and RANS 50M solution agreeing in $\BR$ to within $0.06\%$ and $\overline{\eta}$ averaged between $x/D$ of 4-20 to within $0.1\%$. The scale resolving LES and DNS simulations were run with 3DS, a high order compressible finite difference solver \cite{wheeler2016}, with a seven pint stencil and eighth-order filter \cite{tam1993}. The 20M LES used a wall adapting local eddy viscosity (WALE) subgrid model \cite{nicoud1999}. Each simulation was run until the drift of $\BR$ was less than $1\%$ and then averaged over the number of TF given in \autoref{tab:rungs}. Comparing the 193M DNS at 6TF and 10TF, between the two, $\BR$ changes by $0.07\%$ and $\overline{\eta}$ over $x/D$ 4-20 by $0.36\%$ showing that by 6TF showing convergence of the time average statistics.\\
+
+\noindent
+The coolant inlet has the same stagnation pressure ($p_{0,c}$ and temperature ($T_{0,c}$) of $81110Pa$ and $199K$ applied in every case so the achieved $\BR$ is a result of each simulation. \autoref{tab:rungs} shows the achieved $\BR$ in each simulation ranging from 1.498 to 1.592. The effectiveness measured by \citea{schroeder2014} peaks near $\BR=1.5$ and changes by about its uncertainty between $\BR$ of 1.0 and 2.0, so a difference of a few per cent in $\BR$ is not expected to change the span-averaged effectiveness significantly. FST is introduced in the domain via a precursor box using the method of cite \citea{martin2023} with the domain outlet and top boundary held the free stream static pressure. In 3DNS these are characteristic boundaries with buffer zones at inlet and outlet to avoid acoustic wave reflections and viscosity follows Sutherland's law. in STAR-CCM+ the FST is set as an inlet intensity and viscosity is constant.\\
+
+\noindent
+The domain is subdivided into eight regions for analysis as shown in in \autoref{fig:config}. Inside the hole these are the metering section, the diffuser and the exit, with the split between the metering section and the diffuser $3.5D$ along the the hole axis from the origin.
+
+\begin{table*}[t]
+\caption{Simulations and meshes. $s$: scale factor of Equation~\ref{eq:count}; $^a$\,see
+Section~\ref{sec:mesh}; $\overline{y^+}$: mean wall $y^+$ on the plate over $x/D$ of 4--20, evaluated 40\,\um\ from
+the wall in both solvers (top face of the first cell in STAR-CCM+, first node in 3DNS).}\label{tab:rungs}
+\centering{%
+\begin{tabular}{@{}l c c l l c c c c@{}}
+\toprule
+Mesh & $s$ & Cells & Solver & Model & Filter coefficient & $\BR$ & $\overline{y^+}$ & Averaging \\
+\midrule
+5M   & 0.30$^a$ & $5.77\times10^{6}$ & STAR-CCM+ & RANS, SST with $\gamma$--$\Reth$ & -- & 1.591 & 0.57 & steady \\
+20M  & 0.453 & $2.31\times10^{7}$ & 3DNS & LES, WALE & 0.03 & 1.498 & 0.66 & 6\,TF \\
+50M  & 0.628 & $5.31\times10^{7}$ & STAR-CCM+ & RANS, SST with $\gamma$--$\Reth$ & -- & 1.592 & 0.55 & steady \\
+     &       &                    & 3DNS & none (ILES) & 0.05 & 1.516 & 0.66 & 6\,TF \\
+100M & 0.796 & $1.13\times10^{8}$ & 3DNS & none (DNS) & 0.03 & 1.526 & 0.66 & 6\,TF \\
+193M & 1     & $1.92\times10^{8}$ & 3DNS & none (DNS, reference) & 0.03 & 1.520 & 0.65 & 10\,TF \\
+\bottomrule
+\end{tabular}
+}
+\end{table*}
+\clearpage
+
 \subsection{Configuration and Operating Point}\label{sec:config}
 \subsection{The Simulation Ladder}\label{sec:ladder}
 \subsection{Validation}\label{sec:validation}
