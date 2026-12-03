@@ -83,6 +83,20 @@ def leader(ax, xy, xytext, text, color='0.3', ha='center', va='center', fs=None,
     ax.plot([xy[0]], [xy[1]], 'o', color=color, ms=dot, mew=0, zorder=5, clip_on=False)
 
 
+def mark_origin(axx, ms):
+    """Origin of the coordinate system (x = z = 0, y = 0): the metering-hole axis meets the plate z = 0 there. Axis: through the
+    centre of the inlet face (mean of METER[0], METER[1]) along the metering wall METER[1] -> METER[2]. Light dashed centreline to
+    the inlet face, red dot on top."""
+    ic = 0.5 * (np.array(METER[0]) + np.array(METER[1]))
+    ad = (np.array(METER[2]) - np.array(METER[1]))
+    ad /= np.hypot(*ad)
+    t = -ic[1] / ad[1]                                  # axis parameter at z = 0
+    o = ic + t * ad
+    assert abs(o[0]) < 1e-3 and abs(o[1]) < 1e-9, o     # the axis meets the plate at x/D = 0
+    axx.plot([o[0], ic[0]], [o[1], ic[1]], color='0.72', lw=0.6, ls='--', zorder=2.2)
+    axx.plot([o[0]], [o[1]], 'o', color=VER, ms=ms, mew=0, zorder=10, clip_on=False)
+
+
 def main():
     # Drawn at the printed size, 6.75 in = 0.9 text width (figure* with width=0.9\textwidth, scale 1); body text 10 pt.
     # Left: whole domain (a) with its x/D axis on top. Right, from the top: plan view of the hole (b), side view (c), same x scale.
@@ -112,6 +126,7 @@ def main():
     fs_s = fs - 1
     # (a) whole domain with boundary conditions
     draw_geometry(ax, labels=True)
+    mark_origin(ax, 3.2)
     # boundary-condition notes (top, plate, span) removed: they are in the paper text
     ax.text(25.6, Z_FS, '$z/D=4$', ha='left', va='center', fontsize=fs, color='0.3')
     # x/D axis above the domain; the buffer segments are named over the axis
@@ -171,6 +186,9 @@ def main():
     th = np.linspace(0, 2 * np.pi, 120)
     px.plot(xc_in + 0.25 * np.cos(th), 0.5 * np.sin(th), color=GRN, lw=1.6)   # inlet face: disc of diameter D, axis at 30 deg
     px.plot([xs, xs], [-0.52, 0.52], color='0.3', lw=0.6, ls='--')
+    px.plot([0.0, xc_in - 0.25], [0.0, 0.0], color='0.72', lw=0.6, ls='--', zorder=2.2)     # metering axis, origin to the inlet ellipse
+    px.plot([0.0], [0.0], 'o', color=VER, ms=4.0, mew=0, zorder=10, clip_on=False)           # origin
+    leader(px, (0.0, 0.0), (0.95, 1.5), 'origin', color=VER)
     leader(px, (-4.2, -0.2), (-4.2, -1.45), 'metering')
     leader(px, (-1.9, 0.25), (-1.5, 1.4), 'diffuser')
     leader(px, (1.6, 0.2), (3.0, 1.45), 'exit')
@@ -184,6 +202,7 @@ def main():
                                        color='0.45', lw=0.5, ls='--'))
     # (c) side view of the hole
     draw_geometry(bx, labels=False)
+    mark_origin(bx, 4.0)
     # only what is not labelled in (a): metering, diffuser, exit, coolant inlet, split note
     leader(bx, (-4.0, -3.0), (-3.0, -4.0), 'metering')
     leader(bx, (-0.5, -1.4), (1.6, -2.0), 'diffuser')
