@@ -539,32 +539,26 @@ Overall, the QCR with $Pr_t=0.4$ is the best-performing of the corrections teste
 The 7-7-7 shaped hole was simulated over a zero-pressure-gradient flat plate at a density ratio of $1.5$ and a blowing ratio of $1.5$ with a laminar approach layer. Simulations were conducted on one mesh family ranging from 5 to 193 million cells with RANS, LES and DNS with the same boundary conditions. The conclusions of the results are written below:
 
 \begin{enumerate}
-    \item For scale-resolving simulations from the 20M LES upwards, the span-averaged effectiveness ($\etab$) agrees with the reference 193M DNS to within $3\,\%$ and with the low-FST experiment. The 20M LES is close to the 193M DNS in the coolant budget, effective eddy viscosity and the profile of the film.
+    \item For scale-resolving simulations from the 20M LES upwards, the span-averaged effectiveness ($\etab$) agrees with the reference 193M DNS to within $3\,\%$ and with the low-FST experiment. The 20M LES is close to the 193M DNS in the turbulent coolant fluxes, effective eddy viscosity and the profile of the film.
     
-    \item The RANS is mesh independent above 5M cells but gives too low a $\etab$ with too much coolant concentrated at the centreline.
+    \item The RANS is mesh independent above 5M cells but gives a $\etab$ that is $28\,\%$ too low over $x/D$ of 4--20, with too much coolant concentrated at the centreline.
 
     \item In the 193M DNS, turbulence carries more coolant than the mean flow out of the near-wall layer for $x/D>4.5$, while in the RANS it never does.
 
-    \item The RANS mean flow carries too much coolant inwards and upwards due to, in equal amounts, a much stronger CRVP and the inability of the coolant to spread, resulting in a film that is too narrow.
+    \item The RANS mean flow carries too much coolant inwards and upwards due to a stronger CRVP core and the inability of the coolant to spread, with the latter dominating for $x/D<10$ and the two contributing about equally further downstream, resulting in a film that is too narrow.
 
-    \item In the near-wall layer, the RANS eddy viscosity is $\sim0.6$ times that of the 193M DNS due to a shorter length scale that is slightly offset by the assumed alignment of stress and strain, by coincidence. Away from the near-wall layer, there is good agreement.
+    \item In the near-wall layer, the RANS eddy viscosity is $\sim0.6$ times that of the 193M DNS due to a shorter length scale and a lower turbulent kinetic energy, which are partly offset by the assumed alignment of stress and strain, by coincidence. Away from the near-wall layer, there is good agreement.
 
-    \item The turbulent Prandtl number of the 193M DNS is well below the RANS setting, at 0.14--0.43 compared to 0.9. At the edges of the film the heat diffusivity is highly anisotropic, which no corrected scalar $Pr_t$ set in RANS can provide.
+    \item The turbulent Prandtl number of the 193M DNS is well below the RANS setting, at 0.24--0.43 compared to 0.9. At the edges of the film the heat diffusivity is highly anisotropic, which no corrected scalar $Pr_t$ set in RANS can provide.
 
-    \item The QCR weakens the vortex pair near the hole and raises $\etab$, while the lower $Pr_t$ corrects the centreline. Neither changes the lateral turbulent heat flux, so the QCR with $Pr_t=0.4$ matches $\etab$ far from the hole with a film that remains narrow, and agreement in $\etab$ alone does not show that the exact film profile is predicted.
+    \item The QCR weakens the vortex pair near the hole and raises $\etab$, while the lower $Pr_t$ corrects the centreline. Neither changes the ratio of the lateral to the wall-normal diffusivity, so the QCR with $Pr_t=0.4$ matches $\etab$ far from the hole with a film that remains narrow, and agreement in $\etab$ alone does not show that the exact film profile is predicted.
+
+    \item Imposing the resolved heat flux in the film is the only test that recovers the shape of the film, with the centreline within 0.03 of the 193M DNS and a mid-pitch $\eta$ that rises along the plate. A scalar $Pr_t$ sets the size of the heat flux equally in every direction, so no value of it supplies the missing lateral spread exactly.
+
+    \item A correction set at $\BR=1.5$ does not carry to other blowing ratios. The QCR with $Pr_t=0.4$ has the lowest mean error in $\etab$ at $18\,\%$ but is $43\,\%$ low at $\BR=3.0$, and no setting restores the coolant between the holes at any blowing ratio.
     
     
 \end{enumerate}
-
-
-
-
-
-
-
-
-
-
 
 \section*{Acknowledgments}
 
