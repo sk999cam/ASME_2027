@@ -466,7 +466,7 @@ One setting of $Pr_t$ therefore cannot hold throughout the entire layer. A regio
 
 \subsection{A Posteriori Tests}\label{sec:aposteriori}
 
-Corrections were tested in the RANS 50M each changing on input of the baseline 50M RANS simulation the results of which are described and shown in \autoref{tab:apost} and \autoref{fig:apost} respectively and discussed in the following subsections.
+Corrections were tested in the RANS 50M each changing on input of the baseline 50M RANS simulation. The recovery of a run is the share of the gap in $\etab$ between the baseline and the 193M DNS that it closes over $x/D$ of 4-20. The results are listed and shown in \autoref{tab:apost} and \autoref{fig:apost} respectively and discussed in the following subsections.
 
 \subsubsection{The Turbulent Prandtl Number Setting}
 The recovered $\etab$ measures the total amount of coolant at the wall over $x/D$ 4-20 and the centreline and mid pitch $\eta$ measures the spread. The corrected run only matches the 193M DNS if both factors are corrected. A simulation was run which lowered $Pr_t$ from the original setting of $0.9$ to $0.5$, $0.4$ and $0.3$ over the hole domain. Following this two further simulations were run which set $Pr_t=0.4$ near the hole only ($x/D<7.5$) and in the film only ($x/D\geq3$).\\
@@ -524,18 +524,65 @@ The heat diffusivity of the the 193M DNS at the edges of the film are highly ani
 \noindent
 Imposed in the whole domain the DNS heat flux recovers $72\,\%$ of the $\eta$ deficit but over spreads the film. This is seen in \autoref{tab:apost} by the depressed centreline and elevated mid pitch effectiveness as the mismatch of the mean DNS heat flux and the the mean velocity of the RANS, which has a stronger CRVP, likely causes the spread. Imposed in the film only, it follows the 193M DNS in the centreline within 0.03 at $x/D$ of 5, 10 and 20, its mid-pitch $\eta$ rises along the plate as that of the 193M DNS does \autoref{fig:apost} (b) and in the lateral profile \autoref{fig:apost} (c). The mean flow, with its strong CRVP, is unchanged in both runs, so the heat flux in the film alone restores the shape of the film. HF.1 and GGDH do not restore the mid-pitch coolant. At $x/D=20$ the mid-pitch $\eta$ is 0.013 for HF.1 and 0.009 for GGDH, against 0.024 in the 193M DNS  seen in \autoref{fig:apost} (b). The models do however help match the lateral profile of the film closer to the DNS particularly at the centreline.
 
-\subsubsection{The Form of the Stress}
+%claude the experimental points should be on top as they dissapear behind the rest right now
 
+\begin{figure*}[b]
+\centering
+\includegraphics[width=\textwidth]{fig_generalisability.pdf}
+\caption{RANS 5M runs against $\BR$ at $\DR=1.5$: (a) $\etab$ over $x/D$ of 4--20, (b) centreline and (c)
+mid-pitch $\eta$ at $x/D=20$. Black circles: experiment; open coloured markers: not converged.}\label{fig:general}
+\end{figure*}
 
-\clearpage
+\subsubsection{The Form of the Stress} 
+The QCR of \citea{spalart2000} (quadratic constitutive relation) adds a quadratic term in the velocity gradient to the Boussinesq stress, thus providing the normal stress anisotropy that the linear relation lacks. It was run standalone and with $Pr_t=0.4$ throughout the domain. A simulation was also performed in which the DNS stress was imposed in the RANS, and a further simulation in which both the stresses and the heat flux from the DNS were imposed.\\
 
+\noindent
+The QCR increases $\etab$ without changing the shape of the film. The extra stress has no component in the direction of the strain and so has no effect on $\meff$ and acts purely via the mean flow. On its own QCR recovers $81\,\%$ of the $\etab$ deficit but it moves the centreline further away from the DNS and leaves the mid pitch unchanged (see \autoref{tab:apost}). With $Pr_t=0.4$ and QCR the simulation recovers $110\,\%$. Its $\etab$ is in good agreement with the 193M DNS over the $x/D$ 10-20 (0.212 vs 0.218) and is high near the hole as can be seen in \autoref{fig:apost} (a). The mid pitch $\eta$ is still very close to zero and its lateral profile is still too narrow (see \autoref{fig:apost} (b) and (c)).\\
 
+\noindent
+The imposed stresses on their own don't make up the deficit. Both of the runs with the stresses of the DNS have a $\BR$ $11\,\%$ below that of the base and a different approach layer so their centreline is not at the blowing ratio of the base. The low centreline of the run with stresses and heat flux is therefore not just due to closure. The stresses on their own contribute a share of $-30\,\%$ making the prediction worst, so the $44\,\%$ recovery in the run with both is due to the heat flux.
 
+%\subsubsection{Intermittency behind the Hole}\label{sec:gamma1}
+%The intermittency of the transition model was set to one above the plate for $x>0$, so that the layer between the jets is turbulent in the RANS. This raises its mid-pitch $\gamma$ at $x/D=10$ from 0.02 to 0.92. The film does not change: 4\,\% of the deficit is recovered and the mid-pitch $\eta$ at $x/D=20$ is 0.005 (\autoref{tab:apost}). The laminar layer is therefore not what keeps the mid pitch coolant of the RANS near zero.
 
+\subsubsection{Generalisation across Blowing Ratio and Designs}\label{sec:general}
+The corrections conducted above were done at at $\BR\sim1.5$, to test if they carried to others a RANS sweep across $\BR$ was conducted. The $Pr_t=0.4$ near the hole, the QCR with $Pr_t=0.4$, HF.1 and GGDH were run on the 5M mesh from $\BR$ of 0.5 to 3.0 and compared with the experiment in \autoref{fig:general}. The two former runs were the best performing alterations to the baseline RANS found in this study set from the 193M DNS. The two latter models, HF.1 and GGDH, keep their published form and constants as they would in design use. No tested setting restores the coolant between the holes. All runs give a mid-pitch likely due to the difference in approach boundary layer\\
 
+\noindent
+No tested setting completely restore the coolant at all blowing ratios. Using \autoref{fig:general} (a) we can rank the runs my their mean absolute error in $\etab$ across all blowing ratios. The baseline performs the worst, as expected, with a mean error in $\etab$ of $\sim40\,\%$. Its centreline is $1.5$ times that of the experiment at $\BR=0.5$ and $0.5$ times at $\BR=3$  with a mid pitch that is always $\sim18\%$ of. $Pr_t=0.4$ near the hole gives an error of $28\,\%$ with its centre line errors too high at $\BR\leq 1.5$ and too low above. The mid pitch always remains too low for every $\BR$ by $\sim23\,\%$. The error in GGDH is $23\,\%$ with a centreline is within $21\,\%$ of the experiment from $\BR=1.0$. So its error in $\etab$, $54\,\%$ low at $\BR=3.0$, lies mainly away from the centreline and at the film edge and mid pitch. HF.1 gives $19\,\%$ and has the highest mid-pitch $\eta$ of all runs, $27$--$73\,\%$ of the experiment, but its centreline is $11$-$31\,\%$ low from $\BR=1.0$.\\ 
 
+\noindent
+Overall the QCR with $Pr_t$ is the best performing out of the corrections tested. It is a change of setting that needs no new model and over the five blowing ratios its mean absolute error in $\etab$ over $x/D$ of 4-20 is $18\,\%$, but it does not restore the mid-pitch coolant. It is the only correction tested that changes the mean flow leaving $\mu_{eff}$ unchanged. At $\BR=1.5$ on the 50M mesh the QCR reduces the mean flux of coolant away from the wall by $13\,\%$ over $x/D$ of 4-20, which accounts for $19\,\%$ of the gap to the 193M DNS. As the mean flow carries a large part of the error of the RANS (\autoref{sec:coolant_budget}), this is a gain that a correction of the heat flux alone cannot give. The corrections works best because its two parts correct different errors. The QCR acts on the mean flow and keeps more coolant at the wall by weakening the CRVP, which raises $\etab$, but implemented alone it also raises the centreline. The lower $Pr_t$ increases the mixing, which spreads this coolant away from the wall under the jet core and lowers the centreline again. Neither part changes the lateral turbulent heat flux, which is why the mid-pitch coolant is not improved.
 
 \section{Conclusions}\label{sec:conclusions}
+The 7-7-7 shaped hole was simulated over a zero pressure gradient flat plat at a density ratio of $1.5$ and a blowing ratio of $1.5$ with a laminar approach layer. Simulations were conducted on one mesh family ranging from 5 to 193 million cells with RANS, LES and DNS with the same boundary conditions. The conclusions of the results are written below:
+
+\begin{enumerate}
+    \item For scale resolving simulations from the 20M cell LES upwards, the span averaged effectiveness ($\etab$) agrees with the reference 193M DNS to within $X\,\%$ and with the low FST experiment. The 20M LES is close to the 193M DNS in the coolant budget, effective eddy viscosity and the profile of the film.
+    
+    \item The RANS is mesh independent above 5M cells but gives too low a $\etab$ with too much coolant concentrated at the centreline.
+
+    \item In the 193M DNS, turbulence carries more coolant out of the near wall layer for $x/D>4.5$ while in the RANS it never does.
+
+    \item The RANS mean flow carries too much coolant inwards and upwards due to, in equal amounts, a much stronger CRVP and the inability of the coolant to spread resulting in a film that is too narrow.
+
+    \item In the near wall layer the RANS eddy viscosity is $\sim0.6$ of the 193M DNS sue to a shorter length scale that is slightly offset by the assumed alignment of stress and strain, by coincidence. Away from the near wall there is good agreement.
+
+    \item The turbulent Prandtl number of the 193M DNS is well below the RANS sitting at $0.14-0.43$ compared to $0.9$. At the edges of the film the heat diffusivity is highly anisotropic which no corrected scalar $Pr_t$ set in RANS can provide
+
+    \item The QCR weakens the vortex pair near the hole and raises $\etab$ while the lower $Pr_t$ corrects the centreline. Neither changes the lateral turbulent heat flux, so the QCR with $Pr_t=0.4$ matches $\etab$ far from the hole with a film that remains narrow, and agreement in $\etab$ alone does not show that the exact film profile predicted.
+    
+    
+\end{enumerate}
+
+
+
+
+
+
+
+
+
 
 
 \section*{Acknowledgments}
