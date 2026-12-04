@@ -96,7 +96,7 @@ def main(hf=False, out=None):
     for ax, p in zip(axs, 'abc'):
         d = tab[p]
         top = 0.0
-        # lighter colours on top of darker ones: zorder by relative luminance of the colour (experiment, black, below all)
+        # lighter colours on top of darker ones: zorder by relative luminance of the colour (experiment, black, drawn above all model lines and markers)
         ser = [(k, c_, l_, 'o', b_) for k, c_, l_, b_ in SERIES] + [(k, c_, l_, m_, b_) for k, c_, l_, m_, b_ in (SERIES_HF if hf else [])]
         zo = {s[0]: 3 + 2 * i for i, s in enumerate(sorted(ser, key=lambda s: lum(s[1])))}
         for key, col, ls, mk, lab in ser:
@@ -106,11 +106,11 @@ def main(hf=False, out=None):
                 ax.plot(br[prov], v[prov], color=col, ls='none', marker=mk, ms=3.5, mfc='white', zorder=zo[key] + 1)
             top = max(top, v.max())
         br, v, _ = d[exp1]
-        ax.plot(br, v, marker='o', ls='none', color='k', mfc='none', ms=3.5, label='experiment', zorder=2)
+        ax.plot(br, v, marker='o', ls='none', color='k', mfc='none', ms=3.5, label='experiment', zorder=max(zo.values()) + 5)
         top = max(top, v.max())
         if SECONDARY and exp2 in d:
             br, v, _ = d[exp2]
-            ax.plot(br, v, marker='s', ls='none', color='0.55', mfc='none', ms=3.5, label='experiment, low FST', zorder=2)
+            ax.plot(br, v, marker='s', ls='none', color='0.55', mfc='none', ms=3.5, label='experiment, low FST', zorder=max(zo.values()) + 5)
         ax.set_xlim(0.4, 3.1)
         ax.set_ylim(0, 1.08 * top)
         ax.set_xlabel(r'$\mathit{BR}$')
