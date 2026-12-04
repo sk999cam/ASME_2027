@@ -1,0 +1,81 @@
+# Resolution check of the lateral and wall-normal heat diffusivity on the film flanks (|y|/D >= 1.5, z/D >= 0.3), 193M DNS (b010), 50M ILES (b006), 20M LES (b006).
+# Read-only evaluation of the cached sums data/spanwise_cache_*.npz (spanwise_diffusivity_table.py, LSQ estimator) and, for section 4, of the stored point fields
+# (/mnt/.../directional*/fields_<n>.npz, sample 0 = all batches). Nothing was written outside figures/code/data/.
+# Estimator: alpha_j = N_j / G_j, N_j = sum(-rho{u_j''T''} dT/dx_j dV), G_j = sum((dT/dx_j)^2 dV), j = y, z; sums over the class points in the window. V = sum of dV of the same points.
+# Units: alpha kg m^-1 s^-1 (rho included); N/V and G/V per unit volume of the sampled points (G/V in K^2 m^-2; N/V in kg m^-3 s^-1 K m^-1 ... in SI of the stored fields).
+# Value (jackknife SE, 10 batches for the 193M, 6 for the 50M and 20M LES) and ratio to the 193M DNS.
+#
+# 1, 2. alpha_y, alpha_z, N/V, G/V
+window   run        alpha_y            alpha_z            Nz/V              Gz/V               Ny/V             Gy/V             ay/az
+4-10     193M       8.662e-3 (4.1e-4)  2.528e-3 (2.9e-4)  1041 (100)        4.116e5 (2.8e4)    7104 (400)       8.202e5 (3.8e4)  3.43
+4-10     50M ILES   8.623e-3 (6.9e-4)  3.208e-3 (4.3e-4)  1484 (140)        4.626e5 (2.9e4)    7633 (960)       8.852e5 (7.8e4)  2.69
+4-10     20M LES    8.203e-3 (7.0e-4)  3.594e-3 (3.5e-4)  1791 (210)        4.982e5 (2.1e4)    8244 (340)       1.005e6 (7.0e4)  2.28
+4-10     ILES/193M  0.996              1.269              1.426             1.124              1.074            1.079
+4-10     LES/193M   0.947              1.422              1.721             1.210              1.160            1.225
+10-20    193M       7.383e-3 (3.2e-4)  3.490e-3 (2.6e-4)  1126 (94)         3.227e5 (1.5e4)    5933 (340)       8.036e5 (4.1e4)  2.12
+10-20    50M ILES   7.491e-3 (6.3e-4)  3.666e-3 (3.0e-4)  1447 (130)        3.948e5 (2.4e4)    6998 (510)       9.342e5 (6.1e4)  2.04
+10-20    20M LES    8.046e-3 (2.3e-4)  4.368e-3 (2.4e-4)  1644 (110)        3.763e5 (2.0e4)    7038 (300)       8.748e5 (5.0e4)  1.84
+10-20    ILES/193M  1.015              1.051              1.285             1.223              1.180            1.163
+10-20    LES/193M   1.090              1.252              1.459             1.166              1.186            1.089
+# Raw sums (window 4-10): 193M Nz 1.851e-3, Gz 0.7323, Ny 1.264e-2, Gy 1.459, V 1.779e-6; 50M ILES Nz 2.766e-3, Gz 0.8622, Ny 1.423e-2, Gy 1.650, V 1.864e-6;
+#   20M LES Nz 3.096e-3, Gz 0.8614, Ny 1.426e-2, Gy 1.738, V 1.729e-6. (window 10-20: 193M Nz 3.349e-3, Gz 0.9597, Ny 1.764e-2, Gy 2.390, V 2.974e-6;
+#   50M Nz 4.494e-3, Gz 1.226, Ny 2.173e-2, Gy 2.901, V 3.105e-6; LES Nz 4.714e-3, Gz 1.079, Ny 2.018e-2, Gy 2.509, V 2.868e-6.)
+#
+# 3. Definitions per simulation (dir_fields.py of 4dns_filmcooled/analysis/directional, README there)
+#   Flux: 193M DNS and 50M ILES: resolved Favre correlation {u_j''T''} of stat3. 20M LES: resolved correlation PLUS the WALE sub-grid part,
+#         -mu_sgs/(Pr_sgs rho) dT/dx_j with Pr_sgs 0.9 (it enters N_z and N_y).
+#   Gradients: dT/dy, dT/dz of the Favre mean temperature, computed with the finite-difference metric operators of each run on its OWN grid (no interpolation).
+#   Points: native grid nodes of the film regions wake_3_10 and wake_10_25, every 2nd node in each index direction (stride 2), class and window cuts applied on the node coordinates;
+#           the number of points per volume differs between meshes (spacing below), the sums are volume-weighted with the node's dV, and N/V, G/V use the sampled-point volume V.
+#   Sample 0 = all batches; 193M 11 samples (10 batches, 10 flow-throughs), 50M and 20M LES 7 samples (6 batches, 6 flow-throughs).
+#   100M DNS: no directional fields and no cached sums exist (only 193M, 50M, 20M are in /mnt/.../directional*), so it is not in the table.
+#
+# 4. Flank fields (sample 0), x/D 4-10: volume mean of |rho{w''T''}| (kg K m^-2 s^-1) and |dT/dz| (K m^-1); half-maximum thickness of the |dT/dz| profile
+#    (mean over |y|/D 1.5-2, x/D 4.75-5.25, 0.06 D bins in z from 0.1 D; thickness = contiguous bins above half the peak around the peak; crude: the peak lies near z/D 0.25-0.4, close to the z/D 0.3 class limit);
+#    spacing of the stored points along z in one column at x/D 5, |y|/D 1.75 (median over z/D 0.3-1; the cell is about half of it with stride 2).
+run        <|rho w''T''|>   <|dT/dz|>   peak |dT/dz| (z/D)    half-max layer z/D (thickness)    point spacing dz/D (stride 2)
+193M        0.803            309         3389 (0.25)           0.16-0.52 (0.36)                  0.026
+50M ILES    1.064            323         2561 (0.37)           0.10-0.70 (0.60, hits 0.1 limit)  0.039
+20M LES     1.318            347         2873 (0.31)           0.16-0.70 (0.54)                  0.054
+ratio to 193M: flux 1.32 (50M), 1.64 (LES); mean gradient 1.05, 1.12; peak gradient 0.76, 0.85; thickness 1.7, 1.5; point spacing 1.5, 2.1.
+#
+# ANSWER (numbers only)
+#  - alpha_y agrees within 5 % (4-10) and 9 % (10-20). alpha_z of the coarser runs is higher: +27 % (50M) and +42 % (20M LES) at 4-10; +5 % and +25 % at 10-20.
+#  - The denominator G_z is LARGER on the coarser meshes (+12 %, +21 % at 4-10; +22 %, +17 % at 10-20), not smaller. The numerator N_z rises more (+43 %, +72 % at 4-10; +29 %, +46 % at 10-20).
+#    So the higher alpha_z comes from the numerator (more wall-normal flux), partly offset by a larger gradient sum: 1.43/1.12 = 1.27 (50M) and 1.72/1.21 = 1.42 (LES) at 4-10.
+#  - The lateral numerator and denominator rise together (Ny/V +7 %, +16 %; Gy/V +8 %, +23 %), so alpha_y stays about equal. The ratio falls because N_z/V grows faster than N_y/V.
+#  - Monotonic with mesh in the 4-10 window for alpha_z (2.53, 3.21, 3.59 e-3), N_z, G_z and the ratio (3.43, 2.69, 2.28); at 10-20 monotonic too, but 193M and 50M alpha_z differ by 5 % against SE 8-12 %.
+#  - Significance: alpha_z 50M against 193M at 4-10: difference 0.68e-3 against combined SE 0.52e-3 (1.3 sigma); LES: 1.07e-3 against 0.46e-3 (2.3 sigma). The ratio 2.69 against 3.43: 1.8 sigma; LES 2.28: 2.9 sigma (SE 0.24, 0.24 and 0.32, combined 0.40).
+#  - Not equal footing: (i) different point sets (every 2nd node, spacing 0.026, 0.039, 0.054 D in z; V differs by 3-5 %); (ii) 10 against 6 batches (flow-throughs), jackknife SE of a 6-sample estimate is itself uncertain;
+#    (iii) the 20M LES flux contains a modelled sub-grid part (Pr_sgs 0.9); (iv) different grid-based gradient operators; the 100M DNS is absent.
+#  - The numbers do not show a mechanism. They show that the resolved wall-normal flux, not a flattened gradient, makes the coarser alpha_z larger. Whether that is resolution is not established by this table (the 50M-193M
+#    difference at 4-10 is within 1.5 sigma, and the 20M LES flux includes a sub-grid part).
+#
+# ===================== FOLLOW-UP (2026-12-03): fluctuation statistics behind the larger wall-normal flux =====================
+# Source: the cross-plane caches /mnt/Elements/DNS/analysis/asme2027_figs/prt_classes/corr_x10_*.npz and corr_x20_*.npz (written by prt_corr_common.py; read only) with the plane
+#   coordinates of meff_planes/ref193_b010.npz and les20_b006.npz (read only): Favre rms u'', v'', w'', T'', k, fluxes {v''T''}, {w''T''}, gradient of T~ on 600 x 300 plane points (trilinear
+#   interpolation of the run's own grid), plane points of the flank class |y|/D >= 1.5 (to 3), z/D >= 0.3, uniform plane weights, rho-weighted means for the variances (n = 81000 points).
+#   Only the planes x/D 10 and x/D 20 exist; there is NO cached flank statistic for the windows x/D 4-10 and 10-20 (the stored node-point fields hold only the fluxes, stresses {u''v''}, {u''w''} and gradients,
+#   not {w''w''}, {v''v''}, {T''T''}), and NO 50M ILES plane (no corr_*_c50b file). The 20M LES plane stats are RESOLVED correlations only: the sub-grid part of the wall-normal flux is not stored
+#   separately, so item (d) cannot be given. 193M b006 (6 batches, same record length as the LES) is listed beside b010 (10 batches).
+# Quantities: ww, vv, uu, k, TT = rho-weighted mean {w''w''} etc. (m^2 s^-2, K^2); R_wT = sum{w''T''} / sum(w_rms T_rms), R_vT likewise (over the points); Nz = mean(-rho{w''T''} dT/dz),
+#   Gz = mean (dT/dz)^2, alpha_z = Nz/Gz; aniso = ww/vv.
+plane  run          ww     vv     uu     k      TT     R_wT     R_vT     Nz     Gz       alpha_z   aniso
+x10    193M b010    6.75   9.10   16.25  16.05  14.79  -0.0954  +0.0508  492    2.07e5   2.38e-3   0.742
+x10    193M b006    6.80   9.19   16.41  16.20  15.72  -0.0853  +0.0586  425    1.96e5   2.17e-3   0.740
+x10    20M LES      7.28   10.07  16.58  16.97  16.25  -0.1568  +0.0392  963    2.32e5   4.16e-3   0.723
+x10    LES/193M b010 1.078  1.107  1.020  1.057  1.099  1.64     0.77     1.96   1.12     1.75      0.97
+x10    LES/193M b006 1.070  1.096  1.011  1.047  1.034  1.84     0.67     2.26   1.18     1.91      0.98
+x20    193M b010    10.10  12.96  21.26  22.17  15.72  -0.1445  +0.0074  914    2.00e5   4.56e-3   0.779
+x20    193M b006    10.44  13.31  21.72  22.73  16.74  -0.1420  +0.0028  959    2.02e5   4.75e-3   0.784
+x20    20M LES      9.93   12.73  23.05  22.86  17.50  -0.1680  +0.0167  1124   2.18e5   5.15e-3   0.779
+x20    LES/193M b010 0.983  0.982  1.084  1.031  1.113  1.16     2.2      1.23   1.09     1.13      1.00
+x20    LES/193M b006 0.951  0.956  1.062  1.006  1.045  1.18     6.0      1.17   1.08     1.08      0.99
+# Reading (numbers only):
+#  - At x/D 10 the LES wall-normal flux is 1.96 times the 193M b010 value (2.26 times b006). The wall-normal velocity variance is +8 % (rms +4 %), T'' variance +10 % (rms +5 %), so the product of the rms
+#    values rises by about 9 %; the correlation |R_wT| rises by 64 % (84 % against b006) and the gradient mean by 12 %. The correlation coefficient carries most of the increase; the rms values little.
+#  - At x/D 20 the LES flux is +23 % (+17 % against b006): ww -2 %, TT +11 % (rms +5 %), |R_wT| +16 %, Gz +9 %. The correlation again leads, the wall-normal velocity does not contribute.
+#  - Anisotropy ww/vv is the same in all runs within 3 % (0.72-0.74 at x/D 10, 0.78 at x/D 20). k differs by +6 % (x/D 10), +3 % (x/D 20).
+#  - The resolved part alone already gives a flux 1.96 (x/D 10) and 1.23 (x/D 20) times the 193M value on this plane, so the modelled sub-grid flux is not needed to obtain a larger flux; its share cannot be stated (not stored).
+#  - The 193M b010 and b006 differ among themselves by 11 % in Nz at x/D 10 (493 against 425) and 5 % at x/D 20, the same order as the 50M-193M differences of the table above; mesh monotonicity cannot be
+#    judged from the planes (no 50M).
