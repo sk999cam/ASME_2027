@@ -76,7 +76,7 @@ for xq in (5, 10, 20):
 # Delta-y-weighted span means cy_mu_mean (span_C20bW.npz against span_C193b.npz), rebinned to 0.1 D in x and put on the 193M z levels
 # (_meff_span_split.load), weights w = dx dz f (f = 193M valid fraction >= f_min), layer wall to z_x (and above z_x), slabs of 1 D.
 # RANS by the same route is computed for comparison. Table: data/meff_les_table.txt.
-LES = os.environ.get('F14_LES', '1') == '1'
+LES = os.environ.get('F14_LES', '0') == '1'     # 20M LES line removed from the figure (owner 2026-12-04); F14_LES=1 still rebuilds data/meff_les_table.txt
 CY = dict(mu='cy_mu_mean', rho='cy_rho_mean', k='cy_sqrtk_mean', L='cy_Leff_mean', c='cy_cos_mean')
 if LES:
     _kc = dict(SS2.KEYS)
@@ -139,44 +139,67 @@ styles = ['-', '--', '-.', ':', (0, (3, 1, 1, 1, 1, 1))]
 # Drawn at the printed size for a full column (3.56 in; include width=\columnwidth, scale 1); body text 10 pt -> sf = 10/22.
 set_mpl_params(10 / 22, grid_on=True)
 plt.rcParams['axes.prop_cycle'] = cycler(color=OKABE_ITO)
-fig, (ax, ax2, ax3) = plt.subplots(1, 3, figsize=(7.5, 2.55))
-series = [tot] + [p4[:, i] for i in range(4)]
-# direct labels in (a), each with a leader line ending in a dot on its curve: name -> (text x, text y, x on the curve, va)
-LAB = {'total': (11.0, -0.46, 11.0, 'bottom'), r'$\rho$': (15.0, -0.14, 13.0, 'top'),
-       r'$k^{1/2}$': (17.5, -0.34, 17.0, 'top'), r'$L_\mathrm{eff}$': (13.0, -0.88, 13.0, 'top'),
-       r'$\cos\theta$': (16.0, 0.62, 15.0, 'bottom')}
-# lighter colours on top of darker ones (by lightness): total, cos, L_eff, rho, k^(1/2), 20M LES
+# One column, two stacked panels sharing x (owner 2026-12-04): (a) the logarithmic split below z_x, (b) the same five curves above z_x. No 20M LES.
+YLIM = (-0.85, 0.6)
+fig, (ax, ax2) = plt.subplots(2, 1, figsize=(3.4, 3.8), sharex=True)
+ser_b = [tot] + [p4[:, i] for i in range(4)]
+ser_a = [np.array([r['tot'] for r in cura])] + [np.array([r['p4'][i] for r in cura]) for i in range(4)]
+res_b, res_a = max(abs(r['res']) for r in cur), max(abs(r['res']) for r in cura)
+print(f'largest |sum of the four terms - total|: below z_x {res_b:.2e}, above z_x {res_a:.2e}')
+assert res_b < 0.005 and res_a < 0.005
+# direct labels, each with a leader line ending in a dot on its curve: name -> (text x, text y, x on the curve, va), per panel
+LAB_B = {'total': (11.0, -0.46, 11.0, 'bottom'), r'$\rho$': (15.0, -0.14, 13.0, 'top'),
+         r'$k^{1/2}$': (17.5, -0.34, 17.0, 'top'), r'$L_\mathrm{eff}$': (13.0, -0.88, 13.0, 'top'),
+         r'$\cos\theta$': (16.0, 0.62, 15.0, 'bottom')}
+LAB_A = {'total': (16.0, -0.12, 16.0, 'top'), r'$\rho$': (7.0, -0.12, 7.0, 'top'),
+         r'$k^{1/2}$': (9.5, 0.18, 7.5, 'center'), r'$L_\mathrm{eff}$': (13.0, -0.62, 13.0, 'top'),
+         r'$\cos\theta$': (11.0, 0.47, 11.0, 'bottom')}
+# lighter colours on top of darker ones (by lightness): total, cos, L_eff, rho, k^(1/2)
 ZO = {'total': 2, r'$\cos\theta$': 3, r'$L_\mathrm{eff}$': 4, r'$\rho$': 5, r'$k^{1/2}$': 6}
-for s, n_, c_, ls in zip(series, names, cols, styles):
-    ax.plot(x, s, color=c_, ls=ls, lw=1.5 if n_ == 'total' else 0.8, zorder=ZO[n_])
-    tx, ty, px, va_ = LAB[n_]
-    py = float(np.interp(px, x, s))
-    ax.plot([px], [py], 'o', color=c_, ms=2.5, mew=0, zorder=ZO[n_] + 0.1)
-    ax.annotate(n_, xy=(px, py), xytext=(tx, ty), color=c_, ha='center', va=va_, zorder=ZO[n_] + 0.1,
-                arrowprops=dict(arrowstyle='-', color=c_, lw=0.5, shrinkA=1, shrinkB=0))
-if LES:
-    ax.plot(x, tot_les, color='#E69F00', ls='-.', lw=1.5, label='20M LES', zorder=7)            # total only, not the factor split
-    ax.legend(loc='upper left', frameon=True, facecolor='white', framealpha=0.5, handlelength=2.2, borderaxespad=0.8, fontsize=plt.rcParams['font.size'] - 1)
-ax.axhline(0, color='k', lw=0.5)
-ax.set_xlim(4, 20)
-ax.set_ylim(-0.85, 0.75 if LES else 0.6)
-ax.set_ylabel(r'$\ln(\mu/\mu_{193\mathrm{M}})$' if LES else r'$\ln(\mu_\mathrm{RANS}/\mu_{193\mathrm{M}})$')
-fac = ((cols[2], styles[2], r'$k^{1/2}$'), (cols[3], styles[3], r'$L$'), (cols[4], styles[4], r'$1/\cos\theta$'))
-for a_, vals, lab in ((ax2, (rk, rl, rc), r'below $z_x$'), (ax3, (rka, rla, rca), r'above $z_x$')):
-    for s, (c_, ls, _), z_ in zip(vals, fac, (4, 3, 2)):      # sky blue above green above vermilion
-        a_.plot(x, s, color=c_, ls=ls, lw=0.8, zorder=z_)
-    a_.axhline(1, color='k', lw=0.5)
-    a_.set_ylim(0, 3.2)
+for a_, series, LAB, lab in ((ax, ser_b, LAB_B, r'below $z_x$'), (ax2, ser_a, LAB_A, r'above $z_x$')):
+    for s, n_, c_, ls in zip(series, names, cols, styles):
+        a_.plot(x, s, color=c_, ls=ls, lw=1.5 if n_ == 'total' else 0.8, zorder=ZO[n_])
+        tx, ty, px, va_ = LAB[n_]
+        py = float(np.interp(px, x, s))
+        a_.plot([px], [py], 'o', color=c_, ms=2.5, mew=0, zorder=ZO[n_] + 0.1)
+        a_.annotate(n_, xy=(px, py), xytext=(tx, ty), color=c_, ha='center', va=va_, zorder=ZO[n_] + 0.1,
+                    arrowprops=dict(arrowstyle='-', color=c_, lw=0.5, shrinkA=1, shrinkB=0))
+    a_.axhline(0, color='k', lw=0.5)
     a_.set_xlim(4, 20)
+    a_.set_ylim(*YLIM)
+    a_.set_ylabel(r'$\ln(\mu_\mathrm{RANS}/\mu_{193\mathrm{M}})$ and terms')
     a_.text(0.04, 0.96, lab, transform=a_.transAxes, ha='left', va='top')
-ax2.set_ylabel('ratio RANS / 193M DNS')
-ax2.legend(handles=[Line2D([], [], color=c_, ls=ls, lw=0.8, label=l_) for c_, ls, l_ in fac], loc='upper right',
-           fontsize=plt.rcParams['font.size'] - 1, handlelength=2.2, borderaxespad=0.8, labelspacing=0.2, frameon=True, facecolor='white', framealpha=0.5)
-for a_, t in ((ax, '(a)'), (ax2, '(b)'), (ax3, '(c)')):
-    a_.set_xlabel(r'$x/D$')
-    a_.set_xticks([5, 10, 15, 20])
+ax2.set_xlabel(r'$x/D$')
+ax2.set_xticks([5, 10, 15, 20])
+for a_, t in ((ax, '(a)'), (ax2, '(b)')):
     a_.text(0.0, 1.02, t, transform=a_.transAxes, ha='left', va='bottom')
-fig.tight_layout(pad=0.3, w_pad=0.6)
-print('axes box (w, h) in:', [(round(a_.get_position().width * 7.5, 2), round(a_.get_position().height * 2.55, 2)) for a_ in (ax, ax2, ax3)])
+fig.tight_layout(pad=0.3, h_pad=0.8)
+print('y ranges:', ax.get_ylim(), ax2.get_ylim())
+print('curve ranges below z_x (total, rho, k, L, cos):', [(round(float(s.min()), 2), round(float(s.max()), 2)) for s in ser_b])
+print('curve ranges above z_x (total, rho, k, L, cos):', [(round(float(s.min()), 2), round(float(s.max()), 2)) for s in ser_a])
 fig.savefig(OUT)
-print('saved', OUT)
+print('saved', OUT, fig.get_size_inches())
+
+# ---- table: the five quantities and the plain ratios, below and above z_x (volume-weighted slabs as the mean 4-20 above; wide slabs for the windows)
+TAB = os.path.join(os.path.dirname(ZXF), 'meff_split_terms.txt')
+WIN = (('4-10', 7.0, 6.0), ('10-20', 15.0, 10.0), ('4-20', 12.0, 16.0))
+STN = (('x/D 5', 5.0), ('x/D 10', 10.0), ('x/D 20', 20.0))
+T = ['# Eddy-viscosity split of RANS 50M against the 193M DNS (b010): below and above z_x, written by fig_meff_split_film.py (data of fig_meff_split_film.pdf).',
+     '# Definitions: total = ln(sum V mu_t,RANS / sum V mu_eff,193M); exact Shapley split into four terms (_meff_split_nearfar.split_mask): rho = ln(rho_RANS/rho_193) term,',
+     '#   k^1/2 = (1/2) ln(k_RANS/k_193) term, L_eff = ln(L_R/L_eff,193) term (RANS L_R = mu_t/(rho k^1/2)), cos = ln(cos theta_RANS/cos theta_193) term = -ln(cos theta_193) (RANS cos = 1).',
+     '#   The four terms add up to the total (residual below). Plain ratios are volume-mean ratios of the factors: k^1/2 ratio, L ratio, 1/cos theta_193, and the mu ratio = exp(total).',
+     '# Layer below z_x: wall to z_x(x) (data/near_wall_boundary_zx.txt), wall nodes excluded; above z_x: z_x to the strain-mask edge, z/D <= 2. Point-wise 193M |S*| D/U_inf > 0.05 mask.',
+     '# Windows 4-10, 10-20, 4-20: one slab of that width (volume weighted, as the "mean 4-20" of the earlier tables); stations: slabs of 1 D centred x/D 5, 10 and 19.5 (the last is x/D 19-20, labelled x/D 20; nothing beyond x/D 20).',
+     f'# Largest residual |sum of the four terms - total| over the 1 D slabs of the figure curves: below z_x {res_b:.1e}, above z_x {res_a:.1e}.',
+     '# Agrees with: data/meff_les_table.txt, column "RANS point file" (ln ratio below and above z_x at x/D 5, 10, 19.5 and mean 4-20; 19.5 there is the slab centre nearest 20),',
+     '#   and with the printed "near-wall layer mean x/D 4-20" and "above z_x" lines of this script (paper route of Section 4.2 of the manuscript).', '']
+for layer, nm in (('near', 'BELOW z_x'), ('above', 'ABOVE z_x')):
+    T += [nm, f'  {"window":8s} {"total":>7s} {"rho":>7s} {"k^1/2":>7s} {"L_eff":>7s} {"cos":>7s} | {"mu ratio":>8s} {"k^1/2 r":>8s} {"L ratio":>8s} {"1/cos193":>8s}']
+    for lab, c0, w0 in WIN + tuple((a_, min(b_, 19.5), 1.0) for a_, b_ in STN):
+        r = cc_([c0], w0, layer=layer)[0]
+        vm = r['vmean']
+        T.append(f'  {lab:8s} {r["tot"]:+7.3f} ' + ' '.join(f'{v:+7.3f}' for v in r['p4']) +
+                 f' | {np.exp(r["tot"]):8.3f} {vm["k"][0] / vm["k"][1]:8.3f} {vm["L"][0] / vm["L"][1]:8.3f} {1 / vm["c"][1]:8.3f}')
+    T.append('')
+open(TAB, 'w').write('\n'.join(T) + '\n')
+print('\n'.join(T))

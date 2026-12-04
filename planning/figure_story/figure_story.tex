@@ -337,16 +337,27 @@ the 193M DNS exceeds $0.05\,\Uinf/D$, and a cell is shown only where at least 20
 
 %======================================================================================================
 \figpage{5}{Figure 11: eddy viscosity split into factors}{Section 4.2.1}{fig_meff_split_film.pdf}{1.0}
-{\item (a) The RANS eddy-viscosity deficit below $z_x$ split into density, energy, length and alignment terms,
-with the 20M LES; every curve is labelled directly. (b, c) The RANS factor ratios below and above $z_x$.}
+{\item One column, two stacked panels on one $y$ range: the logarithm of the RANS 50M eddy viscosity over that of
+the 193M DNS, with its density, energy, length and alignment terms, (a) below $z_x$ and (b) above $z_x$; every
+curve is labelled directly. The 20M LES line is gone: the text states in one clause that its eddy viscosity is
+within 10\,\% of the 193M DNS in the near-wall layer (Figure 7b).}
 {\item It answers why the RANS eddy viscosity is low, which Figure 7 cannot. Near the wall the deficit (0.55--0.67
-of the 193M DNS) comes mostly through a short length scale, and the exact alignment that the RANS assumes gives
-part of it back.
-\item Above the layer the eddy viscosity matches the 193M DNS while its factors do not, so the match there is a
-cancellation of errors and not evidence of correct turbulence.}
+of the 193M DNS) comes mostly through a short length scale (0.43--0.50) and a low $k^{1/2}$ (0.59), and the exact
+alignment that the RANS assumes gives part of it back.
+\item Above the layer the eddy viscosity matches the 193M DNS (1.06) while its factors do not ($k^{1/2}$ 1.13,
+length 0.80), so the match there is a cancellation of errors and not evidence of correct turbulence.
+\item The text then gives candidate causes for each near-wall factor, none isolated by a run: the misalignment of
+the 193M DNS ($\cos\theta$ 0.41--0.58 below $z_x$) is consistent with wall damping of the wall-normal fluctuations
+(Lakehal 2002) and with the stress lagging the strain along streamlines turned by the vortex pair (Stratton and
+Shih 2019); the short RANS length is a high $\omega$ for its $k$, not a limiter effect, and a possible cause is the
+transition model, which multiplies the production of $k$ by $\gamma$ and leaves $\omega$ unchanged (Langtry and
+Menter 2009); the low $k$ can come from the same reduced production, and since the production of $k$ is
+proportional to $\mu_t$, the length and energy deficits can reinforce each other.}
 {\item The eddy viscosity is written as density times $k^{1/2}$ times a length times the alignment of stress with
 strain. The logarithm of the ratio to the 193M DNS then splits exactly into four terms that add up to the total in
-panel (a).}
+each panel. The length uses the whole stress anisotropy and $\cos\theta$ the part of it proportional to the strain,
+so the length and alignment terms are read together.
+\item Numbers: figures/code/data/meff\_split\_terms.txt (logarithmic terms and plain ratios).}
 
 %======================================================================================================
 \figpage{5}{Figure 12: turbulent Prandtl number ratio maps}{Section 4.2.2}{fig_prt_classic_span.png}{1.0}

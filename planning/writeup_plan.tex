@@ -76,7 +76,7 @@ F7 & 4.1 & ratio maps of the eddy viscosity to the 193M, (a) RANS 50M, (b) 20M L
 F8 & 4.1 & coolant budget, RANS 50M and 20M LES (orange) against 193M, one $z_x$ for all three, $x/D$ 4--20, linear axes, $2\times2$ grid at full width, $7.5\times4.0$\,in, 9\,pt text, curve labels 8\,pt: (a) top left, vortex circulation of the CRVP and the HV legs, arrow ``HV legs: present, short'' at the RANS 50M; (b) top right, fluxes per unit length $J_w^{\mathrm{m}}$ and $J_w^{\mathrm{t}}$ (E9), 0--50\,g\,s$^{-1}$\,m$^{-1}$; (c) bottom left, $J_w^{\mathrm{m}}$ and the swap $J_w^{\mathrm{s}}$ (E9), with the LES total only, same range; (d) bottom right, $J_y^{\mathrm{m}}$ and $J_y^{\mathrm{t}}$ through $y/D=\pm0.5$ below $z_x$ (E10); legends labelled ``Eq.~(9)'' and ``Eq.~(10)'' in the figure; control volume of F4, integrands in T2; panel names in the caption only [budget] & \texttt{fig\_coolant\_budget.pdf} & \texttt{fig\_coolant\_budget.py} \\
 F9 & 4.1 & single panel, ratio of the lateral to the wall-normal eddy diffusivity of the coolant, $\alpha_y/\alpha_z$, on the film flanks ($|y/D|\ge1.5$, $z/D\ge0.3$) in bins of $2D$ over $x/D$ 4--20: 193M DNS and 20M LES with one-jackknife-SE bands, 50M ILES; RANS 50M 1 by construction; $3.4\times2.6$\,in at natural size, one column [latdiff] & \texttt{fig\_spanwise\_diffusivity.pdf} & \texttt{fig\_spanwise\_diffusivity.py} \\
 F10 & 4.1 & 193M detector $\log_{10}d$ at $z/D=0.1$: plan views at $t_1$ and $t_2$ and a space-time diagram in $(t-t_0)U_\infty/D$ on the mid-pitch line; dotted: hole exit; full width [spots] & \texttt{fig\_spots.png} & \texttt{fig\_spots.py} \\
-F11 & 4.2 & one row of three: (a) exact log split of the RANS eddy-viscosity ratio below $z_x$, with the 20M LES total dash-dot, every curve labelled directly; RANS factor ratios (b) below and (c) above $z_x$; full width [meffsplit] & \texttt{fig\_meff\_split\_film.pdf} & \texttt{fig\_meff\_split\_film.py} \\
+F11 & 4.2 & two stacked panels sharing the $y$ range $-0.85$ to 0.6: exact log split of the RANS 50M eddy-viscosity ratio to the 193M, total $\ln(\mu_{\mathrm{RANS}}/\mu_{193\mathrm{M}})$ with its density, $k^{1/2}$, $L_{\mathrm{eff}}$ and $\cos\theta$ terms, (a) below $z_x$, (b) above $z_x$, labels ``below $z_x$'' and ``above $z_x$'' at the top of each panel, every curve labelled directly, no legend; no 20M LES line (its match stated in the text); $3.4\times3.8$\,in, one column (owner, 4 Dec); numbers in data/meff\_split\_terms.txt [meffsplit] & \texttt{fig\_meff\_split\_film.pdf} & \texttt{fig\_meff\_split\_film.py} \\
 F12 & 4.2 & ratio maps of $\Pr_t$ to the 193M, drawn as F7: (a) RANS 50M (0.9 over the 193M value), (b) 20M LES (interpolated onto the 193M cells); log scale 0.1--10, bwr; $7.5\times2.8$\,in, $x/D$ 4--20, $z/D$ 0--2, vertical scale stretched; least-squares $\Pr_t$ (E11) per cell from masked span sums at exact stations upstream of $x/D=10.25$, valid region of F7; no merged cells: cells below the resolved limit at the wall ($z^+=11$ of the 193M) or with $\Pr_t$ not positive are grey; $z_x$; grey above the film; dashed contour at ratio 3 in (a) bounding the high-ratio region ($x/D$ 4.0--14.1, $z/D$ 0.25--0.68); full width [prtmap] & \texttt{fig\_prt\_classic\_span.png} & \texttt{fig\_prt\_classic\_span.py} \\
 F13 & 4.3 & corrected RANS runs, HF.1 (5M) and GGDH (5M) on the RANS 5M mesh, and the 20M LES (orange dash-dot; film heat flux green dash-dot-dot; $\Pr_t$ 0.4 in the film vermilion long dash; legend in four columns), one row of three, $7.5\times2.4$\,in: (a) $\etab$, (b) mid-pitch $\eta$, (c) lateral profile over $x/D$ 10--20 (x-uniform mean) [apost] & \texttt{fig\_aposteriori.pdf} & \texttt{fig\_aposteriori.py} \\
 F14 & 4.3 & RANS 5M sweep against BR (0.53, 1.0, 1.5, 2.0, 3.0) at DR 1.5, one row of three, full width: (a) $\etab$ over $x/D$ 4--20, (b) centreline $\eta$ and (c) mid-pitch $\eta$ at $x/D=20$; experiment black open circles (Tu 5.4--5.6\,\%; BR 1.5 low FST, Tu 0.5\,\%), base SST dark-blue solid, $\Pr_t$ 0.4 near the hole light-blue dashed, QCR with $\Pr_t$ 0.4 pink dotted, HF.1 vermilion dash-dot squares, GGDH green dash-dot-dot triangles; open coloured markers: not converged (BR 3.0 base and near-hole $\Pr_t$, unsteady after one continuation) [general] & \texttt{fig\_generalisability.pdf} & \texttt{fig\_generalisability.py} \\
@@ -421,29 +421,48 @@ exit; triangle: tracked patch.}
 \subsection*{4.2\quad Breakdown of Model Differences}
 
 \blk{Eddy viscosity: method}{No announcing opening for 4.2. E12 factors the eddy viscosity into energy, length and
-alignment; E13 splits the ratio exactly; the length and alignment terms share $\ln(1/\cos\theta^{193})$, so they
-are read together; the RANS has $\cos\theta=1$ by construction; by the definition of $z_x$ (4.1, near-wall layer)
+alignment; E13 splits the ratio exactly; the length and alignment terms are read together: $L_{\mathrm{eff}}$ uses
+$|b|$ and $\cos\theta$ is the fraction of it proportional to the strain; the RANS has $\cos\theta=1$ by
+construction, and in the 193M this fraction is below one, so its effective length includes stress that does not
+act as an eddy viscosity, which makes the length term more negative and the alignment term more positive by the
+same amount; by the definition of $z_x$ (4.1, near-wall layer)
 the RANS deficit below it holds, and the result is the size of the deficit and its factors.}{E12, E13,
 F7}{mask as in 3.1.}{Schmitt 2007.}
 
 \blk{Below $z_x$}{The RANS eddy viscosity is low, mostly through a short length scale; the assumed alignment gives
-part back; the two errors offset by coincidence, not by design of the model; one-clause comparison with Stratton
-and Shih.}{F7a, F11a, F11b}{ratio 0.55--0.67 over $x/D$ 4--20; length term the largest, energy term smaller,
-density term near zero, alignment term positive; length 0.43--0.50; $1/\cos\theta$ of the 193M DNS 2.5 near the
-hole to 1.7 at 20.}{Stratton and Shih 2019 (SST below the LES value; near-wall misalignment).}
+part back; the two errors offset by coincidence, not by design of the model; the 20M LES within 10\,\% of the 193M
+in this layer, one clause (replaces the LES line of the old F11a); one-clause comparison with Stratton
+and Shih.}{F7a, F7b, F11a}{ratio 0.55--0.67 over $x/D$ 4--20 (slabs 0.555--0.671); LES 0.98--1.09; length term
+the largest ($-0.70$), energy term smaller ($-0.27$), density term near zero ($+0.02$), alignment term positive
+($+0.41$); length ratio 0.43--0.50; $1/\cos\theta$ of the 193M DNS 2.5 near the hole (2.46, slab 4--5) to 1.7 at
+20 (data/meff\_split\_terms.txt).}{Stratton and Shih 2019 (SST below the LES value; near-wall misalignment).}
 
 \blk{Above $z_x$}{The ratio is close to one while the factors are not, in the part of the volume where an eddy
 viscosity is defined. Takeaway: a RANS eddy viscosity that matches the 193M DNS above $z_x$ is not evidence that
-its turbulence is correct there.}{F11c}{film mean over $x/D$ 4--20: 1.06; $k^{1/2}$ above the 193M, length about
-0.8, alignment raises the product by 1.23--1.45; 32--56\,\% of the volume defined.}{none}
+its turbulence is correct there.}{F11b}{film mean over $x/D$ 4--20: 1.06; $k^{1/2}$ 1.13 of the 193M, length 0.80,
+alignment raises the product by 1.43 at $x/D=5$ and 1.23 at 20; 32--56\,\% of the volume defined.}{none}
 
-\blk{20M LES}{The LES eddy viscosity is close to the 193M DNS everywhere: within 10\,\% below $z_x$ and 14\,\% high
-above; the excess above comes through the length scale.}{F7b}{length above $z_x$ 1.18 of the 193M.}{none}
+\blk{20M LES above $z_x$}{The LES eddy viscosity is 14\,\% high above $z_x$, through the length
+scale.}{F7b}{length above $z_x$ 1.18 of the 193M.}{none}
 
-\blk{Where in the span}{For the SST model $\mu_t/(\bar\rho k^{1/2})$ equals the dissipation length where its
-limiter is inactive, as in the film, so the short RANS length is a short dissipation length; the near-wall
-turbulence of the 193M DNS spreads to mid-pitch, the RANS has little outside the jet and a thicker short-length
-band.}{text (not shown)}{193M mid-pitch $k$ 0.5 of the centreline value at $x/D=10$.}{none}
+\blk{Candidate causes of the three near-wall factors}{Owner, 4 Dec: one part per factor, each naming its quantity
+first; measured values stated as such, causes as candidates (``consistent with'', ``a possible cause''), since no run
+isolates them. (i) Alignment: the 193M stress is misaligned near the wall (the RANS cannot be); candidates: wall
+damping of the wall-normal fluctuations, which can give the stress a shape set by the wall, consistent with the
+lateral against wall-normal anisotropy of 4.1.6 (pointer, no numbers repeated); the stress lagging the strain along
+streamlines turned by the vortex pair. (ii) Length: SST $\mu_t/(\bar\rho k^{1/2})=k^{1/2}/\omega$ equals the
+dissipation length where the limiter is inactive, as in the RANS film, so the short length is a high $\omega$ for
+its $k$, not a limiter effect; candidate: the transition model multiplies the production of $k$ by $\gamma$ and
+leaves the $\omega$ equation unchanged; consistent with the span distribution (193M turbulence spread to mid-pitch,
+RANS little outside the jet with model $\gamma$ 0.02, thicker short-length band). (iii) Energy: the same reduced
+production; the model production of $k$ is proportional to $\mu_t$, so the length and energy deficits can
+reinforce each other (reasoning from the model equations).}{F11a, F11b, text (span distribution not
+shown)}{$\cos\theta$ of the 193M below $z_x$ 0.41 at $x/D=5$, 0.58 at 20, 0.78 above $z_x$ (inverse of
+$1/\cos\theta^{193}$ 2.44, 1.73, 1.29); $k^{1/2}$ ratio 0.59 below, 1.13 above ($x/D$ 4--20); 193M mid-pitch $k$
+0.5 of the centreline at $x/D=10$; RANS mid-pitch $\gamma$ 0.02 (N9).}{Lakehal 2002 (wall-normal fluctuations
+vanish faster than the lateral ones, p.\,488); Stratton and Shih 2019 (stress peaks downstream of the strain along
+CRVP-turned streamlines, strongest at the strongest CRVP, pp.\,7--8; SST $k$ low near the wall, p.\,6); Langtry and
+Menter 2009 (Eq.\,40, $\tilde P_k=\gamma_{\mathrm{eff}}P_k$, $\omega$ production unmodified, p.\,2897).}
 
 \blk{Turbulent Prandtl number}{0.9 is too high above $z_x$; the setting is representative of flat-plate log
 layers, the free-shear value $\sim$0.5; with an adiabatic wall the temperature gradient and the heat flux vanish at
@@ -455,8 +474,9 @@ above $z_x$, mean over $x/D$ 4--20: RANS $1.33\pm0.03$ (jackknife SE), LES 1.04 
 $0.24\pm0.01$ ($x/D$ 4--10), $0.43\pm0.01$ (10--20); 20M LES 0.22 and 0.43 (N8).}{Kays 1994; Schlichting and
 Gersten 2017.}
 
-\planfig{fig_meff_split_film.pdf}{1.0}{F11. Eddy viscosity against the 193M DNS: (a) $\ln(\mu/\mu_{\mathrm{eff}}^{193})$
-below $z_x$, RANS 50M with its split and 20M LES; RANS factor ratios (b) below and (c) above $z_x$.}
+\planfig{fig_meff_split_film.pdf}{0.45}{F11. Eddy viscosity of the RANS 50M against the 193M DNS,
+$\ln(\mu_t/\mu_{\mathrm{eff}}^{193})$, and its density, energy, length and alignment terms: (a) below $z_x$, (b)
+above $z_x$.}
 \planfig{fig_prt_classic_span.png}{1.0}{F12. Ratio to the 193M DNS of $\Pr_t$: (a) RANS 50M, (b) 20M LES; vertical
 scale stretched. Black line: $z_x$; dashed: high-ratio region; grey: masked.}
 

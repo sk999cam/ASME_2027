@@ -1,0 +1,28 @@
+# Eddy-viscosity split of RANS 50M against the 193M DNS (b010): below and above z_x, written by fig_meff_split_film.py (data of fig_meff_split_film.pdf).
+# Definitions: total = ln(sum V mu_t,RANS / sum V mu_eff,193M); exact Shapley split into four terms (_meff_split_nearfar.split_mask): rho = ln(rho_RANS/rho_193) term,
+#   k^1/2 = (1/2) ln(k_RANS/k_193) term, L_eff = ln(L_R/L_eff,193) term (RANS L_R = mu_t/(rho k^1/2)), cos = ln(cos theta_RANS/cos theta_193) term = -ln(cos theta_193) (RANS cos = 1).
+#   The four terms add up to the total (residual below). Plain ratios are volume-mean ratios of the factors: k^1/2 ratio, L ratio, 1/cos theta_193, and the mu ratio = exp(total).
+# Layer below z_x: wall to z_x(x) (data/near_wall_boundary_zx.txt), wall nodes excluded; above z_x: z_x to the strain-mask edge, z/D <= 2. Point-wise 193M |S*| D/U_inf > 0.05 mask.
+# Windows 4-10, 10-20, 4-20: one slab of that width (volume weighted, as the "mean 4-20" of the earlier tables); stations: slabs of 1 D centred x/D 5, 10 and 19.5 (the last is x/D 19-20, labelled x/D 20; nothing beyond x/D 20).
+# Largest residual |sum of the four terms - total| over the 1 D slabs of the figure curves: below z_x 3.3e-15, above z_x 2.9e-15.
+# Agrees with: data/meff_les_table.txt, column "RANS point file" (ln ratio below and above z_x at x/D 5, 10, 19.5 and mean 4-20; 19.5 there is the slab centre nearest 20),
+#   and with the printed "near-wall layer mean x/D 4-20" and "above z_x" lines of this script (paper route of Section 4.2 of the manuscript).
+
+BELOW z_x
+  window     total     rho   k^1/2   L_eff     cos | mu ratio  k^1/2 r  L ratio 1/cos193
+  4-10      -0.469  +0.037  -0.255  -0.697  +0.446 |    0.626    0.603    0.441    2.372
+  10-20     -0.565  +0.017  -0.273  -0.704  +0.395 |    0.569    0.589    0.476    1.892
+  4-20      -0.542  +0.022  -0.268  -0.702  +0.407 |    0.582    0.593    0.468    2.021
+  x/D 5     -0.415  +0.046  -0.215  -0.669  +0.424 |    0.661    0.646    0.445    2.443
+  x/D 10    -0.548  +0.026  -0.301  -0.735  +0.462 |    0.578    0.560    0.435    2.229
+  x/D 20    -0.589  +0.012  -0.275  -0.680  +0.354 |    0.555    0.608    0.494    1.734
+
+ABOVE z_x
+  window     total     rho   k^1/2   L_eff     cos | mu ratio  k^1/2 r  L ratio 1/cos193
+  4-10      +0.034  +0.022  +0.093  -0.338  +0.257 |    1.035    1.102    0.800    1.381
+  10-20     +0.062  +0.018  +0.138  -0.303  +0.209 |    1.064    1.146    0.800    1.248
+  4-20      +0.054  +0.019  +0.125  -0.313  +0.223 |    1.056    1.130    0.800    1.290
+  x/D 5     +0.072  +0.018  +0.090  -0.314  +0.278 |    1.074    1.102    0.828    1.427
+  x/D 10    +0.011  +0.024  +0.098  -0.339  +0.228 |    1.011    1.105    0.796    1.310
+  x/D 20    +0.103  +0.014  +0.141  -0.262  +0.210 |    1.109    1.147    0.817    1.234
+

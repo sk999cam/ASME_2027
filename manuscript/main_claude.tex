@@ -666,12 +666,12 @@ reproduces the mid-pitch $\gamma$ of the 193M DNS (Figure~\ref{fig:etax}d): at $
 and over $x/D$ of 10--20 the two differ by 0.047 on average and by 0.145 at most. The model $\gamma$ of the RANS
 stays at 0.02.
 
-\begin{figure*}[t]
+\begin{figure}[t]
 \centering
-\includegraphics[width=\textwidth]{fig_meff_split_film.pdf}
-\caption{Eddy viscosity against the 193M DNS: (a) $\ln(\mu/\meff^{193})$ below $z_x$, RANS 50M with its split
-and 20M LES; RANS factor ratios (b) below and (c) above $z_x$.}\label{fig:meffsplit}
-\end{figure*}
+\includegraphics{fig_meff_split_film.pdf}
+\caption{Eddy viscosity of the RANS 50M against the 193M DNS, $\ln(\mu_t/\meff^{193})$, and its density, energy,
+length and alignment terms: (a) below $z_x$, (b) above $z_x$.}\label{fig:meffsplit}
+\end{figure}
 
 \subsubsection{From the Flow to the Closure}
 
@@ -700,36 +700,58 @@ the 193M DNS then splits exactly into density, energy, length and alignment term
 \ln\frac{\meff}{\meff^{193}}=\ln\frac{\bar\rho}{\bar\rho^{193}}+\tfrac12\ln\frac{k}{k^{193}}\\
 +\ln\frac{\Leff}{\Leff^{193}}+\ln\frac{\cos\theta}{\cos\theta^{193}}.
 \end{multline}
-The length and alignment terms share $\ln(1/\cos\theta^{193})$ with opposite signs, so the two are read together.
-The RANS has $\cos\theta=1$ by construction. By the definition of $z_x$ (Section~\ref{sec:nearwall}), the RANS
+The length and alignment terms are read together. The effective length uses the magnitude of the stress
+anisotropy, $|b|$, and $\cos\theta$ is the fraction of it that is proportional to the strain. The RANS has
+$\cos\theta=1$ by construction. In the 193M DNS this fraction is below one, so its effective length includes stress
+that does not act as an eddy viscosity; the length term is therefore more negative, and the alignment term more
+positive, by the same amount. By the definition of $z_x$ (Section~\ref{sec:nearwall}), the RANS
 eddy viscosity below $z_x$ is low (Figure~\ref{fig:meff}a), and the result is the size of the deficit and its
 factors.
 
 Below $z_x$ the RANS deficit is carried mainly by its short length scale, and its assumed alignment offsets part
-of it (Figure~\ref{fig:meffsplit}a). The RANS eddy viscosity of the layer is \muNearLow--\muNearHigh\ times the
-193M DNS over $x/D$ of \xEVstart--20. The length term is the largest: the RANS length is \Lnear\ of the 193M DNS
-(panel b). The energy term is smaller and the density term is close to zero. The alignment term is positive,
-since $1/\cos\theta$ of the 193M DNS falls from \cosNearStart\ near the hole to \cosNearEnd\ at $x/D=20$ (panel
-b): the exact alignment that the RANS assumes gives back part of the length deficit. The two errors offset by
+of it (Figure~\ref{fig:meffsplit}a). The RANS eddy viscosity of the layer is \muNearLow--\muNearHigh\ times that
+of the 193M DNS over $x/D$ of \xEVstart--20, while that of the 20M LES is within 10\,\% of it
+(Figure~\ref{fig:meff}b). The length term is the largest: the RANS length is \Lnear\ of that of the 193M DNS. The
+energy term is smaller and the density term is close to zero. The alignment term is positive, since
+$1/\cos\theta$ of the 193M DNS falls from \cosNearStart\ near the hole to \cosNearEnd\ at $x/D=20$: the exact
+alignment that the RANS assumes gives back part of the length deficit. The two errors offset by
 coincidence, not by design of the model. An SST eddy viscosity below the LES value and a misaligned stress near
 the wall were also reported for film cooling by Stratton and Shih~\cite{stratton2019}.
 
 Above $z_x$ the RANS eddy viscosity is close to that of the 193M DNS, 1.06 times in the film mean over $x/D$ of
-\xEVstart--20, while its factors are not (Figure~\ref{fig:meffsplit}c): $k^{1/2}$ lies above the 193M DNS, the
-length is about 0.8 times the 193M DNS, and the assumed alignment raises the product by 1.23--1.45. This holds in
+\xEVstart--20, while its factors are not (Figure~\ref{fig:meffsplit}b): $k^{1/2}$ is 1.13 times that of the
+193M DNS, the length 0.80 times, and the assumed alignment raises the product by a factor of 1.43 at $x/D=5$ and
+1.23 at $x/D=20$. This holds in
 the 32--56\,\% of the volume above $z_x$ where the strain is strong enough for an eddy viscosity to be defined. A
 RANS eddy viscosity that matches the 193M DNS above $z_x$ is therefore not evidence that its turbulence is correct
 there.
 
-The 20M LES is close to the 193M DNS everywhere: within 10\,\% below $z_x$ and 14\,\% high above
-(Figure~\ref{fig:meff}b). Its excess above $z_x$ comes through the length scale, which is 1.18 times that of the
-193M DNS there.
+Above $z_x$ the eddy viscosity of the 20M LES is 14\,\% high (Figure~\ref{fig:meff}b), through a length scale
+1.18 times that of the 193M DNS there.
 
-For the SST model, $\mu_t/(\bar\rho k^{1/2})$ equals the dissipation length $C_\mu k^{3/2}/\varepsilon$ where its
-limiter is inactive, as in the film of the RANS, so the short length of the RANS is a short dissipation length.
-Across the span, the RANS keeps its near-wall turbulence near the jet (not shown): the near-wall turbulence of the
-193M DNS has spread to mid-pitch by $x/D=10$, where its mid-pitch $k$ is 0.5 of the centreline value, while the
-RANS has little turbulence outside the jet and a thicker band of short length along the wall.
+The three near-wall factors have candidate causes, which no run of this paper isolates. The alignment: below
+$z_x$, $\cos\theta$ of the 193M DNS is 0.41 at $x/D=5$ and 0.58 at $x/D=20$, against 0.78 above $z_x$, so less
+than 0.6 of the near-wall stress anisotropy acts as an eddy viscosity. Two causes are consistent with this. The
+wall damps the wall-normal fluctuations faster than the lateral ones~\cite{lakehal2002}, which can give the
+stress a shape set by the wall rather than by the strain; the coolant diffusivity on the film flanks is anisotropic
+in the same direction (Section~\ref{sec:latdiff}). Along the streamlines turned by the vortex pair, the
+stress also peaks downstream of the strain, a lag found to be strongest where the CRVP was
+strongest~\cite{stratton2019}.
+
+The length: for the SST model, $\mu_t/(\bar\rho k^{1/2})=k^{1/2}/\omega$ equals the dissipation length
+$C_\mu k^{3/2}/\varepsilon$ where its limiter is inactive, as in the film of the RANS, so the short length is a
+high $\omega$ for the $k$ of the RANS and not an effect of the limiter. A possible cause is the transition model,
+which multiplies the production of $k$ by $\gamma$ and leaves the $\omega$ equation
+unchanged~\cite{langtry2009}. This is consistent with the span distribution (not shown): the near-wall turbulence
+of the 193M DNS has spread to mid-pitch by $x/D=10$, where its mid-pitch $k$ is 0.5 of the centreline value,
+while the RANS, with a model $\gamma$ of 0.02 at mid-pitch, has little turbulence outside the jet and a thicker
+band of short length along the wall.
+
+The energy: below $z_x$ the $k^{1/2}$ of the RANS is 0.59 of that of the 193M DNS over $x/D$ of 4--20, against
+1.13 above, as in the low near-wall $k$ of the SST model reported by Stratton and Shih~\cite{stratton2019}. The
+same reduced
+production can cause it. In the model the production of $k$ is also proportional to $\mu_t$, so a short length
+lowers it, and the length and energy deficits can reinforce each other.
 
 \subsubsection{Turbulent Prandtl Number}
 
