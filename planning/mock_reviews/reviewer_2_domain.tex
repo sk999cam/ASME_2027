@@ -1,0 +1,70 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage[a4paper,margin=17mm,top=13mm,bottom=13mm]{geometry}
+\usepackage{enumitem}
+\usepackage{array}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlist{nosep,leftmargin=1.25em,topsep=0pt,partopsep=0pt}
+\newcommand{\head}[1]{\par\vspace{2.6pt}{\bfseries #1}\par\vspace{0.6pt}}
+\newcommand{\eb}{\bar\eta}
+\begin{document}
+\fontsize{8.4}{9.55}\selectfont
+{\fontsize{11}{12}\selectfont\bfseries Mock review 2 of 3: film cooling and literature}\par
+\vspace{1pt}
+\textit{Resolution Ladder for the 7-7-7 Laidback Fan-Shaped Film-Cooling Hole}. ASME Turbo Expo 2027. 4 December 2026. Manuscript commit ab83dac.
+
+\head{Summary of the paper}
+The 7-7-7 hole is simulated on a flat plate at $\mathit{BR}\approx1.5$, $\mathit{DR}=1.5$ with a laminar approach layer, using SST RANS with the $\gamma$--$\mathit{Re}_\theta$ model, LES and DNS on one mesh family of 5 to 193 million cells. The RANS $\eb$ is $28\,\%$ below the DNS over $x/D$ of 4--20. The authors trace the deficit to a strong vortex pair, a near-wall eddy viscosity of $\sim0.6$ times the DNS value and an anisotropic heat diffusivity, then test $\mathit{Pr}_t$, QCR and imposed-flux corrections, including a sweep over $\mathit{BR}$.
+
+\head{Assessment}
+\begin{tabular}{@{}>{\raggedright}p{38mm} p{14mm} p{115mm}@{}}
+Originality & Good & Flux budget, swap test and the split of $\mu_{\mathrm{eff}}$ are new for this hole. The $\mathit{Pr}_t$ and QCR tests are known ideas.\\
+Scientific relevance & Good & DNS reference with RANS on the same mesh family and boundary conditions.\\
+Engineering relevance & Marginal & $\mathit{Re}_D$, the laminar layer and the missing plenum limit transfer to engine holes (concerns 1, 3).\\
+Completeness & Marginal & $\mathit{Re}_D$, coolant inlet state, experimental uncertainty and the source of the sweep data are absent.\\
+Work of others & Marginal & Prior $\mathit{Pr}_t$ and anisotropy corrections for film cooling are not cited (concern 6).\\
+Organisation & Good & Aims, results and conclusions line up. The title does not describe the content.\\
+Clarity of writing & Good & Direct and quantitative. Several unfinished sentences (minor 5).\\
+Tables and figures & Good & Legible. Fig.~8(b,c) and Fig.~5(d) carry too many labels and a second axis.\\
+\end{tabular}
+
+\head{Strengths}
+\begin{itemize}
+\item One mesh family, one set of boundary conditions and a 50M ILES on the RANS mesh separate model error from mesh error (Table~1, Fig.~2).
+\item The paper reports its own compensating errors: the $\eb$ match to the experiment (Section 4.1.1), the $L_{\mathrm{eff}}$ and $\cos\theta$ offset (Fig.~10), and the QCR with $\mathit{Pr}_t=0.4$ run at $110\,\%$ recovery with a narrow film (Table~3, conclusion 7).
+\item The imposed-heat-flux run (Table~3, Fig.~12(b,c)) is a clean test. It shows the film shape returns with the DNS heat flux while the RANS mean flow stays.
+\end{itemize}
+
+\head{Major concerns}
+\begin{enumerate}
+\item \textbf{Set-up differences from the experiment are not disclosed in full.} The Introduction says the LES and DNS set-up of the 7-7-7 studies ``has been adopted in this study''. Section 3.1 shows otherwise. The stated $\rho_\infty$, $U_\infty$, $D$ and $\mu_\infty=2.5\times10^{-4}$\,Pa\,s give $\mathit{Re}_D\approx2400$, which the paper never states. The experiment ran at about twice that, as far as I recall (to be verified by the author). The coolant enters through a stagnation-pressure patch on the metering section (Fig.~1), so the plenum and the inlet separation it produces are absent, and the coolant turbulence is not given. Needed: a table of simulation against experiment ($\mathit{Re}_D$, $\mathit{Re}_\theta$, $\mathit{Tu}$ and length scale, Mach number, feed, $L/D$ of the modelled hole), and a discussion of how the feed changes the diffuser separation lobes of Section 4.1.1.
+\item \textbf{The validation rests on cancellation, and its explanation conflicts with the figures.} Section 4.1.1 attributes the lateral differences to the approach-layer state and says the experiment spreads coolant ``laterally faster'' just aft of the hole. Fig.~5(c) shows the opposite at $y/D=\pm1.5$: DNS 0.25 against 0.137 at $x/D=4$. The experimental mid-pitch $\eta$ sits at $\sim0.035$ from $x/D=2$ onward (Fig.~5(d)), before any film could merge, which suggests a measurement floor. Needed: the experimental uncertainty in $\eta$ on Figs.~5, 6 and 13, a statement that only $\eb$ is validated, and the missing plenum and $\mathit{Re}_D$ considered as causes alongside the boundary layer. ``Validated DNS reference'' (Introduction) is too strong as written.
+\item \textbf{Transition modelling is confounded with the closure.} The RANS mid-pitch layer stays laminar ($\eta\approx0.005$, Fig.~5(d)) while the DNS layer transitions from $x/D\sim10$. The Introduction promises a test of ``model-predicted transition of the boundary layer between the jets'', and no such result appears. A reader cannot tell how much of the $28\,\%$ deficit and of the missing mid-pitch coolant belongs to $\gamma$--$\mathit{Re}_\theta$ and how much to SST with $\mathit{Pr}_t=0.9$. Needed: one fully turbulent SST run (or forced $\gamma=1$ aft of the hole) as a row in Table~3 and a curve in Fig.~5.
+\item \textbf{The $\mathit{Pr}_t$ values are not comparable with the literature as presented.} The 0.24--0.43 of Section 4.2.2 uses a tensor-fit $\mu_{\mathrm{eff}}$ (Eq.~8) that the misaligned normal stresses reduce ($\cos\theta\approx0.4$--0.6, Fig.~10). Kohli and Bogard, and RANS practice, use the shear stress and the wall-normal gradient. Needed: the shear-based $\mathit{Pr}_t$ beside the tensor-fit value, and the fitting equation for the regional value. Also, $\alpha_y/\alpha_z$ falls from 3.6 to 1.7 (Fig.~9) over the stretch where $\gamma_{\mathrm{mid}}$ rises (Fig.~5(d)). The anisotropy may belong to the transitional layer between the jets. Conclusion 6 should carry that limit.
+\item \textbf{The $\mathit{BR}$ sweep cannot support conclusion 9 as worded.} Fig.~13 compares 5M RANS with a laminar approach layer against experiments at $\mathit{Tu}=5.4\,\%$, of unstated source, with a turbulent approach layer and a different $\mathit{Tu}$ at $\mathit{BR}=1.5$. Open markers are ``not converged'' yet enter the mean errors of Section 4.3.4. Needed: the citation and conditions of the data, achieved $\mathit{BR}$ of each run, unconverged runs removed from the ranking, and the mid-pitch claim limited to what the approach-layer mismatch allows.
+\item \textbf{Prior corrections of the same kind are missing.} The paper tests lower $\mathit{Pr}_t$ and discusses lateral anisotropy without citing Liu, Zhu and Bai (IJHMT 2008 and 2011) on $\mathit{Pr}_t$ in film-cooling RANS, Lakehal (J.~Turbomach.\ 2002) and Azzi and Lakehal (2002) on anisotropic eddy viscosity and diffusivity, or the Bergeles, Gosman and Launder (1978) lateral correction (all to be verified by the author). The paper should state what the present results add to these, since they bear on the novelty of Sections 4.3.1 and 4.3.2.
+\end{enumerate}
+
+\head{Minor concerns}
+\begin{enumerate}
+\item Viscosity follows Sutherland's law in 3DNS and is constant in STAR-CCM+ (Section 3.1). With coolant at 199\,K the in-hole Reynolds numbers differ. This may contribute to the $4.7\,\%$ gap in $\mathit{BR}$ and should be quantified.
+\item Eq.~9 integrates $J_w$ over $\pm3D$, while the control volume has sides at $y/D=\pm0.5$ (Section 4.1.2, Fig.~4). Conclusion 3 depends on $z_x$, which comes from the RANS itself. Show the result for one other height.
+\item Conclusion 7 states that the QCR weakens the vortex pair. No figure shows it. Add the QCR circulation to Fig.~8(a).
+\item The two imposed-stress rows of Table~3 run at $\mathit{BR}\approx1.42$ with another approach layer. Rerun at the base condition or remove the $-30\,\%$ and $44\,\%$ shares.
+\item Text: ``the RANS on average $21\,\%$ lower'' (no verb), ``showing that by 6\,TF showing'', ``0.37, 0.45 and 0.58 lower'' (ratio or difference), double full stop in Section 4.3.3, empty Acknowledgments.
+\item HF.1 was trained on a trailing-edge slot. Say so in Section 4.3.2. The intermittency detector is cited to a paper on a transonic blade instability and is not described.
+\end{enumerate}
+
+\head{Questions for the authors}
+\begin{enumerate}
+\item Shaped-hole studies describe an anti-kidney pair outboard of the main pair (Haven and co-workers, 1997, to be verified by the author). What evidence identifies the outboard vortices of Fig.~4 as horseshoe-vortex legs?
+\item Does the $\mathit{St}=0.27$ lobe oscillation survive with a plenum, and has any 7-7-7 experiment reported it?
+\item What is the achieved $\mathit{DR}$ in each run, and is $\eb$ of the DNS sensitive to the free-stream length scale of $0.43D$?
+\end{enumerate}
+
+\head{Recommendation}
+\textbf{Major revisions required} for the conference. Journal of Turbomachinery: not recommended in the present form, and suitable for reconsideration once concerns 1 to 5 are answered. Main reason: the RANS deficit and the mid-pitch findings cannot yet be separated from the laminar-layer and transition-model set-up, and the differences from the experiment used for validation are not fully stated.
+\end{document}

@@ -1,0 +1,69 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage[margin=17mm,top=12mm,bottom=11mm]{geometry}
+\usepackage{enumitem,tabularx,booktabs}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}\setlength{\parskip}{0pt}
+\setlist{nosep,leftmargin=1.25em,topsep=0pt,partopsep=0pt}
+\newcommand{\hd}[1]{\par\vspace{2.2pt}{\fontsize{9}{10}\selectfont\textbf{#1}}\par\vspace{0.6pt}}
+\renewcommand{\arraystretch}{0.88}
+\begin{document}
+\fontsize{8.5}{9.45}\selectfont
+{\fontsize{11}{12}\selectfont\textbf{Mock review 1 of 3: methodology and numerics}}\par
+\textit{Resolution Ladder for the 7-7-7 Laidback Fan-Shaped Film-Cooling Hole}. ASME Turbo Expo 2027. 4 December 2026. Manuscript commit ab83dac.
+
+\hd{Summary of the paper}
+The authors simulate one pitch of the 7-7-7 shaped hole at $\mathit{BR}\approx1.5$, $\mathit{DR}=1.5$ with a laminar approach layer, using a high-order finite-difference code (20M LES, 50M ILES, 100M and 193M DNS) and STAR-CCM+ (SST with $\gamma$--$\mathit{Re}_\theta$, 5M and 50M) on one mesh family. They take the 193M DNS as reference, budget the coolant leaving a near-wall layer, split the RANS eddy-viscosity deficit into energy, length and alignment, map $\mathit{Pr}_t$, and test corrections ($\mathit{Pr}_t$, QCR, imposed DNS fluxes, two heat-flux models) at one and then five blowing ratios.
+
+\hd{Assessment}
+\begin{tabularx}{\textwidth}{@{}l l X@{}}
+\toprule
+Originality & Good & RANS, LES and DNS on one mesh family, with a flux budget and a log split of $\mu_{\mathrm{eff}}$. \\
+Scientific relevance & Good & Separates mean-flow error from closure error. The estimators carry no uncertainty. \\
+Engineering relevance & Good & Tests settings a designer can switch on (QCR, $\mathit{Pr}_t$) across $\mathit{BR}$. \\
+Completeness & Marginal & Missing: $\mathit{Re}_D$, time step, wall-unit spacings, RANS inlet turbulence, the $\mathit{Pr}_t$ and $\alpha$ equations, how fluxes were imposed. \\
+Acknowledgement of others & Good & Prior 7-7-7 LES, DNS and closure studies are cited and used. \\
+Organisation & Good & Aims map onto sections. Section 4.3 mixes meshes and blowing ratios in one table. \\
+Clarity of writing & Marginal & Several unfinished or ambiguous sentences (minor 5). \\
+Clarity of tables and figures & Good & Fig.~12 carries nine similar curves. Fig.~10 disagrees with the text (major 5). \\
+\bottomrule
+\end{tabularx}
+
+\hd{Strengths}
+\begin{itemize}
+\item One block topology for every run, with a stated coarsening rule (Eqs.~5, 6) and the same $\eta_K$ field for every mesh (Fig.~2).
+\item The paper reports its own awkward results: $\bar\eta$ matches the experiment through compensating lateral differences (Section 4.1.1), the imposed-stress runs sit at a different $\mathit{BR}$ (Table~3, note a), and the tuned setting fails at $\mathit{BR}=3$ (conclusion 9).
+\item The swap test (Fig.~8c, Table~2) separates the effect of the velocity field from that of the coolant field with no extra modelling.
+\end{itemize}
+
+\hd{Major concerns}
+\begin{enumerate}
+\item \textbf{``Fully resolved'' reference (abstract, Section 3.3, Fig.~2c).} On the 193M mesh $26\,\%$ of the hole volume and $34\,\%$ of the diffuser exceed $\Delta/\eta_K=2$, and the diffuser separation sets $\mathit{BR}$. The test is circular: $\eta_K$ comes from the dissipation the same mesh resolves, so under-resolution lowers $\varepsilon$ and flatters the ratio. The bound $\kappa_{\max}\eta_K>1.5$ belongs to spectral methods, while a seven-point stencil with an eighth-order filter resolves fewer wavenumbers per point. $\Delta=|V|^{1/3}$ hides cell anisotropy. The 100M run supports the reference only through $\bar\eta$ and $\mathit{BR}$. \emph{Needed:} $\Delta x^+,\Delta y^+,\Delta z^+$ on the plate and in the diffuser; 100M against 193M for $k$, $\widetilde{w''c''}$, $\mu_{\mathrm{eff}}$ and $\mathit{Pr}_t$; a $k$-budget residual or spectra in the diffuser and near film; otherwise replace ``fully resolved''.
+\item \textbf{No uncertainty on any derived quantity (Sections 3.1, 4.1.2 to 4.2.2).} The 6\,TF against 10\,TF check covers $\mathit{BR}$ and $\bar\eta$ only. The conclusions rest on ratios of second moments to mean gradients ($\mu_{\mathrm{eff}}$, $\mathit{Pr}_t=0.24$--$0.43$, $\alpha_y/\alpha_z$, $J^{\mathrm t}$), which converge more slowly, and the 193M field at $x/D=10$ in Fig.~4 is visibly asymmetric about $y=0$. The paper never defines a through-flow. \emph{Needed:} for each headline number, the difference between the two half-spans and between two halves of the averaging window; a definition of the bands in Figs.~8 and~9.
+\item \textbf{RANS against DNS is not like for like (Section 3.1).} (a) The RANS runs at $\mathit{BR}=1.592$, the DNS at 1.520. The authors argue from the experiment that $\bar\eta$ is insensitive, but their own baseline in Fig.~13a falls from about 0.24 to 0.19 between $\mathit{BR}=1.0$ and 1.5, which puts roughly 0.008 of the 0.07 gap in $\bar\eta$ down to the $\mathit{BR}$ offset. (b) Viscosity is constant in STAR-CCM+ and follows Sutherland's law in 3DNS over 199--300\,K. (c) Free-stream turbulence comes from a precursor box in 3DNS and from an inlet intensity in the RANS, with no RANS length scale given and no $\mathit{Tu}$ reported at the hole for either. (d) No profile shows that the approach layers match at $x/D=-1$. (e) The 50M ILES cannot ``separate the effect of the model from that of the mesh'' because the solver and numerics change too. \emph{Needed:} a 50M RANS at $\mathit{BR}=1.52$; $\mathit{Tu}$, $H$ and $c_f$ at $x/D=-1$ in both codes; one RANS with Sutherland viscosity.
+\item \textbf{A posteriori evidence is confounded (Section 4.3, Table~3, Figs.~12, 13).} The paper gives no description of how the DNS heat flux and stresses enter STAR-CCM+, of the QCR constant, or of whether a regional $\mathit{Pr}_t$ applies inside the hole. The imposed-stress rows run at $\mathit{BR}=1.416$ with another approach layer and return a mid-pitch $\eta$ of $-0.006$, which is unphysical. HF.1 and GGDH run on the 5M mesh at $\mathit{BR}=1.5$ and share a table and figure with 50M runs at 1.59, with no mesh check for those two models. In Fig.~13 the experiment has a turbulent approach layer and mixed $\mathit{Tu}$, open markers are ``not converged'' yet seem to enter the ranking, and five points cannot separate $18\,\%$ from $19\,\%$. No figure shows the claims that QCR ``weakens the CRVP'' and cuts the mean flux by $13\,\%$. \emph{Needed:} an implementation paragraph; rerun the stress rows at matched conditions or drop them; one mesh for all rows; add QCR to Fig.~8a,b; soften the ranking.
+\item \textbf{The layer height and the estimators shape the result (Sections 4.1.1 to 4.2.2).} $z_x$ is the height at which RANS and DNS eddy viscosities are equal, so ``good agreement above'' and ``deficit below'' follow in part from the definition. The top plane cuts the CRVP cores (Fig.~4), where the mean flux changes sign with height, so the crossover at $x/D\approx4.5$ may move with $z_x$. Eq.~(9) integrates over the full pitch although the control volume has sides at $y=\pm D/2$, and the budget omits the streamwise term and any residual. The paper gives no equation for the cell-wise $\mathit{Pr}_t$, the regional fit or $\alpha_y,\alpha_z$. The text and Fig.~10a disagree: the text quotes $k^{1/2}$ ``1.7 times smaller'' and an alignment ratio of 2.5 to 1.7, while the curves read about $-0.27$ ($\times0.76$) and $+0.45$ to $+0.35$ ($\times1.6$ to 1.4). \emph{Needed:} the budget and split repeated at a fixed height and at $z_x\pm20\,\%$; the estimator equations; $\mathit{Pr}_t$ from a second estimator; reconciled numbers.
+\end{enumerate}
+
+\hd{Minor concerns}
+\begin{enumerate}
+\item ``Validated'' (Section 1) overstates the case: the simulation has a laminar approach layer and $\mathit{Tu}=5.5\,\%$, the low-FST experiment a tripped layer and $0.5\,\%$, and $\eta$ at $y/D=\pm1.5$, $x/D=4$ is 0.25 against 0.137. State $\mathit{Re}_D$ for both ($\mu_\infty=2.5\times10^{-4}$\,Pa\,s implies about 2400 here).
+\item The experimental high-FST level is $13.2\,\%$ in Section 4.1.1 and $5.4\,\%$ in the caption of Fig.~13.
+\item A steady RANS residual of $8\times10^{-4}$ is loose for a flow whose DNS oscillates at $\mathit{St}=0.27$. Report monitor histories of $\mathit{BR}$ and $\bar\eta$. URANS is a keyword but no URANS appears.
+\item State the thresholds and their sensitivity: strain mask $0.05\,U_\infty/D$, CRVP contour at 0.2 of peak $\omega_x$, the $\gamma_{\mathrm{mid}}$ detector, the dashed region in Fig.~11a. The film is $40\,\%$ narrower in Section 4.1 and 0.75 times as wide in Section 4.1.2 with no definition of either width.
+\item Wording: ``0.37, 0.45 and 0.58 lower'' (ratio or difference?); ``the RANS on average $21\,\%$ lower'' lacks a verb; ``showing that by 6\,TF showing''; ``base..''; ``at any mesh resolution'' rests on two meshes; conclusion 9 quotes $43\,\%$ at $\mathit{BR}=3$, absent from Section 4.3.4; Acknowledgments is empty.
+\item Add the time scheme, time step, molecular $\mathit{Pr}$, RANS discretisation order and a data-availability statement.
+\end{enumerate}
+
+\hd{Questions for the authors}
+\begin{enumerate}
+\item What does a 50M RANS at $\mathit{BR}=1.52$ give for the $28\,\%$ deficit in $\bar\eta$?
+\item Does a regional $\mathit{Pr}_t$ of 0.24 survive a wall-normal-only definition and a halved averaging window? It sits at half the free-shear value.
+\item How does the DNS heat flux enter the RANS energy equation (frozen divergence source or flux vector), and does the run conserve $h_0$?
+\item Why is the simulation at $\mathit{Tu}=5.5\,\%$ compared with the $0.5\,\%$ experiment, and what is $\mathit{Tu}$ at the hole after decay in each code?
+\end{enumerate}
+
+\hd{Recommendation}
+\textbf{Major revisions required} for the conference. Journal of Turbomachinery: not recommended in the present form; reconsider once concerns 1 to 5 are answered. Main reason: the reference and the derived closure quantities carry no resolution or convergence evidence beyond $\bar\eta$ and $\mathit{BR}$, and the RANS comparison and correction tests differ from the DNS in blowing ratio, viscosity law, inflow turbulence and mesh, so the quoted shares of the RANS error are not yet attributable to the closures alone. Existing data and two or three RANS reruns would answer most points.
+\end{document}

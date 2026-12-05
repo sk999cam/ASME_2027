@@ -1,0 +1,125 @@
+Near-wall stress-strain misalignment of the 193M DNS (b010): location and component check
+Status: complete. 193M DNS b010 and 20M LES b006 evaluated. No figure produced.
+
+1. DEFINITIONS AND FILES
+ a = rho R - 2/3 rho k I (Favre, deviatoric); S* = deviatoric symmetric part of grad U~ (solver operator fd_ops_f).
+ mu_eff = -a:S*/(2|S*|^2); cos = -a:S*/(|a||S*|); a_perp = a + 2 mu_eff S*; a_al = a - a_perp = -2 mu_eff S*.
+ 20M LES: a includes -2<mu_t>S* (WALE), as dns_fields.py --les.
+ Valid nodes: stress not all zero, k > 0, |S*| D/U_inf > 0.05 (own S* of each simulation), wall nodes (z = 0) excluded,
+ x/D 4-20, |y/D| <= 3, z/D <= 2. Evaluated on the native 193M grid (blocks 7-12), not on the point file.
+ Weights: node volume |J| (halved on block faces, so shared faces count once).
+ Classes: core |y/D| < 1; flank 1 <= |y/D| < 2.25; mid-pitch |y/D| >= 2.25. Windows x/D 4-10 and 10-20.
+ Below z_x: z < z_x(x) of data/near_wall_boundary_zx.txt (0.59 D at x/D 4, 0.94 D at x/D 20). Above z_x: z_x <= z <= 2 D.
+ Two estimators of the mean cosine:
+   R = -sum V a:S* / sum V |a||S*|   (stress-weighted ratio of sums)
+   M = sum V cos / sum V             (volume mean of the pointwise cos)
+ The paper numbers correspond to M. Check against the point file pts.npz (same mask, all classes): M below z_x = 0.412 at x/D 4.75-5.25
+ and 0.577 at x/D 19.5-20 (paper 0.41, 0.58); above z_x = 0.775 for x/D 4-20 (paper about 0.78). The native-grid values are 0.407, 0.581, 0.774.
+ R is lower than M below z_x (all classes, x/D 4-20: R 0.276, M 0.495) because R weights the points of largest |a||S*|, which lie at z/D < 0.3.
+ Wall units: z+ = z u_tau/nu_w with u_tau, nu_w of the nearest plate node (mean wall shear 16.2 Pa, nu_w about 1.6e-4 m^2/s; z/D 1 is z+ 160-250).
+   Source: wall_yplus_dns.py output (scratch yp_c193b.npz, yp_c20bw.npz), tau_w from the first node above the plate.
+ Files (all in /home/sk999/Documents/ASME_2027/figures/code/):
+   dns_misalignment_extract.py  (reads stat3 b010 / b006, read-only; writes data/dns_misalignment_acc_<case>.npz)
+   dns_misalignment_check.py    (tables; writes data/dns_misalignment_check_tables.txt with every profile in 0.05 D and z+ bins)
+   data/dns_misalignment_check_tables.txt = full tables, both simulations, including the point-file cross-check.
+ Not available / not done: no sampling uncertainty (single statistics batch b010); no streamline-curvature or history quantity was computed;
+ the 20M LES wall-unit and Table 2 results are in the tables file only.
+
+2. ANALYSIS 1: cos(theta), 193M DNS b010 (R / M)
+ Layers (below z_x | above z_x):
+  window    class        below R   below M   above R   above M   share of volume below
+  x 4-10    core         0.398     0.635     0.844     0.836     0.41
+  x 4-10    flank        0.241     0.392     0.756     0.642     0.67
+  x 4-10    mid-pitch    0.166     0.179     0.341     0.224     0.77
+  x 4-10    all          0.280     0.420     0.837     0.724     0.57
+  x 10-20   core         0.305     0.639     0.823     0.833     0.45
+  x 10-20   flank        0.256     0.518     0.788     0.772     0.70
+  x 10-20   mid-pitch    0.267     0.402     0.705     0.681     0.80
+  x 10-20   all          0.273     0.529     0.817     0.801     0.61
+ Profile against z/D (x 10-20; columns core, flank, mid-pitch):
+  z/D 0.10-0.15  R 0.282 0.245 0.178 | M 0.291 0.252 0.179
+  z/D 0.30-0.35  R 0.671 0.507 0.370 | M 0.678 0.530 0.398
+  z/D 0.50-0.55  R 0.795 0.610 0.461 | M 0.803 0.633 0.481
+ Profile against z/D (x 4-10):
+  z/D 0.10-0.15  R 0.364 0.217 0.127 | M 0.386 0.222 0.115
+  z/D 0.30-0.35  R 0.761 0.367 0.175 | M 0.758 0.431 0.164
+  z/D 0.50-0.55  R 0.822 0.515 0.255 | M 0.820 0.540 0.248
+ Profile against z+ (x 10-20; core, flank, mid-pitch; R):
+  z+ 10-15   0.190 0.178 0.161
+  z+ 40-60   0.655 0.524 0.440
+  z+ 80-120  0.813 0.671 0.622
+ (x 4-10, R: z+ 10-15 0.240 0.177 0.139; z+ 40-60 0.734 0.425 0.292; z+ 80-120 0.829 0.701 0.562)
+ Window x/D 4.75-5.25 (M, below z_x): core 0.657, flank 0.369, mid-pitch 0.139, all 0.407.
+ Window x/D 19.5-20 (M, below z_x): core 0.648, flank 0.563, mid-pitch 0.519, all 0.581.
+ 20M LES, same quantities (M below z_x): x 4-10 core 0.605, flank 0.428, mid 0.192; x 10-20 core 0.581, flank 0.493, mid 0.387.
+   Above z_x (M): x 10-20 core 0.808, flank 0.763, mid 0.644. Full 20M profiles are in the tables file.
+
+3. ANALYSIS 2: misaligned stress by component, below z_x, 193M DNS b010
+ Normal share = (xx+yy+zz)/(total); shear share = 2(xy+xz+yz)/(total). Volume-weighted sums of squared components.
+  window   class       |a|^2 normal | |a_perp|^2 normal | |a_al|^2 normal | |a_perp|^2/|a|^2
+  x 4-10   core        0.502          0.874               0.027             0.571
+  x 4-10   flank       0.856          0.975               0.009             0.884
+  x 4-10   mid-pitch   0.942          0.979               0.001             0.958
+  x 10-20  core        0.588          0.924               0.019             0.642
+  x 10-20  flank       0.802          0.984               0.006             0.820
+  x 10-20  mid-pitch   0.845          0.989               0.004             0.854
+ Share of |a_perp|^2 by component (xx yy zz xy xz yz), below z_x:
+  x 4-10   core        0.512 0.031 0.331 0.080 0.016 0.029
+  x 4-10   flank       0.623 0.079 0.273 0.018 0.001 0.005
+  x 4-10   mid-pitch   0.645 0.111 0.223 0.019 0.001 0.001
+  x 10-20  core        0.568 0.045 0.312 0.048 0.012 0.015
+  x 10-20  flank       0.621 0.062 0.300 0.012 0.001 0.004
+  x 10-20  mid-pitch   0.646 0.097 0.246 0.008 0.001 0.002
+ Normal-stress anisotropy, ratio of sums <rho u''_i u''_i>/(2/3 rho k), x 10-20 (core | flank | mid-pitch):
+  z/D 0.10-0.15  xx 2.02 | 2.16 | 2.36   yy 0.75 | 0.65 | 0.50   zz 0.23 | 0.19 | 0.14   zz/yy 0.31 | 0.29 | 0.28
+  z/D 0.30-0.35  xx 1.46 | 1.72 | 2.01   yy 0.93 | 0.78 | 0.61   zz 0.61 | 0.51 | 0.38   zz/yy 0.66 | 0.65 | 0.61
+  z/D 0.50-0.55  xx 1.33 | 1.61 | 1.92   yy 0.93 | 0.80 | 0.64   zz 0.74 | 0.59 | 0.44   zz/yy 0.79 | 0.74 | 0.68
+ Same at x 4-10 (core | flank | mid-pitch), zz/yy: 0.38 | 0.31 | 0.20 at z/D 0.10-0.15; 0.71 | 0.64 | 0.34 at 0.30-0.35; 0.80 | 0.61 | 0.33 at 0.50-0.55.
+ zz/yy at z/D 0.00-0.05: 0.03-0.07 in all classes and windows (full profile in the tables file).
+ Cross-plane shear direction: angle psi between (a_xz, a_yz) and -(S*_xz, S*_yz), degrees, below z_x
+  (mean psi = signed angle multiplied by sign(y); positive = stress vector rotated from +x towards +y for y > 0)
+  window   class       V-wtd mean|psi|  rms psi  mean psi  cos of 2-D angle (ratio of sums) | strain-wtd mean|psi|  rms
+  x 4-10   core        13.2             16.0     +10.9     0.962                              11.1                    13.7
+  x 4-10   flank       11.9             15.1      -7.5     0.981                               8.1                    12.2
+  x 4-10   mid-pitch   12.2             20.3      -9.4     0.981                              15.9                    27.8
+  x 10-20  core        10.5             12.8      +8.9     0.980                               6.6                     8.8
+  x 10-20  flank        6.7              8.5      -1.7     0.993                               5.3                     7.1
+  x 10-20  mid-pitch    5.5              7.3      -4.3     0.994                               6.4                     9.7
+ Above z_x the flank angle is larger (x 10-20: mean|psi| 28.4 deg, rms 33.2 deg; x 4-10: 46.3 deg, 52.4 deg); core 8.8 deg and 12.3 deg.
+
+4. STATEMENTS FROM THE NUMBERS
+ 4.1 cos(theta) under the film against mid-pitch. At the same wall distance, cos under the film core is higher than at mid-pitch in every
+     bin from z/D 0.05 to 1.0 at x/D 10-20 and at x/D 4-10 (R and M). Difference in M at x 10-20: +0.11 at z/D 0.10-0.15,
+     +0.28 at 0.30-0.35, +0.32 at 0.50-0.55 (core 0.291/0.678/0.803; mid-pitch 0.179/0.398/0.481). The flank lies between core and mid-pitch.
+     In wall units (x 10-20, R) the three classes are within 0.03 for z+ < 20 and differ by 0.07-0.22 for z+ 40-120, core highest.
+     Below z_x the volume means are M 0.639 (core), 0.518 (flank), 0.402 (mid-pitch) at x/D 10-20. R below z_x is 0.305, 0.256, 0.267
+     (flank and mid-pitch differ by 0.01 in R). Both estimators give cos below z_x lower than above z_x in all three classes
+     (mid-pitch x 10-20: M 0.402 against 0.681).
+     The values in the paper (0.41 at x/D 5, 0.58 at x/D 20) are class averages. At x/D 5 they combine core 0.657, flank 0.369 and mid-pitch
+     0.139; the mid-pitch part is laminar or transitional (low stress, cos 0.1-0.4 for z/D < 0.7 at x/D 4-10, negative above z/D 0.9) and is not a turbulent reference.
+     The mid-pitch reference with turbulence is x/D 10-20 only.
+ 4.2 Components of the misaligned stress. |a_perp|^2 is carried by the normal components in all classes: 0.87-0.92 (core), 0.975-0.984
+     (flank), 0.979-0.989 (mid-pitch). Within the normal part, xx carries 0.51-0.65, zz 0.22-0.37, yy 0.03-0.11. It differs between film and mid-pitch in
+     degree: under the core the shear share of |a_perp|^2 is 0.126 (x 4-10) and 0.076 (x 10-20), against 0.021 and 0.011 at mid-pitch, mostly the xy
+     component (0.080 and 0.048); xz and yz together are 0.045 and 0.027 in the core, 0.002 and 0.003 at mid-pitch. The zz share is larger in the core
+     (0.33, 0.31) than at mid-pitch (0.22, 0.25) and the yy share smaller (0.03, 0.045 against 0.11, 0.10). |a_perp|^2/|a|^2 is lower in the core
+     (0.57, 0.64) than at mid-pitch (0.96, 0.85): the core stress is more aligned as a whole. Wall damping of w'' relative to v'' appears in every class:
+     zz/yy rises from 0.03-0.07 at z/D < 0.05 to 0.3 at z/D 0.1-0.15 and 0.6-0.8 at z/D 0.3-0.55 (x 10-20), with the same trend in the three classes
+     (0.66, 0.65, 0.61 at z/D 0.30-0.35). xx/(2k/3) is largest at mid-pitch (2.01) and smallest in the core (1.46) at z/D 0.30-0.35.
+ 4.3 Rotation of the cross-plane shear stress against the strain. Below z_x the angle is small in all classes: rms 12.8 deg (core), 8.5 deg (flank),
+     7.3 deg (mid-pitch) at x 10-20; 16.0, 15.1, 20.3 deg at x 4-10. The V-weighted rotation is larger under the core than at mid-pitch at x 10-20
+     (mean|psi| 10.5 against 5.5 deg) and has a consistent sign only in the core (+8.9 deg, mean signed); with strain weighting the core and mid-pitch values
+     are equal (rms 8.8 and 9.7 deg). Cos of the 2-D angle is 0.96-0.99 in every case. At x 4-10 the mid-pitch rotation is not smaller than that of the core.
+ 4.4 What the numbers establish and what they do not.
+   - Established: a near-wall layer of low cos exists in all three spanwise classes. Mid-pitch at x 10-20, which has little coolant and no vortex pair
+     in the mean field, shows the same rise of cos with wall distance and the same suppression of w'' relative to v'' as the film. Under the film the
+     deficit is smaller than at mid-pitch at equal z/D. The misaligned stress below z_x is almost entirely in the normal components in all classes.
+     The cross-plane shear rotation is at most about 13 deg rms below z_x under the film (cos of the 2-D angle 0.98), so it does not account for a deficit of
+     0.36 in M (0.639 against 0.83 above z_x); the film core carries a larger shear share in a_perp (0.08-0.13) than mid-pitch (0.01-0.02) and
+     a one-signed rotation (+9 deg), at the stated magnitudes.
+   - Not established: that the mid-pitch layer is ordinary equilibrium wall turbulence (x/D 10-20 is a transitional layer; z+ range 0-160 only);
+     that the vortex pair has no effect on cos under the film (an effect smaller than the class difference, or one that acts above z_x at the flanks, where psi reaches
+     28-46 deg and cos is 0.77-0.64, is not excluded); any quantity along streamlines (stress lag, history, curvature): none was computed, so a lag
+     explanation is neither tested nor excluded. The classes differ in mean strain and stress magnitude, which M and R weight differently
+     (R is below M by 0.2), so the ranking of classes depends on the estimator in the flank-versus-mid-pitch comparison (R: 0.256 against 0.267 at x 10-20).
+     z_x was derived from the span-mean eddy-viscosity ratio and is applied here unchanged to every class.

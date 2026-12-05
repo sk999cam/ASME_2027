@@ -1,0 +1,58 @@
+\documentclass[9pt,a4paper]{extarticle}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage[margin=16mm,top=12mm,bottom=12mm]{geometry}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+\setlist{nosep,leftmargin=1.5em,itemsep=1.5pt}
+\newcommand{\head}[1]{\vspace{4pt}\textbf{#1}\par\vspace{1pt}}
+\begin{document}
+
+{\large\textbf{Reviewer 2 (calibrated to conference standard): film cooling}}\par
+\textit{Resolution Ladder for the 7-7-7 Laidback Fan-Shaped Film-Cooling Hole}, ASME Turbo Expo 2027, 4 December 2026, manuscript commit ab83dac.
+
+\head{Summary}
+The paper simulates the 7-7-7 shaped hole at $BR=DR=1.5$ with a laminar approach layer using RANS (SST with $\gamma$--$Re_\theta$), LES and DNS on one mesh family, uses the 193M DNS to show where the RANS loses accuracy (coolant budget, eddy viscosity, $Pr_t$), and then tests corrections in the RANS, including a sweep in blowing ratio. The work is sound, the reference data are of high quality and the topic is relevant to the track; the points below mainly concern how the set-up relates to the experiment and to an engine, and what a designer should take away.
+
+\head{Ratings}
+{\small
+\begin{tabularx}{\textwidth}{@{}l l X@{\hspace{1em}}l l X@{}}
+\toprule
+Originality & Good & budget of RANS error against a DNS & Acknowledgement of others & Good & relevant 7-7-7 work cited \\
+Scientific relevance & Excellent & closure data for shaped holes & Organisation & Good & aims are listed and followed \\
+Engineering relevance & Good & corrections tested, guidance thin & Clarity of writing & Good & dense in Section 4.2 and 4.3 \\
+Completeness & Good & some set-up numbers missing & Clarity of tables and figures & Marginal & crowded labels, small legends \\
+\bottomrule
+\end{tabularx}}
+
+\head{Comments to the authors}
+\begin{enumerate}
+\item \textbf{Operating point (Section 3.1).} The hole Reynolds number and the approach boundary-layer thickness relative to $D$ are not given. With the quoted $\rho_\infty$, $U_\infty$, $D$ and $\mu_\infty=2.5\times10^{-4}$\,Pa\,s the reviewer obtains $Re_D\approx2400$, which appears lower than in the experiment, and the viscosity is roughly ten times that of air at 300\,K. Is this a scaled viscosity? Please state $Re_D$, $\delta/D$ or $\theta/D$ at the hole and the momentum flux ratio, and compare them with the experiment and with a typical engine value. [F]
+\item \textbf{Laminar approach layer (Introduction, last paragraph).} The case for a laminar approach layer rests on small cores at $Re_x\sim3\times10^{5}$. Could the authors comment on how common this is on a cooled HPT blade downstream of showerhead and upstream rows, and whether the RANS deficit found here is expected to be similar with a turbulent approach layer, which is the case most readers will design for? [S]
+\item \textbf{Comparison with the experiment (Figs.~5 and 6).} The agreement in $\bar\eta$ is good, but the text itself notes that it comes from compensating differences in the lateral profile, and at $x/D=4$, $y/D=\pm1.5$ the DNS gives $\eta\sim0.25$ against 0.137 measured. Attributing this to the tripped boundary layer is plausible but is not shown. In addition, the measured mid-pitch $\eta\approx0.035$ is almost constant from $x/D=2.5$; could part of it be conduction in the test plate or a measurement floor and not coolant? A sentence on the experimental uncertainty, shown as an error bar in Fig.~5, would help. [F]
+\item \textbf{Free-stream turbulence (Section 3.1, Fig.~5, Fig.~13).} The simulations use $Tu=5.5\,\%$, yet the validation is made against the experiment at $Tu\sim0.5\,\%$, while Fig.~13 uses data at $Tu=5.4\,\%$. Why is the low-FST case the reference at $BR=1.5$? Please also give the source of the $Tu=5.4\,\%$ data in the caption. [S]
+\item \textbf{Coolant feed (Section 3.1).} The coolant enters through a patch of constant stagnation pressure on the metering section and not through a plenum as in the experiment. Does this affect the separation in the diffuser, which the paper shows to set $BR$ and to differ between RANS and DNS? Is the 4.7\,\% difference in $BR$ between RANS and DNS a concern for the 28\,\% deficit in $\bar\eta$? A short statement would be enough. [S]
+\item \textbf{Table~3.} The table is hard to follow. ``Recovered'' above 100\,\% needs a word of explanation; HF.1 and GGDH are on a different mesh at a different $BR$ and have no recovery value; the two runs with resolved stresses are at $BR\approx1.42$ with ``a different approach layer'' that is not described. Why do the DNS stresses make the prediction worse? If these two runs are not comparable, consider removing them or stating clearly what differs. [S]
+\item \textbf{Generalisation (Section 4.3.4, Fig.~13).} The sweep is on the 5M mesh and is compared with an experiment with a turbulent approach layer. Could the authors confirm that the mid-pitch shortfall at all $BR$ is not mainly an approach-layer effect? The caption mentions open markers for runs that are not converged, but none can be identified in the figure. [F]
+\item \textbf{Take-away for the designer (Conclusions 7 to 9).} After nine conclusions it is still not clear what the authors recommend. Should a designer use QCR with $Pr_t=0.4$ today, and over which range of $BR$? Is it expected to hold for other shaped holes? The heading of Section 4.3.4 mentions ``Designs'' but only one geometry is tested. One closing paragraph of guidance and limits would add value for the community. [S]
+\item \textbf{Physical explanation of the low near-wall eddy viscosity (Section 4.2.1, last paragraph).} The causes of the short length scale and low $k$ are ``hypothesised from the literature''. Could a profile of $k$ from the existing RANS and DNS be added to support the role of the transition model? [F]
+\end{enumerate}
+
+\head{Presentation points}
+\begin{itemize}
+\item Abstract and conclusions: numbers should agree. The abstract gives agreement ``within 0.006'' and conclusion 1 gives ``within 3\,\%''; the abstract gives 28\,\% and Section 4.1.1 gives 21\,\% and 33\,\%. Conclusion 9 quotes 43\,\% at $BR=3$, which is not in the body.
+\item Title: ``Resolution Ladder'' is never used in the text, and the paper is mostly about RANS closure; the title could reflect this.
+\item Fig.~8: the leader labels are crowded and difficult to match to curves; a legend would be clearer. Fig.~12: the legend is small and several dashed lines are hard to tell apart. Fig.~11: the colour bar has only one tick label between 0.1 and 10.
+\item Nomenclature: $\Gamma$, $Q$, $St$, $Tu$, $P$ and the intermittency $\gamma_{\mathrm{mid}}$ are missing; $\gamma$ is used both for the transition model and for the detected intermittency, whose definition deserves one sentence.
+\item Ambiguous ratios: ``0.37, 0.45 and 0.58 lower'' (Section 4.1.2) and ``1.7 times smaller'' (Section 4.2.1); please state as ratios or percentages throughout.
+\item Typos: ``showing that by 6\,TF showing convergence'' (Section 3.1); ``the RANS on average 21\,\% lower'' lacks a verb (Section 4.1.1); double full stop at the end of Section 4.3.3; the statement that LES shows the CRVP is over-predicted by SST (Introduction) has no reference; the Acknowledgments section is empty.
+\end{itemize}
+
+\head{Recommendation}
+\textbf{Accept with minor revisions.} Journal of Turbomachinery: yes after revision. The simulations are carefully done and the budget of RANS error against a DNS is new and useful; the revisions needed are definitions, a clearer account of the differences from the experiment, and a statement of practical guidance.
+
+\end{document}

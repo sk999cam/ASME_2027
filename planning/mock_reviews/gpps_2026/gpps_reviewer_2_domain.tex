@@ -1,0 +1,75 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage[a4paper,margin=18mm,top=13mm,bottom=12mm]{geometry}
+\usepackage{enumitem}
+\usepackage{array}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlist{nosep,leftmargin=1.25em,topsep=0pt,partopsep=0pt}
+\newcommand{\head}[1]{\vspace{2.6pt}{\bfseries #1}\par\vspace{0.6pt}}
+\newcommand{\Kc}{K_{\mathrm{crit}}}
+\newcommand{\dn}{\delta_{99}}
+\begin{document}
+\fontsize{8.5}{9.75}\selectfont
+{\fontsize{11.5}{13}\selectfont\bfseries Mock review 2 of 3: turbine transition and literature}\par
+\vspace{1pt}
+GPPS-TC-2026-0005, ``The Effect of Discrete Perturbations on Boundary Layer Transition in HP Turbines''. GPPS Montreal 2026. Reviewed 4 December 2026.\par
+\vspace{1pt}\hrule
+
+\head{Summary of the paper}
+Twelve direct numerical simulations and one untripped reference are reported for a flat-wall boundary layer under an imposed suction-surface Mach number distribution (0.2 to 0.5 to 0.4) at $Re_L = 400{,}000$ and $Tu \approx 3\%$. A spanwise row of hemispherical trips stands in for film-cooling holes. Trip location ($K_{trip} = 4.46$, $3.32$ and $2.30\times10^{-6}$) and trip radius (0.25 to 0.5 $\dn{}_{,in}$) are varied. The paper concludes that $K_{trip}$ relative to $\Kc = 3\times10^{-6}$ decides whether large trips give bypass transition or leave a separation bubble, that small trips are sheltered by the near-wall shear, and that one trip size and spacing excites optimal transient growth and removes the bubble at every location.
+
+\head{Assessment}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{41mm}>{\raggedright\arraybackslash}p{15mm}>{\raggedright\arraybackslash}p{109mm}@{}}
+\hline
+Originality & Good & The size against location matrix and the non-monotonic size effect are new.\\
+Scientific relevance & Good & Roughness, free-stream turbulence and acceleration acting together is an open question.\\
+Engineering relevance & Marginal & No blowing, $M_{peak} = 0.5$, $Tu = 3\%$. No link from trip radius to a film-hole geometry.\\
+Completeness & Marginal & $K$ is tied to location and spacing to size. Roughness Reynolds number is not reported.\\
+Acknowledgement of others & Marginal & Roughness-induced and transient-growth transition literature is close to absent.\\
+Organisation & Good & Aims, methods and results follow in a clear order.\\
+Clarity of writing & Marginal & Many typographical errors. Reynolds number differs between abstract and conclusions.\\
+Clarity of tables and figures & Marginal & Figs.~11, 12a and 15 lack units or colour scales. Fig.~1 is not legible.\\
+\hline
+\end{tabular}
+
+\head{Strengths}
+\begin{itemize}
+\item Fig.~7 shows the mean boundary layers of the tripped and untripped cases agree to about 4\% up to peak suction. Differences downstream can then be assigned to the fluctuations and not to the mean flow.
+\item Figs.~15 and 16 reduce twelve unsteady cases to streak and bubble intermittencies. The graded response to size and location is clear.
+\item The result that the 0.33 $\dn{}_{,in}$ trip removes the bubble at all three locations while the larger 0.5 $\dn{}_{,in}$ trip does not (Fig.~16b) is unexpected and worth reporting.
+\end{itemize}
+
+\head{Major concerns}
+\begin{enumerate}
+\item \textbf{The hemisphere is not shown to represent a film hole} (Sec.~3.1, ``capturing similar flow physics''; title; Conclusion~1). A solid trip has no blowing ratio, momentum ratio, density ratio or jet unsteadiness. No evidence or citation supports the equivalence. Needed: one case with a blowing hole of matched blockage, or a restriction of the title and conclusions to roughness-type perturbations, plus a stated mapping from $r_{trip}$ and pitch to hole diameter, pitch and blowing ratio.
+\item \textbf{$K_{trip}$ cannot be separated from trip location} (Table~1, Fig.~9, Conclusions 2 to 6). Moving the trip changes $K$, and also the length of acceleration left before peak suction (0.40, 0.30 and 0.15 of $L$), the local $\dn$ and $Re_\theta$ (Fig.~7), and the edge velocity. The threshold rests on one case below $\Kc$ and one at $3.32\times10^{-6}$, described as ``$\simeq \Kc$''. The untripped case in Fig.~9 shows the same minimum near $\hat{x} = 0.33$, so the trend there is not specific to the trips. The introduction itself cites Clark et al.\ (2024) that $K$ averaged over 10 diameters matters. Needed: one trip location run with two loading slopes, or a table of $r_{trip}/\dn$ local, $Re_\theta$ and downstream-averaged $K$ for each case, with the claim limited to what three points support.
+\item \textbf{The optimal-spacing mechanism is asserted and not tested} (p.~12; Abstract; Conclusion~7). Pitch is fixed at 4 $r_{trip}$ (Fig.~3), so the ``12\% reduction in spacing'' is also a 12\% reduction in height. No wavenumber is compared with theory. The optimum of Andersson et al.\ (1999) is $\beta \approx 0.45$ on $\sqrt{\nu x/U}$, a wavelength near 2.8 $\dn$ by this reviewer's estimate, against a pitch of 1.33 $\dn{}_{,in}$. That theory is linear and for zero pressure gradient. The text says ``by analogy'', the abstract and conclusion state it as fact. Needed: two runs with pitch changed at fixed radius, a table of $\beta$ scaled on the local boundary layer, the trip wavenumber marked on Figs.~11 and 12a, and streak energy growth against $\hat{x}$. Without these the claim should be worded as a hypothesis.
+\item \textbf{The roughness-transition framework and literature are missing} (Secs.~1 and 4.2). No roughness Reynolds number $Re_{kk}$ is given. From $Re_{\theta,in} = 100$ this reviewer estimates $Re_{kk}$ between about 100 and 500, at or below the classical critical value near 600 for isolated three-dimensional elements. Transition then depends on the free-stream turbulence acting on the trip wakes, so the results are tied to $Tu = 3\%$ and a length scale of $\dn{}_{,in}$. Needed: $Re_{kk}$ and $k/\delta^*$ per case, a comparison with published critical values, and a statement or test of sensitivity to $Tu$. Suggested sources, all to be verified by the author: von Doenhoff and Braslow (1961); Tani (1969, Annu.\ Rev.\ Fluid Mech.); White (2002, Phys.\ Fluids); Fransson et al.\ (2004, Phys.\ Fluids); Levin and Henningson (2003, Flow Turbul.\ Combust.); Jacobs and Durbin (2001, J.\ Fluid Mech.); Blair (1982, J.\ Eng.\ Power); Bons (2010, J.\ Turbomach.).
+\item \textbf{``Reverse transition'' and turbulent-flow energetics are applied to a laminar layer} (Abstract; Sec.~4.1; p.~7, ``gain energy only through pressure-strain redistribution''). Fig.~7 shows $H \approx 2.2$ upstream of peak suction in every case. No turbulent layer relaminarises. The cases show decay of trip disturbances and suppressed spot formation. $\Kc$ was derived for turbulent layers, and in a perturbed laminar layer $u'$ comes from lift-up while $v'$ and $w'$ come from the free stream and the trip wake. Needed: corrected terminology and a justification for using $\Kc$ here.
+\end{enumerate}
+
+\head{Minor concerns}
+\begin{enumerate}
+\item The chord Reynolds number is 250,000 in the abstract and Sec.~3.1 and 280,000 in the conclusions.
+\item Sec.~3.1 argues curvature is small ``downstream of peak suction, where the trips \ldots{} are located''. The trips sit at $\hat{x} = 0.2$ to 0.45, upstream of the peak at 0.6.
+\item p.~1 cites Hodson and Howell (2005) for film-cooling-induced transition. That review covers uncooled low-pressure turbines. The Bader et al.\ (2017) and Wheeler (2023) entries are incomplete.
+\item Peak Mach number is 0.5 and no wakes are present. The limits against transonic rotor suction surfaces should be stated.
+\item Fig.~15 spans 4 through-flow times and panels I to III hold one to three spot events. The intermittencies in Fig.~16 need an uncertainty. Panels IV and VI show ``No Data''.
+\item p.~12 states that $C_f < 0$ was not met in the mean, yet Fig.~5b shows mean $C_f < 0$ for the untripped case.
+\item Conclusion~1 is not a finding. Errors include ``flat palate'', ``coincidences'', ``digram'' and ``space d 4 radii''. Exponents should not use e-notation.
+\end{enumerate}
+
+\head{Questions for the authors}
+\begin{enumerate}
+\item Is $tke$ taken about the time mean at each $(x,y,z)$ or about the span and time mean? In the second case the steady trip wakes enter as dispersive stress and the ``production'' in Figs.~8b and 13a is not turbulence.
+\item Why does the 0.5 $\dn{}_{,in}$ trip, with the higher $Re_{kk}$, give less transition than the 0.33 trip? Is the cause the pitch, or a change in shedding behind the hemisphere?
+\item What hole diameter, pitch and blowing ratio does $r_{trip} = 0.33\,\dn{}_{,in}$ at a pitch of 4 $r_{trip}$ represent, and what is the ratio of hole diameter to $\dn$ at the first suction-side row of the target engine?
+\item Do the conclusions hold at combustor-exit turbulence levels, where the free stream and not the trips would set the streak spacing?
+\end{enumerate}
+
+\head{Recommendation}
+\textbf{Major revisions required} for the conference. Not suitable for recommendation to the Journal of the Global Power and Propulsion Society in its present form. The two headline conclusions (a threshold at $\Kc$ and optimal-spacing transient growth) rest on a matrix in which $K$ is tied to location and spacing to size, and the substitution of a hemisphere for a film hole is not validated.
+\end{document}

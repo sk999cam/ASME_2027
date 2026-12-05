@@ -1,0 +1,76 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage[a4paper,margin=18mm,top=13mm,bottom=13mm]{geometry}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlist{nosep,leftmargin=1.5em,itemsep=0.6pt,topsep=1pt}
+\newcommand{\head}[1]{\par\vspace{3.5pt}{\bfseries #1}\par\vspace{1pt}}
+\newcommand{\dd}{\delta_{99,in}}
+\begin{document}
+\fontsize{8.6}{10.1}\selectfont
+
+{\fontsize{12}{14}\selectfont\bfseries Mock review 1 of 3: methodology and numerics}\par\vspace{1pt}
+GPPS-TC-2026-0005, ``The Effect of Discrete Perturbations on Boundary Layer Transition in HP Turbines''. GPPS Montreal 2026. Review date: 4 December 2026.
+
+\head{Summary of the paper}
+Twelve DNS and one untripped reference are reported for a flat-wall boundary layer under an imposed HP turbine suction-side Mach distribution ($Re_L\approx4\times10^{5}$, $Tu\approx3\%$). Spanwise rows of hemispherical trips stand in for film-cooling holes at three stations ($K_{trip}=4.46$, $3.32$ and $2.30\times10^{-6}$) with four radii ($0.25$ to $0.5\,\dd$). The paper claims that $K>3\times10^{-6}$ suppresses the growth of $tke$ through $v'$, $w'$ and the small spanwise scales, that small trips are sheltered by the near-wall shear, and that one trip pitch causes bypass transition at every $K_{trip}$.
+
+\head{Assessment}
+\begin{tabularx}{\linewidth}{@{}p{38mm}p{15mm}X@{}}
+\toprule
+Criterion & Rating & Reason\\
+\midrule
+Originality & Good & Trip size and station varied together under HPT-like acceleration with DNS.\\
+Scientific relevance & Good & Tests the $K_{crit}$ criterion against perturbation size. The test is confounded (concerns 1, 2).\\
+Engineering relevance & Marginal & $K_{crit}$ is used in design. The transfer from solid trips to coolant jets is asserted, not shown.\\
+Completeness & Marginal & No validation case. Averaging times, thresholds and several definitions are missing.\\
+Acknowledgement of others & Good & Relaminarisation and film-cooling work covered. Roughness-array work is thin (minor 6).\\
+Organisation & Good & Aims, setup, results and conclusions follow in order.\\
+Clarity of writing & Marginal & Frequent typographical errors and inconsistent numbers (minor 3, 5).\\
+Clarity of tables and figures & Marginal & Fig.~15 has no colour bar, Fig.~10 no legend, Fig.~11 no wavenumber units.\\
+\bottomrule
+\end{tabularx}
+
+\head{Strengths}
+\begin{itemize}
+\item Resolution is stated with numbers: $9216\times288\times576$ points, mean $\Delta y^+=0.33$, $\Delta x^+=2.01$, $\Delta z^+=1.8$, $\Delta/\eta<2$ (Section~3.2, Fig.~4).
+\item An untripped case with the same free-stream turbulence is carried through Figs.~7, 9, 10 and 16, which isolates the effect of the trip.
+\item The achieved loading and $K$ are plotted against the imposed ones (Fig.~5a) and the mismatches are stated.
+\item Space-time diagrams are shown for all twelve cases (Fig.~15), including those that do not follow the $K_{crit}$ rule.
+\end{itemize}
+
+\head{Major concerns}
+\begin{enumerate}
+\item \textbf{Trip size and pitch are not separated.} The pitch is fixed at four radii (Section~3.1, Fig.~3), so $r_{trip}/\dd$ and pitch$/\dd$ change together in every case. Conclusion~7 and the abstract (``$\sim12\%$ reduction in spacing removing this effect'') attribute the $r_{trip}=0.33\,\dd$ result to pitch alone. No number compares the pitch with the optimal wavenumber of Andersson et al.\ (1999), which was derived for a Blasius layer and scales with the local thickness, while the pitch is fixed in $\dd$ at three stations of different local $\delta_{99}$. Needed: pitch$/\delta_{99}$, $r_{trip}/\delta^{*}$ and $Re_k$ at each trip station, a quantitative comparison with the optimal wavenumber, and either two decoupled runs (radius $0.33\,\dd$ at the pitch of the $0.29\,\dd$ case, and the reverse) or a conclusion reworded to ``size and pitch combined''.
+\item \textbf{$K_{trip}$ is confounded with trip station.} One loading is used, so the three stations also differ in distance to peak suction ($0.40$, $0.30$ and $0.15\,L$), in $Re_\theta$ (about 150 to 200, Fig.~7) and in the length of wall exposed to $K>K_{crit}$. The middle case ($3.32\times10^{-6}$) lies inside the quoted range $2$ to $3.6\times10^{-6}$ and $0.03\,L$ upstream of the crossing at $\hat{x}=0.33$. The achieved $K$ overshoots to about $7\times10^{-6}$ and dips to about $3\times10^{-6}$ between $\hat{x}=0.1$ and $0.2$ (Fig.~5a). Conclusions~2, 4 and 6 are worded as a threshold in $K_{trip}$. Needed: a second loading that places a different $K$ at one station, or conclusions restricted to trip station, with the achieved $K$ and its streamwise integral reported for each trip.
+\item \textbf{The intermittency values rest on short records.} Fig.~15 covers 4 through-flow times (3 for panels IV and VI, marked ``No Data''), and panels I to VI each contain a handful of spot events. Panel II contains one. Values such as $\gamma_{bubble}\approx0.90$ against $0.70$, and $\gamma_{streak}=0.09$, $0.17$ and $0.38$ (page~12), are quoted without uncertainty. The convergence test (exit loss changing by less than 1\% between windows, Section~3.2) gives no window length and is insensitive to intermittent events. Needed: the averaging time behind every statistic, error bars on $\gamma$ from split records or a bootstrap, and longer records where events are few.
+\item \textbf{The detectors of Eqs.~3 and 4 are under-defined.} The value of $tke^{*}$ is not given, and the mean subtracted to form an instantaneous $tke$ is not stated. The untripped case returns $\gamma_{streak}\approx0.8$ at $\hat{x}=0.2$ (Fig.~16a), so the detector responds to the inflow turbulence as well as to trip-seeded spots. Both signals are span-averaged over $24\,\dd$ before thresholding, which is not the fraction of time a point is turbulent or separated. $C_f^{*}=1\times10^{-3}$ also flags attached laminar flow of low shear. The text states that $C_f<0$ ``was not met in the mean flow'', yet Fig.~5b shows mean $C_f<0$ from $\hat{x}=0.681$ to $0.863$. Needed: both threshold values, the sensitivity of $\gamma$ to them, and a reverse-flow fraction evaluated locally before span averaging.
+\item \textbf{Validation and numerical evidence are limited.} The only check against theory is the untripped separation point against the Thwaites criterion (Fig.~5b). $\Sigma_{res}/\Sigma_{flux}\approx90\%$ leaves about 10\% of the entropy generation outside the resolved field. The wall-unit spacings are means and Fig.~4 is one ``representative'' case. The number of points across a trip radius on the stepped immersed boundary, the time step and the wall thermal condition are not given. Needed: points per radius for the smallest trip, a refinement check on one tripped case, and $Tu$ and integral scale at the boundary-layer edge at each trip station.
+\end{enumerate}
+
+\head{Minor concerns}
+\begin{enumerate}
+\item Figs.~11 and 12a: the FFT is taken of $|v'|$, which moves energy to twice the wavenumber. Units, wall distance, sample volume and window are missing. The trip-pitch wavenumber should be marked. Conclusions~4 and 5 depend on these spectra.
+\item The production $P$ (Figs.~8b, 13a) is not defined. State whether the normal-stress term is included, since it is negative under acceleration.
+\item $Re_x$ is 250,000 in the abstract and 280,000 in the conclusions. Mach 0.2 and 0.4 (Section~3.2) give an inlet $M/M_{TE}$ of 0.5. Fig.~5a shows 0.63.
+\item ``capturing similar flow physics'' (Section~3.1) is unsupported for a trip with no mass injection. Conclusion~1 should refer to trips.
+\item Fig.~15 does not state what the white regions are. Exponents are printed as ``3e$-$6''. The Bader et al.\ (2017) entry has no venue.
+\item Work on spanwise arrays of roughness elements and the streaks they generate is not cited, for example Fransson et al.\ (\emph{Phys.\ Fluids}, 2004) and Klebanoff et al.\ (\emph{J.\ Fluid Mech.}, 1992). Both are to be verified by the author.
+\end{enumerate}
+
+\head{Questions for the authors}
+\begin{enumerate}
+\item What is the period of the inflow turbulence relative to $T_{throughflow}$? The ``regular alternating bands'' in Fig.~15 suggest a repeating inflow.
+\item Does the $r_{trip}=0.33\,\dd$ row stay free of the bubble over a second, independent record of 4 through-flow times?
+\item The $0.5\,\dd$ trips show less production behind the trip than the $0.33\,\dd$ trips (Fig.~13a). Is this reproduced on a finer grid?
+\end{enumerate}
+
+\head{Recommendation}
+\textbf{Major revisions required} for the conference. Recommendation to the Journal of the Global Power and Propulsion Society: not in the present form. Main reason: the two headline conclusions (a threshold in $K_{trip}$ and an optimal trip pitch) each rest on a parameter that was not varied independently, and on records of 4 through-flow times.
+
+\end{document}

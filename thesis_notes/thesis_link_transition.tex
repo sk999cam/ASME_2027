@@ -1,0 +1,94 @@
+% One-page note for the owner: how the parked boundary-layer transition material can link the GPPS 2026 paper and
+% the ASME 2027 paper as chapters of one thesis. Build: bash build_thesis_link.sh. Not paper text.
+\documentclass[9pt]{extarticle}
+\usepackage[a4paper,margin=12mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,textcomp,amsmath,graphicx,enumitem,tikz}
+\newcommand*{\Reth}{\mathit{Re}_\theta}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+\setlist{itemsep=1pt,topsep=1pt,leftmargin=1.2em}
+\pagestyle{empty}
+\newcommand{\hd}[1]{\par\smallskip\textbf{#1}\par}
+\begin{document}
+
+{\large\bfseries Boundary-layer transition as the link between the GPPS 2026 and ASME 2027 chapters}\hfill
+{\small note for the owner, 4 Dec 2026}\par\smallskip\hrule\smallskip
+
+\hd{(a) What each paper covers}
+\textbf{GPPS 2026} (GPPS-TC-2026-0005, ``The Effect of Discrete Perturbations on Boundary Layer Transition in HP
+Turbines''): DNS with 3DNS of a flat wall under an idealised HPT suction-side loading; film cooling is modelled by
+span-periodic hemispherical trips at three locations ($K_{trip}$ 4.46, 3.32, $2.30\times10^{-6}$) and four sizes
+($r_{trip}/\delta_{99,in}$ 0.25--0.5). It finds that acceleration above $K_{crit}=3\times10^{-6}$ suppresses tke,
+and that spot frequency and coalescence decide between bypass transition and a separation bubble (pp.\,1, 4, 13).
+\textbf{ASME 2027}: resolution ladder for the 7-7-7 shaped hole at zero pressure gradient with a laminar approach
+layer, RANS to 193M DNS; budgets the RANS film error. The parked transition draft shows the layer between the jets
+laminar near the hole and turbulent from $x/D\approx14$--15, and the RANS layer laminar throughout.
+
+\hd{(b) Common ground (GPPS page numbers)}
+\begin{itemize}
+\item Solver and numerics: 3DNS (Wheeler), Tam and Webb stencil, FST from the precursor method of Martin (p.\,3, 4).
+\item Laminar Blasius inlet layer under FST (p.\,3); resolution criterion $\Delta/\eta<2$ (p.\,4, Fig.\,4).
+\item Mean diagnostics $H$, $C_f$, $Re_\theta$ (Fig.\,5b p.\,5, Fig.\,7 p.\,6), with laminar and turbulent $H$
+  reference lines; ASME uses $H$, $C_f$ and $\Reth$ in the same way.
+\item Integrated tke $\int_0^{\delta_{99}}tke/U^2\,dy/\delta_{99}$ (Fig.\,9 p.\,7, Fig.\,12b p.\,9): the same
+  quantity as $k_\delta$ of the ASME draft, normalised by $U_{in}$ or $U_e$ in GPPS and by $U_\infty$ in ASME.
+\item Space-time diagrams of near-wall tke (Fig.\,15 p.\,11) and an Otsu threshold for intermittency (Eq.\,3,
+  p.\,12); ASME uses a space-time diagram (fig\_spots) and an Otsu threshold on a different variable.
+\item Both cite the $\gamma$--$\Reth$ model of Langtry and Menter (p.\,2) as the design-tool route for transition.
+\end{itemize}
+
+\noindent\begin{minipage}[t]{0.61\textwidth}
+\hd{(c) Ways the transition material could tie the chapters}
+\begin{enumerate}
+\item \emph{One intermittency definition.} GPPS thresholds span-averaged surface tke (Eq.\,3) and $C_f<10^{-3}$
+  for the bubble (Eq.\,4); ASME thresholds a high-pass spanwise stress at $z/D=0.1$ at mid-pitch. Needs one
+  detector variable chosen and recomputed on the other data set.
+\item \emph{One boundary-layer diagnostic set.} $H$, $C_f$ and integrated tke with one edge rule for $\delta_{99}$
+  and one velocity scale. Needs the GPPS normalisation applied to the ASME cache, or the reverse.
+\item \emph{Place the 7-7-7 hole in the GPPS parameter space.} ASME is at $K=0$ (below $K_{crit}$); the hole size
+  and pitch relative to the local $\delta_{99}$ give the analogue of $r_{trip}/\delta_{99,in}$ and spacing. Needs
+  $D/\delta_{99}$ and $P/\delta_{99}$ at the hole from the ASME data.
+\item \emph{Common figure format.} Space-time diagram with Otsu contour (GPPS Fig.\,15; ASME fig\_spots, right),
+  same axes in flow-through time. Needs one plotting script and colour map.
+\item \emph{Linking section} (suggestion): the RANS $\gamma$--$\Reth$ model holds the ASME mid-pitch layer laminar
+  (model $\gamma$ 0.02) while the DNS transitions; with $\gamma=1$ imposed the film recovers 4\,\% of its deficit.
+  This tests the design-tool transition route that GPPS discusses (p.\,2) in a real cooling geometry.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.36\textwidth}
+\vspace{4pt}
+\centering
+\begin{tikzpicture}[font=\scriptsize,box/.style={draw,rounded corners=1pt,align=center,inner sep=2pt}]
+\node[box,text width=2.1cm] (g) {GPPS 2026\\trips, $K$, FPG\\spots $\to$ bypass/bubble};
+\node[box,text width=2.1cm,right=0.35cm of g] (a) {ASME 2027\\7-7-7 hole, ZPG\\film, RANS error};
+\node[box,text width=4.6cm,below=0.45cm of $(g)!0.5!(a)$] (s) {shared: $H$, $C_f$, $\int k\,dz/\delta_{99}$,
+  one Otsu $\gamma$, space-time diagram};
+\node[box,dashed,text width=4.6cm,below=0.3cm of s] (q) {thesis question (suggestion): when does a discrete
+  perturbation trip the layer, and does the layer state matter for the film?};
+\draw[-{Latex[length=1.5mm]}] (g) -- (s);
+\draw[-{Latex[length=1.5mm]}] (a) -- (s);
+\draw[-{Latex[length=1.5mm]}] (s) -- (q);
+\end{tikzpicture}\par\smallskip
+\includegraphics[width=0.95\linewidth]{../planning/transition_draft/fig_bl_transition.pdf}\par
+{\scriptsize Parked figure: $H$, $C_f$, $k_\delta$; centreline and mid-pitch.}
+\end{minipage}
+
+\hd{(d) Missing or to be computed}
+\begin{itemize}
+\item $D/\delta_{99}$, $P/\delta_{99}$ and $K$ at the ASME hole; a GPPS-style $\gamma_{bubble}$ is not defined
+  for ASME (no separation bubble is reported between the jets).
+\item The same detector on both data sets; ASME spectra of $v'$ (GPPS Figs\,11--12) do not exist.
+\item The three open decisions on the parked figure (three or six simulations; centreline $H$ panel; 20M LES
+  centreline upturn from $x/D=18.8$, outlet buffer).
+\item GPPS gives $Re_L\approx400\,000$ in the abstract and $280\,000$ in the conclusions (pp.\,1, 13); to be checked
+  before cross-referencing.
+\end{itemize}
+
+\hd{(e) Recommendation}
+Adopt one intermittency definition and one boundary-layer diagnostic set for both chapters now, and keep the
+parked ASME transition material as a short thesis section that places the 7-7-7 hole at $K=0$ in the GPPS
+parameter map. First compute $D/\delta_{99}$ and $P/\delta_{99}$ at the hole, since items 3 and 5 depend on them.
+
+\end{document}

@@ -1,0 +1,88 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=22mm]{geometry}
+\usepackage{graphicx,booktabs,array,longtable,amsmath}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand*{\BR}{\mathit{BR}}\newcommand*{\DR}{\mathit{DR}}\newcommand*{\VR}{\mathit{VR}}
+\newcommand*{\meff}{\mu_{\mathrm{eff}}}\newcommand*{\Leff}{L_{\mathrm{eff}}}
+\newcommand*{\Uinf}{U_\infty}\newcommand*{\Reth}{\mathit{Re}_\theta}
+\begin{document}
+
+{\large\bfseries Nomenclature for main.tex: proposed short list, for approval}\\
+4 December 2026. Nothing has been written into main.tex. Counts are from main.tex at commit 3ddcdf0.
+
+\textbf{Status.} The list in main.tex has 43 entries. The proposal below has 22.
+
+\textbf{Rule applied.} An entry stays if a reader has to look it up more than once, or if it is not standard for a Turbo
+Expo reader. An entry goes if it is standard in the field (density, temperature, velocity components) or if it is used
+in one place only, next to its own definition.
+
+\section*{1. Proposed list, as it would appear}
+
+\begin{tabular}{@{}p{24mm}p{120mm}@{}}
+\multicolumn{2}{@{}l}{\textit{Roman letters}}\\
+$a$ & Anisotropic part of the turbulent stress [Pa]\\
+$c$ & Coolant concentration, from stagnation enthalpy\\
+$D$ & Metering-hole diameter [m]\\
+$J$ & Coolant flux per unit length [kg\,m$^{-1}$\,s$^{-1}$]\\
+$\Leff$ & Effective mixing length [m]\\
+$S^*$ & Deviatoric mean strain-rate tensor [s$^{-1}$]\\
+$z_x$ & Height of the near-wall layer [m]\\[4pt]
+\multicolumn{2}{@{}l}{\textit{Greek letters}}\\
+$\alpha_y,\alpha_z$ & Lateral and wall-normal eddy diffusivity of the coolant [m$^2$\,s$^{-1}$]\\
+$\eta$ & Adiabatic film-cooling effectiveness\\
+$\bar\eta$ & Span-averaged effectiveness\\
+$\theta$ & Angle between stress anisotropy and strain\\
+$\meff$ & Effective eddy viscosity [Pa\,s]\\
+$\mu_t$ & Eddy viscosity of the model [Pa\,s]\\[4pt]
+\multicolumn{2}{@{}l}{\textit{Dimensionless groups}}\\
+$\BR$ & Blowing ratio\\
+$\DR$ & Density ratio\\
+$Pr_t$ & Turbulent Prandtl number\\
+$\VR$ & Velocity ratio, $\BR/\DR$\\[4pt]
+\multicolumn{2}{@{}l}{\textit{Superscripts and subscripts}}\\
+$\bar{\ }$, $\tilde{\ }$ & Reynolds and Favre average\\
+$''$ & Favre fluctuation\\
+$c$ & Coolant\\
+$193$ & Value of the 193M DNS\\
+$\infty$ & Free stream\\
+\end{tabular}
+
+\section*{2. Entries removed, with the reason}
+
+\begin{tabular}{@{}p{24mm}p{16mm}p{104mm}@{}}
+\toprule
+Entry & Uses & Reason\\
+\midrule
+$\rho$, $T$, $k$, $\mu$, $\nu$, $u,v,w$, $x,y,z$ & 2--24 & Standard symbols; no reader needs them listed\\
+$\Uinf$, $\Reth$, $\mathit{Tu}$ & 4--8 & Standard in the field; each is defined in the Methods where it is used\\
+$h_0$, $\varepsilon$, $\eta_K$, $s$, $P$ & 2--11 & Used in one section only, beside their definition (coolant scalar, resolution, mesh scaling, pitch)\\
+$b$ & 3 & Appears only inside the definition of $\Leff$\\
+$\Gamma$, $\mathit{St}$ & 1 & Used once\\
+$\gamma$, $\omega$, $\omega_x$ & 2--5 & Used in two or three sentences and in captions that name them\\
+eff, $K$, mid, $w$, $0$ & -- & Subscripts that read as plain words or are standard\\
+\bottomrule
+\end{tabular}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.92\textwidth]{nomenclature_counts.pdf}
+\caption{Uses of each symbol in the body of the paper: (a) entries kept, (b) entries dropped.}
+\end{figure}
+
+\section*{3. Points for your decision}
+
+\begin{enumerate}\setlength{\itemsep}{2pt}
+\item $\rho$ is used 24 times but only inside equations and Table~2, where it is standard. It is dropped. Say if it
+should stay.
+\item $\eta_K$ is used 11 times, all in Section~3.3 and its figure caption, where it is defined in Equation~8. It is
+dropped. Say if it should stay.
+\item $D$ is standard but normalises every length in the paper, so it is kept.
+\item $c$ appears twice, as the coolant concentration and as the subscript for coolant. Both are kept under their own
+headings.
+\item Abbreviations are not listed, as you decided. The ones a reader may not know are CRVP (18 uses), QCR (14),
+GGDH (9), HF.1 (9), TF (9), FST (8), HV (6) and ILES (3); each is defined at first use in the text.
+\end{enumerate}
+
+\end{document}

@@ -1,0 +1,67 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage[a4paper,margin=18mm,top=13mm,bottom=12mm]{geometry}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{microtype}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlist{nosep,leftmargin=1.3em,itemsep=0.6pt,topsep=0pt}
+\newcommand{\head}[1]{\par\vspace{2.6pt}{\bfseries #1}\par\vspace{0.6pt}}
+\newcommand{\Kc}{K_{crit}}
+\newcommand{\Kt}{K_{trip}}
+\newcommand{\dn}{\delta_{99,in}}
+\begin{document}
+\fontsize{8.5}{9.75}\selectfont
+
+{\fontsize{11}{13}\selectfont\bfseries Mock review 3 of 3: transition physics, core-argument challenge}\par
+\vspace{1pt}
+\textit{The Effect of Discrete Perturbations on Boundary Layer Transition in HP Turbines}, GPPS-TC-2026-0005, GPPS Montreal 2026. Review date: 4 December 2026.
+
+\head{Summary of the paper's central claim}
+Twelve DNS cases place spanwise rows of hemispherical trips at three stations (\(\Kt = 4.46\), \(3.32\) and \(2.30\times10^{-6}\)) and four radii (\(0.25\) to \(0.5\,\dn\)) on a flat plate with an imposed suction-surface loading. The paper claims that the local acceleration parameter at the trip, compared with \(\Kc = 3\times10^{-6}\), decides whether trip disturbances survive to peak suction and close the downstream separation bubble (bypass) or decay and leave it open (separated-flow transition). It adds that trip size gates this, and that one trip pitch excites optimal transient growth and forces bypass transition at any \(K\).
+
+\head{Strongest counter-argument}
+The results fit a roughness Reynolds number threshold plus a decay distance, with no role for \(\Kc\). Moving the trip from \(\hat{x}=0.2\) to \(0.45\) lowers \(K\), raises the edge velocity by about 40\% (Figure~5a) at nearly constant momentum thickness (Figure~7), and shortens the run to peak suction from \(0.40\) to \(0.15\) of the surface. The size study shows that a 14\% change in radius switches the outcome, so a 40\% rise in velocity at the trip height is a sufficient cause for the late trip being more effective. Any quantity that varies monotonically with \(\hat{x}\) orders three stations the same way. The stations were chosen to straddle an assumed threshold (Section~3.2), and one station lies below it.
+
+\head{Assessment}
+\begin{tabularx}{\linewidth}{@{}l l >{\raggedright\arraybackslash}X @{\hspace{14pt}} l l >{\raggedright\arraybackslash}X@{}}
+\hline
+Originality & Good & 12-case DNS matrix, non-monotonic size effect & Acknowledgement of others & Marginal & no roughness-transition (\(Re_{kk}\)) literature \\
+Scientific relevance & Good & trip disturbances under strong acceleration & Organisation & Good & aims map to conclusions \\
+Engineering relevance & Marginal & solid trips, no usable design criterion & Clarity of writing & Marginal & three Reynolds numbers, loose mechanism terms \\
+Completeness & Poor & no isolating runs, budgets or error bars & Clarity of tables and figures & Marginal & Figure~15 has no colour scale, two blank panels \\
+\hline
+\end{tabularx}
+
+\head{Issues}
+\begin{enumerate}
+\item \textbf{[CRITICAL] \(K\) is not isolated} (Table~1, Section~4.1, Figures~9 to 12, conclusions 2 to 5). \(\Kt\), edge velocity, \(Re_\theta\), roughness Reynolds number \(Re_{kk}\), \(r_{trip}/\delta_{99}\) at the trip and distance to peak suction change together. \(\Kc\) is taken from Mayle (1991), not derived. The middle case (\(3.32\times10^{-6}\)) lies inside the \(2\) to \(3.6\times10^{-6}\) band quoted in the Introduction, and is called ``\(>\Kc\)'' in the conclusions and ``\(\simeq\Kc\)'' on page~7. The minimum of \(tke/U_{in}^2\) near \(\hat{x}=0.33\) also appears in the no-trip case (Figure~9), under one loading, so it marks one station, not one value of \(K\). \emph{Resolution:} a second loading that moves \(K=3\times10^{-6}\) to another station, or trips at matched \(Re_{kk}\) and \(r_{trip}/\delta_{99}\). Report \(Re_{kk}\) for all 12 cases. Failing that, reword ``controlled by'' to ``consistent with''.
+\item \textbf{[CRITICAL] The optimal-transient-growth claim has no test} (Section~4.2 page~12, abstract, conclusion~7). Pitch is fixed at \(4\,r_{trip}\), so size and pitch never vary separately, and the claim rests on one radius of four. The paper gives no wavenumber for either the trips or the optimum. By the reviewer's estimate the Blasius optimum of Andersson et al.\ (\(\beta\approx0.45\) on \(\sqrt{\nu x/U}\)) has a wavelength near \(2.8\,\delta_{99}\), against a trip pitch of \(1.33\,\dn\). \(\gamma_{streak}\approx1\) directly behind the trip (Figure~16a) indicates a turbulent wake from a supercritical element, not algebraic streak growth. With 576 points across \(24\,\dn\), radii of \(0.29\) and \(0.33\,\dn\) are about 7 and 8 cells of a staircase immersed boundary, so the reported pitch sensitivity sits at the resolution of the geometry. The paper does not explain why \(0.5\,\dn\) trips are weaker than \(0.33\,\dn\) trips. \emph{Resolution:} vary pitch at fixed radius and radius at fixed pitch, tabulate the trip wavenumber against the optimum for the local accelerated profile, show streak amplitude against \(\hat{x}\), and repeat cases VII to IX with a refined trip.
+\item \textbf{[MAJOR] ``Reverse transition'' is not shown} (abstract, Section~4.2, conclusion~6). Figure~7 shows \(H\) back at the laminar value of 2.3 a short distance behind every \(0.5\,\dn\) trip, including the \(\Kt<\Kc\) case. The layer is never turbulent, so the cases show decay of disturbances in a laminar accelerated layer. \emph{Resolution:} use that description, or show a turbulent state (\(C_f\), \(H\), mean profile) before the decay.
+\item \textbf{[MAJOR] The energetic mechanism is asserted} (page~7, abstract ``suppresses \(tke\) production'', conclusions 3 to 5). Production appears only within \(0.03\) of the surface length of the trip (Figure~8b). No budget supports the pressure-strain statement. Figure~12a compares spectra at one station, \(0.40\), \(0.30\) and \(0.15\) downstream of the three trips, so viscous decay with distance gives the same ordering. \emph{Resolution:} layer-integrated budgets of \(\overline{u'u'}\), \(\overline{v'v'}\) and \(\overline{w'w'}\) (production, pressure-strain, dissipation) against \(\hat{x}\).
+\item \textbf{[MAJOR] Intermittency statistics are thin and their definitions do not match their names} (Equations~3 and 4, Figures~15 and 16). Records last four through-flow times, two panels start with ``No Data'', and panel~II contains one spot. Differences such as \(\gamma_{bubble}=0.90\) against \(0.70\) carry no uncertainty. \(C_f^*=1\times10^{-3}\) was chosen because span-averaged \(C_f<0\) did not occur, so \(\gamma_{bubble}\) measures low friction, not separation. \(\gamma_{streak}\) thresholds span-averaged \(tke\) and cannot identify streaks. \emph{Resolution:} longer records or bootstrap intervals, sensitivity to both thresholds, and a reverse-flow fraction evaluated before span averaging.
+\item \textbf{[MAJOR] Title, abstract and conclusion~1 generalise to film-cooled blades.} Solid hemispheres at one pitch-to-diameter ratio of 2, on a flat plate at Mach \(0.2\) to \(0.5\) and \(Tu\approx3\%\), carry no injected mass, momentum or density ratio and no counter-rotating vortex pair. Conclusion~1 states an aim, not a result. \emph{Resolution:} restrict the claims to discrete roughness elements, or add one blowing case.
+\item \textbf{[MINOR]} Reynolds number is \(400{,}000\), \(250{,}000\) and \(280{,}000\) in abstract and conclusions. An integer trip count in the periodic span implies radii of \(2/7\) and \(1/3\,\dn\), a 14\% and not a 12\% change. State the counts. Figures~11 and 12a plot spectra of \(|v'|\) in unstated units with the trip wavenumber unmarked.
+\end{enumerate}
+
+\head{Alternative explanations not ruled out}
+\begin{itemize}
+\item \textbf{Span and periodicity.} The span is \(0.06\) of the domain length. The spot in Figure~14a fills more than half of it by \(\hat{x}\approx0.75\), so spots merge with their periodic images and bubble closure is biased. One case at double span would test this.
+\item \textbf{Inflow content.} The regular bands upstream of the trips in Figure~15 show time-periodic inflow turbulence. Its period may set the spot rate. \(Tu\) at the trip and at peak suction is not reported. A second inflow realisation would test this.
+\item \textbf{Wake instability of the element.} Shedding above a critical \(Re_{kk}\), followed by decay over the remaining distance, explains both the size threshold and the station ordering.
+\end{itemize}
+
+\head{Claims that survive the challenge}
+\begin{itemize}
+\item The \(0.5\,\dn\) trips leave the mean layer within 4\% of the no-trip case up to peak suction (Figure~7). Downstream differences therefore originate in the fluctuations.
+\item Trips of \(0.25\,\dn\) have no measurable effect at any of the three stations (Figure~16), subject to the record length.
+\item Figure~11 compares spectra at equal distances behind each trip. Decay behind the early and middle trips and growth behind the late trip is a sound observation. Its attribution to \(K\) is not.
+\end{itemize}
+
+\head{Recommendation}
+\textbf{Major revisions required} for the conference. Not suitable for recommendation to the Journal of the Global Power and Propulsion Society in its present form. Main reason: the two headline causes, \(\Kt\) against \(\Kc\) and optimal trip pitch, rest on parameter variations that change several quantities at once and on one case each.
+
+\end{document}

@@ -1,0 +1,25 @@
+# Why is the 193M DNS Pr_t lowest inside the dashed ratio-3 region of the Pr_t map (panel a, RANS 50M)? Written by figures/code/prt_region_check.py (193M DNS b010, 20M LES b006).
+# Regions (cells of the map: masked mesh-bin sums, exact stations upstream of x/D 10.25, drawn cells only = Figure 8 valid, Pr_t > 0, z+ >= 11, x/D 4-20, z/D <= 2):
+#   A = connected region of drawn cells with ratio RANS 0.9 / Pr_t,193M >= 3 containing the maximum (the dashed contour of the map): 8419 cells, area 2.235 D^2, x/D 4.0-14.1, z/D 0.25-0.68;
+#   B = drawn cells above z_x (cell centre z >= z_x(x), data/near_wall_boundary_zx.txt) to z/D 2: 20654 cells, area 15.832 D^2;
+#   C = drawn cells below z_x not in A: 19091 cells, area 8.922 D^2.
+# Definitions (as the map): per cell A = sum V rho u"w" dU/dz, B = sum V (dU/dz)^2, C = sum V rho w"T" dT/dz, E = sum V (dT/dz)^2, V = volume of the valid points; nu_t = -A/B, alpha_t = -C/E (dynamic, rho included),
+#   Pr_t = (A/B)/(C/E); region values = ratio of the sums over the cells. Ingredients: g_U = sqrt(B/V), tau = -A/sqrt(V B) (stress weighted with the gradient), g_T = sqrt(E/V), q = -C/sqrt(V E);
+#   nu_t = tau/g_U and alpha_t = q/g_T exactly. Normalisation: nu_t, alpha_t / (rho_inf U_inf D); tau / (rho_inf U_inf^2); g_U D/U_inf; q / (rho_inf U_inf DeltaT); g_T D/DeltaT; rho_inf 0.88918 kg/m3, U_inf 86.2812 m/s, DeltaT 100.98 K.
+# 20M LES, region A: LES native cells whose centre lies in a cell of region A, drawn in panel (b) (LES Pr_t > 0, Figure 8 valid, z+ limit of the 193M); LES sums of the same files (n8_lsq_c20bw_b006 masked).
+
+region          cells      nu_t   alpha_t      Pr_t |       tau       g_U |         q       g_T
+A                8419    0.0021    0.0169    0.1243 |    0.0016    0.7600 |    0.0024    0.1422
+B               20654    0.0104    0.0172    0.6038 |    0.0033    0.3167 |    0.0070    0.4080
+C               19091    0.0012    0.0051    0.2295 |    0.0016    1.3471 |    0.0006    0.1129
+A, 20M LES       1705    0.0021    0.0177    0.1194 |    0.0017    0.7879 |    0.0027    0.1514
+
+Region A relative to B (193M): nu_t x0.202, alpha_t x0.983, Pr_t x0.206; ingredients: stress x0.486, shear x2.400, heat flux x0.343, temperature gradient x0.348
+Region A relative to C (193M): nu_t x1.781, alpha_t x3.290, Pr_t x0.541; ingredients: stress x1.005, shear x0.564, heat flux x4.144, temperature gradient x1.260
+Region A, 20M LES relative to 193M: nu_t x1.004, alpha_t x1.046, Pr_t x0.960; stress x1.041, shear x1.037, heat flux x1.114, temperature gradient x1.065
+Ratio RANS 0.9 / Pr_t: A 7.24, B 1.49, C 3.92
+
+Signs and weak shear in region A (193M):
+  cell level (y-summed cells, area weighted): nu_t < 0 (A > 0, momentum counter-gradient in the y-sum) 0.00 % of the area; alpha_t < 0 0.00 %; rms shear sqrt(B/V) < 0.05 U_inf/D 0.00 %
+  point level (stored node fields of the directional pass, 585901 points of the 193M inside A, volume weighted): dU/dz <= 0 0.00 %; |dU/dz| < 0.05 U_inf/D 0.00 %; rho {u"w"} and dU/dz of the SAME sign (counter-gradient momentum flux) 0.00 %, of which with |dU/dz| >= 0.05 U_inf/D 0.00 %
+  (dU/dz sign changes inside a cell show up as the share dU/dz <= 0 plus the weak-shear share; the cell sums alone cannot show them.)

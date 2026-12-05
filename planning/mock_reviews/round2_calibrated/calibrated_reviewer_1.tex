@@ -1,0 +1,58 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage[margin=18mm,top=14mm,bottom=14mm]{geometry}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+\setlist{nosep,leftmargin=1.5em,itemsep=1.2pt}
+\newcommand{\head}[1]{\par\vspace{3.5pt}{\normalsize\bfseries #1}\par\vspace{1pt}}
+\begin{document}
+\fontsize{9}{10.6}\selectfont
+
+{\large\bfseries Reviewer 1 (calibrated to conference standard): CFD and numerics}\\
+\emph{Resolution Ladder for the 7-7-7 Laidback Fan-Shaped Film-Cooling Hole}, ASME Turbo Expo 2027, 4 December 2026, manuscript commit ab83dac
+
+\head{Summary}
+The paper simulates the 7-7-7 shaped hole at $BR=DR=1.5$ with a laminar approach layer using RANS, LES and DNS on one mesh family of 5 to 193 million cells, and uses the 193M DNS to budget the coolant transport and the closure errors of the SST RANS before testing several corrections. The work is sound and relevant to the track, the DNS database is a useful contribution, and my comments mostly ask for definitions, a few missing numbers and some checks of the text against the figures.
+
+\head{Ratings}
+{\fontsize{8.5}{9.8}\selectfont
+\begin{tabularx}{\textwidth}{@{}l l X @{\hspace{1em}} l l X@{}}
+\toprule
+Originality & Good & budget against a DNS on a shared mesh family & Organisation & Good & aims map onto the sections \\
+Scientific relevance & Good & closure errors are quantified & Clarity of writing & Marginal & dense; several unfinished sentences \\
+Engineering relevance & Good & corrections tested across $BR$ & Clarity of tables and figures & Good & some legends and labels need work \\
+Completeness & Good & numerical set-up lacks some detail & Work of others & Good & 7-7-7 literature well covered \\
+\bottomrule
+\end{tabularx}}
+
+\head{Comments to the authors}
+\begin{enumerate}
+\item \textbf{Section 3.1, flow conditions.} The reference viscosity is given as $\mu_\infty=2.5\times10^{-4}$\,Pa\,s, about ten times that of air at 300\,K. I assume it was scaled to set the Reynolds number. Could the authors say so and give $Re_D$ for the simulation and for the experiment of Schroeder and Thole? With my arithmetic $Re_D$ is about 2400, which looks lower than the experiment. [S]
+\item \textbf{Table 1 and Section 3.3.} Only the mean $y^+$ is reported. Please add the streamwise and spanwise spacings in wall units in the film ($\Delta x^+$, $\Delta y^+$) for each mesh, the number of points across the metering diameter, and the time step or CFL number. Please also define a through-flow (TF) time. Are 6\,TF enough for the mid-pitch $\eta$ and for the turbulent fluxes, and not only for $\bar\eta$ and $BR$? [F]
+\item \textbf{Section 3.1, RANS set-up.} The RANS uses constant viscosity and the 3DNS runs use Sutherland's law. With coolant at 199\,K the two differ by roughly 30\,\% in the jet. Could the authors comment on whether this affects the comparison, in particular the in-hole separation and the 4.7\,\% higher $BR$ of the RANS? What inlet turbulence length scale or viscosity ratio was set in the RANS, and what is $Tu$ at the hole in the RANS and in the DNS? [S]
+\item \textbf{Section 4.1.1 and Figures 5, 6: validation.} The simulations have a laminar approach layer and $Tu=5.5\,\%$; the experiment has a tripped layer and $Tu$ of 0.5\,\% or 13.2\,\%. The paper is open that the match in $\bar\eta$ comes from differences in the lateral profile that cancel. I would ask that the abstract and Conclusion 1 say the same, so that ``agrees with the low-FST experiment'' is not read as a validation of the film shape. Why is the low-FST case the closer comparison when the simulated $Tu$ lies between the two? [S]
+\item \textbf{Section 3.1, RANS convergence.} A largest normalised residual below $8\times10^{-4}$ is not tight for a steady RANS. Were monitors of $\bar\eta$ and of the coolant mass flow flat over the last iterations? Figure 13 has open markers for runs that are ``not converged''; please say which runs these are and how far their values can be trusted. [F]
+\item \textbf{Section 4.2.1 against Figure 10(a).} The text gives the $k^{1/2}$ term as ``1.7 times smaller'' and the alignment ratio falling ``from 2.5 near the hole to $\sim$1.7''. Figure 10(a) shows $\ln$ values of about $-0.25$ for $k^{1/2}$ and $+0.42$ to $+0.35$ for $\cos\theta$, that is ratios of about 0.78 and 1.5 to 1.4. Is the 1.7 the ratio of $k$ and not of $k^{1/2}$, and are the alignment numbers averaged over a different region? Please reconcile. [F]
+\item \textbf{Section 4.3 and Table 3, imposed DNS fields.} How were the DNS heat flux and stresses imposed in STAR-CCM+ (interpolation onto the 50M mesh, frozen source terms, treatment at the wall)? The two runs with imposed stresses have a $BR$ 11\,\% lower and ``a different approach layer''; one sentence on why would help, and I would suggest the authors either drop the $-30\,\%$ figure or flag it as not comparable with the other rows. [S]
+\item \textbf{Section 4.2.2, $Pr_t$.} The local $Pr_t$ follows Kohli and Bogard, and the regional $Pr_t$ comes from a best fit. Could the fitted expression be given as an equation? Which gradients enter (wall-normal only, or all three), and how sensitive are the values 0.24 and 0.43 to the lower limit $z/D=0.3$? [F]
+\item \textbf{Sections 4.1 and 4.1.2, film width.} The RANS film is said to be ``40\,\% narrower in half-width on average'' and later its half-width is ``0.75 times that of the DNS'' at $x/D=20$. How is the half-width defined in each case? Similarly, ``$J^{t}_{w,\mathrm{RANS}}$ is 0.37, 0.45 and 0.58 lower'' is ambiguous: are these ratios to the DNS or fractional deficits? [S]
+\end{enumerate}
+
+\head{Presentation points}
+\begin{itemize}
+\item \textbf{Abstract.} It gives quantitative results, which is welcome, but it runs to about 230 words against the 200-word limit. It quotes agreement ``to within 0.006'' while Conclusion 1 says ``within 3\,\%''; please use one form.
+\item \textbf{Title.} ``Resolution ladder'' does not appear in the body and says little about the RANS budget and corrections, which make up most of the paper.
+\item \textbf{Figures.} In Figures 5 and 6 the 5M and 50M RANS curves cannot be told apart, and neither can the three finest scale-resolving runs; a note in the caption would do. The colour bar of Figure 7 is labelled only ``ratio''. The symbols \# and $*$ of Table 2 and Figure 8(c) are hard to follow; plain names would read better. In Figure 12 the line styles in the legend are hard to match to the curves.
+\item \textbf{Nomenclature.} $\Gamma$, $\gamma$, $Q$, $P$, $St$, TF and FST are used but not listed. QCR is defined twice (Sections 4.2.1 and 4.3.3).
+\item \textbf{Typos.} ``showing that by 6\,TF showing convergence'' (Section 3.1); ``the RANS on average 21\,\% lower'' lacks a verb (Section 4.1.1); ``of the base..'' (Section 4.3.3); the Acknowledgments section is empty.
+\item \textbf{Conclusions.} Nine items is long and items 6 to 8 overlap; five or six would carry the same content.
+\end{itemize}
+
+\head{Recommendation}
+\textbf{Accept with minor revisions.} Journal of Turbomachinery: yes after revision. The simulations are carefully built and the analysis is new for this hole; the revisions needed are numerical details, the wording of the validation claim and the agreement between text and figures.
+\end{document}

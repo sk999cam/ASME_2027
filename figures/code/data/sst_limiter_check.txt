@@ -1,0 +1,35 @@
+# Is the SST eddy-viscosity limiter active in the film of the base RANS 50M? Written by figures/code/sst_limiter_check.py.
+# Source: the cell export rans50_base_cells_grad.csv of the base run (rans_50M_Lm25b_BR15_FST_ZPG_p0dns, iteration 122686, BR 1.5925), read only. Exported: omega (Specific Dissipation Rate), Wall Distance,
+#   Dynamic Viscosity, Density, k, mu_t and Smag = sqrt(2 S_ij S_ij) (full strain rate; no vorticity measure exported). omega WAS exported, it is not reconstructed from mu_t.
+# Cells -> 3DNS hexes by nearest centroid (one to one), adjacent hexes averaged onto the grid nodes, evaluated at the 3.14 M points of the paper split (same points, volume weights, valid mask k_193 > 0, k_RANS > 0,
+#   z_x table of the base RANS); x/D 4-20, |y/D| <= 3 (the whole pitch), z/D <= 2; below z_x and z_x to z/D 2. "with mask" = also the 193M strain mask |S*| D/U_inf > 0.05 of the split; "no mask" = without it.
+# Limiter (Menter 2003): mu_t = rho a1 k / max(a1 omega, S F2), a1 = 0.31, F2 = tanh(arg2^2), arg2 = max(2 sqrt(k)/(0.09 omega d), 500 nu/(d^2 omega)); strain measure used: Smag as exported.
+#   ACTIVE (recomputed) where S F2 > a1 omega, i.e. S F2/(a1 omega) > 1. ACTUAL: exported mu_t below the unlimited rho k/omega, omega mu_t/(rho k) < 0.999 (independent of the strain measure and of F2).
+#   Bradshaw ratio mu_t S/(rho a1 k) = min(S/(a1 omega), 1/F2); percentiles are volume weighted (5, 50, 95).
+
+=== with strain mask ===
+  layer      x/D    valid vol (m^3) | active (recomp.) %  actual (mu_t<rho k/om) % | S F2/(a1 om) p5 p50 p95 | Bradshaw p5 p50 p95 | omega mu_t/(rho k) p5 p50 p95
+  below z_x  4-20         4.327e-06 |              14.16                     31.74 | 0.231 0.840 1.125 | 0.458 0.926 1.122 | 0.887 1.000 1.032
+  below z_x  4-10         1.366e-06 |              15.43                     37.31 | 0.196 0.845 1.140 | 0.412 0.958 1.124 | 0.875 1.000 1.043
+  below z_x  10-20        2.961e-06 |              13.58                     29.16 | 0.284 0.837 1.108 | 0.465 0.917 1.122 | 0.903 1.000 1.022
+  above z_x  4-20         3.005e-06 |              26.61                     28.53 | 0.357 0.886 1.194 | 0.357 0.899 1.021 | 0.837 1.000 1.002
+  above z_x  4-10         1.029e-06 |              34.02                     36.10 | 0.411 0.847 1.233 | 0.411 0.871 1.030 | 0.811 1.000 1.003
+  above z_x  10-20        1.977e-06 |              22.76                     24.59 | 0.335 0.896 1.153 | 0.335 0.905 1.016 | 0.867 1.000 1.001
+
+  where active cells lie (recomputed test; share of the valid volume of x/D 4-20; ranges as 1-99 % volume-weighted percentiles, extremes in brackets):
+    below z_x: 130734 points, 14.16 % of the valid volume; x/D p1 p50 p99 [min, max]: 4.16 13.08 19.81 [4.00, 19.81]; |y|/D: 0.06 1.44 2.96 [0.01, 2.96]; z/D: 0.06 0.15 0.74 [0.05, 0.90]
+    above z_x: 45251 points, 26.61 % of the valid volume; x/D p1 p50 p99 [min, max]: 4.18 10.79 19.51 [4.00, 19.81]; |y|/D: 0.01 0.48 1.05 [0.01, 1.19]; z/D: 0.65 1.14 1.61 [0.61, 1.70]
+
+=== no strain mask ===
+  layer      x/D    valid vol (m^3) | active (recomp.) %  actual (mu_t<rho k/om) % | S F2/(a1 om) p5 p50 p95 | Bradshaw p5 p50 p95 | omega mu_t/(rho k) p5 p50 p95
+  below z_x  4-20         4.327e-06 |              14.16                     31.74 | 0.231 0.840 1.125 | 0.458 0.926 1.122 | 0.887 1.000 1.032
+  below z_x  4-10         1.366e-06 |              15.43                     37.31 | 0.196 0.845 1.140 | 0.412 0.958 1.124 | 0.875 1.000 1.043
+  below z_x  10-20        2.961e-06 |              13.58                     29.16 | 0.284 0.837 1.108 | 0.465 0.917 1.122 | 0.903 1.000 1.022
+  above z_x  4-20         7.143e-06 |              11.20                     12.00 | 0.071 0.329 1.122 | 0.071 0.330 1.008 | 0.892 1.000 1.001
+  above z_x  4-10         2.929e-06 |              11.95                     12.68 | 0.071 0.302 1.165 | 0.071 0.302 1.011 | 0.858 1.000 1.002
+  above z_x  10-20        4.214e-06 |              10.67                     11.53 | 0.071 0.355 1.092 | 0.071 0.355 1.007 | 0.917 1.000 1.001
+
+  where active cells lie (recomputed test; share of the valid volume of x/D 4-20; ranges as 1-99 % volume-weighted percentiles, extremes in brackets):
+    below z_x: 130734 points, 14.16 % of the valid volume; x/D p1 p50 p99 [min, max]: 4.16 13.08 19.81 [4.00, 19.81]; |y|/D: 0.06 1.44 2.96 [0.01, 2.96]; z/D: 0.06 0.15 0.74 [0.05, 0.90]
+    above z_x: 45251 points, 11.20 % of the valid volume; x/D p1 p50 p99 [min, max]: 4.18 10.79 19.51 [4.00, 19.81]; |y|/D: 0.01 0.48 1.05 [0.01, 1.19]; z/D: 0.65 1.14 1.61 [0.61, 1.70]
+

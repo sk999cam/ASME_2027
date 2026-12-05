@@ -1,0 +1,170 @@
+% Draft for the owner's approval: revised opening of Results and Discussion and the new subsection on the
+% boundary-layer state, set in the two-column stand-in class of the manuscript. Not part of the manuscript yet.
+% Build: bash build_transition_section.sh (stand-in class, bibtex against manuscript/references.bib).
+% Cross-references to the rest of the paper are pre-set below with the numbers they take after the insertion
+% (new subsection 4.1, Coolant Flow 4.2, Breakdown 4.3, A Posteriori Tests 4.4; new figures 3 and 4).
+\documentclass{asmeconf}
+\graphicspath{{../../figures/}{./}}
+
+\newcommand*{\BR}{\mathit{BR}}
+\newcommand*{\Reth}{\mathit{Re}_\theta}
+\newcommand*{\Uinf}{U_\infty}
+\newcommand*{\etab}{\bar\eta}
+
+\def\sectionautorefname{Section}
+\def\subsectionautorefname{Section}
+\def\subsubsectionautorefname{Section}
+
+\makeatletter
+% labels of the rest of the paper, with their numbers after the insertion (hyperref form)
+\newlabel{sec:config}{{3.1}{}{}{subsection.3.1}{}}
+\newlabel{sec:coolant_flow}{{4.2}{}{}{subsection.4.2}{}}
+\newlabel{sec:film_effectiveness}{{4.2.1}{}{}{subsubsection.4.2.1}{}}
+\newlabel{eddy_viscosity}{{4.3.1}{}{}{subsubsection.4.3.1}{}}
+\newlabel{sec:gamma1}{{4.4.4}{}{}{subsubsection.4.4.4}{}}
+\newlabel{fig:etax}{{7}{}{}{figure.7}{}}
+% citations of the authors as in main.tex
+\let\citea@mark\relax
+\newif\ifcitea@many
+\def\citea@first#1,#2\@nil{\def\citea@a{#1}}
+\def\citea@count#1,#2,#3#4\@nil{\ifx#3\citea@mark\citea@manyfalse\else\citea@manytrue\fi}
+\def\citea@and#1 and #2\@nil#3{%
+  \citea@first#1,\@nil
+  \def\citea@b{#2}%
+  \ifx\citea@b\@empty
+    \edef\citea@name{\unexpanded\expandafter{\citea@a}}%
+  \else
+    \citea@count#1,\citea@mark,\citea@mark\@nil
+    \ifcitea@many
+      \edef\citea@name{\unexpanded\expandafter{\citea@a} et al.}%
+    \else
+      \let\citea@c\citea@a
+      \citea@first#2,\@nil
+      \edef\citea@name{\unexpanded\expandafter{\citea@c} and \unexpanded\expandafter{\citea@a}}%
+    \fi
+  \fi
+  \expandafter\global\expandafter\let\csname citea@#3\endcsname\citea@name}
+\AtBeginDocument{\begingroup
+  \def\thebibliography#1{}\def\endthebibliography{}%
+  \def\bibitem#1#2\newblock{\citea@and#2 and \@nil{#1}}%
+  \setbox\z@\vbox{\InputIfFileExists{\jobname.bbl}{}{}}%
+  \endgroup}
+\newcommand{\citea}[1]{\@ifundefined{citea@#1}{\textbf{?}}{\csname citea@#1\endcsname}~\cite{#1}}
+\makeatother
+
+\begin{document}
+
+\twocolumn[{\centering
+\fbox{\begin{minipage}{0.96\textwidth}\sffamily\small
+\textbf{Draft for approval.} Placement: first subsection of Results and Discussion, before Coolant Flow. The
+revised opening paragraph of Results and Discussion is followed by the new subsection and its two figures; the
+list at the end (not manuscript text) gives what moves or changes elsewhere. Section and figure numbers are those
+after the insertion.
+\end{minipage}}\par\bigskip}]
+
+\setcounter{section}{3}
+\setcounter{figure}{2}
+\section{Results and Discussion}\label{sec:results}
+
+This study will use three primary simulations to show the effect of resolution and modelling. The RANS 50M on a
+fine mesh with modelled turbulence, the 20M LES on a coarser mesh with little modelling and finally the reference
+193M DNS against which both will be judged. The RANS 5M shows that the RANS result does not change with increased
+mesh resolution, the 100M DNS shows that the reference is converged, and the 50M ILES, on the same mesh as the RANS
+50M, separates the effect of the model from that of the mesh. These cases show that a converged simulation at a
+finer resolution is not necessarily converged on the correct physics. The state of the boundary layer is described
+first (\autoref{sec:blstate}), since the approach layer is laminar in every simulation and turbulent in the
+experiments, and the comparison of the film in \autoref{sec:coolant_flow} is read against it.
+
+\subsection{Boundary-Layer State}\label{sec:blstate}
+
+Every simulation starts from a laminar approach layer, while both experiments trip the layer upstream of the
+holes~\cite{schroeder2014}, so the state of the layer around the film differs between them. Upstream of the hole
+every simulation follows the Blasius solution: at mid-pitch the shape factor ($H$) lies within 0.10 of the value
+of 2.59~\cite{schlichting2017} over $-12\leq x/D<-6$ in the scale-resolving simulations and within 0.04 in the
+RANS 50M (\autoref{fig:bltrans}b). At the upstream edge of the hole exit, $x/D=-1$, $\Reth$ is 189 in the 193M DNS
+and 217 in the RANS 50M. The edge of the layer is found with a different rule in the RANS and in the
+scale-resolving simulations, so $H$ is compared in trend and not to the second decimal. The turbulence in the layer
+is measured by $k_\delta=\delta_{99}^{-1}\int_0^{\delta_{99}}k/\Uinf^2\,\mathrm{d}z$, with $k$ resolved in the
+scale-resolving simulations and modelled in the RANS.
+
+Behind the hole the layer on the centreline is turbulent in every simulation. From $x/D=5$ the
+skin-friction coefficient ($C_f$) of the 193M DNS on the centreline lies above the laminar value, rising from
+$3.3\times10^{-3}$ at $x/D=5$ to $5.7\times10^{-3}$ at $x/D=20$ (\autoref{fig:bltrans}c). The RANS 50M gives a lower
+$C_f$, negative at $x/D=5$ and $2.3\times10^{-3}$ to $2.9\times10^{-3}$ from $x/D=10$, and a $k_\delta$ 18--25\,\%
+below that of the 193M DNS (panel e). Under the jet the coolant changes the velocity profile near the wall, so $H$
+does not describe a boundary layer there and is not used.
+
+Between the jets the layer stays laminar near the hole and becomes turbulent downstream in the scale-resolving
+simulations, while it stays laminar in the RANS (\autoref{fig:bltrans}b, d and f). At mid-pitch the $H$ of the
+193M DNS falls below 2.0 at $x/D=14.8$, and its $C_f$ exceeds twice the laminar value at $x/D=15.0$; the 20M LES
+reaches both at $x/D=13.5$. Over the same length the $k_\delta$ of the 193M DNS rises from $3.8\times10^{-3}$ at
+$x/D=10$ to $9.6\times10^{-3}$ at $x/D=20$. The RANS 50M reaches neither threshold by $x/D=20$: its mid-pitch $H$
+falls only to 2.25 and its $k_\delta$ stays at $2.4\times10^{-3}$ or below.
+
+\autoref{fig:spots} shows how the layer between the jets becomes turbulent. Following
+\citea{dellacasagrande2023}, the intermittency ($\gamma$) is the fraction of time for which the detector $d$, a
+high-pass spanwise velocity stress at $z/D=0.1$, lies above a threshold set by the method of
+\citea{otsu1979}, with one threshold from the 193M DNS for the 193M DNS and the 20M LES. In the plan views the
+turbulent regions behind neighbouring holes spread laterally into the laminar layer, which is left as a laminar
+wedge that narrows downstream; turbulent patches cross the mid-pitch line downstream of $x/D\sim8$ and are carried
+downstream (triangle). On the space-time diagram these events are inclined streaks, intermittent near $x/D=10$
+and close to continuous towards $x/D=20$. The mid-pitch $\gamma$ of the 193M DNS rises from 0.00 at $x/D=5$ to
+0.94 at $x/D=20$, the same value as in the 20M LES (\autoref{fig:etax}d). The $\gamma$ of the RANS is the
+transported variable of its transition model~\cite{langtry2009} and stays at 0.02; both are 0 in laminar and 1 in
+turbulent flow, but the RANS value is the output of a transport equation and not a measured fraction of time.
+
+The same state appears in the stresses of the 193M DNS. Below $z_x$ at mid-pitch (\autoref{sec:film_effectiveness}),
+the mean cosine of the angle between the stress anisotropy and the strain is 0.18 over $x/D$ of 4--10 and 0.40 over
+10--20, against 0.64 under the core of the jet, which is consistent with a laminar and then transitional layer
+between the jets (\autoref{eddy_viscosity}). Forcing the intermittency of the RANS to 1 behind the hole recovers
+4\,\% of the deficit in $\etab$ (\autoref{sec:gamma1}), so the laminar layer of the RANS is not what keeps its
+mid-pitch coolant low. In the experiments the approach layer is turbulent, so the layer between the jets is
+expected not to pass through this laminar stretch; this difference of configuration is taken up when the film is
+compared with the experiments (\autoref{sec:film_effectiveness}).
+
+\begin{figure*}[t]
+\centering
+\includegraphics{fig_bl_transition.pdf}
+\caption{Shape factor $H$, skin-friction coefficient $C_f$ and integrated turbulent kinetic energy $k_\delta$:
+(a, c, e) on the centreline, (b, d, f) at mid-pitch.}\label{fig:bltrans}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics{fig_spots.png}
+\caption{Detector $\log_{10}d$ of the 193M DNS at $z/D=0.1$: plan views at $t_1$ and $t_2$ (left) and space-time
+diagram on the mid-pitch line (right). White: threshold; dashed: mid-pitch; dotted: hole exit; triangle: tracked
+patch.}\label{fig:spots}
+\end{figure*}
+
+\nolinenumbers
+\section*{What moves or changes elsewhere (not manuscript text)}
+\begin{enumerate}[leftmargin=1.3em,itemsep=2pt]
+\item The definition of $\gamma$ (detector, Otsu threshold, one threshold for the 193M DNS and the 20M LES) and the
+  RANS model-$\gamma$ remark move here from ``The Layer Between the Jets'' of the test draft; the Blasius check of
+  that subsection is replaced by the mid-pitch check above (within 0.10 over $-12\leq x/D<-6$; the test draft
+  quotes the span-mean $H$ within 0.03 for $x/D<-6$).
+\item ``The Layer Between the Jets'' then has nothing left that is not stated here: the plan-view description,
+  the mid-pitch $H$ and $C_f$ and the LES--DNS $\gamma$ comparison all move into this subsection. It is removed
+  from the test draft; the owner's main.tex has no such subsection.
+\item Film Effectiveness (owner's main.tex): the definition of $\gamma_{mid}$ ``calculated following
+  Dellacasagrande'' and the sentence on the trip of the experiments can shorten to a back-reference to this
+  subsection; the attribution of the mid-pitch gap to the boundary-layer state stays there.
+\item Eddy viscosity (test draft, the length paragraph): ``This is consistent with the span distribution (not
+  shown)'' can cite \autoref{fig:bltrans}f, which shows the mid-pitch $k_\delta$ of the 193M DNS rising and that
+  of the RANS staying low.
+\item A Posteriori Tests, Intermittency behind the Hole (4.4.4 after the insertion): add a back-reference to
+  \autoref{sec:blstate} for the laminar RANS layer; the forward reference from this subsection to 4.4.4 is
+  already in the text above.
+\item Figures renumber: Configuration 1, Resolution 2, new boundary-layer figure 3, \texttt{fig\_spots} 4,
+  3D overview 5, cross-planes 6, effectiveness 7, lateral profiles 8, and every later figure by two
+  (\texttt{fig\_spots} moves forward from 10 in the test draft). Sections after Results 4 renumber: Coolant Flow
+  4.2, Breakdown 4.3, A Posteriori Tests 4.4.
+\item Open with the owner, not used in the text: three or six simulations in \autoref{fig:bltrans}; whether the
+  centreline $H$ panel stays; the 20M LES centreline upturn from $x/D=18.8$ (outlet buffer).
+\end{enumerate}
+
+\bibliographystyle{asmeconf}
+\bibliography{references}
+
+\end{document}

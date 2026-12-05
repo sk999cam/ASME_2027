@@ -1,0 +1,116 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage[margin=16mm,top=13mm,bottom=13mm]{geometry}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+\setlist{nosep,leftmargin=1.4em,itemsep=1.2pt}
+\newcommand{\head}[1]{\par\vspace{3.5pt}{\normalsize\bfseries #1}\par\vspace{1pt}}
+\begin{document}
+\fontsize{8.6}{10.1}\selectfont
+
+{\large\bfseries Reviewer 3 (calibrated to conference standard): modelling, structure and clarity}\par
+\textit{Resolution Ladder for the 7-7-7 Laidback Fan-Shaped Film-Cooling Hole}, ASME Turbo Expo 2027,
+4 December 2026, manuscript commit ab83dac.
+
+\head{Summary}
+The paper simulates the 7-7-7 shaped hole at $BR=DR=1.5$ with a laminar approach layer using RANS (SST with
+$\gamma$--$Re_\theta$), LES and DNS on one mesh family of 5 to 193 million cells, budgets the RANS error against the
+193M DNS in terms of coolant fluxes, eddy viscosity and $Pr_t$, and then tests corrections (lower $Pr_t$, QCR, imposed
+DNS fluxes, two heat-flux models) at the design point and across blowing ratio. The work is sound, the reference data
+are of high quality, and the split of the eddy-viscosity deficit into energy, length and alignment is of direct use to
+RANS modellers; my comments concern the description of the modelling tests and the presentation.
+
+\head{Ratings}
+\begin{tabularx}{\textwidth}{@{}l l X @{\hspace{1em}} l l X@{}}
+\toprule
+Originality & Good & budget of RANS error against a DNS &
+Acknowledgement of others & Good & relevant, recent, primary sources \\
+Scientific relevance & Excellent & closure data for a standard hole &
+Organisation & Good & aims and conclusions line up \\
+Engineering relevance & Good & guidance is present but buried &
+Clarity of writing & Good & dense in Sections 4.1.2 and 4.3 \\
+Completeness & Good & imposed-flux tests under-described &
+Clarity of tables and figures & Good & Figs 8 and 12 are crowded \\
+\bottomrule
+\end{tabularx}
+
+\head{Comments to the authors}
+\begin{enumerate}
+\item \textbf{Validation against the experiment (Section 4.1.1, Figs 5 and 6).} The experiment has a tripped,
+turbulent approach layer and the simulations a laminar one, and the text states that the agreement in $\bar\eta$ comes
+from a low centreline and mid-pitch compensating a high $\eta$ at $y/D=\pm1.5$. Could the authors say this in the
+abstract or conclusions as a limitation, and soften Conclusion 1 (``agrees \ldots\ with the low-FST experiment'')
+to agreement in the span average only? Please also explain why the low-FST data ($Tu\sim0.5\,\%$) are the
+comparator when the simulations run at $Tu=5.5\,\%$. [S]
+
+\item \textbf{RANS set-up against the DNS (Section 3.1).} The RANS passes $4.7\,\%$ more coolant, uses constant
+viscosity where 3DNS uses Sutherland's law, and takes free-stream turbulence as an inlet intensity. What is $Tu$ at
+the hole in the RANS, and is the approach layer still laminar there? A sentence estimating how much of the $28\,\%$
+deficit in $\bar\eta$ these differences could explain would close an obvious question. [F]
+
+\item \textbf{Definition of $z_x$ (Section 4.1.1, Fig.~7).} The line separating the near-wall layer is the height
+where the RANS and DNS eddy viscosities are equal, so it depends on the RANS model under test, and the statement
+that the RANS viscosity is lower below it follows by construction. Is the factor of $\sim0.6$ sensitive to this
+choice, for example against a fixed height or a fraction of the film thickness? [S]
+
+\item \textbf{$Pr_t$ and diffusivities need equations (Sections 4.1.3 and 4.2.2, Figs 9 and 11).} $Pr_t$ is
+``calculated following the method of Kohli and Bogard'', the regional $Pr_t$ is described in words, and $\alpha_y$,
+$\alpha_z$ appear only in the nomenclature. Please give the defining equations, state which gradient direction the
+local $Pr_t$ uses, and say how the regional values of 0.24 and 0.43 relate to the map of Fig.~11. The abstract
+quotes the regional range as ``the $Pr_t$ \ldots\ in the film'', which reads as a local value. [F]
+
+\item \textbf{How the DNS fluxes are imposed (Section 4.3, Table 3).} The runs with resolved heat flux and resolved
+stresses are the most interesting tests, but the method is absent. Are the DNS fields interpolated to the RANS
+mesh and frozen as source terms, and is $k$ or $\omega$ still solved? Why do the two runs with imposed stresses
+end with a $BR$ $11\,\%$ lower and ``a different approach layer''? Since those two runs are not at the base
+operating point, I suggest the $-30\,\%$ and $44\,\%$ entries are marked as indicative. [S]
+
+\item \textbf{Recovery metric and QCR details (Section 4.3, Table 3).} A recovery of $110\,\%$ means an overshoot;
+please say so in the caption, and consider adding a column for the error in film width or mid-pitch $\eta$ so
+that the table does not rank on $\bar\eta$ alone, which Conclusion 7 warns against. Please also give the QCR
+constant and version, and say why HF.1 and GGDH run on the 5M mesh while the other tests use 50M. [F]
+
+\item \textbf{Cause of the low $k$ and short length scale (Section 4.2.1, last paragraph).} The explanation is
+``hypothesised from the literature'', with the transition model named as a possible cause. Do the authors have
+a fully turbulent SST result, or profiles of $k$ and $\omega$ under the jet core, that would separate the
+transition model from the SST model itself? If not, a sentence stating that this remains open is enough. [S]
+
+\item \textbf{Generalisation across $BR$ (Section 4.3.4, Fig.~13).} Which experiment supplies the points at
+$Tu=5.4\,\%$ (no citation in the caption), and which runs are ``not converged''? The figure of ``$43\,\%$ low at
+$BR=3.0$'' in Conclusion 9 does not appear in the body text. Conclusion 9 states that a correction set at $BR=1.5$
+``does not carry'' to other blowing ratios, yet the QCR with $Pr_t=0.4$ halves the baseline error; a more
+measured wording would serve the designer better. [S]
+\end{enumerate}
+
+\head{Presentation points}
+\begin{itemize}
+\item \textbf{Abstract and title.} The abstract is about 230 words against the ASME limit of 200, and omits the
+a posteriori tests and the blowing-ratio sweep, which are half of the results. It quotes agreement ``to within
+0.006'' where Conclusion 1 says ``within $3\,\%$''; use one form. ``Resolution Ladder'' is not used in the text
+and hides the modelling content.
+\item \textbf{Symbols.} $\gamma$ denotes both the transition-model variable and the intermittency of Fig.~5(d); $a$
+and $b$ are stress tensors and also the indices of Eqs 9--10 and Table 2. $k$, $P$, $Tu$, $St$, $\Gamma$,
+$\gamma$ and $\varepsilon$ are missing from the nomenclature, and $Pr_t$ is typeset in two ways.
+\item \textbf{Figures.} Fig.~8 carries many leader labels, and panel (b) is hard to read near $x/D=4$; Fig.~12(a)
+has ten overlapping curves. The axis label of Fig.~10 reads $\mu_{\mathrm{RANS}}/\mu_{193\mathrm{M}}$ where
+the text uses $\mu_{\mathrm{eff}}$.
+\item \textbf{Ambiguous numbers.} ``$J^{\mathrm{t}}_{w,\mathrm{RANS}}$ is 0.37, 0.45 and 0.58 lower compared to
+the DNS'' (ratio or fraction?); ``$1.7$ times smaller''; half-width ``$40\,\%$ narrower'' (Section 4.1) against
+``0.75 times'' at $x/D=20$.
+\item \textbf{Slips.} ``showing that by 6\,TF showing convergence''; ``the RANS on average $21\,\%$ lower''
+(verb missing); ``reducing losses caused by lift-off and widens the coverage''; ``of the base..''; the
+Acknowledgments heading is empty.
+\item \textbf{Conclusions.} Nine items is long for a conference paper. Items 3--4 and 7--8 could merge, and a
+closing sentence on what a designer should do today (QCR with $Pr_t\approx0.4$, and its limits) would help.
+\end{itemize}
+
+\head{Recommendation}
+\textbf{Accept with minor revisions.} Journal of Turbomachinery: yes after revision. The simulations and analysis
+are sound and relevant to RANS users, and each point above can be met with rewording, definitions or data the
+authors already hold.
+\end{document}

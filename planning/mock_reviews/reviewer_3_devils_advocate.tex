@@ -1,0 +1,65 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage[margin=15mm,top=11mm,bottom=11mm]{geometry}
+\usepackage{enumitem}
+\usepackage{array}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlist{nosep,leftmargin=1.25em,itemsep=0.6pt,topsep=0pt}
+\newcommand{\hd}[1]{\par\vspace{2.6pt}{\bfseries #1}\par\vspace{0.6pt}}
+\newcommand{\etab}{\bar\eta}
+\begin{document}
+\fontsize{8.5}{9.75}\selectfont
+{\fontsize{11}{13}\selectfont\bfseries Mock review 3 of 3: turbulence modelling, core-argument challenge}\par
+\textit{Resolution Ladder for the 7-7-7 Laidback Fan-Shaped Film-Cooling Hole}. ASME Turbo Expo 2027. 4 December 2026. Manuscript commit ab83dac.
+
+\hd{Summary of the paper's central claim}
+One 7-7-7 hole at $\mathit{BR}\sim1.5$, $\mathit{DR}=1.5$ with a laminar approach layer is computed with SST RANS ($\gamma$--$\mathit{Re}_\theta$), LES and DNS on one mesh family. The RANS $\etab$ is $28\,\%$ below the 193M DNS over $x/D$ of 4--20 with a film that is too narrow. The paper assigns this to a mean flow with too strong a vortex pair, a near-wall eddy viscosity $\sim0.6$ times the DNS value, and a $Pr_t$ that is too high and cannot represent the anisotropic heat diffusivity.
+
+\hd{Strongest counter-argument}
+The paper's own a posteriori runs point away from the two closure quantities that the abstract leads with. The QCR, which by the paper's statement leaves $\mu_{\mathrm{eff}}$ and $Pr_t$ unchanged, recovers $81\,\%$ of the $\etab$ gap (Table 3). No $Pr_t$ setting exceeds $58\,\%$. Imposing the DNS stresses, the direct repair of the $\mu_{\mathrm{eff}}$ error, gives $-30\,\%$. At $x/D=4$, the first station analysed, the RANS vortex pair is already 1.47 times too strong and the diffuser separation is half the size. The error is therefore plausibly created in the hole and in the first $4D$, by mean-flow and boundary-condition differences. On that reading the film-region maps of $\mu_{\mathrm{eff}}$ and $Pr_t$ (Sec.~4.2) describe consequences.
+
+\hd{Assessment}
+\begin{tabular}{@{}p{0.2\textwidth}p{0.065\textwidth}p{0.68\textwidth}@{}}
+Originality & Good & DNS to RANS under shared boundary conditions, with resolved fluxes imposed in the RANS.\\
+Scientific relevance & Good & Flux budget and swap test are useful diagnostics. Causal claims are under-tested.\\
+Engineering relevance & Marginal & $\mathit{Re}_D\approx2400$ from the stated values (not given), laminar approach, no plenum. The proposed setting fails off-design.\\
+Completeness & Marginal & $\mathit{BR}$ of the corrected runs, RANS intermittency and matched-condition stress runs are missing.\\
+Acknowledgement of others & Good & Primary sources cited. All 35 cited keys resolve in the bibliography.\\
+Organisation & Good & Aims and conclusions correspond. The title covers one aim of four.\\
+Clarity of writing & Marginal & Readable, with ambiguous ratios and several slips (issue 10).\\
+Clarity of tables and figures & Good & Table 3 and Fig.~12 mix meshes and blowing ratios. Fig.~8 labels are dense.\\
+\end{tabular}
+
+\hd{Issues}
+\begin{enumerate}
+\item \textbf{[CRITICAL] The stress diagnosis has no isolating test, and the one direct test contradicts it.} Sec.~4.3.3, Table 3 rows ``Resolved stresses'', conclusion 5, abstract. Both imposed-stress runs have $\mathit{BR}$ $11\,\%$ low and a different approach layer, so the $-30\,\%$ and $44\,\%$ support nothing in either direction. Resolve: rerun at the base $\mathit{BR}$ and approach layer, or add a run with $\mu_t$ scaled by $1/0.6$ below $z_x$. Failing that, remove the two rows and state that Sec.~4.2.1 is an a priori comparison with no shown effect on $\eta$.
+\item \textbf{[MAJOR] The RANS and DNS are not like for like.} Sec.~3.1. Viscosity is constant in STAR-CCM+ and Sutherland in 3DNS. At 199\,K the coolant viscosity is then about $28\,\%$ lower in the DNS and the hole Reynolds number about $40\,\%$ higher. Free-stream turbulence is a precursor box in one solver and an inlet intensity in the other, with no $\mathit{Tu}$ at the hole given. The RANS $\mathit{BR}$ is $4.7\,\%$ high. The argument that $\etab$ is insensitive to $\mathit{BR}$ uses the experiment, but the baseline RANS in Fig.~13(a) falls from $\sim0.185$ to $\sim0.108$ between $\mathit{BR}$ of 1.5 and 2. At that slope a $\mathit{BR}$ offset of 0.07 is about one sixth of the reported gap. Resolve: one RANS at $\mathit{BR}=1.520$ with Sutherland viscosity, and $\mathit{Tu}$ and $k$ profiles at $x/D=-1$ for both solvers.
+\item \textbf{[MAJOR] Transition is not separated from heat-flux anisotropy.} Fig.~5(d), conclusions 6 and 8. The DNS mid-pitch $\eta$ rises where $\gamma_{\mathrm{mid}}$ rises. The RANS mid-pitch $\eta$ stays at 0.006 and its intermittency is never shown, although Sec.~1 says the case ``tests the accuracy of the model-predicted transition''. Resolve: plot the RANS $\gamma$ at mid-pitch and report a run that is turbulent downstream of the hole. To test anisotropy, run GGDH on QCR stresses (GGDH on linear stresses has little normal-stress anisotropy to use) or prescribe $\alpha_y/\alpha_z$ from Fig.~9.
+\item \textbf{[MAJOR] The eddy-viscosity split is not unique, and the text and Fig.~10(a) disagree.} Eq.~11--12, Sec.~4.2.1. $L_{\mathrm{eff}}=k^{1/2}|b|/|S^*|$ contains the DNS normal-stress anisotropy that the paper says does not act on the strain. Only $L_{\mathrm{eff}}\cos\theta$ enters $\mu_{\mathrm{eff}}$. With the text values, $0.47\times(1.7$ to $2.5)$ is 0.8 to 1.2, so the aligned length is close to that of the DNS and ``a shorter eddy length scale'' (abstract) does not follow. The text gives $k^{1/2}$ ``1.7 times smaller'' and a $\cos\theta$ ratio of 2.5 to 1.7. Fig.~10(a) reads about $-0.25$ and $+0.45$ to $+0.35$ in logarithm, which are factors of 1.3 and 1.6 to 1.4. Resolve: reconcile, plot the $L_{\mathrm{eff}}\cos\theta$ term, and compare $k^{1/2}/\omega$ with a DNS length from $k$ and $\varepsilon$. Since $z_x$ is the crossing of the two viscosities, ``lower below $z_x$'' is true by selection.
+\item \textbf{[MAJOR] $Pr_t$ carries two values and the quantity the RANS needs is not shown.} Sec.~4.2.2, Fig.~11, abstract. The map ratios of 1.33 and 1.56 imply a DNS $Pr_t$ of 0.68 and 0.58. The regional fit gives 0.24 to 0.43, and the abstract quotes only that. The DNS $Pr_t$ divides the DNS diffusivity of momentum by that of heat. The RANS forms $\mu_t/Pr_t$ with its own $\mu_t$, which is 0.6 times the DNS value near the wall, so the two reported errors overlap. Resolve: state the fit (components, weighting) and map the ratio of $\mu_t/Pr_t$ to the DNS heat diffusivity, for $z$ and for $y$.
+\item \textbf{[MAJOR] The recovery metric rewards cancelling errors.} Sec.~4.3, Table 3. It is a signed mean over $x/D$ of 4--20. The $110\,\%$ of QCR with $Pr_t=0.4$ is an excess near the hole offsetting a deficit downstream (0.212 against 0.218 over 10--20). QCR alone scores $81\,\%$ while its centreline moves from 0.497 to 0.524 against 0.387 in the DNS. Conclusion 7 warns against this reading, yet Sec.~4.3.4 calls the setting ``best-performing''. No $\mathit{BR}$ is given for any corrected run, and no circulation supports ``weakens the vortex pair''. Resolve: rank by the mean of $|\eta-\eta_{193}|$ over the plate, add a $\mathit{BR}$ column, and add the QCR run to Fig.~8(a).
+\item \textbf{[MAJOR] The generalisation test cannot support conclusion 9.} Sec.~4.3.4, Fig.~13. Settings tuned on the DNS are judged against experiments with a tripped approach layer and $\mathit{Tu}=5.4\,\%$. The mean error includes the tuning point $\mathit{BR}=1.5$ and runs marked not converged, and $18\,\%$ against $19\,\%$ (HF.1) is no ranking. The mid-pitch test would fail the reference too: the DNS gives 0.024 at $x/D=20$ and $\sim0.004$ before $x/D=10$ against 0.035 measured. Resolve: exclude $\mathit{BR}=1.5$ and unconverged points, and drop the mid-pitch comparison or limit it to the DNS.
+\item \textbf{[MAJOR] The headline flux result depends on one surface.} Sec.~4.1.2, Eq.~9--10, Fig.~4, conclusion 3. The plane $z_x$ passes through the vortex cores at $x/D=10$, where the mean flux across it is most sensitive to height, and the RANS core sits lower. Eq.~9 spans the full pitch while the sides are at $y=\pm D/2$, so no closed volume is defined. Resolve: repeat Fig.~8(b) at two fixed heights (for example $z/D$ of 0.4 and 1.0) and state the budget residual.
+\item \textbf{[MINOR] The $Pr_t=0.4$ windows overlap} ($x/D<7.5$ and $x/D\geq3$, Sec.~4.3.1). ``Set near the hole'' needs complementary windows.
+\item \textbf{[MINOR] Wording and consistency.} ``0.37, 0.45 and 0.58 lower'' are ratios according to Fig.~8(b). ``Saturates at 41--58\,\%'' still rises. ``$\alpha_y/\alpha_z\sim1$ over the entire film'' has no figure. Sec.~3.1 has ``showing that by 6\,TF showing''. HF.1 was trained on a trailing-edge slot, which should be said where it is judged.
+\end{enumerate}
+
+\hd{Alternative explanations not ruled out}
+\begin{itemize}
+\item The error originates in the hole: different separation, exit profile and hole Reynolds number, visible as the 1.47 times stronger vortex pair at $x/D=4$.
+\item The $\gamma$--$\mathit{Re}_\theta$ model keeps the layer between the jets laminar and lowers $k$ under the jet. The paper names this ``a possible cause'' without a run.
+\item The QCR gain comes through a changed $\mathit{BR}$ or diffuser separation, with the film anisotropy playing little part.
+\end{itemize}
+
+\hd{Claims that survive the challenge}
+\begin{itemize}
+\item The RANS deficit is a model error and not a mesh error: 5M and 50M RANS agree to $0.1\,\%$ in $\etab$, and the 50M ILES on the RANS mesh follows the DNS.
+\item Lowering a scalar $Pr_t$ does not widen this film: mid-pitch $\eta$ stays at 0.008 to 0.012 for all three settings (Table 3). \item The swap test of Fig.~8(c) is a sound separation of upwash from coolant distribution.
+\end{itemize}
+
+\hd{Recommendation}
+\textbf{Major revisions required} for the conference. Journal of Turbomachinery: not recommended until issues 1 to 3 are closed. Main reason: the causes named in the abstract and conclusions are not isolated by the tests shown, and the paper's own a posteriori numbers favour a mean-flow origin upstream of the analysed region.
+\end{document}
